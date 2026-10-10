@@ -1,10 +1,11 @@
 import { Topbar } from "@/components/layout/Topbar.tsx";
 import TimerPage from "@/components/timer/TimerPage.tsx";
+import { TimerPageTabs } from "@/components/timer/TimerPageTabs.tsx";
 import { createFileRoute } from "@tanstack/react-router";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { Trans, useLingui } from "@lingui/react/macro";
 
-export const Route = createFileRoute("/_with_menu/timer")({
+export const Route = createFileRoute("/_with_menu/timer/")({
   component: RouteComponent,
 });
 
@@ -21,6 +22,7 @@ function RouteComponent() {
       </Helmet>
 
       <Topbar title={<Trans>Countdown Timer</Trans>} />
+      <TimerPageTabs />
       <TimerPage />
     </>
   );
