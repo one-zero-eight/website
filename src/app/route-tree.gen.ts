@@ -52,7 +52,6 @@ import { Route as With_menuAccountIndexRouteImport } from "./routes/_with_menu/a
 import { Route as ScheduleAssistantSettingsSettingsTabRouteImport } from "./routes/schedule-assistant/settings/$settingsTab";
 import { Route as With_menuWhen2meetNewRouteImport } from "./routes/_with_menu/when2meet/new";
 import { Route as With_menuTimerPomodoroRouteImport } from "./routes/_with_menu/timer/pomodoro";
-import { Route as With_menuTimerHackatonTimerRouteImport } from "./routes/_with_menu/timer/hackaton-timer";
 import { Route as With_menuTabletennisTournamentsRouteImport } from "./routes/_with_menu/tabletennis/tournaments";
 import { Route as With_menuTabletennisPlayersRouteImport } from "./routes/_with_menu/tabletennis/players";
 import { Route as With_menuTabletennisMatchesRouteImport } from "./routes/_with_menu/tabletennis/matches";
@@ -82,6 +81,7 @@ import { Route as With_menuAdminAcademicCalendarsRouteImport } from "./routes/_w
 import { Route as With_menuAccountTokenRouteImport } from "./routes/_with_menu/account/token";
 import { Route as With_menuAccountConnectTelegramRouteImport } from "./routes/_with_menu/account/connect-telegram";
 import { Route as With_menuWhen2meetMeetingIdIndexRouteImport } from "./routes/_with_menu/when2meet/$meetingId.index";
+import { Route as With_menuTimerHackathonIndexRouteImport } from "./routes/_with_menu/timer/hackathon/index";
 import { Route as With_menuSearchAdminIndexRouteImport } from "./routes/_with_menu/search/admin/index";
 import { Route as With_menuRoomBookingRoomsIndexRouteImport } from "./routes/_with_menu/room-booking/rooms.index";
 import { Route as With_menuEventsSubmissionsIndexRouteImport } from "./routes/_with_menu/events/submissions/index";
@@ -91,6 +91,7 @@ import { Route as With_menuClubsSlugIndexRouteImport } from "./routes/_with_menu
 import { Route as With_menuBoardGamesAdminIndexRouteImport } from "./routes/_with_menu/board-games/admin/index";
 import { Route as With_menuAdminUsersIndexRouteImport } from "./routes/_with_menu/admin/users.index";
 import { Route as With_menuWhen2meetMeetingIdEditRouteImport } from "./routes/_with_menu/when2meet/$meetingId.edit";
+import { Route as With_menuTimerHackathonIdRouteImport } from "./routes/_with_menu/timer/hackathon/$id";
 import { Route as With_menuSearchAdminProposalsRouteImport } from "./routes/_with_menu/search/admin/proposals";
 import { Route as With_menuSearchAdminAdminsRouteImport } from "./routes/_with_menu/search/admin/admins";
 import { Route as With_menuSearchAdminAbuseRouteImport } from "./routes/_with_menu/search/admin/abuse";
@@ -382,12 +383,6 @@ const With_menuTimerPomodoroRoute = With_menuTimerPomodoroRouteImport.update({
   path: "/timer/pomodoro",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
-const With_menuTimerHackatonTimerRoute =
-  With_menuTimerHackatonTimerRouteImport.update({
-    id: "/timer/hackaton-timer",
-    path: "/timer/hackaton-timer",
-    getParentRoute: () => With_menuRouteRoute,
-  } as any);
 const With_menuTabletennisTournamentsRoute =
   With_menuTabletennisTournamentsRouteImport.update({
     id: "/tabletennis/tournaments",
@@ -547,6 +542,12 @@ const With_menuWhen2meetMeetingIdIndexRoute =
     path: "/when2meet/$meetingId/",
     getParentRoute: () => With_menuRouteRoute,
   } as any);
+const With_menuTimerHackathonIndexRoute =
+  With_menuTimerHackathonIndexRouteImport.update({
+    id: "/timer/hackathon/",
+    path: "/timer/hackathon/",
+    getParentRoute: () => With_menuRouteRoute,
+  } as any);
 const With_menuSearchAdminIndexRoute =
   With_menuSearchAdminIndexRouteImport.update({
     id: "/search/admin/",
@@ -598,6 +599,12 @@ const With_menuWhen2meetMeetingIdEditRoute =
   With_menuWhen2meetMeetingIdEditRouteImport.update({
     id: "/when2meet/$meetingId/edit",
     path: "/when2meet/$meetingId/edit",
+    getParentRoute: () => With_menuRouteRoute,
+  } as any);
+const With_menuTimerHackathonIdRoute =
+  With_menuTimerHackathonIdRouteImport.update({
+    id: "/timer/hackathon/$id",
+    path: "/timer/hackathon/$id",
     getParentRoute: () => With_menuRouteRoute,
   } as any);
 const With_menuSearchAdminProposalsRoute =
@@ -740,7 +747,6 @@ export interface FileRoutesByFullPath {
   "/tabletennis/matches": typeof With_menuTabletennisMatchesRoute;
   "/tabletennis/players": typeof With_menuTabletennisPlayersRoute;
   "/tabletennis/tournaments": typeof With_menuTabletennisTournamentsRoute;
-  "/timer/hackaton-timer": typeof With_menuTimerHackatonTimerRoute;
   "/timer/pomodoro": typeof With_menuTimerPomodoroRoute;
   "/when2meet/new": typeof With_menuWhen2meetNewRoute;
   "/schedule-assistant/settings/$settingsTab": typeof ScheduleAssistantSettingsSettingsTabRoute;
@@ -774,6 +780,7 @@ export interface FileRoutesByFullPath {
   "/search/admin/abuse": typeof With_menuSearchAdminAbuseRoute;
   "/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
   "/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
+  "/timer/hackathon/$id": typeof With_menuTimerHackathonIdRoute;
   "/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/admin/users/": typeof With_menuAdminUsersIndexRoute;
   "/board-games/admin/": typeof With_menuBoardGamesAdminIndexRoute;
@@ -783,6 +790,7 @@ export interface FileRoutesByFullPath {
   "/events/submissions/": typeof With_menuEventsSubmissionsIndexRoute;
   "/room-booking/rooms/": typeof With_menuRoomBookingRoomsIndexRoute;
   "/search/admin/": typeof With_menuSearchAdminIndexRoute;
+  "/timer/hackathon/": typeof With_menuTimerHackathonIndexRoute;
   "/when2meet/$meetingId/": typeof With_menuWhen2meetMeetingIdIndexRoute;
   "/search/admin/max/$chatId": typeof With_menuSearchAdminMaxChatIdRoute;
   "/search/admin/telegram/$chatId": typeof With_menuSearchAdminTelegramChatIdRoute;
@@ -838,7 +846,6 @@ export interface FileRoutesByTo {
   "/tabletennis/matches": typeof With_menuTabletennisMatchesRoute;
   "/tabletennis/players": typeof With_menuTabletennisPlayersRoute;
   "/tabletennis/tournaments": typeof With_menuTabletennisTournamentsRoute;
-  "/timer/hackaton-timer": typeof With_menuTimerHackatonTimerRoute;
   "/timer/pomodoro": typeof With_menuTimerPomodoroRoute;
   "/when2meet/new": typeof With_menuWhen2meetNewRoute;
   "/schedule-assistant/settings/$settingsTab": typeof ScheduleAssistantSettingsSettingsTabRoute;
@@ -872,6 +879,7 @@ export interface FileRoutesByTo {
   "/search/admin/abuse": typeof With_menuSearchAdminAbuseRoute;
   "/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
   "/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
+  "/timer/hackathon/$id": typeof With_menuTimerHackathonIdRoute;
   "/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/admin/users": typeof With_menuAdminUsersIndexRoute;
   "/board-games/admin": typeof With_menuBoardGamesAdminIndexRoute;
@@ -881,6 +889,7 @@ export interface FileRoutesByTo {
   "/events/submissions": typeof With_menuEventsSubmissionsIndexRoute;
   "/room-booking/rooms": typeof With_menuRoomBookingRoomsIndexRoute;
   "/search/admin": typeof With_menuSearchAdminIndexRoute;
+  "/timer/hackathon": typeof With_menuTimerHackathonIndexRoute;
   "/when2meet/$meetingId": typeof With_menuWhen2meetMeetingIdIndexRoute;
   "/search/admin/max/$chatId": typeof With_menuSearchAdminMaxChatIdRoute;
   "/search/admin/telegram/$chatId": typeof With_menuSearchAdminTelegramChatIdRoute;
@@ -941,7 +950,6 @@ export interface FileRoutesById {
   "/_with_menu/tabletennis/matches": typeof With_menuTabletennisMatchesRoute;
   "/_with_menu/tabletennis/players": typeof With_menuTabletennisPlayersRoute;
   "/_with_menu/tabletennis/tournaments": typeof With_menuTabletennisTournamentsRoute;
-  "/_with_menu/timer/hackaton-timer": typeof With_menuTimerHackatonTimerRoute;
   "/_with_menu/timer/pomodoro": typeof With_menuTimerPomodoroRoute;
   "/_with_menu/when2meet/new": typeof With_menuWhen2meetNewRoute;
   "/schedule-assistant/settings/$settingsTab": typeof ScheduleAssistantSettingsSettingsTabRoute;
@@ -975,6 +983,7 @@ export interface FileRoutesById {
   "/_with_menu/search/admin/abuse": typeof With_menuSearchAdminAbuseRoute;
   "/_with_menu/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
   "/_with_menu/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
+  "/_with_menu/timer/hackathon/$id": typeof With_menuTimerHackathonIdRoute;
   "/_with_menu/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/_with_menu/admin/users/": typeof With_menuAdminUsersIndexRoute;
   "/_with_menu/board-games/admin/": typeof With_menuBoardGamesAdminIndexRoute;
@@ -984,6 +993,7 @@ export interface FileRoutesById {
   "/_with_menu/events/submissions/": typeof With_menuEventsSubmissionsIndexRoute;
   "/_with_menu/room-booking/rooms/": typeof With_menuRoomBookingRoomsIndexRoute;
   "/_with_menu/search/admin/": typeof With_menuSearchAdminIndexRoute;
+  "/_with_menu/timer/hackathon/": typeof With_menuTimerHackathonIndexRoute;
   "/_with_menu/when2meet/$meetingId/": typeof With_menuWhen2meetMeetingIdIndexRoute;
   "/_with_menu/search/admin/max/$chatId": typeof With_menuSearchAdminMaxChatIdRoute;
   "/_with_menu/search/admin/telegram/$chatId": typeof With_menuSearchAdminTelegramChatIdRoute;
@@ -1044,7 +1054,6 @@ export interface FileRouteTypes {
     | "/tabletennis/matches"
     | "/tabletennis/players"
     | "/tabletennis/tournaments"
-    | "/timer/hackaton-timer"
     | "/timer/pomodoro"
     | "/when2meet/new"
     | "/schedule-assistant/settings/$settingsTab"
@@ -1078,6 +1087,7 @@ export interface FileRouteTypes {
     | "/search/admin/abuse"
     | "/search/admin/admins"
     | "/search/admin/proposals"
+    | "/timer/hackathon/$id"
     | "/when2meet/$meetingId/edit"
     | "/admin/users/"
     | "/board-games/admin/"
@@ -1087,6 +1097,7 @@ export interface FileRouteTypes {
     | "/events/submissions/"
     | "/room-booking/rooms/"
     | "/search/admin/"
+    | "/timer/hackathon/"
     | "/when2meet/$meetingId/"
     | "/search/admin/max/$chatId"
     | "/search/admin/telegram/$chatId"
@@ -1142,7 +1153,6 @@ export interface FileRouteTypes {
     | "/tabletennis/matches"
     | "/tabletennis/players"
     | "/tabletennis/tournaments"
-    | "/timer/hackaton-timer"
     | "/timer/pomodoro"
     | "/when2meet/new"
     | "/schedule-assistant/settings/$settingsTab"
@@ -1176,6 +1186,7 @@ export interface FileRouteTypes {
     | "/search/admin/abuse"
     | "/search/admin/admins"
     | "/search/admin/proposals"
+    | "/timer/hackathon/$id"
     | "/when2meet/$meetingId/edit"
     | "/admin/users"
     | "/board-games/admin"
@@ -1185,6 +1196,7 @@ export interface FileRouteTypes {
     | "/events/submissions"
     | "/room-booking/rooms"
     | "/search/admin"
+    | "/timer/hackathon"
     | "/when2meet/$meetingId"
     | "/search/admin/max/$chatId"
     | "/search/admin/telegram/$chatId"
@@ -1244,7 +1256,6 @@ export interface FileRouteTypes {
     | "/_with_menu/tabletennis/matches"
     | "/_with_menu/tabletennis/players"
     | "/_with_menu/tabletennis/tournaments"
-    | "/_with_menu/timer/hackaton-timer"
     | "/_with_menu/timer/pomodoro"
     | "/_with_menu/when2meet/new"
     | "/schedule-assistant/settings/$settingsTab"
@@ -1278,6 +1289,7 @@ export interface FileRouteTypes {
     | "/_with_menu/search/admin/abuse"
     | "/_with_menu/search/admin/admins"
     | "/_with_menu/search/admin/proposals"
+    | "/_with_menu/timer/hackathon/$id"
     | "/_with_menu/when2meet/$meetingId/edit"
     | "/_with_menu/admin/users/"
     | "/_with_menu/board-games/admin/"
@@ -1287,6 +1299,7 @@ export interface FileRouteTypes {
     | "/_with_menu/events/submissions/"
     | "/_with_menu/room-booking/rooms/"
     | "/_with_menu/search/admin/"
+    | "/_with_menu/timer/hackathon/"
     | "/_with_menu/when2meet/$meetingId/"
     | "/_with_menu/search/admin/max/$chatId"
     | "/_with_menu/search/admin/telegram/$chatId"
@@ -1628,13 +1641,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuTimerPomodoroRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
-    "/_with_menu/timer/hackaton-timer": {
-      id: "/_with_menu/timer/hackaton-timer";
-      path: "/timer/hackaton-timer";
-      fullPath: "/timer/hackaton-timer";
-      preLoaderRoute: typeof With_menuTimerHackatonTimerRouteImport;
-      parentRoute: typeof With_menuRouteRoute;
-    };
     "/_with_menu/tabletennis/tournaments": {
       id: "/_with_menu/tabletennis/tournaments";
       path: "/tabletennis/tournaments";
@@ -1838,6 +1844,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuWhen2meetMeetingIdIndexRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
+    "/_with_menu/timer/hackathon/": {
+      id: "/_with_menu/timer/hackathon/";
+      path: "/timer/hackathon";
+      fullPath: "/timer/hackathon/";
+      preLoaderRoute: typeof With_menuTimerHackathonIndexRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
     "/_with_menu/search/admin/": {
       id: "/_with_menu/search/admin/";
       path: "/search/admin";
@@ -1899,6 +1912,13 @@ declare module "@tanstack/react-router" {
       path: "/when2meet/$meetingId/edit";
       fullPath: "/when2meet/$meetingId/edit";
       preLoaderRoute: typeof With_menuWhen2meetMeetingIdEditRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
+    "/_with_menu/timer/hackathon/$id": {
+      id: "/_with_menu/timer/hackathon/$id";
+      path: "/timer/hackathon/$id";
+      fullPath: "/timer/hackathon/$id";
+      preLoaderRoute: typeof With_menuTimerHackathonIdRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
     "/_with_menu/search/admin/proposals": {
@@ -2068,7 +2088,6 @@ interface With_menuRouteRouteChildren {
   With_menuTabletennisMatchesRoute: typeof With_menuTabletennisMatchesRoute;
   With_menuTabletennisPlayersRoute: typeof With_menuTabletennisPlayersRoute;
   With_menuTabletennisTournamentsRoute: typeof With_menuTabletennisTournamentsRoute;
-  With_menuTimerHackatonTimerRoute: typeof With_menuTimerHackatonTimerRoute;
   With_menuTimerPomodoroRoute: typeof With_menuTimerPomodoroRoute;
   With_menuWhen2meetNewRoute: typeof With_menuWhen2meetNewRoute;
   With_menuAccountIndexRoute: typeof With_menuAccountIndexRoute;
@@ -2098,6 +2117,7 @@ interface With_menuRouteRouteChildren {
   With_menuSearchAdminAbuseRoute: typeof With_menuSearchAdminAbuseRoute;
   With_menuSearchAdminAdminsRoute: typeof With_menuSearchAdminAdminsRoute;
   With_menuSearchAdminProposalsRoute: typeof With_menuSearchAdminProposalsRoute;
+  With_menuTimerHackathonIdRoute: typeof With_menuTimerHackathonIdRoute;
   With_menuWhen2meetMeetingIdEditRoute: typeof With_menuWhen2meetMeetingIdEditRoute;
   With_menuAdminUsersIndexRoute: typeof With_menuAdminUsersIndexRoute;
   With_menuClubsSlugIndexRoute: typeof With_menuClubsSlugIndexRoute;
@@ -2106,6 +2126,7 @@ interface With_menuRouteRouteChildren {
   With_menuEventsSubmissionsIndexRoute: typeof With_menuEventsSubmissionsIndexRoute;
   With_menuRoomBookingRoomsIndexRoute: typeof With_menuRoomBookingRoomsIndexRoute;
   With_menuSearchAdminIndexRoute: typeof With_menuSearchAdminIndexRoute;
+  With_menuTimerHackathonIndexRoute: typeof With_menuTimerHackathonIndexRoute;
   With_menuWhen2meetMeetingIdIndexRoute: typeof With_menuWhen2meetMeetingIdIndexRoute;
   With_menuSearchAdminMaxChatIdRoute: typeof With_menuSearchAdminMaxChatIdRoute;
   With_menuSearchAdminTelegramChatIdRoute: typeof With_menuSearchAdminTelegramChatIdRoute;
@@ -2153,7 +2174,6 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuTabletennisMatchesRoute: With_menuTabletennisMatchesRoute,
   With_menuTabletennisPlayersRoute: With_menuTabletennisPlayersRoute,
   With_menuTabletennisTournamentsRoute: With_menuTabletennisTournamentsRoute,
-  With_menuTimerHackatonTimerRoute: With_menuTimerHackatonTimerRoute,
   With_menuTimerPomodoroRoute: With_menuTimerPomodoroRoute,
   With_menuWhen2meetNewRoute: With_menuWhen2meetNewRoute,
   With_menuAccountIndexRoute: With_menuAccountIndexRoute,
@@ -2184,6 +2204,7 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuSearchAdminAbuseRoute: With_menuSearchAdminAbuseRoute,
   With_menuSearchAdminAdminsRoute: With_menuSearchAdminAdminsRoute,
   With_menuSearchAdminProposalsRoute: With_menuSearchAdminProposalsRoute,
+  With_menuTimerHackathonIdRoute: With_menuTimerHackathonIdRoute,
   With_menuWhen2meetMeetingIdEditRoute: With_menuWhen2meetMeetingIdEditRoute,
   With_menuAdminUsersIndexRoute: With_menuAdminUsersIndexRoute,
   With_menuClubsSlugIndexRoute: With_menuClubsSlugIndexRoute,
@@ -2192,6 +2213,7 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuEventsSubmissionsIndexRoute: With_menuEventsSubmissionsIndexRoute,
   With_menuRoomBookingRoomsIndexRoute: With_menuRoomBookingRoomsIndexRoute,
   With_menuSearchAdminIndexRoute: With_menuSearchAdminIndexRoute,
+  With_menuTimerHackathonIndexRoute: With_menuTimerHackathonIndexRoute,
   With_menuWhen2meetMeetingIdIndexRoute: With_menuWhen2meetMeetingIdIndexRoute,
   With_menuSearchAdminMaxChatIdRoute: With_menuSearchAdminMaxChatIdRoute,
   With_menuSearchAdminTelegramChatIdRoute:
