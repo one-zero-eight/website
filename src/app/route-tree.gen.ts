@@ -91,6 +91,7 @@ import { Route as With_menuClubsSlugIndexRouteImport } from "./routes/_with_menu
 import { Route as With_menuBoardGamesAdminIndexRouteImport } from "./routes/_with_menu/board-games/admin/index";
 import { Route as With_menuAdminUsersIndexRouteImport } from "./routes/_with_menu/admin/users.index";
 import { Route as With_menuWhen2meetMeetingIdEditRouteImport } from "./routes/_with_menu/when2meet/$meetingId.edit";
+import { Route as With_menuTimerJoinCodeRouteImport } from "./routes/_with_menu/timer/join/$code";
 import { Route as With_menuTimerHackathonIdRouteImport } from "./routes/_with_menu/timer/hackathon/$id";
 import { Route as With_menuSearchAdminProposalsRouteImport } from "./routes/_with_menu/search/admin/proposals";
 import { Route as With_menuSearchAdminAdminsRouteImport } from "./routes/_with_menu/search/admin/admins";
@@ -601,6 +602,11 @@ const With_menuWhen2meetMeetingIdEditRoute =
     path: "/when2meet/$meetingId/edit",
     getParentRoute: () => With_menuRouteRoute,
   } as any);
+const With_menuTimerJoinCodeRoute = With_menuTimerJoinCodeRouteImport.update({
+  id: "/timer/join/$code",
+  path: "/timer/join/$code",
+  getParentRoute: () => With_menuRouteRoute,
+} as any);
 const With_menuTimerHackathonIdRoute =
   With_menuTimerHackathonIdRouteImport.update({
     id: "/timer/hackathon/$id",
@@ -781,6 +787,7 @@ export interface FileRoutesByFullPath {
   "/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
   "/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
   "/timer/hackathon/$id": typeof With_menuTimerHackathonIdRoute;
+  "/timer/join/$code": typeof With_menuTimerJoinCodeRoute;
   "/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/admin/users/": typeof With_menuAdminUsersIndexRoute;
   "/board-games/admin/": typeof With_menuBoardGamesAdminIndexRoute;
@@ -880,6 +887,7 @@ export interface FileRoutesByTo {
   "/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
   "/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
   "/timer/hackathon/$id": typeof With_menuTimerHackathonIdRoute;
+  "/timer/join/$code": typeof With_menuTimerJoinCodeRoute;
   "/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/admin/users": typeof With_menuAdminUsersIndexRoute;
   "/board-games/admin": typeof With_menuBoardGamesAdminIndexRoute;
@@ -984,6 +992,7 @@ export interface FileRoutesById {
   "/_with_menu/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
   "/_with_menu/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
   "/_with_menu/timer/hackathon/$id": typeof With_menuTimerHackathonIdRoute;
+  "/_with_menu/timer/join/$code": typeof With_menuTimerJoinCodeRoute;
   "/_with_menu/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/_with_menu/admin/users/": typeof With_menuAdminUsersIndexRoute;
   "/_with_menu/board-games/admin/": typeof With_menuBoardGamesAdminIndexRoute;
@@ -1088,6 +1097,7 @@ export interface FileRouteTypes {
     | "/search/admin/admins"
     | "/search/admin/proposals"
     | "/timer/hackathon/$id"
+    | "/timer/join/$code"
     | "/when2meet/$meetingId/edit"
     | "/admin/users/"
     | "/board-games/admin/"
@@ -1187,6 +1197,7 @@ export interface FileRouteTypes {
     | "/search/admin/admins"
     | "/search/admin/proposals"
     | "/timer/hackathon/$id"
+    | "/timer/join/$code"
     | "/when2meet/$meetingId/edit"
     | "/admin/users"
     | "/board-games/admin"
@@ -1290,6 +1301,7 @@ export interface FileRouteTypes {
     | "/_with_menu/search/admin/admins"
     | "/_with_menu/search/admin/proposals"
     | "/_with_menu/timer/hackathon/$id"
+    | "/_with_menu/timer/join/$code"
     | "/_with_menu/when2meet/$meetingId/edit"
     | "/_with_menu/admin/users/"
     | "/_with_menu/board-games/admin/"
@@ -1914,6 +1926,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuWhen2meetMeetingIdEditRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
+    "/_with_menu/timer/join/$code": {
+      id: "/_with_menu/timer/join/$code";
+      path: "/timer/join/$code";
+      fullPath: "/timer/join/$code";
+      preLoaderRoute: typeof With_menuTimerJoinCodeRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
     "/_with_menu/timer/hackathon/$id": {
       id: "/_with_menu/timer/hackathon/$id";
       path: "/timer/hackathon/$id";
@@ -2118,6 +2137,7 @@ interface With_menuRouteRouteChildren {
   With_menuSearchAdminAdminsRoute: typeof With_menuSearchAdminAdminsRoute;
   With_menuSearchAdminProposalsRoute: typeof With_menuSearchAdminProposalsRoute;
   With_menuTimerHackathonIdRoute: typeof With_menuTimerHackathonIdRoute;
+  With_menuTimerJoinCodeRoute: typeof With_menuTimerJoinCodeRoute;
   With_menuWhen2meetMeetingIdEditRoute: typeof With_menuWhen2meetMeetingIdEditRoute;
   With_menuAdminUsersIndexRoute: typeof With_menuAdminUsersIndexRoute;
   With_menuClubsSlugIndexRoute: typeof With_menuClubsSlugIndexRoute;
@@ -2205,6 +2225,7 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuSearchAdminAdminsRoute: With_menuSearchAdminAdminsRoute,
   With_menuSearchAdminProposalsRoute: With_menuSearchAdminProposalsRoute,
   With_menuTimerHackathonIdRoute: With_menuTimerHackathonIdRoute,
+  With_menuTimerJoinCodeRoute: With_menuTimerJoinCodeRoute,
   With_menuWhen2meetMeetingIdEditRoute: With_menuWhen2meetMeetingIdEditRoute,
   With_menuAdminUsersIndexRoute: With_menuAdminUsersIndexRoute,
   With_menuClubsSlugIndexRoute: With_menuClubsSlugIndexRoute,
