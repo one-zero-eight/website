@@ -39,21 +39,18 @@ export function CalendarWidget() {
           </p>
         </div>
       </div>
-      {isError && (
-        <WidgetLoadError isFetching={isFetching} onRetry={() => void refetch()}>
-          <Trans>Some calendar events could not be loaded.</Trans>
-        </WidgetLoadError>
-      )}
       {upcoming.length > 0 ? (
         <ActivitySchedule activities={upcoming} now={now} />
       ) : isPending ? (
         <ActivityScheduleSkeleton />
+      ) : isError ? (
+        <WidgetLoadError isFetching={isFetching} onRetry={() => void refetch()}>
+          <Trans>Could not load calendar events.</Trans>
+        </WidgetLoadError>
       ) : (
-        !isError && (
-          <p className="text-base-content/60 text-sm">
-            <Trans>No upcoming events today.</Trans>
-          </p>
-        )
+        <p className="text-base-content/60 text-sm">
+          <Trans>No upcoming events today.</Trans>
+        </p>
       )}
       <Link
         to="/calendar"

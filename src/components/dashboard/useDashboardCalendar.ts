@@ -187,10 +187,15 @@ export function useDashboardCalendar(dayStart: number) {
     activities.set(id, { id, title: meeting.name, start, end });
   }
 
+  const hasLoadedSource =
+    feeds.some((feed) => feed.data !== undefined) ||
+    when2meet.meetings.length > 0 ||
+    (!when2meet.isPending && !when2meet.isError);
+
   return {
     activities: [...activities.values()],
     isPending: queries.some((query) => query.isPending),
-    isError: queries.some((query) => query.isError),
+    isError: !hasLoadedSource && queries.some((query) => query.isError),
     isFetching: queries.some((query) => query.isFetching),
     refetch: () => Promise.all(queries.map((query) => query.refetch())),
   };
