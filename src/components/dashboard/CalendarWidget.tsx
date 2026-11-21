@@ -6,11 +6,13 @@ import {
   ActivityScheduleSkeleton,
 } from "./ActivitySchedule.tsx";
 import { getUpcomingActivities, startOfDay } from "./dashboard-activities.ts";
+import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 import { useDashboardCalendar } from "./useDashboardCalendar.ts";
 import { WidgetLoadError } from "./WidgetLoadError.tsx";
 
 export function CalendarWidget() {
   const { i18n, t } = useLingui();
+  const copy = getDashboardWidgetCopy(i18n.locale);
   const now = useNowMS(true);
   const day = startOfDay(now);
   const days = 7;
@@ -46,11 +48,11 @@ export function CalendarWidget() {
         <ActivityScheduleSkeleton />
       ) : isError ? (
         <WidgetLoadError isFetching={isFetching} onRetry={() => void refetch()}>
-          <Trans>Could not load calendar events.</Trans>
+          {copy.calendarLoadError}
         </WidgetLoadError>
       ) : (
         <p className="text-base-content/60 text-sm">
-          <Trans>No upcoming events in the next {days} days.</Trans>
+          {copy.noCalendarEvents(days)}
         </p>
       )}
       <Link
