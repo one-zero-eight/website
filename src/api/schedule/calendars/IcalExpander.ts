@@ -7,6 +7,10 @@ type ExpansionResults = {
   occurrences: ReturnType<ICAL.Event["getOccurrenceDetails"]>[];
 };
 
+function isCancelled(event: ICAL.Event) {
+  return event.component.getFirstPropertyValue("status") === "CANCELLED";
+}
+
 export class IcalExpander {
   maxIterations: number;
   skipInvalidDates: boolean;
@@ -19,27 +23,45 @@ export class IcalExpander {
     skipInvalidDates?: boolean;
     ics: string;
   }) {
-    this.maxIterations = opts.maxIterations != null ? opts.maxIterations : 1000;
-    this.skipInvalidDates =
-      opts.skipInvalidDates != null ? opts.skipInvalidDates : false;
+    this.maxIterations = opts.maxIterations ?? 1000;
+    this.skipInvalidDates = opts.skipInvalidDates ?? false;
 
     this.jCalData = ICAL.parse(opts.ics);
     this.component = new ICAL.Component(this.jCalData);
     this.events = this.component
       .getAllSubcomponents("vevent")
-      .map((vevent) => new ICAL.Event(vevent));
+      .map((vevent) => new ICAL.Event(vevent, { exceptions: [] }));
 
     if (this.skipInvalidDates) {
-      this.events = this.events.filter((evt) => {
+      this.events = this.events.filter((event) => {
         try {
-          evt.startDate.toJSDate();
-          evt.endDate.toJSDate();
+          if (event.isRecurrenceException()) {
+            event.recurrenceId.toJSDate();
+          }
+          if (!isCancelled(event)) {
+            event.startDate.toJSDate();
+            event.endDate.toJSDate();
+          }
           return true;
         } catch {
-          // skipping events with invalid time
           return false;
         }
       });
+    }
+
+    for (const exception of this.events) {
+      if (
+        !exception.isRecurrenceException() ||
+        !exception.modifiesFuture() ||
+        isCancelled(exception)
+      )
+        continue;
+      this.events
+        .find(
+          (event) =>
+            !event.isRecurrenceException() && event.uid === exception.uid,
+        )
+        ?.relateException(exception);
     }
   }
 
@@ -59,8 +81,7 @@ export class IcalExpander {
       const startTime = eventOrOccurrence.startDate.toJSDate().getTime();
       let endTime = eventOrOccurrence.endDate.toJSDate().getTime();
 
-      // If it is an all day event, the end date is set to 00:00 of the next day
-      // So we need to make it be 23:59:59 to compare correctly with the given range
+      // An all-day event ends just before midnight of the next day.
       if (eventOrOccurrence.endDate.isDate && endTime > startTime) {
         endTime -= 1;
       }
@@ -68,74 +89,47 @@ export class IcalExpander {
       return { startTime, endTime };
     }
 
-    const exceptions: ICAL.Event[] = [];
+    const result: ExpansionResults = { events: [], occurrences: [] };
+    const cancelledSeries = new Set<string>();
+    const overrides = new Map<string, Set<number>>();
+    for (const event of this.events) {
+      if (event.isRecurrenceException()) {
+        const dates = overrides.get(event.uid) ?? new Set<number>();
+        dates.add(event.recurrenceId.toJSDate().getTime());
+        overrides.set(event.uid, dates);
+      } else if (isCancelled(event)) {
+        cancelledSeries.add(event.uid);
+      }
+    }
 
-    this.events.forEach((event) => {
-      if (event.isRecurrenceException()) exceptions.push(event);
-    });
-
-    const result = {
-      events: [] as ICAL.Event[],
-      occurrences: [] as ReturnType<ICAL.Event["getOccurrenceDetails"]>[],
-    };
-
-    this.events
-      .filter((e) => !e.isRecurrenceException())
-      .forEach((event) => {
-        const exdates: number[] = [];
-
-        event.component.getAllProperties("exdate").forEach((exdateProp) => {
-          const exdate = exdateProp.getFirstValue() as ICAL.Time;
-          exdates.push(exdate.toJSDate().getTime());
-        });
-
-        // Recurring event is handled differently
-        if (event.isRecurring()) {
-          const iterator = event.iterator();
-
-          let next;
-          let i = 0;
-
-          do {
-            i += 1;
-            next = iterator.next();
-            if (next) {
-              const occurrence = event.getOccurrenceDetails(next);
-
-              const { startTime, endTime } = getTimes(occurrence);
-
-              const isOccurrenceExcluded = exdates.indexOf(startTime) !== -1;
-
-              // TODO check that within same day?
-              const exception = exceptions.find(
-                (ex) =>
-                  ex.uid === event.uid &&
-                  ex.recurrenceId.toJSDate().getTime() ===
-                    occurrence.startDate.toJSDate().getTime(),
-              );
-
-              // We have passed the max date, stop
-              if (before && startTime > before.getTime()) break;
-
-              // Check that we are within our range
-              if (isEventWithinRange(startTime, endTime)) {
-                if (exception) {
-                  result.events.push(exception);
-                } else if (!isOccurrenceExcluded) {
-                  result.occurrences.push(occurrence);
-                }
-              }
-            }
-          } while (next && (!this.maxIterations || i < this.maxIterations));
-
-          return;
-        }
-
-        // Non-recurring event:
+    for (const event of this.events) {
+      if (isCancelled(event) || cancelledSeries.has(event.uid)) continue;
+      if (event.isRecurrenceException() || !event.isRecurring()) {
         const { startTime, endTime } = getTimes(event);
-
         if (isEventWithinRange(startTime, endTime)) result.events.push(event);
-      });
+        continue;
+      }
+
+      // The iterator applies EXDATE. Suppress overrides by their original
+      // start and check moved instances against the range on their own.
+      const iterator = event.iterator();
+      const overriddenStarts = overrides.get(event.uid);
+      for (
+        let index = 0;
+        !this.maxIterations || index < this.maxIterations;
+        index++
+      ) {
+        const next = iterator.next();
+        if (!next) break;
+        if (overriddenStarts?.has(next.toJSDate().getTime())) continue;
+
+        const occurrence = event.getOccurrenceDetails(next);
+        const { startTime, endTime } = getTimes(occurrence);
+        if (before && startTime > before.getTime()) break;
+        if (isEventWithinRange(startTime, endTime))
+          result.occurrences.push(occurrence);
+      }
+    }
 
     return result;
   }
