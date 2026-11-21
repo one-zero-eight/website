@@ -3,6 +3,7 @@ import { t, plural } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
 import Logo108 from "@/components/icons/Logo108.tsx";
+import { cn } from "@/lib/ui/cn";
 import type { ReactNode } from "react";
 
 type CountdownEventTemplate = {
@@ -124,20 +125,20 @@ export function CountdownWidget() {
   const deltaTimeSeconds = (nextEvent.date.getTime() - nowMs) / 1000;
 
   return (
-    <div className="group bg-base-200 rounded-box flex flex-row gap-4 px-4 py-4">
+    <div className="bg-base-200 rounded-box flex min-w-0 gap-4 p-4">
       <span
-        className={`${nextEvent.iconClass} text-primary hidden w-12 shrink-0 text-5xl sm:block`}
+        className={cn(nextEvent.iconClass, "hidden shrink-0 text-5xl sm:block")}
       />
-      <div className="flex flex-col">
-        <div className="flex text-lg font-semibold">
+      <div className="flex min-w-0 flex-col gap-1">
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
           <span
-            className={`${nextEvent.iconClass} text-primary mr-2 shrink-0 text-3xl sm:hidden`}
+            className={cn(nextEvent.iconClass, "shrink-0 text-3xl sm:hidden")}
           />
-          <span className="text-base sm:text-lg">{nextEvent.name}</span>
-        </div>
-        <div className="text-base-content/75 mt-1 line-clamp-1 text-sm break-all sm:text-base">
+          {nextEvent.name}
+        </h2>
+        <p className="text-base-content/75 text-sm tabular-nums">
           {formatCountdownTimeLeft(deltaTimeSeconds)}
-        </div>
+        </p>
       </div>
     </div>
   );
