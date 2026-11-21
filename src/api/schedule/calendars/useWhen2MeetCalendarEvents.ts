@@ -1,71 +1,84 @@
 import { useMe } from "@/api/accounts/user.ts";
-import { $when2meet } from "@/api/when2meet";
-import type { EventInput } from "@fullcalendar/core";
-import { useQueries } from "@tanstack/react-query";
+import { $when2meet, type when2meetTypes } from "@/api/when2meet";
+import { useQueries, type UseQueryResult } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { when2MeetEventsToCalendarEvents } from "./when2meet-events.ts";
 
-const NO_EVENTS: EventInput[] = [];
+const NO_MEETINGS: when2meetTypes.SchemaEventSummary[] = [];
 
-export function useWhen2MeetCalendarEvents({
-  enabled,
-}: {
-  enabled?: boolean;
-}): EventInput[] {
+function combineMeetings(
+  queries: UseQueryResult<when2meetTypes.SchemaEventView, unknown>[],
+) {
+  return {
+    meetings: queries.flatMap(({ data }) => (data ? [data] : [])),
+    isPending: queries.some((query) => query.isPending),
+    isError: queries.some((query) => query.isError),
+    isFetching: queries.some((query) => query.isFetching),
+    refetch: () => Promise.all(queries.map((query) => query.refetch())),
+  };
+}
+
+export function usePersonalWhen2MeetEvents(enabled: boolean) {
   const { me } = useMe();
   const isEnabled = enabled && !!me?.id;
-
-  const { data: ownedMeetings = [] } = $when2meet.useQuery(
+  const ownedQuery = $when2meet.useQuery(
     "get",
     "/meetings/",
     {},
     { enabled: isEnabled },
   );
-
-  const { data: participatingMeetings = [] } = $when2meet.useQuery(
+  const participatingQuery = $when2meet.useQuery(
     "get",
     "/meetings/participating",
     {},
     { enabled: isEnabled },
   );
-
-  const meetingSummaries = useMemo(() => {
-    const bySlug = new Map<string, (typeof ownedMeetings)[number]>();
-
-    for (const meeting of [...ownedMeetings, ...participatingMeetings]) {
-      bySlug.set(meeting.slug, meeting);
-    }
-
-    return [...bySlug.values()];
-  }, [ownedMeetings, participatingMeetings]);
-
-  const meetingQueries = useQueries({
-    queries: meetingSummaries.map((meeting) => ({
-      ...$when2meet.queryOptions("get", "/meetings/{meeting_ref}", {
-        params: { path: { meeting_ref: meeting.slug } },
-      }),
-      enabled: isEnabled,
-    })),
+  const owned = ownedQuery.data ?? NO_MEETINGS;
+  const participating = participatingQuery.data ?? NO_MEETINGS;
+  const meetingSlugs = useMemo(
+    () => [...new Set([...owned, ...participating].map(({ slug }) => slug))],
+    [owned, participating],
+  );
+  const details = useQueries({
+    queries: isEnabled
+      ? meetingSlugs.map((slug) =>
+          $when2meet.queryOptions("get", "/meetings/{meeting_ref}", {
+            params: { path: { meeting_ref: slug } },
+          }),
+        )
+      : [],
+    combine: combineMeetings,
   });
 
-  const loadedMeetingsKey = meetingQueries
-    .map(({ status, dataUpdatedAt }) => `${status}@${dataUpdatedAt}`)
-    .join("|");
+  return {
+    meetings: details.meetings,
+    isPending:
+      isEnabled &&
+      (ownedQuery.isPending ||
+        participatingQuery.isPending ||
+        details.isPending),
+    isError:
+      isEnabled &&
+      (ownedQuery.isError || participatingQuery.isError || details.isError),
+    isFetching:
+      isEnabled &&
+      (ownedQuery.isFetching ||
+        participatingQuery.isFetching ||
+        details.isFetching),
+    refetch: () =>
+      Promise.all([
+        ownedQuery.refetch(),
+        participatingQuery.refetch(),
+        details.refetch(),
+      ]),
+  };
+}
 
-  const result = useMemo(() => {
-    const events = meetingQueries
-      .map((query) => query.data)
-      .filter((event): event is NonNullable<typeof event> => !!event);
-
-    return when2MeetEventsToCalendarEvents(events);
-    // 'loadedMeetingsKey' describes which meetings are loaded and when, while
-    // the query results array is recreated on every render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loadedMeetingsKey]);
-
-  if (!enabled) {
-    return NO_EVENTS;
-  }
-
-  return result;
+export function useWhen2MeetCalendarEvents({
+  enabled = false,
+}: {
+  enabled?: boolean;
+}) {
+  const { meetings } = usePersonalWhen2MeetEvents(enabled);
+  return useMemo(() => when2MeetEventsToCalendarEvents(meetings), [meetings]);
 }

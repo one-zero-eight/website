@@ -60,7 +60,7 @@ export function expandICalEvents(
   return expanded;
 }
 
-function isEnglishEvent(iCalEvent: ICAL.Event) {
+export function isEnglishEvent(iCalEvent: ICAL.Event) {
   const summary = String(iCalEvent.summary || "")
     .trim()
     .toLowerCase();

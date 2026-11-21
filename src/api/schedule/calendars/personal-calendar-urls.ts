@@ -18,7 +18,6 @@ import {
   getMyAssistantCalendarLink,
   SEARCH_API_URL,
 } from "@/api/search/links.ts";
-import { SchemaLinkedCalendarView } from "@/api/schedule/types.ts";
 import { $sport } from "@/api/sport";
 import {
   filterUpcomingCheckedInSchedule,
@@ -191,49 +190,34 @@ function usePersonalCalendars({
 }: {
   enabled?: boolean;
 }): CalendarSource[] {
-  const { data: scheduleUser } = $schedule.useQuery(
-    "get",
-    "/users/me",
-    undefined,
-    { enabled },
-  );
-  const { data: eventGroups } = $schedule.useQuery(
-    "get",
-    "/event-groups/",
-    undefined,
-    { enabled },
-  );
-  const { data: predefined } = $schedule.useQuery(
+  const { userQuery, groupsQuery, predefinedQuery } =
+    usePersonalCalendarSettings(enabled);
+  const { data: scheduleUser } = userQuery;
+  const { data: eventGroups } = groupsQuery;
+  const { data: predefined } = predefinedQuery;
+
+  if (!enabled || !scheduleUser || !eventGroups || !predefined) {
+    return [];
+  }
+
+  return getCalendarsToShow(scheduleUser, predefined.event_groups, eventGroups);
+}
+
+export function usePersonalCalendarSettings(enabled = true) {
+  const userQuery = $schedule.useQuery("get", "/users/me", undefined, {
+    enabled,
+  });
+  const groupsQuery = $schedule.useQuery("get", "/event-groups/", undefined, {
+    enabled,
+  });
+  const predefinedQuery = $schedule.useQuery(
     "get",
     "/users/me/predefined",
     undefined,
     { enabled },
   );
 
-  if (!enabled) {
-    return [];
-  }
-
-  if (
-    scheduleUser?.favorite_event_groups === undefined ||
-    scheduleUser?.hidden_event_groups === undefined ||
-    predefined === undefined ||
-    eventGroups === undefined
-  ) {
-    return [];
-  }
-
-  return getCalendarsToShow(
-    scheduleUser.favorite_event_groups,
-    scheduleUser.hidden_event_groups,
-    predefined.event_groups,
-    eventGroups,
-    scheduleUser.id,
-    scheduleUser.music_room_hidden,
-    scheduleUser.moodle_hidden,
-    scheduleUser.ai_calendar_hidden,
-    Object.values(scheduleUser.linked_calendars || {}),
-  );
+  return { userQuery, groupsQuery, predefinedQuery };
 }
 
 function usePersonalSportEvents({
@@ -340,17 +324,15 @@ export function getPersonalCalendarIcsUrls({
   return [...new Set(urls)];
 }
 
-function getCalendarsToShow(
-  favorites: string[],
-  hidden: string[],
+export function getVisibleCalendarGroups(
+  user: scheduleTypes.SchemaViewUser,
   predefined: string[],
   eventGroups: scheduleTypes.SchemaListEventGroupsResponse,
-  userId: number | undefined,
-  music_room_hidden: boolean,
-  moodle_hidden: boolean,
-  ai_calendar_hidden: boolean,
-  imported: SchemaLinkedCalendarView[],
-): CalendarSource[] {
+) {
+  const { favorite_event_groups: favorites, hidden_event_groups: hidden } =
+    user;
+  if (!favorites || !hidden) return [];
+
   const visibleAliases = new Set(
     favorites.concat(predefined).filter((alias) => !hidden.includes(alias)),
   );
@@ -358,8 +340,7 @@ function getCalendarsToShow(
     alias.startsWith("english-"),
   );
 
-  // Remove hidden calendars
-  const toShow: CalendarSource[] = [...visibleAliases].flatMap((alias) => {
+  return [...visibleAliases].flatMap((alias) => {
     const group = eventGroups.event_groups.find(
       (eventGroup) => eventGroup.alias === alias,
     );
@@ -369,15 +350,38 @@ function getCalendarsToShow(
     );
     return [
       {
-        url: getICSLink(group.alias, userId),
         eventGroup: group,
         excludeEnglish: hasAssistantEnglish && isCoreCourses,
       },
     ];
   });
+}
+
+export function getActiveLinkedCalendars(user: scheduleTypes.SchemaViewUser) {
+  return Object.values(user.linked_calendars ?? {}).filter(
+    (calendar) => calendar.is_active,
+  );
+}
+
+function getCalendarsToShow(
+  user: scheduleTypes.SchemaViewUser,
+  predefined: string[],
+  eventGroups: scheduleTypes.SchemaListEventGroupsResponse,
+): CalendarSource[] {
+  if (!user.favorite_event_groups || !user.hidden_event_groups) return [];
+
+  const toShow: CalendarSource[] = getVisibleCalendarGroups(
+    user,
+    predefined,
+    eventGroups,
+  ).map(({ eventGroup, excludeEnglish }) => ({
+    url: getICSLink(eventGroup.alias, user.id),
+    eventGroup,
+    excludeEnglish,
+  }));
 
   // Add personal calendars
-  if (!music_room_hidden) {
+  if (!user.music_room_hidden) {
     toShow.push({
       url: getMyMusicRoomLink(),
       color: "seagreen",
@@ -386,7 +390,7 @@ function getCalendarsToShow(
     });
   }
 
-  if (!moodle_hidden) {
+  if (!user.moodle_hidden) {
     toShow.push({
       url: getMyMoodleLink(),
       color: "seagreen",
@@ -412,7 +416,7 @@ function getCalendarsToShow(
 
   // AI Calendar: the events added under the assistant's answers and from the schedule changes in chats.
   // No link of the whole feed: "Go to source" of an event is its own message (X-WR-LINK) or nothing, never the assistant.
-  if (!ai_calendar_hidden) {
+  if (!user.ai_calendar_hidden) {
     toShow.push({
       url: getMyAssistantCalendarLink(),
       color: "seagreen",
@@ -421,15 +425,13 @@ function getCalendarsToShow(
   }
 
   // Add imported calendars
-  imported.forEach((v) => {
-    if (v.is_active)
-      toShow.push({
-        url: getImportedLink(userId, v.alias),
-        color: v.color || undefined,
-        updatedAt: new Date().toISOString(),
-      });
-  });
+  for (const calendar of getActiveLinkedCalendars(user)) {
+    toShow.push({
+      url: getImportedLink(user.id, calendar.alias),
+      color: calendar.color || undefined,
+      updatedAt: new Date().toISOString(),
+    });
+  }
 
-  // Return unique items
-  return toShow.filter((value, index, array) => array.indexOf(value) === index);
+  return toShow;
 }
