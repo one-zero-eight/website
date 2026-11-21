@@ -1,8 +1,10 @@
 import { cn } from "@/lib/ui/cn";
 import { clockTime } from "@/lib/utils/dates.ts";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react";
+import { Trans } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import { type DashboardActivity, startOfDay } from "./dashboard-activities.ts";
+import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 
 export function ActivitySchedule<Activity extends DashboardActivity>({
   activities,
@@ -13,7 +15,8 @@ export function ActivitySchedule<Activity extends DashboardActivity>({
   now: number;
   renderTitle?: (activity: Activity) => ReactNode;
 }) {
-  const { i18n, t } = useLingui();
+  const { i18n } = useLingui();
+  const copy = getDashboardWidgetCopy(i18n.locale);
   const today = startOfDay(now);
   const tomorrow = new Date(today);
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -36,9 +39,9 @@ export function ActivitySchedule<Activity extends DashboardActivity>({
         });
         const label =
           day === today.getTime()
-            ? t`Today, ${date}`
+            ? copy.today(date)
             : day === tomorrow.getTime()
-              ? t`Tomorrow, ${date}`
+              ? copy.tomorrow(date)
               : date;
 
         return (

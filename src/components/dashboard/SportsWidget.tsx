@@ -5,13 +5,14 @@ import { sportTrainingTitle } from "@/components/sport/sport-training-label.ts";
 import { toScheduleApiDateTime } from "@/components/sport/sport-week-utils.ts";
 import { T } from "@/lib/utils/dates.ts";
 import { useNowMS } from "@/lib/utils/use-now.ts";
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react";
 import { Link } from "@tanstack/react-router";
 import {
   ActivitySchedule,
   ActivityScheduleSkeleton,
 } from "./ActivitySchedule.tsx";
 import { getUpcomingActivities, startOfDay } from "./dashboard-activities.ts";
+import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 import { WidgetLoadError } from "./WidgetLoadError.tsx";
 
 export function SportsWidget() {
@@ -22,6 +23,7 @@ export function SportsWidget() {
 
 function SportScheduleWidget() {
   const { i18n } = useLingui();
+  const copy = getDashboardWidgetCopy(i18n.locale);
   const now = useNowMS(true);
   const profile = $sport.useQuery("get", "/users/me", {}, { retry: 1 });
   const studentId = profile.data?.student_info
@@ -110,35 +112,17 @@ function SportScheduleWidget() {
         <div className="flex items-center gap-3">
           <span className="icon-[material-symbols--exercise-outline] text-primary shrink-0 text-3xl" />
           <div>
-            <h2 className="text-lg font-semibold">
-              <Trans>Sports</Trans>
-            </h2>
+            <h2 className="text-lg font-semibold">{copy.sports}</h2>
             {deadlineDate && (
               <p className="text-base-content/60 text-sm">
-                <Trans>
-                  {deadlineDate} (
-                  <Plural
-                    value={daysLeft}
-                    one="# day left"
-                    other="# days left"
-                  />
-                  )
-                </Trans>
+                {deadlineDate} ({copy.daysLeft(daysLeft)})
               </p>
             )}
           </div>
         </div>
         {hours ? (
           <p className="text-sm font-semibold tabular-nums">
-            {debtHours > 0 ? (
-              <Trans>
-                {earnedHours} / {requiredHours} + {debtHours} (debt) hours
-              </Trans>
-            ) : (
-              <Trans>
-                {earnedHours} / {requiredHours} hours
-              </Trans>
-            )}
+            {copy.sportHours(earnedHours, requiredHours, debtHours)}
           </p>
         ) : (
           !hasError &&
@@ -152,7 +136,7 @@ function SportScheduleWidget() {
             void Promise.all(queries.map((query) => query.refetch()))
           }
         >
-          <Trans>Some sport data could not be loaded.</Trans>
+          {copy.sportLoadError}
         </WidgetLoadError>
       )}
       {activities.length > 0 ? (
@@ -163,16 +147,14 @@ function SportScheduleWidget() {
       ) : (
         !schedule.isError &&
         !profile.isError && (
-          <p className="text-base-content/60 text-sm">
-            <Trans>No upcoming sport check-ins.</Trans>
-          </p>
+          <p className="text-base-content/60 text-sm">{copy.noSportCheckIns}</p>
         )
       )}
       <Link
         to="/sport"
         className="text-primary mt-auto flex w-fit items-center gap-1 text-sm font-medium hover:underline"
       >
-        <Trans>Go to Sports</Trans>
+        {copy.goToSports}
         <span className="icon-[material-symbols--arrow-forward] text-lg" />
       </Link>
     </section>
