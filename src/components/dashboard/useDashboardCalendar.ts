@@ -17,11 +17,13 @@ import type ICAL from "ical.js";
 import { useEffect, useMemo, useRef } from "react";
 import type { DashboardActivity } from "./dashboard-activities.ts";
 
+type CalendarRange = { start: Date; end: Date };
+
 function getCalendarFeeds(
   user: scheduleTypes.SchemaViewUser,
   predefined: string[],
   groups: scheduleTypes.SchemaListEventGroupsResponse,
-  dayStart: number,
+  range: CalendarRange,
 ) {
   if (!user.favorite_event_groups || !user.hidden_event_groups) return [];
   const feeds = getVisibleCalendarGroups(user, predefined, groups).map(
@@ -33,7 +35,7 @@ function getCalendarFeeds(
         },
         parseAs: "text",
       }),
-      select: (ics: string) => expandActivities(ics, dayStart, excludeEnglish),
+      select: (ics: string) => expandActivities(ics, range, excludeEnglish),
     }),
   );
   const personalCalendars = {
@@ -55,7 +57,7 @@ function getCalendarFeeds(
           parseAs: "text",
         },
       ),
-      select: (ics: string) => expandActivities(ics, dayStart),
+      select: (ics: string) => expandActivities(ics, range),
     })),
     ...(["music-room", "moodle"] as const).flatMap((source) => {
       if (!personalCalendars[source]) return [];
@@ -64,7 +66,7 @@ function getCalendarFeeds(
           ...$schedule.queryOptions("get", `/users/me/${source}.ics`, {
             parseAs: "text",
           }),
-          select: (ics: string) => expandActivities(ics, dayStart),
+          select: (ics: string) => expandActivities(ics, range),
         },
       ];
     }),
@@ -73,15 +75,13 @@ function getCalendarFeeds(
 
 function expandActivities(
   ics: string,
-  dayStart: number,
+  { start, end }: CalendarRange,
   excludeEnglish?: boolean,
 ) {
   const expander = new IcalExpander({ ics, skipInvalidDates: true });
   if (expander.component.name !== "vcalendar") {
     throw new Error("Expected an iCalendar document");
   }
-  const start = new Date(dayStart);
-  const end = addDays(start, 1);
   // Include overnight events before applying any inherited or default duration.
   const expanded = expander.between(addDays(start, -1), end);
   const series = new Map(
@@ -137,19 +137,23 @@ function expandActivities(
   ].filter((activity) => activity.start < end && activity.end > start);
 }
 
-export function useDashboardCalendar(dayStart: number) {
+export function useDashboardCalendar(dayStart: number, days: number) {
   const queryClient = useQueryClient();
   const { userQuery, groupsQuery, predefinedQuery } =
     usePersonalCalendarSettings();
   const { data: user } = userQuery;
   const { data: groups } = groupsQuery;
   const { data: predefined } = predefinedQuery;
+  const range = useMemo(() => {
+    const start = new Date(dayStart);
+    return { start, end: addDays(start, days) };
+  }, [dayStart, days]);
   const feedOptions = useMemo(
     () =>
       user && groups && predefined
-        ? getCalendarFeeds(user, predefined.event_groups, groups, dayStart)
+        ? getCalendarFeeds(user, predefined.event_groups, groups, range)
         : [],
-    [user, groups, predefined, dayStart],
+    [user, groups, predefined, range],
   );
   const feeds = useQueries({ queries: feedOptions });
   const previousDay = useRef(dayStart);
@@ -176,12 +180,11 @@ export function useDashboardCalendar(dayStart: number) {
     }
   }
 
-  const dayEnd = addDays(new Date(dayStart), 1).getTime();
   for (const meeting of when2meet.meetings) {
     if (!meeting.selected_time) continue;
     const start = new Date(meeting.selected_time.start);
     const end = new Date(meeting.selected_time.end);
-    if (start.getTime() >= dayEnd || end.getTime() <= dayStart) continue;
+    if (start >= range.end || end <= range.start) continue;
 
     const id = getWhen2MeetCalendarEventId(meeting.slug);
     activities.set(id, { id, title: meeting.name, start, end });
