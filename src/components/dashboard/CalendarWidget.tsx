@@ -13,8 +13,9 @@ export function CalendarWidget() {
   const { i18n, t } = useLingui();
   const now = useNowMS(true);
   const day = startOfDay(now);
+  const days = 7;
   const { activities, isPending, isError, isFetching, refetch } =
-    useDashboardCalendar(day.getTime());
+    useDashboardCalendar(day.getTime(), days);
   const upcoming = getUpcomingActivities(activities, now, 5).map(
     (activity) => ({
       ...activity,
@@ -49,7 +50,7 @@ export function CalendarWidget() {
         </WidgetLoadError>
       ) : (
         <p className="text-base-content/60 text-sm">
-          <Trans>No upcoming events today.</Trans>
+          <Trans>No upcoming events in the next {days} days.</Trans>
         </p>
       )}
       <Link
