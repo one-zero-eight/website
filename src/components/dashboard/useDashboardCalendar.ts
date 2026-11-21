@@ -36,6 +36,13 @@ function getCalendarFeeds(
       select: (ics: string) => expandActivities(ics, dayStart, excludeEnglish),
     }),
   );
+  const personalCalendars = {
+    "music-room": !user.music_room_hidden,
+    moodle:
+      !user.moodle_hidden &&
+      user.moodle_userid != null &&
+      user.moodle_calendar_authtoken != null,
+  };
 
   return [
     ...feeds,
@@ -51,9 +58,7 @@ function getCalendarFeeds(
       select: (ics: string) => expandActivities(ics, dayStart),
     })),
     ...(["music-room", "moodle"] as const).flatMap((source) => {
-      const hidden =
-        source === "music-room" ? user.music_room_hidden : user.moodle_hidden;
-      if (hidden) return [];
+      if (!personalCalendars[source]) return [];
       return [
         {
           ...$schedule.queryOptions("get", `/users/me/${source}.ics`, {
