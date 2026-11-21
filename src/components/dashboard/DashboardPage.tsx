@@ -1,17 +1,24 @@
 import { useMe } from "@/api/accounts/user.ts";
-import { Trans } from "@lingui/react/macro";
 import { AuthWall } from "@/components/common/AuthWall.tsx";
-import { AcademicCalendarWidget } from "@/components/dashboard/AcademicCalendarWidget.tsx";
-import { AccountWidget } from "@/components/dashboard/AccountWidget.tsx";
-import { AdvWidget } from "@/components/dashboard/AdvWidget.tsx";
-import { CountdownWidget } from "@/components/dashboard/CountdownWidget.tsx";
-import { PwaWidget } from "@/components/dashboard/PwaWidget.tsx";
-import { SportsWidget } from "@/components/dashboard/SportsWidget.tsx";
+import { lazy, Suspense } from "react";
+import { AcademicCalendarWidget } from "./AcademicCalendarWidget.tsx";
+import { AccountWidget } from "./AccountWidget.tsx";
+import { ActivityScheduleSkeleton } from "./ActivitySchedule.tsx";
+import { AdvWidget } from "./AdvWidget.tsx";
+import { BookingsWidget } from "./BookingsWidget.tsx";
+import { CountdownWidget } from "./CountdownWidget.tsx";
 import { NewsWidget } from "@/components/dashboard/news/NewsWidget.tsx";
-import { MusicRoomWidget } from "@/components/dashboard/MusicRoomWidget.tsx";
-import { TelegramReconnectWidget } from "@/components/dashboard/TelegramReconnectWidget.tsx";
-import { Link } from "@tanstack/react-router";
 import Links from "./links/Links.tsx";
+import { MusicRoomWidget } from "./MusicRoomWidget.tsx";
+import { PwaWidget } from "./PwaWidget.tsx";
+import { SportsWidget } from "./SportsWidget.tsx";
+import { TelegramReconnectWidget } from "./TelegramReconnectWidget.tsx";
+
+const CalendarWidget = lazy(() =>
+  import("./CalendarWidget.tsx").then(({ CalendarWidget }) => ({
+    default: CalendarWidget,
+  })),
+);
 
 export function DashboardPage() {
   const { me } = useMe();
@@ -32,23 +39,29 @@ export function DashboardPage() {
     <div className="flex flex-col gap-4 px-4 py-4">
       <NewsWidget />
       <AccountWidget />
-      <div className="grid gap-4 @4xl/content:grid-cols-2 @7xl/content:grid-cols-3">
-        <TelegramReconnectWidget />
-        <AcademicCalendarWidget />
-        <SportsWidget />
-        <MusicRoomWidget />
+      <TelegramReconnectWidget />
+      <div className="grid gap-4 @3xl/content:grid-cols-2 [&>*:only-child]:col-span-full">
         <CountdownWidget />
+        <AcademicCalendarWidget />
+      </div>
+      <div className="grid gap-4 @3xl/content:grid-cols-2 @6xl/content:grid-cols-[repeat(auto-fit,minmax(0,1fr))] @3xl/content:[&>section:nth-child(3)]:col-span-full @6xl/content:[&>section:nth-child(3)]:col-span-1">
+        <Suspense
+          fallback={
+            <section className="bg-base-200 rounded-box p-4">
+              <ActivityScheduleSkeleton />
+            </section>
+          }
+        >
+          <CalendarWidget />
+        </Suspense>
+        <SportsWidget />
+        <BookingsWidget />
+      </div>
+      <div className="grid gap-4 @4xl/content:grid-cols-2 @7xl/content:grid-cols-3">
+        <MusicRoomWidget />
         <PwaWidget />
         <AdvWidget />
       </div>
-
-      <Link
-        to="/calendar"
-        className="text-primary flex w-fit items-center font-medium hover:underline"
-      >
-        <span className="icon-[material-symbols--arrow-forward] mr-1 text-xl" />
-        <Trans>Go to calendar</Trans>
-      </Link>
 
       <Links />
     </div>
