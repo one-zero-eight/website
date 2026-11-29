@@ -88,7 +88,7 @@ export const items: ItemType[] = [
   ...((import.meta.env.VITE_PRODUCTION && []) || [
     {
       type: "local",
-      title: "catix",
+      title: "Catix",
       to: "/search/ask",
       activeOptions: { exact: true, includeSearch: false },
       badge: (
@@ -99,7 +99,7 @@ export const items: ItemType[] = [
           <AskUnreadBadge />
         </>
       ),
-      icon: <CatLogo />,
+      icon: <CatLogo className="size-[1em]" />,
     },
     { type: "separator" },
   ]),

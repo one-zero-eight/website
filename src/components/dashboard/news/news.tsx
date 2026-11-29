@@ -1,4 +1,4 @@
-import { CatLogo } from "@/components/icons/CatIcon";
+import { CatIcon } from "@/components/icons/CatIcon";
 import type { ComponentType, ReactNode } from "react";
 import BoardGamesEn from "./items/board-games.mdx";
 import BoardGamesRu from "./items/board-games.ru.mdx";
@@ -26,8 +26,9 @@ export const NEWS: NewsItem[] = [
       en: {
         title: (
           <>
-            Meet <CatLogo className="size-[1.2em] align-text-bottom" /> catix,
-            the assistant for Innopolis!
+            Meet{" "}
+            <CatIcon className="inline-block size-[1.2em] align-text-bottom" />{" "}
+            catix, the assistant for Innopolis!
           </>
         ),
         summary:
@@ -37,7 +38,8 @@ export const NEWS: NewsItem[] = [
       ru: {
         title: (
           <>
-            Знакомьтесь, <CatLogo className="size-[1.2em] align-text-bottom" />{" "}
+            Знакомьтесь,{" "}
+            <CatIcon className="inline-block size-[1.2em] align-text-bottom" />{" "}
             catix — ассистент для Иннополиса!
           </>
         ),

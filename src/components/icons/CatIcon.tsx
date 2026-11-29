@@ -21,13 +21,12 @@ export function CatIcon({
   );
 }
 
-// The catix logo: a white-filled silhouette used as a mask so it takes the text color.
+// The catix line icon (public/catix-icon.svg) used as a mask so it takes the text color.
 export function CatLogo({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-block size-6 shrink-0 bg-current mask-size-[175%] mask-center mask-no-repeat",
-        "mask-[url(/catix-logo-filled.svg)]",
+        "inline-block size-6 shrink-0 bg-current mask-[url(/catix-icon.svg)] mask-contain mask-center mask-no-repeat",
         className,
       )}
     />
