@@ -1248,7 +1248,7 @@ msgstr "Art & Culture"
 #~ msgid "Ask"
 #~ msgstr "Ask"
 
-#: src/components/search/ask/AskInput.tsx:285
+#: src/components/search/ask/AskInput.tsx:295
 msgid "Ask a question..."
 msgstr "Ask a question..."
 
@@ -1272,7 +1272,7 @@ msgstr "Asked the userbot to refresh; it takes up to 15 seconds"
 msgid "Attach file"
 msgstr "Attach file"
 
-#: src/components/search/ask/AskInput.tsx:263
+#: src/components/search/ask/AskInput.tsx:273
 msgid "Attach files"
 msgstr "Attach files"
 
@@ -1822,8 +1822,8 @@ msgstr "Cancel the room booking for this meeting?"
 msgid "Cancel this match"
 msgstr "Cancel this match"
 
-#: src/components/search/ask/AskInput.tsx:214
-#: src/components/search/ask/AskInput.tsx:222
+#: src/components/search/ask/AskInput.tsx:224
+#: src/components/search/ask/AskInput.tsx:232
 msgid "Cancel upload"
 msgstr "Cancel upload"
 
@@ -2023,7 +2023,7 @@ msgstr "Channel"
 msgid "Chat"
 msgstr "Chat"
 
-#: src/components/search/ask/AskChatList.tsx:166
+#: src/components/search/ask/AskChatList.tsx:175
 msgid "Chat name"
 msgstr "Chat name"
 
@@ -2209,7 +2209,7 @@ msgstr "Choose meeting time"
 #~ msgid "Choose one of your verified study groups."
 #~ msgstr "Choose one of your verified study groups."
 
-#: src/components/search/ask/AskInput.tsx:88
+#: src/components/search/ask/AskInput.tsx:91
 msgid "Choose PDF, TXT, PNG, JPEG or WebP files."
 msgstr "Choose PDF, TXT, PNG, JPEG or WebP files."
 
@@ -2292,8 +2292,8 @@ msgid "Click to upload or paste an image"
 msgstr "Click to upload or paste an image"
 
 #: src/components/schedule-assistant/timetable/EditClassModal.tsx:702
-#: src/components/search/ask/AskInput.tsx:195
-#: src/components/search/ask/AskInput.tsx:196
+#: src/components/search/ask/AskInput.tsx:205
+#: src/components/search/ask/AskInput.tsx:206
 #: src/components/search/ask/AskPage.tsx:208
 #: src/components/search/ask/AskPage.tsx:209
 #: src/components/search/IframePreviewCard.tsx:111
@@ -2761,7 +2761,7 @@ msgstr "Could not delete game"
 msgid "Could not delete reservation"
 msgstr "Could not delete reservation"
 
-#: src/components/search/ask/AskChatList.tsx:130
+#: src/components/search/ask/AskChatList.tsx:139
 msgid "Could not delete the chat"
 msgstr "Could not delete the chat"
 
@@ -2829,7 +2829,7 @@ msgstr "Could not open the chat"
 msgid "Could not open this archive document. It may be missing or changed."
 msgstr "Could not open this archive document. It may be missing or changed."
 
-#: src/components/search/ask/AskChatList.tsx:109
+#: src/components/search/ask/AskChatList.tsx:118
 msgid "Could not rename the chat"
 msgstr "Could not rename the chat"
 
@@ -3226,7 +3226,7 @@ msgstr "Define rules for your room"
 #: src/components/guard/FileDetails.tsx:81
 #: src/components/guard/FileDetails.tsx:196
 #: src/components/room-booking/timeline/BookingModal.tsx:777
-#: src/components/search/ask/AskChatList.tsx:216
+#: src/components/search/ask/AskChatList.tsx:230
 #: src/components/tabletennis/LiveTournament.tsx:395
 #: src/components/tabletennis/ValidationMatches.tsx:709
 #: src/components/toast/ToastProvider.test.ts:73
@@ -3334,7 +3334,7 @@ msgstr "Delete sheet"
 msgid "Delete slot"
 msgstr "Delete slot"
 
-#: src/components/search/ask/AskChatList.tsx:141
+#: src/components/search/ask/AskChatList.tsx:150
 msgid "Delete the chat \"{title}\"? Its questions and answers cannot be restored."
 msgstr "Delete the chat \"{title}\"? Its questions and answers cannot be restored."
 
@@ -3598,7 +3598,7 @@ msgstr "e.g. 1-5,8,16-20 (empty = all)"
 msgid "e.g., CSE electives"
 msgstr "e.g., CSE electives"
 
-#: src/components/search/ask/AskInput.tsx:92
+#: src/components/search/ask/AskInput.tsx:95
 msgid "Each file must be no larger than 10 MiB."
 msgstr "Each file must be no larger than 10 MiB."
 
@@ -6361,7 +6361,7 @@ msgstr "No changes to review for this club."
 msgid "No changes to save."
 msgstr "No changes to save."
 
-#: src/components/search/ask/AskChatList.tsx:64
+#: src/components/search/ask/AskChatList.tsx:70
 msgid "No chats yet"
 msgstr "No chats yet"
 
@@ -8076,7 +8076,7 @@ msgstr "Remove {participantName} from the meeting?"
 msgid "Remove admin"
 msgstr "Remove admin"
 
-#: src/components/search/ask/AskInput.tsx:241
+#: src/components/search/ask/AskInput.tsx:251
 msgid "Remove attachment"
 msgstr "Remove attachment"
 
@@ -8142,7 +8142,7 @@ msgstr "Remove this event from the public calendar? This cannot be undone from h
 msgid "Remove this participant from the meeting?"
 msgstr "Remove this participant from the meeting?"
 
-#: src/components/search/ask/AskChatList.tsx:205
+#: src/components/search/ask/AskChatList.tsx:219
 msgid "Rename"
 msgstr "Rename"
 
@@ -8345,7 +8345,7 @@ msgstr "Retake"
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:790
 #: src/components/schedule/SchedulePage.tsx:124
 #: src/components/search/admin/AdminStates.tsx:27
-#: src/components/search/ask/AskChatList.tsx:47
+#: src/components/search/ask/AskChatList.tsx:53
 #: src/components/search/ask/AskPage.tsx:332
 #: src/components/search/ask/AskSources.tsx:74
 #: src/components/sport/SportStudentTrainingModal.tsx:445
@@ -9004,11 +9004,11 @@ msgid "Semestral Budget"
 msgstr "Semestral Budget"
 
 #: src/components/search/ask/AskFeedback.tsx:116
-#: src/components/search/ask/AskInput.tsx:336
+#: src/components/search/ask/AskInput.tsx:347
 msgid "Send"
 msgstr "Send"
 
-#: src/components/search/ask/AskInput.tsx:336
+#: src/components/search/ask/AskInput.tsx:347
 msgid "Send after the answer"
 msgstr "Send after the answer"
 
@@ -9654,7 +9654,7 @@ msgstr "Step 5: Fill Registration Form"
 msgid "Still answering"
 msgstr "Still answering"
 
-#: src/components/search/ask/AskInput.tsx:327
+#: src/components/search/ask/AskInput.tsx:338
 #: src/components/timer/TimerPage.tsx:315
 msgid "Stop"
 msgstr "Stop"
@@ -10165,7 +10165,7 @@ msgstr "The club leader should connect their Telegram account to InNoHassle usin
 msgid "The club manager collects orders from the club leaders in advance, and later makes a purchase in the form of an official order"
 msgstr "The club manager collects orders from the club leaders in advance, and later makes a purchase in the form of an official order"
 
-#: src/components/search/ask/ask-session.ts:387
+#: src/components/search/ask/ask-session.ts:417
 msgid "The connection ended before the response was complete."
 msgstr "The connection ended before the response was complete."
 
@@ -10205,6 +10205,10 @@ msgstr "The MAX answer does not match the expected protocol."
 #: src/components/timer/lib/useTimer.ts:101
 msgid "The maximum countdown duration is 99:99:99"
 msgstr "The maximum countdown duration is 99:99:99"
+
+#: src/components/search/ask/AskInput.tsx:366
+msgid "The message is too long: at most {QUERY_MAX_LENGTH} characters with the quote."
+msgstr "The message is too long: at most {QUERY_MAX_LENGTH} characters with the quote."
 
 #: src/components/search/admin/max-labels.ts:51
 msgid "The message is unavailable; its absence is not counted as a deletion."
@@ -10287,6 +10291,7 @@ msgstr "The series period does not overlap the study period of the selected grou
 
 #: src/components/search/ask/ask-session.ts:290
 #: src/components/search/ask/ask-session.ts:322
+#: src/components/search/ask/ask-session.ts:352
 msgid "The server returned no answer stream."
 msgstr "The server returned no answer stream."
 
@@ -11439,7 +11444,7 @@ msgstr "What Clubs Can Purchase"
 msgid "What did you like?"
 msgstr "What did you like?"
 
-#: src/components/search/ask/AskInput.tsx:154
+#: src/components/search/ask/AskInput.tsx:164
 msgid "What is in the attached file?"
 msgstr "What is in the attached file?"
 
@@ -11599,7 +11604,7 @@ msgstr "Write caption…"
 msgid "Write something…"
 msgstr "Write something…"
 
-#: src/components/search/ask/ask-session.ts:447
+#: src/components/search/ask/ask-session.ts:477
 msgid "Write what to search for after /search."
 msgstr "Write what to search for after /search."
 
@@ -11708,7 +11713,7 @@ msgstr "You can add your room bookings to your favorite calendar application and
 msgid "You can add your schedule to InNoHassle and it will be updated on schedule changes."
 msgstr "You can add your schedule to InNoHassle and it will be updated on schedule changes."
 
-#: src/components/search/ask/AskInput.tsx:84
+#: src/components/search/ask/AskInput.tsx:87
 msgid "You can attach up to 3 files."
 msgstr "You can attach up to 3 files."
 

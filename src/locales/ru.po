@@ -1248,7 +1248,7 @@ msgstr "Искусство и культура"
 #~ msgid "Ask"
 #~ msgstr "Спросить"
 
-#: src/components/search/ask/AskInput.tsx:285
+#: src/components/search/ask/AskInput.tsx:295
 msgid "Ask a question..."
 msgstr "Задайте вопрос..."
 
@@ -1272,7 +1272,7 @@ msgstr "Userbot получил запрос на обновление; это з
 msgid "Attach file"
 msgstr "Прикрепить файл"
 
-#: src/components/search/ask/AskInput.tsx:263
+#: src/components/search/ask/AskInput.tsx:273
 msgid "Attach files"
 msgstr "Прикрепить файлы"
 
@@ -1822,8 +1822,8 @@ msgstr "Отменить бронирование комнаты для этой
 msgid "Cancel this match"
 msgstr "Отменить этот матч"
 
-#: src/components/search/ask/AskInput.tsx:214
-#: src/components/search/ask/AskInput.tsx:222
+#: src/components/search/ask/AskInput.tsx:224
+#: src/components/search/ask/AskInput.tsx:232
 msgid "Cancel upload"
 msgstr "Отменить загрузку"
 
@@ -2023,7 +2023,7 @@ msgstr "Канал"
 msgid "Chat"
 msgstr "Чат"
 
-#: src/components/search/ask/AskChatList.tsx:166
+#: src/components/search/ask/AskChatList.tsx:175
 msgid "Chat name"
 msgstr "Название чата"
 
@@ -2209,7 +2209,7 @@ msgstr "Выбрать время встречи"
 #~ msgid "Choose one of your verified study groups."
 #~ msgstr "Выберите одну из подтверждённых для вас учебных групп."
 
-#: src/components/search/ask/AskInput.tsx:88
+#: src/components/search/ask/AskInput.tsx:91
 msgid "Choose PDF, TXT, PNG, JPEG or WebP files."
 msgstr "Выберите файлы PDF, TXT, PNG, JPEG или WebP."
 
@@ -2292,8 +2292,8 @@ msgid "Click to upload or paste an image"
 msgstr "Нажмите, чтобы загрузить, или вставьте изображение"
 
 #: src/components/schedule-assistant/timetable/EditClassModal.tsx:702
-#: src/components/search/ask/AskInput.tsx:195
-#: src/components/search/ask/AskInput.tsx:196
+#: src/components/search/ask/AskInput.tsx:205
+#: src/components/search/ask/AskInput.tsx:206
 #: src/components/search/ask/AskPage.tsx:208
 #: src/components/search/ask/AskPage.tsx:209
 #: src/components/search/IframePreviewCard.tsx:111
@@ -2761,7 +2761,7 @@ msgstr "Не удалось удалить игру"
 msgid "Could not delete reservation"
 msgstr "Не удалось удалить бронирование"
 
-#: src/components/search/ask/AskChatList.tsx:130
+#: src/components/search/ask/AskChatList.tsx:139
 msgid "Could not delete the chat"
 msgstr "Не удалось удалить чат"
 
@@ -2829,7 +2829,7 @@ msgstr "Не удалось открыть чат"
 msgid "Could not open this archive document. It may be missing or changed."
 msgstr "Не удалось открыть этот документ из архива. Возможно, он удалён или изменён."
 
-#: src/components/search/ask/AskChatList.tsx:109
+#: src/components/search/ask/AskChatList.tsx:118
 msgid "Could not rename the chat"
 msgstr "Не удалось переименовать чат"
 
@@ -3226,7 +3226,7 @@ msgstr "Задайте правила для своей комнаты"
 #: src/components/guard/FileDetails.tsx:81
 #: src/components/guard/FileDetails.tsx:196
 #: src/components/room-booking/timeline/BookingModal.tsx:777
-#: src/components/search/ask/AskChatList.tsx:216
+#: src/components/search/ask/AskChatList.tsx:230
 #: src/components/tabletennis/LiveTournament.tsx:395
 #: src/components/tabletennis/ValidationMatches.tsx:709
 #: src/components/toast/ToastProvider.test.ts:73
@@ -3334,7 +3334,7 @@ msgstr "Удалить таблицу"
 msgid "Delete slot"
 msgstr "Удалить слот"
 
-#: src/components/search/ask/AskChatList.tsx:141
+#: src/components/search/ask/AskChatList.tsx:150
 msgid "Delete the chat \"{title}\"? Its questions and answers cannot be restored."
 msgstr "Удалить чат «{title}»? Его вопросы и ответы нельзя будет вернуть."
 
@@ -3598,7 +3598,7 @@ msgstr "напр. 1-5,8,16-20 (пусто = все)"
 msgid "e.g., CSE electives"
 msgstr "напр. элективы CSE"
 
-#: src/components/search/ask/AskInput.tsx:92
+#: src/components/search/ask/AskInput.tsx:95
 msgid "Each file must be no larger than 10 MiB."
 msgstr "Размер каждого файла не должен превышать 10 МиБ."
 
@@ -6361,7 +6361,7 @@ msgstr "Нет изменений для проверки у этого клуб
 msgid "No changes to save."
 msgstr "Нет изменений для сохранения."
 
-#: src/components/search/ask/AskChatList.tsx:64
+#: src/components/search/ask/AskChatList.tsx:70
 msgid "No chats yet"
 msgstr "Чатов пока нет"
 
@@ -8076,7 +8076,7 @@ msgstr "Удалить участника {participantName} из встречи?
 msgid "Remove admin"
 msgstr "Убрать администратора"
 
-#: src/components/search/ask/AskInput.tsx:241
+#: src/components/search/ask/AskInput.tsx:251
 msgid "Remove attachment"
 msgstr "Удалить вложение"
 
@@ -8142,7 +8142,7 @@ msgstr "Убрать это мероприятие из публичного к�
 msgid "Remove this participant from the meeting?"
 msgstr "Удалить этого участника из встречи?"
 
-#: src/components/search/ask/AskChatList.tsx:205
+#: src/components/search/ask/AskChatList.tsx:219
 msgid "Rename"
 msgstr "Переименовать"
 
@@ -8345,7 +8345,7 @@ msgstr "Пересдача"
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:790
 #: src/components/schedule/SchedulePage.tsx:124
 #: src/components/search/admin/AdminStates.tsx:27
-#: src/components/search/ask/AskChatList.tsx:47
+#: src/components/search/ask/AskChatList.tsx:53
 #: src/components/search/ask/AskPage.tsx:332
 #: src/components/search/ask/AskSources.tsx:74
 #: src/components/sport/SportStudentTrainingModal.tsx:445
@@ -9004,11 +9004,11 @@ msgid "Semestral Budget"
 msgstr "Бюджет на семестр"
 
 #: src/components/search/ask/AskFeedback.tsx:116
-#: src/components/search/ask/AskInput.tsx:336
+#: src/components/search/ask/AskInput.tsx:347
 msgid "Send"
 msgstr "Отправить"
 
-#: src/components/search/ask/AskInput.tsx:336
+#: src/components/search/ask/AskInput.tsx:347
 msgid "Send after the answer"
 msgstr "Отправить после ответа"
 
@@ -9654,7 +9654,7 @@ msgstr "Шаг 5: Заполните регистрационную форму"
 msgid "Still answering"
 msgstr "Ответ ещё готовится"
 
-#: src/components/search/ask/AskInput.tsx:327
+#: src/components/search/ask/AskInput.tsx:338
 #: src/components/timer/TimerPage.tsx:315
 msgid "Stop"
 msgstr "Стоп"
@@ -10165,7 +10165,7 @@ msgstr "Лидеру клуба нужно подключить свой акк�
 msgid "The club manager collects orders from the club leaders in advance, and later makes a purchase in the form of an official order"
 msgstr "Менеджер клубов заранее собирает заказы у лидеров и затем оформляет покупку официальным заказом"
 
-#: src/components/search/ask/ask-session.ts:387
+#: src/components/search/ask/ask-session.ts:417
 msgid "The connection ended before the response was complete."
 msgstr "Соединение прервалось до завершения ответа."
 
@@ -10205,6 +10205,10 @@ msgstr "Ответ MAX не соответствует ожидаемому пр
 #: src/components/timer/lib/useTimer.ts:101
 msgid "The maximum countdown duration is 99:99:99"
 msgstr "Максимальная длительность — 99:99:99"
+
+#: src/components/search/ask/AskInput.tsx:366
+msgid "The message is too long: at most {QUERY_MAX_LENGTH} characters with the quote."
+msgstr "Сообщение слишком длинное: не больше {QUERY_MAX_LENGTH} символов вместе с цитатой."
 
 #: src/components/search/admin/max-labels.ts:51
 msgid "The message is unavailable; its absence is not counted as a deletion."
@@ -10287,6 +10291,7 @@ msgstr "Период серии не пересекается с учебным 
 
 #: src/components/search/ask/ask-session.ts:290
 #: src/components/search/ask/ask-session.ts:322
+#: src/components/search/ask/ask-session.ts:352
 msgid "The server returned no answer stream."
 msgstr "Сервер не вернул поток ответа."
 
@@ -11439,7 +11444,7 @@ msgstr "Что могут покупать клубы"
 msgid "What did you like?"
 msgstr "Что понравилось?"
 
-#: src/components/search/ask/AskInput.tsx:154
+#: src/components/search/ask/AskInput.tsx:164
 msgid "What is in the attached file?"
 msgstr "Что в прикреплённом файле?"
 
@@ -11599,7 +11604,7 @@ msgstr "Добавьте подпись…"
 msgid "Write something…"
 msgstr "Напишите что-нибудь…"
 
-#: src/components/search/ask/ask-session.ts:447
+#: src/components/search/ask/ask-session.ts:477
 msgid "Write what to search for after /search."
 msgstr "Напишите, что искать, после /search."
 
@@ -11708,7 +11713,7 @@ msgstr "Вы можете добавить бронирования аудито
 msgid "You can add your schedule to InNoHassle and it will be updated on schedule changes."
 msgstr "Вы можете добавить свой календарь в InNoHassle — он будет обновляться при изменениях."
 
-#: src/components/search/ask/AskInput.tsx:84
+#: src/components/search/ask/AskInput.tsx:87
 msgid "You can attach up to 3 files."
 msgstr "Можно прикрепить до 3 файлов."
 
