@@ -9,6 +9,9 @@ import type { DraftAttachment } from "./ask-session";
 import { AttachmentLabel } from "./AskAttachment";
 import { completionFor, nextWord } from "./ask-suggestions";
 
+// The server refuses a question (with its quote) over 5000 characters; the box stops at 4000 and leaves room for the quote
+export const QUERY_MAX_LENGTH = 4000;
+
 // Enter sends; Shift+Enter starts a new line. Uploads are private drafts until sent.
 export function AskInput({
   text,
@@ -148,8 +151,15 @@ export function AskInput({
       setRemoving(false);
     }
   };
+  const limit = Math.max(0, QUERY_MAX_LENGTH - quote.length);
+  const tooLong = text.length > limit;
   const handleSend = () => {
-    if (busy.current || removing || (!text.trim() && !attachments.length))
+    if (
+      busy.current ||
+      removing ||
+      tooLong ||
+      (!text.trim() && !attachments.length)
+    )
       return;
     onSend(text.trim() || t`What is in the attached file?`);
   };
@@ -287,7 +297,8 @@ export function AskInput({
             onChange={(e) => {
               setDismissed(false);
               syncCaret(e.currentTarget);
-              setText(e.target.value);
+              // A huge paste is cut to the limit instead of freezing the box
+              setText(e.target.value.slice(0, limit));
             }}
             onSelect={(e) => syncCaret(e.currentTarget)}
             onKeyDown={(e) => {
@@ -337,7 +348,8 @@ export function AskInput({
             disabled={
               (!text.trim() && !attachments.length) ||
               uploading.length > 0 ||
-              removing
+              removing ||
+              tooLong
             }
             onClick={handleSend}
           >
@@ -345,6 +357,16 @@ export function AskInput({
           </button>
         )}
       </div>
+      {text.length >= limit * 0.9 && (
+        <p
+          className={`px-2 text-xs ${text.length >= limit ? "text-error" : "text-base-content/60"}`}
+          role={text.length >= limit ? "alert" : undefined}
+        >
+          {text.length >= limit
+            ? t`The message is too long: at most ${QUERY_MAX_LENGTH} characters with the quote.`
+            : `${text.length} / ${limit}`}
+        </p>
+      )}
     </div>
   );
 }

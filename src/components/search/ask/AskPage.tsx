@@ -154,7 +154,7 @@ export function AskPage({
 
   // The quote stays above the box, apart from the text the user edits, and goes before the question
   const handleQuote = (text: string) => {
-    setQuote((quote) => (quote ? `${quote}\n\n${text}` : text));
+    setQuote((quote) => (quote ? `${quote}\n\n${text}` : text).slice(0, 2000));
     setTimeout(() => inputRef.current?.focus(), 0);
   };
 
