@@ -289,16 +289,16 @@ msgstr ""
 msgid "{from}–{to} of {total}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:577
-#: src/components/board-games/BoardGamesPage.tsx:275
+#: src/components/board-games/BoardGamesAdminPage.tsx:579
+#: src/components/board-games/BoardGamesPage.tsx:277
 msgid "{gameCount} titles"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:554
+#: src/components/board-games/BoardGamesAdminPage.tsx:556
 msgid "{gameTitle} has been removed."
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:550
+#: src/components/board-games/BoardGamesPage.tsx:552
 msgid "{gameTitle} has been reserved."
 msgstr ""
 
@@ -389,7 +389,7 @@ msgstr ""
 msgid "{printSheetsCount, plural, one {Print # sheet} other {Print # sheets}}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:103
+#: src/components/board-games/BoardGamesAdminPage.tsx:105
 msgid "{reservationCount} active"
 msgstr ""
 
@@ -397,7 +397,7 @@ msgstr ""
 msgid "{reservationCount} reservations"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:100
+#: src/components/board-games/BoardGamesPage.tsx:102
 msgid "{reservationCount} total"
 msgstr ""
 
@@ -405,11 +405,11 @@ msgstr ""
 msgid "{responsesCount, plural, one {# response} other {# responses}}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:839
+#: src/components/board-games/BoardGamesAdminPage.tsx:841
 msgid "{savedTitle} has been updated."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:840
+#: src/components/board-games/BoardGamesAdminPage.tsx:842
 msgid "{savedTitle} is now in the inventory."
 msgstr ""
 
@@ -434,8 +434,8 @@ msgstr ""
 msgid "{trainingTitle} (Trainer)"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:573
-#: src/components/board-games/BoardGamesPage.tsx:271
+#: src/components/board-games/BoardGamesAdminPage.tsx:575
+#: src/components/board-games/BoardGamesPage.tsx:273
 msgid "{visibleGameCount} of {gameCount} titles"
 msgstr ""
 
@@ -487,8 +487,8 @@ msgstr ""
 msgid "<0/> is about friendship, support, and passion for what you do. We used to share our passions with each other, whether it's programming, hiking, or archery."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:654
-#: src/components/board-games/BoardGamesPage.tsx:368
+#: src/components/board-games/BoardGamesAdminPage.tsx:656
+#: src/components/board-games/BoardGamesPage.tsx:370
 msgid "<0>{availableCopies}</0><1> of {totalCopies} available</1>"
 msgstr ""
 
@@ -686,8 +686,8 @@ msgstr ""
 msgid "Access token"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:600
-#: src/components/board-games/UserReservationDetailsModal.tsx:287
+#: src/components/board-games/BoardGamesPage.tsx:602
+#: src/components/board-games/UserReservationDetailsModal.tsx:290
 msgid "Account settings"
 msgstr ""
 
@@ -747,7 +747,7 @@ msgstr ""
 msgid "Add at least one slot."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:929
+#: src/components/board-games/BoardGamesAdminPage.tsx:931
 msgid "Add board game"
 msgstr ""
 
@@ -788,8 +788,8 @@ msgstr ""
 msgid "Add favorite calendars using star button or <0>import your own calendars</0> to InNoHassle."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:588
-#: src/components/board-games/BoardGamesAdminPage.tsx:1029
+#: src/components/board-games/BoardGamesAdminPage.tsx:590
+#: src/components/board-games/BoardGamesAdminPage.tsx:1031
 msgid "Add game"
 msgstr ""
 
@@ -841,7 +841,7 @@ msgstr ""
 msgid "Adding you to the file..."
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:395
+#: src/components/board-games/UserReservationDetailsModal.tsx:399
 msgid "Additional information"
 msgstr ""
 
@@ -922,7 +922,7 @@ msgstr ""
 msgid "All 0h"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:266
+#: src/components/board-games/BoardGamesPage.tsx:268
 msgid "All games"
 msgstr ""
 
@@ -1150,12 +1150,12 @@ msgstr ""
 #~ msgid "Available"
 #~ msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:755
-#: src/components/board-games/BoardGamesPage.tsx:481
+#: src/components/board-games/BoardGamesAdminPage.tsx:757
+#: src/components/board-games/BoardGamesPage.tsx:483
 msgid "Available copies"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:758
+#: src/components/board-games/BoardGamesAdminPage.tsx:760
 msgid "Available in storage"
 msgstr ""
 
@@ -1180,7 +1180,7 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: src/components/board-games/reservation-presentation.ts:49
+#: src/components/board-games/reservation-presentation.ts:53
 msgid "Back in storage"
 msgstr ""
 
@@ -1465,11 +1465,11 @@ msgstr ""
 msgid "Can be played now"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:436
-#: src/components/board-games/BoardGamesAdminPage.tsx:1019
-#: src/components/board-games/BoardGamesPage.tsx:621
+#: src/components/board-games/BoardGamesAdminPage.tsx:438
+#: src/components/board-games/BoardGamesAdminPage.tsx:1021
+#: src/components/board-games/BoardGamesPage.tsx:623
 #: src/components/board-games/ReservationDetailsModal.tsx:304
-#: src/components/board-games/UserReservationDetailsModal.tsx:308
+#: src/components/board-games/UserReservationDetailsModal.tsx:311
 #: src/components/calendar/import/ImportModal.tsx:109
 #: src/components/clubs/AddClubDialog.tsx:160
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:232
@@ -1628,7 +1628,7 @@ msgstr ""
 msgid "Cards"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:942
+#: src/components/board-games/BoardGamesAdminPage.tsx:944
 msgid "Catan"
 msgstr ""
 
@@ -1700,7 +1700,7 @@ msgstr ""
 msgid "Check out"
 msgstr ""
 
-#: src/components/extension/ExtensionPage.tsx:105
+#: src/components/extension/ExtensionPage.tsx:104
 msgid "Check out the source code, report issues and contribute to the project on GitHub."
 msgstr ""
 
@@ -2022,17 +2022,17 @@ msgstr ""
 msgid "College only"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:366
-#: src/components/board-games/BoardGamesAdminPage.tsx:419
+#: src/components/board-games/BoardGamesAdminPage.tsx:368
+#: src/components/board-games/BoardGamesAdminPage.tsx:421
 #: src/components/board-games/ReservationDetailsModal.tsx:234
-#: src/components/board-games/UserReservationDetailsModal.tsx:128
+#: src/components/board-games/UserReservationDetailsModal.tsx:131
 msgid "Comment"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:359
+#: src/components/board-games/BoardGamesAdminPage.tsx:361
 #: src/components/board-games/ReservationDetailsModal.tsx:267
-#: src/components/board-games/UserReservationDetailsModal.tsx:120
-#: src/components/board-games/UserReservationDetailsModal.tsx:389
+#: src/components/board-games/UserReservationDetailsModal.tsx:123
+#: src/components/board-games/UserReservationDetailsModal.tsx:393
 msgid "Comments"
 msgstr ""
 
@@ -2122,11 +2122,11 @@ msgctxt "title"
 msgid "Connect Telegram"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:594
+#: src/components/board-games/BoardGamesPage.tsx:596
 msgid "Connect Telegram in your account settings and make sure it has a username before reserving a game."
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:281
+#: src/components/board-games/UserReservationDetailsModal.tsx:284
 msgid "Connect Telegram in your account settings and make sure it has a username before saving your reservation."
 msgstr ""
 
@@ -2200,7 +2200,7 @@ msgstr ""
 msgid "Copy join link"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:502
+#: src/components/board-games/BoardGamesPage.tsx:504
 msgid "Copy link"
 msgstr ""
 
@@ -2217,7 +2217,7 @@ msgstr ""
 msgid "Copy sheet — Guard"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:445
+#: src/components/board-games/BoardGamesPage.tsx:447
 msgid "Copy the game URL from your browser’s address bar."
 msgstr ""
 
@@ -2241,7 +2241,7 @@ msgstr ""
 msgid "Correct this score"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:848
+#: src/components/board-games/BoardGamesAdminPage.tsx:850
 msgid "Could not add game"
 msgstr ""
 
@@ -2249,7 +2249,7 @@ msgstr ""
 msgid "Could not check access"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:444
+#: src/components/board-games/BoardGamesPage.tsx:446
 msgid "Could not copy link"
 msgstr ""
 
@@ -2257,12 +2257,12 @@ msgstr ""
 msgid "Could not copy link to clipboard."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:557
+#: src/components/board-games/BoardGamesAdminPage.tsx:559
 msgid "Could not delete game"
 msgstr ""
 
 #: src/components/board-games/ReservationDetailsModal.tsx:89
-#: src/components/board-games/UserReservationDetailsModal.tsx:58
+#: src/components/board-games/UserReservationDetailsModal.tsx:61
 msgid "Could not delete reservation"
 msgstr ""
 
@@ -2283,8 +2283,8 @@ msgstr ""
 msgid "Could not load game names"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:612
-#: src/components/board-games/BoardGamesPage.tsx:301
+#: src/components/board-games/BoardGamesAdminPage.tsx:614
+#: src/components/board-games/BoardGamesPage.tsx:303
 msgid "Could not load games"
 msgstr ""
 
@@ -2296,17 +2296,17 @@ msgstr ""
 msgid "Could not load preview"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:148
-#: src/components/board-games/BoardGamesPage.tsx:137
+#: src/components/board-games/BoardGamesAdminPage.tsx:150
+#: src/components/board-games/BoardGamesPage.tsx:139
 #: src/components/board-games/ReservationsAdminPage.tsx:200
 msgid "Could not load reservations"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:587
+#: src/components/board-games/BoardGamesPage.tsx:589
 msgid "Could not load your Telegram account"
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:272
+#: src/components/board-games/UserReservationDetailsModal.tsx:275
 msgid "Could not load your Telegram account: {accountErrorMessage}"
 msgstr ""
 
@@ -2318,7 +2318,7 @@ msgstr ""
 msgid "Could not replace image"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:554
+#: src/components/board-games/BoardGamesPage.tsx:556
 msgid "Could not reserve game"
 msgstr ""
 
@@ -2328,12 +2328,12 @@ msgstr ""
 msgid "Could not update attendance"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:848
+#: src/components/board-games/BoardGamesAdminPage.tsx:850
 msgid "Could not update game"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:478
-#: src/components/board-games/UserReservationDetailsModal.tsx:217
+#: src/components/board-games/BoardGamesAdminPage.tsx:480
+#: src/components/board-games/UserReservationDetailsModal.tsx:220
 msgid "Could not update reservation"
 msgstr ""
 
@@ -2455,8 +2455,8 @@ msgstr ""
 msgid "Created {createdAt}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:371
-#: src/components/board-games/UserReservationDetailsModal.tsx:107
+#: src/components/board-games/BoardGamesAdminPage.tsx:373
+#: src/components/board-games/UserReservationDetailsModal.tsx:110
 msgid "Created at"
 msgstr ""
 
@@ -2508,7 +2508,7 @@ msgstr ""
 msgid "Current rating of <0>{0}</0>: {1}. Enter any whole number from 0."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:99
+#: src/components/board-games/BoardGamesAdminPage.tsx:101
 msgid "Current reservations"
 msgstr ""
 
@@ -2652,7 +2652,7 @@ msgid "Define rules for your room"
 msgstr ""
 
 #: src/components/board-games/ReservationDetailsModal.tsx:295
-#: src/components/board-games/UserReservationDetailsModal.tsx:149
+#: src/components/board-games/UserReservationDetailsModal.tsx:152
 #: src/components/calendar/import/ImportModal.tsx:108
 #: src/components/calendar/import/ImportModal.tsx:227
 #: src/components/events/drafts/DraftPage.tsx:299
@@ -2681,15 +2681,15 @@ msgstr ""
 msgid "Delete {0}? No game has been played yet, so no rating changes. This cannot be undone."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:684
+#: src/components/board-games/BoardGamesAdminPage.tsx:686
 msgid "Delete {gameTitle}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:535
+#: src/components/board-games/BoardGamesAdminPage.tsx:537
 msgid "Delete {gameTitle} from the inventory? This action cannot be undone."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:534
+#: src/components/board-games/BoardGamesAdminPage.tsx:536
 msgid "Delete board game"
 msgstr ""
 
@@ -2715,7 +2715,7 @@ msgstr ""
 msgid "Delete event"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:536
+#: src/components/board-games/BoardGamesAdminPage.tsx:538
 msgid "Delete game"
 msgstr ""
 
@@ -2739,8 +2739,8 @@ msgstr ""
 
 #: src/components/board-games/ReservationDetailsModal.tsx:115
 #: src/components/board-games/ReservationDetailsModal.tsx:119
-#: src/components/board-games/UserReservationDetailsModal.tsx:67
-#: src/components/board-games/UserReservationDetailsModal.tsx:71
+#: src/components/board-games/UserReservationDetailsModal.tsx:70
+#: src/components/board-games/UserReservationDetailsModal.tsx:74
 msgid "Delete reservation"
 msgstr ""
 
@@ -2771,7 +2771,7 @@ msgid "Delete this draft permanently? This cannot be undone."
 msgstr ""
 
 #: src/components/board-games/ReservationDetailsModal.tsx:118
-#: src/components/board-games/UserReservationDetailsModal.tsx:70
+#: src/components/board-games/UserReservationDetailsModal.tsx:73
 msgid "Delete this reservation? This action cannot be undone."
 msgstr ""
 
@@ -2784,7 +2784,7 @@ msgstr ""
 msgid "Delete tournament"
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:69
+#: src/components/board-games/UserReservationDetailsModal.tsx:72
 msgid "Delete your reservation for {gameTitle}? This action cannot be undone."
 msgstr ""
 
@@ -2802,9 +2802,9 @@ msgstr ""
 msgid "Depersonate"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:747
-#: src/components/board-games/BoardGamesAdminPage.tsx:951
-#: src/components/board-games/BoardGamesPage.tsx:465
+#: src/components/board-games/BoardGamesAdminPage.tsx:749
+#: src/components/board-games/BoardGamesAdminPage.tsx:953
+#: src/components/board-games/BoardGamesPage.tsx:467
 #: src/components/calendar/import/ImportModal.tsx:185
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:351
 #: src/components/sport/SportStudentTrainingModal.tsx:360
@@ -2867,7 +2867,7 @@ msgstr ""
 msgid "Discard the proposed changes to \"{clubTitle}\"? The leader will need to resubmit."
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:313
+#: src/components/board-games/BoardGamesPage.tsx:315
 #: src/components/guard/SetupResult.tsx:64
 msgid "Dismiss"
 msgstr ""
@@ -2991,7 +2991,7 @@ msgstr ""
 msgid "Earned sport hours could not be loaded."
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:158
+#: src/components/board-games/UserReservationDetailsModal.tsx:161
 #: src/components/clubs/ClubAdminCard.tsx:71
 #: src/components/events/drafts/DraftPage.tsx:580
 #: src/components/room-booking/timeline/BookingModal.tsx:787
@@ -3005,7 +3005,7 @@ msgstr ""
 msgid "Edit {0}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:672
+#: src/components/board-games/BoardGamesAdminPage.tsx:674
 msgid "Edit {gameTitle}"
 msgstr ""
 
@@ -3013,7 +3013,7 @@ msgstr ""
 msgid "Edit an event draft."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:929
+#: src/components/board-games/BoardGamesAdminPage.tsx:931
 msgid "Edit board game"
 msgstr ""
 
@@ -3067,8 +3067,8 @@ msgstr ""
 msgid "Edit meeting name, dates, times, and availability setup."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:378
-#: src/components/board-games/UserReservationDetailsModal.tsx:264
+#: src/components/board-games/BoardGamesAdminPage.tsx:380
+#: src/components/board-games/UserReservationDetailsModal.tsx:267
 msgid "Edit reservation"
 msgstr ""
 
@@ -3574,7 +3574,7 @@ msgstr ""
 msgid "Export your schedule"
 msgstr ""
 
-#: src/components/extension/ExtensionPage.tsx:116
+#: src/components/extension/ExtensionPage.tsx:115
 msgid "Extension screenshot"
 msgstr ""
 
@@ -3761,7 +3761,7 @@ msgstr ""
 msgid "Finished trainings from the last 8 weeks. Click a training to view or update attendance."
 msgstr ""
 
-#: src/components/extension/ExtensionPage.tsx:80
+#: src/components/extension/ExtensionPage.tsx:79
 msgid "Firefox extension"
 msgstr ""
 
@@ -3876,15 +3876,15 @@ msgstr ""
 msgid "Gain Practical Experience"
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:89
+#: src/components/board-games/UserReservationDetailsModal.tsx:92
 msgid "Game"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:837
+#: src/components/board-games/BoardGamesAdminPage.tsx:839
 msgid "Game added"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:554
+#: src/components/board-games/BoardGamesAdminPage.tsx:556
 msgid "Game deleted"
 msgstr ""
 
@@ -3892,16 +3892,16 @@ msgstr ""
 msgid "Game filter:"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:731
-#: src/components/board-games/BoardGamesPage.tsx:452
+#: src/components/board-games/BoardGamesAdminPage.tsx:733
+#: src/components/board-games/BoardGamesPage.tsx:454
 msgid "Game information"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:550
+#: src/components/board-games/BoardGamesPage.tsx:552
 msgid "Game reserved"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:837
+#: src/components/board-games/BoardGamesAdminPage.tsx:839
 msgid "Game updated"
 msgstr ""
 
@@ -3909,7 +3909,7 @@ msgstr ""
 msgid "Games"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:568
+#: src/components/board-games/BoardGamesAdminPage.tsx:570
 msgid "Games in storage"
 msgstr ""
 
@@ -4476,7 +4476,7 @@ msgstr ""
 msgid "Install the extension for Chromium-based browsers (Chrome, Edge, Yandex Browser, Arc) from the Chrome Web Store."
 msgstr ""
 
-#: src/components/extension/ExtensionPage.tsx:84
+#: src/components/extension/ExtensionPage.tsx:83
 msgid "Install the extension for Firefox-based browsers from our servers (supports automatic updates)."
 msgstr ""
 
@@ -4748,7 +4748,7 @@ msgstr ""
 msgid "Link {0}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:441
+#: src/components/board-games/BoardGamesPage.tsx:443
 msgid "Link copied"
 msgstr ""
 
@@ -4985,13 +4985,13 @@ msgstr ""
 msgid "Maps"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:293
+#: src/components/board-games/BoardGamesAdminPage.tsx:295
 msgid "Mark as returned"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:291
-#: src/components/board-games/BoardGamesAdminPage.tsx:413
-#: src/components/board-games/BoardGamesAdminPage.tsx:446
+#: src/components/board-games/BoardGamesAdminPage.tsx:293
+#: src/components/board-games/BoardGamesAdminPage.tsx:415
+#: src/components/board-games/BoardGamesAdminPage.tsx:448
 msgid "Mark as taken"
 msgstr ""
 
@@ -5387,8 +5387,8 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:129
-#: src/components/board-games/BoardGamesPage.tsx:119
+#: src/components/board-games/BoardGamesAdminPage.tsx:131
+#: src/components/board-games/BoardGamesPage.tsx:121
 msgid "Next reservations"
 msgstr ""
 
@@ -5593,16 +5593,16 @@ msgstr ""
 msgid "No files match your search."
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:318
+#: src/components/board-games/BoardGamesPage.tsx:320
 msgid "No games are available yet."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:616
+#: src/components/board-games/BoardGamesAdminPage.tsx:618
 msgid "No games have been added yet."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:624
-#: src/components/board-games/BoardGamesPage.tsx:325
+#: src/components/board-games/BoardGamesAdminPage.tsx:626
+#: src/components/board-games/BoardGamesPage.tsx:327
 msgid "No games match \"{trimmedSearchQuery}\"."
 msgstr ""
 
@@ -5889,12 +5889,12 @@ msgstr ""
 msgid "Not in schedule"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:343
-#: src/components/board-games/BoardGamesAdminPage.tsx:347
-#: src/components/board-games/BoardGamesAdminPage.tsx:369
-#: src/components/board-games/BoardGamesAdminPage.tsx:750
-#: src/components/board-games/UserReservationDetailsModal.tsx:102
+#: src/components/board-games/BoardGamesAdminPage.tsx:345
+#: src/components/board-games/BoardGamesAdminPage.tsx:349
+#: src/components/board-games/BoardGamesAdminPage.tsx:371
+#: src/components/board-games/BoardGamesAdminPage.tsx:752
 #: src/components/board-games/UserReservationDetailsModal.tsx:105
+#: src/components/board-games/UserReservationDetailsModal.tsx:108
 msgid "Not provided"
 msgstr ""
 
@@ -6133,7 +6133,7 @@ msgstr ""
 msgid "Open your calendar settings to add a calendar by URL."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:425
+#: src/components/board-games/BoardGamesAdminPage.tsx:427
 #: src/components/board-games/ReservationDetailsModal.tsx:241
 msgid "Optional comment"
 msgstr ""
@@ -6373,7 +6373,7 @@ msgstr ""
 msgid "Personal calendar"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:965
+#: src/components/board-games/BoardGamesAdminPage.tsx:967
 msgid "Photo"
 msgstr ""
 
@@ -6512,7 +6512,7 @@ msgstr ""
 msgid "Preferences"
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:383
+#: src/components/board-games/UserReservationDetailsModal.tsx:387
 msgid "Preferred pickup time"
 msgstr ""
 
@@ -6543,8 +6543,8 @@ msgstr ""
 msgid "Previous page"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:120
-#: src/components/board-games/BoardGamesPage.tsx:110
+#: src/components/board-games/BoardGamesAdminPage.tsx:122
+#: src/components/board-games/BoardGamesPage.tsx:112
 msgid "Previous reservations"
 msgstr ""
 
@@ -6982,7 +6982,7 @@ msgstr ""
 msgid "Replace image"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:965
+#: src/components/board-games/BoardGamesAdminPage.tsx:967
 msgid "Replace photo"
 msgstr ""
 
@@ -7011,12 +7011,12 @@ msgid "Required"
 msgstr ""
 
 #: src/components/board-games/ReservationDetailsModal.tsx:82
-#: src/components/board-games/UserReservationDetailsModal.tsx:51
+#: src/components/board-games/UserReservationDetailsModal.tsx:54
 msgid "Reservation deleted"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:314
-#: src/components/board-games/UserReservationDetailsModal.tsx:84
+#: src/components/board-games/BoardGamesAdminPage.tsx:316
+#: src/components/board-games/UserReservationDetailsModal.tsx:87
 msgid "Reservation information"
 msgstr ""
 
@@ -7024,9 +7024,9 @@ msgstr ""
 msgid "Reservation status"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:471
+#: src/components/board-games/BoardGamesAdminPage.tsx:473
 #: src/components/board-games/ReservationDetailsModal.tsx:68
-#: src/components/board-games/UserReservationDetailsModal.tsx:210
+#: src/components/board-games/UserReservationDetailsModal.tsx:213
 msgid "Reservation updated"
 msgstr ""
 
@@ -7043,20 +7043,20 @@ msgstr ""
 #~ msgid "Reservations: {visibleReservationCount} of {reservationCount}"
 #~ msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:387
+#: src/components/board-games/BoardGamesPage.tsx:389
 msgid "Reserve"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:580
+#: src/components/board-games/BoardGamesPage.tsx:582
 msgid "Reserve {gameTitle}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:510
-#: src/components/board-games/BoardGamesPage.tsx:636
+#: src/components/board-games/BoardGamesPage.tsx:512
+#: src/components/board-games/BoardGamesPage.tsx:638
 msgid "Reserve game"
 msgstr ""
 
-#: src/components/board-games/reservation-presentation.ts:34
+#: src/components/board-games/reservation-presentation.ts:38
 msgid "Reserved"
 msgstr ""
 
@@ -7156,7 +7156,7 @@ msgstr ""
 msgid "Return by"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:217
+#: src/components/board-games/BoardGamesPage.tsx:219
 msgid "Return by {returnDate}"
 msgstr ""
 
@@ -7165,18 +7165,18 @@ msgstr ""
 #~ msgid "Return by <0>{returnDate}</0>"
 #~ msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:346
+#: src/components/board-games/BoardGamesAdminPage.tsx:348
 #: src/components/board-games/ReservationDetailsModal.tsx:213
-#: src/components/board-games/UserReservationDetailsModal.tsx:104
+#: src/components/board-games/UserReservationDetailsModal.tsx:107
 msgid "Return date"
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:362
+#: src/components/board-games/UserReservationDetailsModal.tsx:365
 msgid "Return date *"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:537
-#: src/components/board-games/UserReservationDetailsModal.tsx:203
+#: src/components/board-games/BoardGamesPage.tsx:539
+#: src/components/board-games/UserReservationDetailsModal.tsx:206
 msgid "Return date is required."
 msgstr ""
 
@@ -7184,7 +7184,7 @@ msgstr ""
 #~ msgid "Return date*"
 #~ msgstr ""
 
-#: src/components/board-games/reservation-presentation.ts:48
+#: src/components/board-games/reservation-presentation.ts:52
 msgid "Returned"
 msgstr ""
 
@@ -7354,9 +7354,9 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:1029
+#: src/components/board-games/BoardGamesAdminPage.tsx:1031
 #: src/components/board-games/ReservationDetailsModal.tsx:315
-#: src/components/board-games/UserReservationDetailsModal.tsx:323
+#: src/components/board-games/UserReservationDetailsModal.tsx:326
 msgid "Save changes"
 msgstr ""
 
@@ -7536,8 +7536,8 @@ msgstr ""
 msgid "Search for a group, program, section or @selector…"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:599
-#: src/components/board-games/BoardGamesPage.tsx:288
+#: src/components/board-games/BoardGamesAdminPage.tsx:601
+#: src/components/board-games/BoardGamesPage.tsx:290
 msgid "Search games by name"
 msgstr ""
 
@@ -7814,7 +7814,7 @@ msgstr ""
 msgid "Share a join link; respondents sign in via SSO and get the role you choose"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:441
+#: src/components/board-games/BoardGamesPage.tsx:443
 msgid "Share it to open this game directly."
 msgstr ""
 
@@ -7850,7 +7850,7 @@ msgstr ""
 msgid "Short Description"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:957
+#: src/components/board-games/BoardGamesAdminPage.tsx:959
 msgid "Short game description"
 msgstr ""
 
@@ -8287,8 +8287,8 @@ msgstr ""
 msgid "State Social Scholarship for bachelor's and master's students — <0>4,000₽</0>."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:319
-#: src/components/board-games/UserReservationDetailsModal.tsx:93
+#: src/components/board-games/BoardGamesAdminPage.tsx:321
+#: src/components/board-games/UserReservationDetailsModal.tsx:96
 #: src/components/tabletennis/TabletennisPage.tsx:122
 #: src/components/tabletennis/TabletennisPlayersTop.tsx:357
 msgid "Status"
@@ -8575,7 +8575,7 @@ msgstr ""
 msgid "Take actions based on search results or suggestions."
 msgstr ""
 
-#: src/components/board-games/reservation-presentation.ts:41
+#: src/components/board-games/reservation-presentation.ts:45
 msgid "Taken"
 msgstr ""
 
@@ -8636,8 +8636,8 @@ msgstr ""
 msgid "Telegram"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:332
-#: src/components/board-games/UserReservationDetailsModal.tsx:99
+#: src/components/board-games/BoardGamesAdminPage.tsx:334
+#: src/components/board-games/UserReservationDetailsModal.tsx:102
 msgid "Telegram alias"
 msgstr ""
 
@@ -8684,8 +8684,8 @@ msgstr ""
 msgid "Telegram ID {0}"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:259
-#: src/components/board-games/BoardGamesPage.tsx:210
+#: src/components/board-games/BoardGamesAdminPage.tsx:261
+#: src/components/board-games/BoardGamesPage.tsx:212
 #: src/components/board-games/ReservationsAdminPage.tsx:311
 msgid "Telegram not provided"
 msgstr ""
@@ -8756,7 +8756,7 @@ msgstr ""
 msgid "The maximum countdown duration is 99:59:59"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:472
+#: src/components/board-games/BoardGamesAdminPage.tsx:474
 msgid "The new status has been saved."
 msgstr ""
 
@@ -8856,7 +8856,7 @@ msgstr ""
 msgid "The website is updated."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:153
+#: src/components/board-games/BoardGamesAdminPage.tsx:155
 msgid "There are no active reservations."
 msgstr ""
 
@@ -8908,11 +8908,11 @@ msgstr ""
 msgid "This email is already in the group."
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:660
+#: src/components/board-games/BoardGamesPage.tsx:662
 msgid "This game cannot be reserved right now. You may already have an active reservation, or no copies may be available."
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:663
+#: src/components/board-games/BoardGamesPage.tsx:665
 msgid "This game is no longer available in the catalogue. Refresh the page and choose another game."
 msgstr ""
 
@@ -8920,7 +8920,7 @@ msgstr ""
 #~ msgid "This game is no longer available. Refresh the page and choose another game."
 #~ msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:306
+#: src/components/board-games/BoardGamesPage.tsx:308
 msgid "This game is no longer in the catalogue."
 msgstr ""
 
@@ -9076,8 +9076,8 @@ msgstr ""
 msgid "TIP"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:741
-#: src/components/board-games/BoardGamesAdminPage.tsx:935
+#: src/components/board-games/BoardGamesAdminPage.tsx:743
+#: src/components/board-games/BoardGamesAdminPage.tsx:937
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:260
 #: src/components/clubs/EditClubPage.tsx:818
 #: src/components/guard/CreateSheetPage.tsx:101
@@ -9159,9 +9159,9 @@ msgstr ""
 #~ msgid "Total"
 #~ msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:752
-#: src/components/board-games/BoardGamesAdminPage.tsx:980
-#: src/components/board-games/BoardGamesPage.tsx:473
+#: src/components/board-games/BoardGamesAdminPage.tsx:754
+#: src/components/board-games/BoardGamesAdminPage.tsx:982
+#: src/components/board-games/BoardGamesPage.tsx:475
 msgid "Total copies"
 msgstr ""
 
@@ -9339,8 +9339,8 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:227
-#: src/components/board-games/BoardGamesPage.tsx:193
+#: src/components/board-games/BoardGamesAdminPage.tsx:229
+#: src/components/board-games/BoardGamesPage.tsx:195
 #: src/components/board-games/ReservationDetailsModal.tsx:143
 #: src/components/board-games/ReservationsAdminPage.tsx:74
 #: src/components/board-games/ReservationsAdminPage.tsx:271
@@ -9354,7 +9354,7 @@ msgstr ""
 msgid "Unknown host"
 msgstr ""
 
-#: src/components/board-games/reservation-presentation.ts:58
+#: src/components/board-games/reservation-presentation.ts:62
 msgid "Unknown status"
 msgstr ""
 
@@ -9524,7 +9524,7 @@ msgstr ""
 msgid "Use your Innopolis account<0/>to access InNoHassle services."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:316
+#: src/components/board-games/BoardGamesAdminPage.tsx:318
 msgid "User email"
 msgstr ""
 
@@ -9573,7 +9573,7 @@ msgstr ""
 msgid "View all"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:112
+#: src/components/board-games/BoardGamesAdminPage.tsx:114
 msgctxt "reservations"
 msgid "View all"
 msgstr ""
@@ -9595,7 +9595,7 @@ msgstr ""
 msgid "View games"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:223
+#: src/components/board-games/BoardGamesPage.tsx:225
 msgid "View information"
 msgstr ""
 
@@ -9615,7 +9615,7 @@ msgstr ""
 msgid "View plans of Innopolis University."
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:768
+#: src/components/board-games/BoardGamesAdminPage.tsx:770
 msgid "View reservations"
 msgstr ""
 
@@ -9668,7 +9668,7 @@ msgstr ""
 msgid "Waiting"
 msgstr ""
 
-#: src/components/board-games/reservation-presentation.ts:35
+#: src/components/board-games/reservation-presentation.ts:39
 msgid "Waiting for pickup"
 msgstr ""
 
@@ -9855,9 +9855,9 @@ msgstr ""
 msgid "What this worker knows about this page's report"
 msgstr ""
 
-#: src/components/board-games/BoardGamesAdminPage.tsx:351
-#: src/components/board-games/UserReservationDetailsModal.tsx:112
-#: src/components/board-games/UserReservationDetailsModal.tsx:376
+#: src/components/board-games/BoardGamesAdminPage.tsx:353
+#: src/components/board-games/UserReservationDetailsModal.tsx:115
+#: src/components/board-games/UserReservationDetailsModal.tsx:380
 msgid "When available"
 msgstr ""
 
@@ -9925,7 +9925,7 @@ msgstr ""
 msgid "Wins"
 msgstr ""
 
-#: src/components/board-games/reservation-presentation.ts:42
+#: src/components/board-games/reservation-presentation.ts:46
 msgid "With the borrower"
 msgstr ""
 
@@ -9985,7 +9985,7 @@ msgstr ""
 msgid "You"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:657
+#: src/components/board-games/BoardGamesPage.tsx:659
 msgid "You already have an active reservation for this game."
 msgstr ""
 
@@ -10096,7 +10096,7 @@ msgstr ""
 msgid "You have no bookings"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:140
+#: src/components/board-games/BoardGamesPage.tsx:142
 msgid "You have no reservations yet."
 msgstr ""
 
@@ -10130,7 +10130,7 @@ msgid "Your avatar"
 msgstr ""
 
 #: src/components/board-games/ReservationDetailsModal.tsx:69
-#: src/components/board-games/UserReservationDetailsModal.tsx:211
+#: src/components/board-games/UserReservationDetailsModal.tsx:214
 msgid "Your changes have been saved."
 msgstr ""
 
@@ -10178,11 +10178,11 @@ msgstr ""
 msgid "Your music room bookings"
 msgstr ""
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:52
+#: src/components/board-games/UserReservationDetailsModal.tsx:55
 msgid "Your reservation was removed."
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:96
+#: src/components/board-games/BoardGamesPage.tsx:98
 msgid "Your reservations"
 msgstr ""
 
@@ -10190,7 +10190,7 @@ msgstr ""
 msgid "Your room bookings"
 msgstr ""
 
-#: src/components/board-games/BoardGamesPage.tsx:666
+#: src/components/board-games/BoardGamesPage.tsx:668
 msgid "Your session has expired. Sign in again and retry the reservation."
 msgstr ""
 

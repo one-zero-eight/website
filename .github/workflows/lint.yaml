@@ -29,3 +29,10 @@ jobs:
 
       - name: Formatting
         run: pnpm run prettier:check
+
+      - name: Translations checking
+        run: |
+          status=0
+          pnpm exec lingui check sync --verbose || status=1
+          pnpm exec lingui check missing --verbose || status=1
+          exit $status
