@@ -10,6 +10,7 @@ const adminLinks = [
   "https://innohassle.ru/account/connect-telegram?reconnect=true",
   "https://storage.innohassle.ru/minio/ui",
   "https://sport.innopolis.university/admin/",
+  "https://innohassle.ru/search/admin",
   "https://status.inh.tatar",
 ];
 
