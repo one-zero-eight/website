@@ -27,9 +27,8 @@ vi.mock("./AskResult", () => ({ AskResult: () => null }));
 vi.mock("./AskSources", () => ({
   AskSources: () => createElement("button", { type: "button" }, "Sources"),
 }));
-vi.mock("@/api/accounts", () => ({ accountsFetch: {} }));
 vi.mock("@/api/helpers/sport-access-token.ts", () => ({
-  getMySportAccessToken: () => null,
+  sportHeaders: async () => ({}),
 }));
 vi.mock("@/api/search", () => ({
   searchFetch: { POST: api.post },

@@ -1,12 +1,7 @@
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import { i18n } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
-import { accountsFetch } from "@/api/accounts";
-import { checkIsTokenExpired } from "@/api/helpers/access-token.ts";
-import {
-  getMySportAccessToken,
-  setMySportAccessToken,
-} from "@/api/helpers/sport-access-token.ts";
+import { sportHeaders } from "@/api/helpers/sport-access-token.ts";
 import { $search, searchFetch, searchTypes } from "@/api/search";
 import {
   AskDecisionDecision,
@@ -239,21 +234,6 @@ function parseEvent(block: string): AskStreamEvent | undefined {
   const data = block.match(/^data: (.+)$/m)?.[1];
   if (!name || !data) return undefined;
   return { name, data: JSON.parse(data) } as AskStreamEvent;
-}
-
-// The user's InNoHassle Sport token goes with a question: with it the assistant reads their sport hours and trainings and
-// checks them in to a training once they confirm it. It lives a day, so an expired one is fetched again. Without it the
-// assistant answers without their sport.
-export async function sportHeaders(): Promise<Record<string, string>> {
-  let token = getMySportAccessToken();
-  if (token && checkIsTokenExpired(token, new Date()) === true) {
-    const { data } = await accountsFetch
-      .GET("/tokens/generate-my-sport-token")
-      .catch(() => ({ data: undefined }));
-    token = data?.access_token ?? null;
-    if (token) setMySportAccessToken(token);
-  }
-  return token ? { "X-Sport-Token": token } : {};
 }
 
 // The final answer, or undefined when the question was cancelled

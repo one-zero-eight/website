@@ -10,7 +10,8 @@ import {
   validBookingReceipt,
 } from "./ask-booking";
 import { AskBookingChoices } from "./AskBookingChoices";
-import { rememberSignup, sportHeaders } from "./ask-session";
+import { sportHeaders } from "@/api/helpers/sport-access-token.ts";
+import { rememberSignup } from "./ask-session";
 
 // These are exact server offers, not commands parsed from the assistant's Markdown.
 export function AskSignupOffers({

@@ -26,9 +26,11 @@ vi.mock("@/api/search", () => ({
 vi.mock("@/app/query-client", () => ({
   queryClient: { invalidateQueries: api.invalidate },
 }));
+vi.mock("@/api/helpers/sport-access-token.ts", () => ({
+  sportHeaders: api.headers,
+}));
 vi.mock("./ask-session", () => ({
   rememberSignup: api.remember,
-  sportHeaders: api.headers,
   decideApproval: vi.fn(),
   rememberFeedback: vi.fn(),
 }));

@@ -20,9 +20,11 @@ vi.mock("@/api/search", async () => {
     ),
   };
 });
+vi.mock("@/api/helpers/sport-access-token.ts", () => ({
+  sportHeaders: async () => ({ "X-Sport-Token": "test-sport" }),
+}));
 vi.mock("./ask-session", () => ({
   rememberSignup: api.remember,
-  sportHeaders: async () => ({ "X-Sport-Token": "test-sport" }),
 }));
 
 const offer = {

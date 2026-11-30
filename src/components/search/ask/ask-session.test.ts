@@ -19,10 +19,8 @@ const api = vi.hoisted(() => ({
   cached: vi.fn(),
   setCached: vi.fn(),
 }));
-vi.mock("@/api/accounts", () => ({ accountsFetch: { GET: vi.fn() } }));
 vi.mock("@/api/helpers/sport-access-token.ts", () => ({
-  getMySportAccessToken: () => null,
-  setMySportAccessToken: vi.fn(),
+  sportHeaders: async () => ({}),
 }));
 vi.mock("@/api/search", () => ({
   searchFetch: { POST: api.post, GET: api.get },
