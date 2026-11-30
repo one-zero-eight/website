@@ -7,7 +7,8 @@ type SearchParams = {
 export const Route = createFileRoute("/_with_menu/search/")({
   component: () => null,
   validateSearch: (search: Record<string, unknown>): SearchParams => ({
-    q: typeof search.q === "string" && search.q ? search.q : undefined,
+    // The router parses numeric values like "123" into numbers
+    q: search.q === undefined || search.q === "" ? undefined : String(search.q),
   }),
 
   // The search page is gone: its links open the assistant with the query in the input
