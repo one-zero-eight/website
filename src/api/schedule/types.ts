@@ -718,7 +718,7 @@ export interface paths {
     put?: never;
     /**
      * Hide Target
-     * @description Hide music room, sports or moodle from current user
+     * @description Hide music room, sports, moodle, events, room bookings or AI calendar from current user
      */
     post: operations["users_hide_target"];
     delete?: never;
@@ -1090,6 +1090,8 @@ export interface components {
       events_hidden: boolean;
       /** Room Bookings Hidden */
       room_bookings_hidden: boolean;
+      /** Ai Calendar Hidden */
+      ai_calendar_hidden: boolean;
       /** Moodle Userid */
       moodle_userid?: number | null;
       /** Moodle Calendar Authtoken */
@@ -2577,6 +2579,13 @@ export interface operations {
         };
         content?: never;
       };
+      /** @description Object not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
     };
   };
   users_add_favorite: {
@@ -3092,4 +3101,5 @@ export enum TargetForExport {
   moodle = "moodle",
   room_bookings = "room-bookings",
   events = "events",
+  ai_calendar = "ai-calendar",
 }

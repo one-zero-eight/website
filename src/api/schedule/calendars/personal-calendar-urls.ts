@@ -20,7 +20,6 @@ import {
 } from "@/api/search/links.ts";
 import { SchemaLinkedCalendarView } from "@/api/schedule/types.ts";
 import { $sport } from "@/api/sport";
-import { useAiCalendarHidden } from "@/components/calendar/ai-calendar.ts";
 import {
   filterUpcomingCheckedInSchedule,
   fromCalendarSpace,
@@ -210,7 +209,6 @@ function usePersonalCalendars({
     undefined,
     { enabled },
   );
-  const [aiCalendarHidden] = useAiCalendarHidden();
 
   if (!enabled) {
     return [];
@@ -233,7 +231,7 @@ function usePersonalCalendars({
     scheduleUser.id,
     scheduleUser.music_room_hidden,
     scheduleUser.moodle_hidden,
-    aiCalendarHidden,
+    scheduleUser.ai_calendar_hidden,
     Object.values(scheduleUser.linked_calendars || {}),
   );
 }

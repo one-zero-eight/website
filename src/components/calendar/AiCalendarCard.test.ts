@@ -10,14 +10,11 @@ const navigate = vi.fn();
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => navigate,
 }));
-vi.mock("@/components/schedule/HideButtonUI.tsx", () => ({
+vi.mock("@/components/schedule/personal-card/HideButtonPersonal.tsx", () => ({
   default: () => null,
 }));
 vi.mock("@/components/schedule/group-card/LinkIconButton.tsx", () => ({
   default: () => null,
-}));
-vi.mock("./ai-calendar", () => ({
-  useAiCalendarHidden: () => [false, vi.fn()],
 }));
 
 let container: HTMLDivElement;

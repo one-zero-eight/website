@@ -10,7 +10,7 @@ import LinkIconButton from "@/components/schedule/group-card/LinkIconButton.tsx"
 export type PersonalCardProps = {
   name: React.ReactNode;
   description: React.ReactNode;
-  targetType: TargetForExport;
+  targetType: Exclude<TargetForExport, TargetForExport.ai_calendar>;
   exportUrl?: string;
   pageUrl?: string;
   canHide?: boolean;
@@ -50,7 +50,7 @@ export function PersonalCard({
 }
 
 const targetTypes: Record<
-  TargetForExport,
+  Exclude<TargetForExport, TargetForExport.ai_calendar>,
   { href: string; iconClassName: string; tooltip: MessageDescriptor }
 > = {
   [TargetForExport.sport]: {
