@@ -268,7 +268,7 @@ export function ClubLeaguePage() {
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
           <a
-            href="https://docs.google.com/spreadsheets/d/10fx5RQO48bcYtVpVOjONOBqvmnMrc61TYpHgIFfcwJw/edit?gid=2042208352#gid=2042208352"
+            href="https://docs.yandex.ru/view/d/jPaxArzooVBVOAZdYTfNOiPegnqahzm72s0qoIz-cKg6NnVObjV3MXJQUQ"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-base-100 rounded-field flex flex-col gap-3 p-6 transition-shadow hover:shadow-lg"
@@ -292,7 +292,7 @@ export function ClubLeaguePage() {
           </a>
 
           <a
-            href="https://docs.google.com/spreadsheets/d/1wTeuML4vdrPt1E6L-ZXLEekbz7ozBV9d0c9TpeUxIyg/edit?gid=1956341643#gid=1956341643"
+            href="https://docs.yandex.ru/view/d/jPaxArzooVBVOAZdYTfNOiPegnqahzm72s0qoIz-cKg6Y013d09YTWFoQQ"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-base-100 rounded-field flex flex-col gap-3 p-6 transition-shadow hover:shadow-lg"
