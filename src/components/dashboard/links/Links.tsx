@@ -119,11 +119,11 @@ const Links = () => {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 pb-4 lg:flex-row">
-        <h3 className="text-2xl font-medium sm:text-3xl lg:flex-4">
+      <div className="flex flex-col gap-4 pb-4 xl:flex-row">
+        <h3 className="text-2xl font-medium sm:text-3xl xl:flex-4">
           <Trans>All University Services</Trans>
         </h3>
-        <div className="grid items-center gap-4 md:grid-cols-2 md:gap-6 lg:flex lg:flex-1">
+        <div className="grid items-center gap-4 md:grid-cols-2 md:gap-6 xl:flex xl:flex-1 xl:flex-col xl:items-stretch xl:gap-3">
           <CustomSelect
             options={selectOptions}
             selectedValue={activeGroup}
