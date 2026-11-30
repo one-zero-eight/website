@@ -27,6 +27,8 @@ export default function HideButtonPersonal({
     isHidden = scheduleUser?.events_hidden ?? false;
   } else if (target === TargetForExport.room_bookings) {
     isHidden = scheduleUser?.room_bookings_hidden ?? false;
+  } else if (target === TargetForExport.ai_calendar) {
+    isHidden = scheduleUser?.ai_calendar_hidden ?? false;
   }
 
   const hide = $schedule.useMutation("post", "/users/me/{target}/hide", {
@@ -39,6 +41,7 @@ export default function HideButtonPersonal({
             sports_hidden?: boolean;
             moodle_hidden?: boolean;
             music_room_hidden?: boolean;
+            ai_calendar_hidden?: boolean;
           } = {};
 
           if (params.path.target == TargetForExport.sport) {
@@ -47,6 +50,8 @@ export default function HideButtonPersonal({
             patch.moodle_hidden = params.query?.hide;
           } else if (params.path.target == TargetForExport.music_room) {
             patch.music_room_hidden = params.query?.hide;
+          } else if (params.path.target == TargetForExport.ai_calendar) {
+            patch.ai_calendar_hidden = params.query?.hide;
           }
 
           return {
