@@ -29,6 +29,7 @@ yarn-error.log*
 # editors
 /.idea
 /.vscode
+.codex
 
 # misc
 .DS_Store
