@@ -1357,6 +1357,10 @@ export interface components {
       };
       /** Fields */
       fields: components["schemas"]["AskField"][];
+      /** Details */
+      details?: {
+        [key: string]: string;
+      } | null;
     };
     /** AskField */
     AskField: {

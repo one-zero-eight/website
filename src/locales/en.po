@@ -929,7 +929,7 @@ msgstr "Add to favorites"
 msgid "Add to home screen and use it like a native app."
 msgstr "Add to home screen and use it like a native app."
 
-#: src/components/search/ask/AskApproval.tsx:168
+#: src/components/search/ask/AskApproval.tsx:169
 msgid "Add to your AI Calendar"
 msgstr "Add to your AI Calendar"
 
@@ -1051,7 +1051,7 @@ msgstr "All 0h"
 
 #: src/components/calendar/CalendarEventPopover.tsx:162
 #: src/components/calendar/CalendarViewer.tsx:451
-#: src/components/search/ask/AskApproval.tsx:215
+#: src/components/search/ask/AskApproval.tsx:216
 #: src/components/search/ask/AskSignupOffers.tsx:234
 msgid "All day"
 msgstr "All day"
@@ -1486,7 +1486,7 @@ msgstr "Bold"
 msgid "Book"
 msgstr "Book"
 
-#: src/components/search/ask/AskApproval.tsx:144
+#: src/components/search/ask/AskApproval.tsx:145
 msgid "Book a room"
 msgstr "Book a room"
 
@@ -1504,11 +1504,11 @@ msgid "Book room"
 msgstr "Book room"
 
 #. placeholder {0}: id("room_id")
-#: src/components/search/ask/AskApproval.tsx:144
+#: src/components/search/ask/AskApproval.tsx:145
 msgid "Book room {0}"
 msgstr "Book room {0}"
 
-#: src/components/search/ask/AskApproval.tsx:146
+#: src/components/search/ask/AskApproval.tsx:147
 msgid "Book the music room (sports complex)"
 msgstr "Book the music room (sports complex)"
 
@@ -1531,7 +1531,7 @@ msgid "Booked room"
 msgstr "Booked room"
 
 #: src/components/layout/BottomNavigation.tsx:57
-#: src/components/search/ask/AskApproval.tsx:285
+#: src/components/search/ask/AskApproval.tsx:302
 msgid "Booking"
 msgstr "Booking"
 
@@ -1559,7 +1559,7 @@ msgstr "Booking subject must be 100 characters or fewer."
 msgid "Booking time differs from the selected meeting time."
 msgstr "Booking time differs from the selected meeting time."
 
-#: src/components/search/ask/AskApproval.tsx:283
+#: src/components/search/ask/AskApproval.tsx:300
 msgid "Booking type"
 msgstr "Booking type"
 
@@ -1761,7 +1761,7 @@ msgstr "Can be played now"
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:296
 #: src/components/schedule-assistant/timetable/UnarrangedLessonsPanel.tsx:73
 #: src/components/schedule/linked-card/RemoveButtonLinked.tsx:86
-#: src/components/search/ask/AskApproval.tsx:104
+#: src/components/search/ask/AskApproval.tsx:105
 #: src/components/tabletennis/ArchivedTournament.tsx:65
 #: src/components/tabletennis/CreateTournamentForm.tsx:120
 #: src/components/tabletennis/LiveTournament.tsx:262
@@ -1838,24 +1838,32 @@ msgid "Cancel upload"
 msgstr "Cancel upload"
 
 #. placeholder {0}: id("training_id")
-#: src/components/search/ask/AskApproval.tsx:157
+#: src/components/search/ask/AskApproval.tsx:158
 msgid "Cancel your check-in to training #{0}"
 msgstr "Cancel your check-in to training #{0}"
 
 #. placeholder {0}: id("event_id")
-#: src/components/search/ask/AskApproval.tsx:153
+#: src/components/search/ask/AskApproval.tsx:154
 msgid "Cancel your enrolment in event {0}"
 msgstr "Cancel your enrolment in event {0}"
 
+#: src/components/search/ask/AskApproval.tsx:150
+msgid "Cancel your music room booking"
+msgstr "Cancel your music room booking"
+
 #. placeholder {0}: id("booking_id")
 #: src/components/search/ask/AskApproval.tsx:149
-msgid "Cancel your music room booking {0}"
-msgstr "Cancel your music room booking {0}"
+#~ msgid "Cancel your music room booking {0}"
+#~ msgstr "Cancel your music room booking {0}"
+
+#: src/components/search/ask/AskApproval.tsx:151
+msgid "Cancel your room booking"
+msgstr "Cancel your room booking"
 
 #. placeholder {0}: id("booking_id")
 #: src/components/search/ask/AskApproval.tsx:150
-msgid "Cancel your room booking {0}"
-msgstr "Cancel your room booking {0}"
+#~ msgid "Cancel your room booking {0}"
+#~ msgstr "Cancel your room booking {0}"
 
 #: src/components/search/ask/AskAnnouncements.tsx:25
 #~ msgid "Cancellation"
@@ -2111,7 +2119,7 @@ msgid "Check the service before trying again. Do not repeat an uncertain registr
 msgstr "Check the service before trying again. Do not repeat an uncertain registration."
 
 #. placeholder {0}: id("training_id")
-#: src/components/search/ask/AskApproval.tsx:158
+#: src/components/search/ask/AskApproval.tsx:159
 msgid "Check you in to training #{0}"
 msgstr "Check you in to training #{0}"
 
@@ -2343,7 +2351,7 @@ msgstr "Club Fest"
 msgid "Club Fest page."
 msgstr "Club Fest page."
 
-#: src/components/search/ask/AskApproval.tsx:198
+#: src/components/search/ask/AskApproval.tsx:199
 msgid "Club host"
 msgstr "Club host"
 
@@ -2559,7 +2567,7 @@ msgstr "Configure settings and start scanning — preview will appear here"
 #: src/components/onboarding/OnboardingSteps.tsx:371
 #: src/components/room-booking/timeline/BookingModal.tsx:712
 #: src/components/room-booking/timeline/BookingModal.tsx:742
-#: src/components/search/ask/AskApproval.tsx:97
+#: src/components/search/ask/AskApproval.tsx:98
 #: src/components/tabletennis/LiveTournament.tsx:366
 #: src/components/tabletennis/PlayerActionMenu.tsx:240
 #: src/components/toast/ConfirmDialog.tsx:22
@@ -2949,7 +2957,7 @@ msgstr "Create a new protected spreadsheet from scratch"
 msgid "Create a private link to subscribe to AI Calendar events. Creating it does not add anything to your calendar."
 msgstr "Create a private link to subscribe to AI Calendar events. Creating it does not add anything to your calendar."
 
-#: src/components/search/ask/AskApproval.tsx:164
+#: src/components/search/ask/AskApproval.tsx:165
 msgid "Create a When2Meet poll"
 msgstr "Create a When2Meet poll"
 
@@ -2957,7 +2965,7 @@ msgstr "Create a When2Meet poll"
 msgid "Create an <0>avatar or logo</0> for your club."
 msgstr "Create an <0>avatar or logo</0> for your club."
 
-#: src/components/search/ask/AskApproval.tsx:160
+#: src/components/search/ask/AskApproval.tsx:161
 msgid "Create an event draft (not submitted for moderation, not published)"
 msgstr "Create an event draft (not submitted for moderation, not published)"
 
@@ -3134,7 +3142,7 @@ msgid "Dashboard"
 msgstr "Dashboard"
 
 #: src/components/schedule-assistant/timetable/meetingComponentContext.ts:558
-#: src/components/search/ask/AskApproval.tsx:257
+#: src/components/search/ask/AskApproval.tsx:274
 msgid "Date"
 msgstr "Date"
 
@@ -3154,7 +3162,7 @@ msgstr "Date and time"
 msgid "Date is outside the allowed period"
 msgstr "Date is outside the allowed period"
 
-#: src/components/search/ask/AskApproval.tsx:202
+#: src/components/search/ask/AskApproval.tsx:203
 msgid "dates"
 msgstr "dates"
 
@@ -3197,7 +3205,7 @@ msgstr "Debt: {debt}h"
 #: src/components/events/submissions/SubmissionPage.tsx:207
 #: src/components/events/submissions/SubmissionPage.tsx:368
 #: src/components/events/submissions/SubmissionPage.tsx:382
-#: src/components/search/ask/AskApproval.tsx:104
+#: src/components/search/ask/AskApproval.tsx:105
 msgid "Decline"
 msgstr "Decline"
 
@@ -3399,7 +3407,7 @@ msgstr "Depersonate"
 #: src/components/board-games/BoardGamesPage.tsx:467
 #: src/components/calendar/import/ImportModal.tsx:185
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:351
-#: src/components/search/ask/AskApproval.tsx:271
+#: src/components/search/ask/AskApproval.tsx:288
 #: src/components/sport/SportStudentTrainingModal.tsx:360
 #: src/components/sport/SportStudentTrainingModal.tsx:367
 #: src/components/sport/SportStudentTrainingModal.tsx:376
@@ -3596,7 +3604,7 @@ msgstr "Drop your file here"
 msgid "Duration"
 msgstr "Duration"
 
-#: src/components/search/ask/AskApproval.tsx:277
+#: src/components/search/ask/AskApproval.tsx:294
 msgid "Duration, hours"
 msgstr "Duration, hours"
 
@@ -3737,7 +3745,7 @@ msgstr "Enable"
 #~ msgstr "enabled"
 
 #: src/components/room-booking/timeline/BookingModal.tsx:585
-#: src/components/search/ask/AskApproval.tsx:261
+#: src/components/search/ask/AskApproval.tsx:278
 #: src/components/tabletennis/LiveTournament.tsx:222
 msgid "End"
 msgstr "End"
@@ -3750,7 +3758,7 @@ msgstr "End"
 msgid "End date"
 msgstr "End date"
 
-#: src/components/search/ask/AskApproval.tsx:216
+#: src/components/search/ask/AskApproval.tsx:217
 msgid "End day"
 msgstr "End day"
 
@@ -3784,7 +3792,7 @@ msgid "Engage with Diverse Groups"
 msgstr "Engage with Diverse Groups"
 
 #. placeholder {0}: id("event_id")
-#: src/components/search/ask/AskApproval.tsx:154
+#: src/components/search/ask/AskApproval.tsx:155
 msgid "Enrol you in event {0}"
 msgstr "Enrol you in event {0}"
 
@@ -4280,7 +4288,7 @@ msgstr "External enrollment"
 msgid "External host name is required."
 msgstr "External host name is required."
 
-#: src/components/search/ask/AskApproval.tsx:197
+#: src/components/search/ask/AskApproval.tsx:198
 msgid "External registration"
 msgstr "External registration"
 
@@ -4376,7 +4384,7 @@ msgid "Features:"
 msgstr "Features:"
 
 #: src/components/events/submissions/SubmissionPage.tsx:357
-#: src/components/search/ask/AskApproval.tsx:281
+#: src/components/search/ask/AskApproval.tsx:298
 msgid "Feedback"
 msgstr "Feedback"
 
@@ -4400,11 +4408,11 @@ msgstr "File is too large!"
 msgid "fill {fillPercent}"
 msgstr "fill {fillPercent}"
 
-#: src/components/search/ask/AskApproval.tsx:176
+#: src/components/search/ask/AskApproval.tsx:177
 msgid "Fill in the details"
 msgstr "Fill in the details"
 
-#: src/components/search/ask/AskApproval.tsx:87
+#: src/components/search/ask/AskApproval.tsx:88
 msgid "Fill in the fields marked *"
 msgstr "Fill in the fields marked *"
 
@@ -4564,7 +4572,7 @@ msgstr "Fri"
 msgid "Friday"
 msgstr "Friday"
 
-#: src/components/search/ask/AskApproval.tsx:263
+#: src/components/search/ask/AskApproval.tsx:280
 msgid "From"
 msgstr "From"
 
@@ -5431,7 +5439,7 @@ msgstr "Keep submitted logo"
 msgid "Label (Optional)"
 msgstr "Label (Optional)"
 
-#: src/components/search/ask/AskApproval.tsx:196
+#: src/components/search/ask/AskApproval.tsx:197
 msgid "Language"
 msgstr "Language"
 
@@ -5685,7 +5693,7 @@ msgstr "location"
 #: src/components/events/shared/LocationField.tsx:73
 #: src/components/schedule-assistant/timetable/MeetingInstanceMetadata.tsx:128
 #: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:938
-#: src/components/search/ask/AskApproval.tsx:275
+#: src/components/search/ask/AskApproval.tsx:292
 #: src/components/sport/SportStudentTrainingModal.tsx:271
 msgid "Location"
 msgstr "Location"
@@ -6047,7 +6055,7 @@ msgstr "Missing a training session may lead to certain consequences, including t
 
 #: src/components/schedule-assistant/courses/CourseComponentDetailsView.tsx:659
 #: src/components/search/admin/TelegramChatPage.tsx:142
-#: src/components/search/ask/AskApproval.tsx:202
+#: src/components/search/ask/AskApproval.tsx:203
 #: src/components/web-print/ScanPage.tsx:555
 msgid "Mode"
 msgstr "Mode"
@@ -6119,7 +6127,7 @@ msgstr "Move up"
 #: src/app/routes/_with_menu/music-room.instructions.tsx:17
 #: src/app/routes/_with_menu/music-room.instructions.tsx:24
 #: src/components/calendar/ConfigCalendarDialog.tsx:87
-#: src/components/search/ask/AskApproval.tsx:296
+#: src/components/search/ask/AskApproval.tsx:313
 msgid "Music room"
 msgstr "Music room"
 
@@ -6175,7 +6183,7 @@ msgstr "My upcoming trainings"
 #: src/components/clubs/EditClubPage.tsx:967
 #: src/components/events/drafts/DraftHostsSection.tsx:560
 #: src/components/schedule-assistant/timetable/InstructorDetailPanel.tsx:73
-#: src/components/search/ask/AskApproval.tsx:269
+#: src/components/search/ask/AskApproval.tsx:286
 #: src/components/tabletennis/TabletennisPlayersTop.tsx:338
 msgid "Name"
 msgstr "Name"
@@ -6299,7 +6307,7 @@ msgstr "Next week"
 msgid "Nickname or email"
 msgstr "Nickname or email"
 
-#: src/components/search/ask/AskApproval.tsx:298
+#: src/components/search/ask/AskApproval.tsx:315
 msgid "no"
 msgstr "no"
 
@@ -6485,7 +6493,7 @@ msgstr "No document specified"
 msgid "No drafts yet."
 msgstr "No drafts yet."
 
-#: src/components/search/ask/AskApproval.tsx:220
+#: src/components/search/ask/AskApproval.tsx:221
 msgid "no end was specified"
 msgstr "no end was specified"
 
@@ -6824,7 +6832,7 @@ msgstr "No weeks"
 msgid "None"
 msgstr "None"
 
-#: src/components/search/ask/AskApproval.tsx:210
+#: src/components/search/ask/AskApproval.tsx:211
 msgid "none (clears all)"
 msgstr "none (clears all)"
 
@@ -6853,7 +6861,7 @@ msgstr "Not available for this meeting"
 msgid "Not connected"
 msgstr "Not connected"
 
-#: src/components/search/ask/AskApproval.tsx:79
+#: src/components/search/ask/AskApproval.tsx:80
 msgid "Not done: a newer question was asked."
 msgstr "Not done: a newer question was asked."
 
@@ -7500,7 +7508,7 @@ msgstr "Pink"
 msgid "Pl"
 msgstr "Pl"
 
-#: src/components/search/ask/AskApproval.tsx:267
+#: src/components/search/ask/AskApproval.tsx:284
 #: src/components/tabletennis/TabletennisPage.tsx:151
 msgid "Place"
 msgstr "Place"
@@ -8108,7 +8116,7 @@ msgid "Remove calendar {calendarName}?"
 msgstr "Remove calendar {calendarName}?"
 
 #. placeholder {0}: id("calendar_event_id")
-#: src/components/search/ask/AskApproval.tsx:172
+#: src/components/search/ask/AskApproval.tsx:173
 msgid "Remove event #{0} from your AI Calendar"
 msgstr "Remove event #{0} from your AI Calendar"
 
@@ -8179,7 +8187,7 @@ msgid "Reopen tournament"
 msgstr "Reopen tournament"
 
 #. placeholder {0}: id("meeting_ref")
-#: src/components/search/ask/AskApproval.tsx:166
+#: src/components/search/ask/AskApproval.tsx:167
 msgid "Replace all your marked slots in When2Meet {0}"
 msgstr "Replace all your marked slots in When2Meet {0}"
 
@@ -8477,8 +8485,9 @@ msgstr "Role granted when someone joins via the link"
 
 #: src/components/admin/AdminRoomsPage.tsx:141
 #: src/components/room-booking/room-page/RoomPage.tsx:245
-#: src/components/search/ask/AskApproval.tsx:289
-#: src/components/search/ask/AskApproval.tsx:295
+#: src/components/search/ask/AskApproval.tsx:236
+#: src/components/search/ask/AskApproval.tsx:306
+#: src/components/search/ask/AskApproval.tsx:312
 msgid "Room"
 msgstr "Room"
 
@@ -8570,7 +8579,7 @@ msgid "Rules of room booking in Innopolis University."
 msgstr "Rules of room booking in Innopolis University."
 
 #. placeholder {0}: action.target
-#: src/components/search/ask/AskApproval.tsx:178
+#: src/components/search/ask/AskApproval.tsx:179
 msgid "Run {0}"
 msgstr "Run {0}"
 
@@ -9028,7 +9037,7 @@ msgstr "Self-sport: {0}h"
 msgid "Semestral Budget"
 msgstr "Semestral Budget"
 
-#: src/components/search/ask/AskApproval.tsx:97
+#: src/components/search/ask/AskApproval.tsx:98
 #: src/components/search/ask/AskFeedback.tsx:116
 #: src/components/search/ask/AskInput.tsx:347
 msgid "Send"
@@ -9038,7 +9047,7 @@ msgstr "Send"
 msgid "Send after the answer"
 msgstr "Send after the answer"
 
-#: src/components/search/ask/AskApproval.tsx:174
+#: src/components/search/ask/AskApproval.tsx:175
 msgid "Send feedback to the InNoHassle team"
 msgstr "Send feedback to the InNoHassle team"
 
@@ -9349,8 +9358,8 @@ msgstr "Skip"
 msgid "Slot"
 msgstr "Slot"
 
-#: src/components/search/ask/AskApproval.tsx:203
-#: src/components/search/ask/AskApproval.tsx:207
+#: src/components/search/ask/AskApproval.tsx:204
+#: src/components/search/ask/AskApproval.tsx:208
 msgid "Slots"
 msgstr "Slots"
 
@@ -9564,8 +9573,8 @@ msgid "Standings"
 msgstr "Standings"
 
 #: src/components/room-booking/timeline/BookingModal.tsx:572
-#: src/components/search/ask/AskApproval.tsx:259
-#: src/components/search/ask/AskApproval.tsx:273
+#: src/components/search/ask/AskApproval.tsx:276
+#: src/components/search/ask/AskApproval.tsx:290
 #: src/components/tabletennis/ValidationMatches.tsx:815
 #: src/components/timer/TimerPage.tsx:285
 msgid "Start"
@@ -9785,7 +9794,7 @@ msgstr "Study group verification is unavailable. Common sources are still availa
 msgid "Study groups"
 msgstr "Study groups"
 
-#: src/components/search/ask/AskApproval.tsx:279
+#: src/components/search/ask/AskApproval.tsx:296
 msgid "Subject"
 msgstr "Subject"
 
@@ -9880,7 +9889,7 @@ msgstr "Success!"
 msgid "Such file is not supported!"
 msgstr "Such file is not supported!"
 
-#: src/components/search/ask/AskApproval.tsx:219
+#: src/components/search/ask/AskApproval.tsx:220
 msgid "Suggested duration, minutes"
 msgstr "Suggested duration, minutes"
 
@@ -10151,11 +10160,11 @@ msgstr "The assistant asks for confirmation before changing data in services."
 msgid "The assistant is temporarily unavailable. Questions are answered by search: you can also start a message with /search or /поиск."
 msgstr "The assistant is temporarily unavailable. Questions are answered by search: you can also start a message with /search or /поиск."
 
-#: src/components/search/ask/AskApproval.tsx:51
+#: src/components/search/ask/AskApproval.tsx:52
 msgid "The assistant needs a few details:"
 msgstr "The assistant needs a few details:"
 
-#: src/components/search/ask/AskApproval.tsx:53
+#: src/components/search/ask/AskApproval.tsx:54
 msgid "The assistant needs your approval to do this:"
 msgstr "The assistant needs your approval to do this:"
 
@@ -10579,7 +10588,7 @@ msgstr "Time Restrictions"
 msgid "Time you will have"
 msgstr "Time you will have"
 
-#: src/components/search/ask/AskApproval.tsx:201
+#: src/components/search/ask/AskApproval.tsx:202
 msgid "Time zone"
 msgstr "Time zone"
 
@@ -10610,7 +10619,7 @@ msgstr "Timer set to maximum (99:59:59)"
 msgid "Timer title..."
 msgstr "Timer title..."
 
-#: src/components/search/ask/AskApproval.tsx:202
+#: src/components/search/ask/AskApproval.tsx:203
 msgid "times"
 msgstr "times"
 
@@ -10641,7 +10650,8 @@ msgstr "TIP"
 #: src/components/guard/CreateSheetPage.tsx:101
 #: src/components/room-booking/tv/RoomTvPage.tsx:194
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:354
-#: src/components/search/ask/AskApproval.tsx:255
+#: src/components/search/ask/AskApproval.tsx:227
+#: src/components/search/ask/AskApproval.tsx:272
 msgid "Title"
 msgstr "Title"
 
@@ -10661,7 +10671,7 @@ msgstr "Title and Slug are required"
 msgid "Title is required"
 msgstr "Title is required"
 
-#: src/components/search/ask/AskApproval.tsx:265
+#: src/components/search/ask/AskApproval.tsx:282
 msgid "To"
 msgstr "To"
 
@@ -10781,7 +10791,7 @@ msgstr "Trainer tools for sport groups at Innopolis University."
 msgid "Trainers"
 msgstr "Trainers"
 
-#: src/components/search/ask/AskApproval.tsx:287
+#: src/components/search/ask/AskApproval.tsx:304
 #: src/components/sport/sport-training-label.ts:25
 #: src/components/sport/SportHistoryPage.tsx:132
 msgid "Training"
@@ -11004,12 +11014,12 @@ msgid "Upcoming Trainings"
 msgstr "Upcoming Trainings"
 
 #. placeholder {0}: id("calendar_event_id")
-#: src/components/search/ask/AskApproval.tsx:170
+#: src/components/search/ask/AskApproval.tsx:171
 msgid "Update event #{0} in your AI Calendar"
 msgstr "Update event #{0} in your AI Calendar"
 
 #. placeholder {0}: id("draft_id")
-#: src/components/search/ask/AskApproval.tsx:162
+#: src/components/search/ask/AskApproval.tsx:163
 msgid "Update event draft {0} (not submitted for moderation, not published)"
 msgstr "Update event draft {0} (not submitted for moderation, not published)"
 
@@ -11520,6 +11530,10 @@ msgstr "What was announced in my available chats this week?"
 msgid "What was wrong?"
 msgstr "What was wrong?"
 
+#: src/components/search/ask/AskApproval.tsx:230
+msgid "When"
+msgstr "When"
+
 #: src/components/board-games/BoardGamesAdminPage.tsx:353
 #: src/components/board-games/UserReservationDetailsModal.tsx:115
 #: src/components/board-games/UserReservationDetailsModal.tsx:380
@@ -11671,8 +11685,8 @@ msgstr "Yellow (for students)"
 msgid "Yellow access level (for students)"
 msgstr "Yellow access level (for students)"
 
-#: src/components/search/ask/AskApproval.tsx:215
-#: src/components/search/ask/AskApproval.tsx:297
+#: src/components/search/ask/AskApproval.tsx:216
+#: src/components/search/ask/AskApproval.tsx:314
 msgid "yes"
 msgstr "yes"
 

@@ -1,6 +1,7 @@
 import { searchTypes } from "@/api/search";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
+import { formatEventInterval } from "./calendar-interval";
 import { fieldValue, incomplete, isForm } from "./ask-approval";
 import { decideApproval } from "./ask-session";
 
@@ -146,8 +147,8 @@ function ActionTitle({ action }: { action: searchTypes.SchemaAskAction }) {
         return t`Book the music room (sports complex)`;
       case "account_cancel_booking":
         return a.service === "music_room"
-          ? t`Cancel your music room booking ${id("booking_id")}`
-          : t`Cancel your room booking ${id("booking_id")}`;
+          ? t`Cancel your music room booking`
+          : t`Cancel your room booking`;
       case "events_enroll_in_event":
         return a.leave
           ? t`Cancel your enrolment in event ${id("event_id")}`
@@ -183,7 +184,7 @@ function ActionTitle({ action }: { action: searchTypes.SchemaAskAction }) {
 
 // The arguments the user cannot change but should see before approving
 function ActionRows({ action }: { action: searchTypes.SchemaAskAction }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const a = action.args;
   const rows: Row[] = [];
   const add = (label: string, value: unknown) => {
@@ -220,6 +221,22 @@ function ActionRows({ action }: { action: searchTypes.SchemaAskAction }) {
           `${text(a.proposed_duration_minutes)} (${t`no end was specified`})`,
         );
       break;
+    case "account_cancel_booking": {
+      const d = action.details;
+      if (d) {
+        add(t`Title`, d.title);
+        if (d.starts_at)
+          add(
+            t`When`,
+            formatEventInterval(
+              { starts_at: d.starts_at, ends_at: d.ends_at, all_day: false },
+              i18n.locale,
+            ),
+          );
+        add(t`Room`, d.place);
+      }
+      break;
+    }
     default:
   }
   if (!rows.length) return null;
