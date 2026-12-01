@@ -1,7 +1,7 @@
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { git, tryGit } from "./git.ts";
+import { git } from "./git.ts";
 
 /**
  * Images of the comments live in an orphan branch of a separate public
@@ -25,6 +25,11 @@ export function storageFromEnv(): Storage | null {
   const repository = process.env.VRT_STORAGE_REPO;
   const token = process.env.VRT_STORAGE_TOKEN;
   if (!repository || !token) return null;
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) {
+    throw new Error(
+      `VRT_STORAGE_REPO must be "owner/name" (like "one-zero-eight/artifacts"), got "${repository}"`,
+    );
+  }
   return {
     repository,
     branch: process.env.VRT_STORAGE_BRANCH || "screenshots",
@@ -49,21 +54,30 @@ function openBranch(storage: Storage) {
     "41898282+github-actions[bot]@users.noreply.github.com",
   ]);
   run(["remote", "add", "origin", storage.remoteUrl]);
-  const fetched =
-    tryGit(
-      [
-        "fetch",
-        "--quiet",
-        "--depth=1",
-        "--filter=blob:none",
-        "origin",
-        storage.branch,
-      ],
-      { cwd: dir },
-    ) !== null;
-  const tip = fetched ? run(["rev-parse", "FETCH_HEAD"]) : null;
-  if (tip) run(["read-tree", tip]);
+  // Fails on a wrong repository or token; empty when the branch is not created yet
+  const exists =
+    run(["ls-remote", "--heads", "origin", `refs/heads/${storage.branch}`]) !==
+    "";
+  let tip: string | null = null;
+  if (exists) {
+    run([
+      "fetch",
+      "--quiet",
+      "--depth=1",
+      "--filter=blob:none",
+      "origin",
+      storage.branch,
+    ]);
+    tip = run(["rev-parse", "FETCH_HEAD"]);
+    run(["read-tree", tip]);
+  }
   return { dir, run, tip };
+}
+
+/** Someone else pushed to the branch in between: worth trying again. */
+function isRejectedPush(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  return /\[rejected\]|fetch first|non-fast-forward|stale info/.test(message);
 }
 
 function oldRunDirectories(listing: string, now: Date) {
@@ -103,21 +117,20 @@ export function uploadToStorage(
         ["commit-tree", tree, ...(tip ? ["-p", tip] : []), "-m", message],
         { cwd: dir },
       );
-      if (
-        tryGit(
-          [
-            "push",
-            "--quiet",
-            "origin",
-            `${commit}:refs/heads/${storage.branch}`,
-          ],
-          { cwd: dir },
-        ) !== null
-      )
+      try {
+        run([
+          "push",
+          "--quiet",
+          "origin",
+          `${commit}:refs/heads/${storage.branch}`,
+        ]);
         return;
-      console.log(
-        `Push to ${storage.repository} was rejected (attempt ${attempt}), retrying`,
-      );
+      } catch (error) {
+        if (!isRejectedPush(error)) throw error;
+        console.log(
+          `Push to ${storage.repository} was rejected (attempt ${attempt}), retrying`,
+        );
+      }
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

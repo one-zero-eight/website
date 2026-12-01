@@ -1,9 +1,14 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { git } from "./git.ts";
-import { squashStorage, uploadToStorage, type Storage } from "./storage.ts";
+import {
+  squashStorage,
+  storageFromEnv,
+  uploadToStorage,
+  type Storage,
+} from "./storage.ts";
 
 let tempDir: string;
 let storage: Storage;
@@ -123,5 +128,42 @@ describe("squashStorage", () => {
       git(["rev-list", "--count", storage.branch], { cwd: storage.remoteUrl }),
     ).toBe("1");
     expect(filesOnBranch()).toEqual(filesBefore);
+  });
+});
+
+describe("storageFromEnv", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("takes the repository as owner/name", () => {
+    vi.stubEnv("VRT_STORAGE_REPO", "one-zero-eight/artifacts");
+    vi.stubEnv("VRT_STORAGE_TOKEN", "token");
+    expect(storageFromEnv()?.remoteUrl).toBe(
+      "https://x-access-token:token@github.com/one-zero-eight/artifacts.git",
+    );
+  });
+
+  it("rejects a URL instead of owner/name", () => {
+    vi.stubEnv(
+      "VRT_STORAGE_REPO",
+      "https://github.com/one-zero-eight/artifacts",
+    );
+    vi.stubEnv("VRT_STORAGE_TOKEN", "token");
+    expect(() => storageFromEnv()).toThrow(/must be "owner\/name"/);
+  });
+});
+
+describe("uploadToStorage errors", () => {
+  it("reports what git says instead of retrying when the remote is wrong", () => {
+    const wrong = { ...storage, remoteUrl: path.join(tempDir, "missing.git") };
+    expect(() =>
+      uploadToStorage(
+        wrong,
+        writeResult("a"),
+        "runs/2026-10-14/run-1/push",
+        "first",
+      ),
+    ).toThrow(/missing\.git/);
   });
 });

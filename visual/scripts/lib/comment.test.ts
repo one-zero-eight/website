@@ -43,7 +43,8 @@ function manifest(groups: ManifestGroup[]): Manifest {
 const links: CommentLinks = {
   imageBaseUrl:
     "https://raw.githubusercontent.com/owner/storage/screenshots/runs/x/pr",
-  reportUrl: "https://owner.github.io/storage/runs/x/pr/index.html",
+  reportUrl: "https://owner.github.io/storage/runs/x/pr/",
+  artifactUrl: "https://github.com/owner/repo/actions/runs/1/artifacts/2",
   runUrl: "https://github.com/owner/repo/actions/runs/1",
   repositoryUrl: "https://github.com/owner/repo",
 };
@@ -58,6 +59,20 @@ describe("renderComment", () => {
     );
     expect(markdown).toContain(
       `[mobile · dark · RU](${links.reportUrl}#page-1__student--mobile-dark-ru)`,
+    );
+  });
+
+  it("links the zip of the results when the report is not published", () => {
+    const markdown = renderComment(manifest([group(1)]), {
+      ...links,
+      reportUrl: null,
+    });
+    expect(markdown).toContain(
+      `[📦 Results with the full report (zip)](${links.artifactUrl})`,
+    );
+    expect(markdown).not.toContain("Full report with a slider");
+    expect(markdown).toContain(
+      `[mobile · dark · RU](${links.imageBaseUrl}/images/page-1__student/mobile-dark-ru/after.png)`,
     );
   });
 

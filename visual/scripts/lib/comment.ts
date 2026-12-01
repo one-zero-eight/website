@@ -10,7 +10,10 @@ const MAX_LENGTH = 60_000;
 export type CommentLinks = {
   /** Where the images of the result directory are served from; null — no images. */
   imageBaseUrl: string | null;
+  /** The HTML report on GitHub Pages; null — not published. */
   reportUrl: string | null;
+  /** The results of the workflow run as a zip (with the report inside). */
+  artifactUrl: string | null;
   runUrl: string;
   repositoryUrl: string;
 };
@@ -121,8 +124,10 @@ export function renderComment(manifest: Manifest, links: CommentLinks) {
     "",
     [
       `${short(manifest.base.sha)} (${manifest.base.label}) → ${short(manifest.head.sha)}`,
-      links.reportUrl &&
-        `[🔍 Full report with a slider and the difference](${links.reportUrl})`,
+      links.reportUrl
+        ? `[🔍 Full report with a slider and the difference](${links.reportUrl})`
+        : links.artifactUrl &&
+          `[📦 Results with the full report (zip)](${links.artifactUrl})`,
       `[Workflow run](${links.runUrl})`,
     ]
       .filter(Boolean)

@@ -121,10 +121,7 @@ async function publishImages(
   cleanDir: string,
 ): Promise<Pick<CommentLinks, "imageBaseUrl" | "reportUrl">> {
   if (!storage || !hasChanges(manifest)) {
-    return {
-      imageBaseUrl: null,
-      reportUrl: process.env.VRT_ARTIFACT_URL || null,
-    };
+    return { imageBaseUrl: null, reportUrl: null };
   }
   const day = new Date().toISOString().slice(0, 10);
   const target = [
@@ -141,9 +138,7 @@ async function publishImages(
   );
   return {
     imageBaseUrl: rawUrl(storage, target),
-    reportUrl: storage.pagesUrl
-      ? `${storage.pagesUrl}/${target}/index.html`
-      : process.env.VRT_ARTIFACT_URL || null,
+    reportUrl: storage.pagesUrl ? `${storage.pagesUrl}/${target}/` : null,
   };
 }
 
@@ -158,6 +153,7 @@ for (const comparison of comparisons) {
     }
     const links = {
       ...(await publishImages(comparison, manifest, cleanDir)),
+      artifactUrl: process.env.VRT_ARTIFACT_URL || null,
       runUrl,
       repositoryUrl: `${serverUrl}/${repository}`,
     };
@@ -180,6 +176,7 @@ for (const comparison of comparisons) {
   }
   const links = {
     ...(await publishImages(comparison, manifest, cleanDir)),
+    artifactUrl: process.env.VRT_ARTIFACT_URL || null,
     runUrl,
     repositoryUrl: `${serverUrl}/${repository}`,
   };
