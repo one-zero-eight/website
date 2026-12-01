@@ -172,6 +172,7 @@ export const routes: Record<RoutePath, RouteEntry> = {
     },
   },
 
+  "/search/$": { skip: "Redirects to /catix/$" },
   "/schedule-assistant": { skip: "Layout of the schedule assistant pages" },
   "/schedule-assistant/": {
     skip: "Redirects to /schedule-assistant/timetable",
@@ -217,25 +218,25 @@ export const routes: Record<RoutePath, RouteEntry> = {
     personaVariants: { anon: authWall },
   },
 
-  "/search/": { skip: "Redirects to /search/ask" },
-  "/search/ask": [
+  "/catix/": { skip: "Redirects to /catix/ask" },
+  "/catix/ask": [
     { personas: ["anon", "student"], personaVariants: { anon: authWall } },
     {
       name: "chat",
-      url: `/search/ask?chat=${ids.askChatId}`,
+      url: `/catix/ask?chat=${ids.askChatId}`,
       personas: ["student"],
     },
   ],
-  "/search/admin/": { personas: ["student", "admin"] },
-  "/search/admin/abuse": { personas: ["admin"] },
-  "/search/admin/admins": { personas: ["admin"] },
-  "/search/admin/proposals": { personas: ["admin"] },
-  "/search/admin/max/$chatId": {
-    url: `/search/admin/max/${ids.maxChatId}`,
+  "/catix/admin/": { personas: ["student", "admin"] },
+  "/catix/admin/abuse": { personas: ["admin"] },
+  "/catix/admin/admins": { personas: ["admin"] },
+  "/catix/admin/proposals": { personas: ["admin"] },
+  "/catix/admin/max/$chatId": {
+    url: `/catix/admin/max/${ids.maxChatId}`,
     personas: ["admin"],
   },
-  "/search/admin/telegram/$chatId": {
-    url: `/search/admin/telegram/${ids.telegramChatId}`,
+  "/catix/admin/telegram/$chatId": {
+    url: `/catix/admin/telegram/${ids.telegramChatId}`,
     personas: ["admin"],
   },
 
