@@ -1,6 +1,7 @@
 import { searchTypes } from "@/api/search";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
+import { fieldValue, incomplete } from "./ask-approval";
 import { decideApproval } from "./ask-session";
 
 type Values = Record<string, string>;
@@ -21,6 +22,7 @@ export function AskApproval({
 }) {
   const [values, setValues] = useState<Record<number, Values>>({});
   const editable = isLast && !isPending;
+  const blocked = incomplete(approval, values);
 
   function change(index: number, field: string, value: string) {
     setValues((all) => ({
@@ -34,10 +36,7 @@ export function AskApproval({
     return approval.actions.flatMap((action, index) => {
       const changed = Object.fromEntries(
         action.fields
-          .filter(
-            (field) =>
-              (values[index]?.[field.name] ?? field.value) !== field.value,
-          )
+          .filter((field) => fieldValue(values[index], field) !== field.value)
           .map((field) => [field.name, values[index][field.name]]),
       );
       return Object.keys(changed).length ? [{ index, values: changed }] : [];
@@ -60,7 +59,7 @@ export function AskApproval({
                   <ActionField
                     key={field.name}
                     field={field}
-                    value={values[index]?.[field.name] ?? field.value}
+                    value={fieldValue(values[index], field)}
                     disabled={!editable}
                     onChange={(value) => change(index, field.name, value)}
                   />
@@ -77,22 +76,30 @@ export function AskApproval({
       ) : isPending ? (
         <span className="loading loading-spinner loading-sm" />
       ) : (
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={() => decideApproval("approve", edits())}
-          >
-            <Trans>Confirm</Trans>
-          </button>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={() => decideApproval("reject")}
-          >
-            <Trans>Decline</Trans>
-          </button>
-        </div>
+        <>
+          {blocked && (
+            <span className="text-base-content/60 text-sm">
+              <Trans>Fill in the fields marked *</Trans>
+            </span>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              disabled={blocked}
+              onClick={() => decideApproval("approve", edits())}
+            >
+              <Trans>Confirm</Trans>
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => decideApproval("reject")}
+            >
+              <Trans>Decline</Trans>
+            </button>
+          </div>
+        </>
       )}
     </div>
   );
@@ -263,10 +270,25 @@ function ActionField({
         return t`Subject`;
       case "feedback":
         return t`Feedback`;
+      case "service":
+        return t`Booking type`;
+      case "booking_id":
+        return t`Booking`;
+      case "training_id":
+        return t`Training`;
+      case "room_id":
+        return t`Room`;
       default:
         return field.name;
     }
   })();
+  const optionLabel = (name: string, option: string) => {
+    if (name === "service" && option === "room") return t`Room`;
+    if (name === "service" && option === "music_room") return t`Music room`;
+    if (option === "true") return t`yes`;
+    if (option === "false") return t`no`;
+    return option;
+  };
   const common = {
     value,
     disabled,
@@ -278,7 +300,10 @@ function ActionField({
     <label
       className={`flex flex-col gap-1 text-sm ${field.kind === "textarea" ? "sm:col-span-2" : ""}`}
     >
-      <span className="text-base-content/70">{label}</span>
+      <span className="text-base-content/70">
+        {label}
+        {field.required ? " *" : ""}
+      </span>
       {field.kind === "textarea" ? (
         <textarea
           {...common}
@@ -286,6 +311,21 @@ function ActionField({
           className="textarea textarea-sm w-full"
           onChange={(e) => onChange(e.target.value)}
         />
+      ) : field.kind === "select" ? (
+        <select
+          {...common}
+          className="select select-sm w-full"
+          onChange={(e) => onChange(e.target.value)}
+        >
+          <option value="" disabled>
+            —
+          </option>
+          {(field.options ?? []).map((option) => (
+            <option key={option} value={option}>
+              {optionLabel(field.name, option)}
+            </option>
+          ))}
+        </select>
       ) : field.name === "starts_at" ? (
         <input
           {...common}

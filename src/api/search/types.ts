@@ -1366,13 +1366,15 @@ export interface components {
        * Kind
        * @enum {string}
        */
-      kind: "text" | "textarea" | "date" | "time" | "number";
+      kind: "text" | "textarea" | "date" | "time" | "number" | "select";
       /** Value */
       value: string;
       /** Required */
       required: boolean;
       /** Max Length */
       max_length?: number | null;
+      /** Options */
+      options?: string[] | null;
     };
     /** AskApproval */
     AskApproval: {
