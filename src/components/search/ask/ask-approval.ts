@@ -19,3 +19,11 @@ export function incomplete(
     ),
   );
 }
+
+// A card that only asks for details (the assistant's request_details form): Send/Cancel, not Confirm/Decline
+export function isForm(approval: searchTypes.SchemaAskApproval): boolean {
+  return (
+    approval.actions.length > 0 &&
+    approval.actions.every((action) => action.target === "request_details")
+  );
+}

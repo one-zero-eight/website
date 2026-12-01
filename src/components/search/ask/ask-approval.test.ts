@@ -1,6 +1,6 @@
 import { searchTypes } from "@/api/search";
 import { describe, expect, it } from "vitest";
-import { incomplete } from "./ask-approval";
+import { incomplete, isForm } from "./ask-approval";
 
 const field = (
   overrides: Partial<searchTypes.SchemaAskField>,
@@ -34,5 +34,24 @@ describe("incomplete", () => {
   it("ignores a required field that has a value and an optional empty one", () => {
     expect(incomplete(approval(field({ value: "Planning" })), {})).toBe(false);
     expect(incomplete(approval(field({ required: false })), {})).toBe(false);
+  });
+});
+
+describe("isForm", () => {
+  const action = (target: string): searchTypes.SchemaAskAction => ({
+    name: target,
+    target,
+    args: {},
+    fields: [],
+  });
+  const of = (...targets: string[]): searchTypes.SchemaAskApproval => ({
+    id: "cp",
+    actions: targets.map(action),
+  });
+
+  it("is true only when every action is a request_details form", () => {
+    expect(isForm(of("request_details"))).toBe(true);
+    expect(isForm(of("rooms_book_room"))).toBe(false);
+    expect(isForm(of("request_details", "rooms_book_room"))).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import { searchTypes } from "@/api/search";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
-import { fieldValue, incomplete } from "./ask-approval";
+import { fieldValue, incomplete, isForm } from "./ask-approval";
 import { decideApproval } from "./ask-session";
 
 type Values = Record<string, string>;
@@ -23,6 +23,7 @@ export function AskApproval({
   const [values, setValues] = useState<Record<number, Values>>({});
   const editable = isLast && !isPending;
   const blocked = incomplete(approval, values);
+  const form = isForm(approval);
 
   function change(index: number, field: string, value: string) {
     setValues((all) => ({
@@ -46,7 +47,11 @@ export function AskApproval({
   return (
     <div className="border-base-300 bg-base-100 rounded-field flex flex-col gap-2 border! p-3">
       <span className="font-medium">
-        <Trans>The assistant needs your approval to do this:</Trans>
+        {form ? (
+          <Trans>The assistant needs a few details:</Trans>
+        ) : (
+          <Trans>The assistant needs your approval to do this:</Trans>
+        )}
       </span>
       <ul className="flex flex-col gap-3">
         {approval.actions.map((action, index) => (
@@ -89,14 +94,14 @@ export function AskApproval({
               disabled={blocked}
               onClick={() => decideApproval("approve", edits())}
             >
-              <Trans>Confirm</Trans>
+              {form ? <Trans>Send</Trans> : <Trans>Confirm</Trans>}
             </button>
             <button
               type="button"
               className="btn btn-ghost btn-sm"
               onClick={() => decideApproval("reject")}
             >
-              <Trans>Decline</Trans>
+              {form ? <Trans>Cancel</Trans> : <Trans>Decline</Trans>}
             </button>
           </div>
         </>
@@ -136,7 +141,7 @@ function ActionTitle({ action }: { action: searchTypes.SchemaAskAction }) {
   const title = (() => {
     switch (action.target) {
       case "rooms_book_room":
-        return t`Book room ${id("room_id")}`;
+        return a.room_id ? t`Book room ${id("room_id")}` : t`Book a room`;
       case "music_book_music_room":
         return t`Book the music room (sports complex)`;
       case "account_cancel_booking":
@@ -167,6 +172,8 @@ function ActionTitle({ action }: { action: searchTypes.SchemaAskAction }) {
         return t`Remove event #${id("calendar_event_id")} from your AI Calendar`;
       case "leave_feedback":
         return t`Send feedback to the InNoHassle team`;
+      case "request_details":
+        return text(a.title) || t`Fill in the details`;
       default:
         return t`Run ${action.target}`;
     }
@@ -240,48 +247,50 @@ function ActionField({
   onChange: (value: string) => void;
 }) {
   const { t } = useLingui();
-  const label = (() => {
-    switch (field.name) {
-      case "title":
-        return t`Title`;
-      case "day":
-        return t`Date`;
-      case "start_time":
-        return t`Start`;
-      case "end_time":
-        return t`End`;
-      case "time_from":
-        return t`From`;
-      case "time_to":
-        return t`To`;
-      case "room":
-        return t`Place`;
-      case "name":
-        return t`Name`;
-      case "description":
-        return t`Description`;
-      case "starts_at":
-        return t`Start`;
-      case "location":
-        return t`Location`;
-      case "duration_hours":
-        return t`Duration, hours`;
-      case "subject":
-        return t`Subject`;
-      case "feedback":
-        return t`Feedback`;
-      case "service":
-        return t`Booking type`;
-      case "booking_id":
-        return t`Booking`;
-      case "training_id":
-        return t`Training`;
-      case "room_id":
-        return t`Room`;
-      default:
-        return field.name;
-    }
-  })();
+  const label =
+    field.label ??
+    (() => {
+      switch (field.name) {
+        case "title":
+          return t`Title`;
+        case "day":
+          return t`Date`;
+        case "start_time":
+          return t`Start`;
+        case "end_time":
+          return t`End`;
+        case "time_from":
+          return t`From`;
+        case "time_to":
+          return t`To`;
+        case "room":
+          return t`Place`;
+        case "name":
+          return t`Name`;
+        case "description":
+          return t`Description`;
+        case "starts_at":
+          return t`Start`;
+        case "location":
+          return t`Location`;
+        case "duration_hours":
+          return t`Duration, hours`;
+        case "subject":
+          return t`Subject`;
+        case "feedback":
+          return t`Feedback`;
+        case "service":
+          return t`Booking type`;
+        case "booking_id":
+          return t`Booking`;
+        case "training_id":
+          return t`Training`;
+        case "room_id":
+          return t`Room`;
+        default:
+          return field.name;
+      }
+    })();
   const optionLabel = (name: string, option: string) => {
     if (name === "service" && option === "room") return t`Room`;
     if (name === "service" && option === "music_room") return t`Music room`;
@@ -321,8 +330,8 @@ function ActionField({
             —
           </option>
           {(field.options ?? []).map((option) => (
-            <option key={option} value={option}>
-              {optionLabel(field.name, option)}
+            <option key={option.value} value={option.value}>
+              {option.label ?? optionLabel(field.name, option.value)}
             </option>
           ))}
         </select>

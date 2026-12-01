@@ -1362,6 +1362,8 @@ export interface components {
     AskField: {
       /** Name */
       name: string;
+      /** Label */
+      label?: string | null;
       /**
        * Kind
        * @enum {string}
@@ -1374,7 +1376,14 @@ export interface components {
       /** Max Length */
       max_length?: number | null;
       /** Options */
-      options?: string[] | null;
+      options?: components["schemas"]["AskOption"][] | null;
+    };
+    /** AskOption */
+    AskOption: {
+      /** Value */
+      value: string;
+      /** Label */
+      label?: string | null;
     };
     /** AskApproval */
     AskApproval: {
@@ -2154,6 +2163,7 @@ export type SchemaArchiveDocument = components["schemas"]["ArchiveDocument"];
 export type SchemaActionEdit = components["schemas"]["ActionEdit"];
 export type SchemaAskAction = components["schemas"]["AskAction"];
 export type SchemaAskField = components["schemas"]["AskField"];
+export type SchemaAskOption = components["schemas"]["AskOption"];
 export type SchemaAskApproval = components["schemas"]["AskApproval"];
 export type SchemaAskChat = components["schemas"]["AskChat"];
 export type SchemaAskChatHistory = components["schemas"]["AskChatHistory"];
