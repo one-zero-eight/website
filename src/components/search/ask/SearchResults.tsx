@@ -78,7 +78,7 @@ export function SearchResults({
                   <span
                     className={
                       previewable
-                        ? "icon-[material-symbols--preview-outline-rounded] mt-1 shrink-0"
+                        ? "icon-[material-symbols--preview-outline] mt-1 shrink-0"
                         : "icon-[material-symbols--open-in-new-rounded] mt-1 shrink-0"
                     }
                   />
