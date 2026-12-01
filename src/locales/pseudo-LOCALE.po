@@ -1260,7 +1260,7 @@ msgstr ""
 #~ msgid "Ask cAtIx"
 #~ msgstr ""
 
-#: src/app/routes/_with_menu/search/ask.tsx:41
+#: src/app/routes/_with_menu/search/ask.tsx:42
 msgid "Ask questions or find answers at Innopolis University."
 msgstr ""
 
@@ -5569,7 +5569,7 @@ msgstr ""
 msgid "Linked old source:"
 msgstr ""
 
-#: src/components/admin/AdminPage.tsx:41
+#: src/components/admin/AdminPage.tsx:42
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:308
 #: src/components/events/drafts/DraftLinksSection.tsx:173
 #: src/components/events/event/EventPage.tsx:357
@@ -6173,7 +6173,7 @@ msgstr ""
 msgid "Name for your calendar..."
 msgstr ""
 
-#: src/components/admin/AdminPage.tsx:30
+#: src/components/admin/AdminPage.tsx:31
 #: src/components/admin/ImpersonateCard.tsx:46
 #: src/components/admin/UserSearch.tsx:65
 msgid "Name or email..."
@@ -8819,7 +8819,7 @@ msgstr ""
 msgid "Search services..."
 msgstr ""
 
-#: src/components/admin/AdminPage.tsx:24
+#: src/components/admin/AdminPage.tsx:25
 msgid "Search users"
 msgstr ""
 
