@@ -169,7 +169,6 @@ describe("AskResult approval", () => {
   it.each([
     ["blocked", "banned"],
     ["paused", "banned"],
-    ["small_talk", "happy"],
   ] as const)("shows the %s answer with the %s cat", (guardrail, mood) => {
     render({
       response: {

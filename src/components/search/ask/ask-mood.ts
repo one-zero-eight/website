@@ -42,7 +42,6 @@ export function moodOfStatus(status: AskStatus | null): CatMood {
 export function moodOfGuardrail(
   guardrail: AskResponsesGuardrailAnyOf0 | null | undefined,
 ): CatMood | undefined {
-  if (guardrail === AskResponsesGuardrailAnyOf0.small_talk) return "happy";
   if (guardrail) return "banned";
   return undefined;
 }

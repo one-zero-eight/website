@@ -4172,7 +4172,6 @@ export enum AskResponsesFeedbackAnyOf0 {
   dislike = "dislike",
 }
 export enum AskResponsesGuardrailAnyOf0 {
-  small_talk = "small_talk",
   blocked = "blocked",
   paused = "paused",
 }
