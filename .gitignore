@@ -40,3 +40,5 @@ yarn-error.log*
 /blob-report/
 /playwright/.cache/
 .
+# visual tests: builds, screenshots, reports
+/.vrt/

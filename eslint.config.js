@@ -6,7 +6,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist/**", "build/**", "coverage/**"] },
+  { ignores: ["dist/**", "build/**", "coverage/**", ".vrt/**"] },
   {
     ...pluginLingui.configs["flat/recommended"],
     files: ["src/**/*.{js,jsx,ts,tsx}", "tests/service-worker/**/*.test.ts"],
@@ -22,7 +22,12 @@ export default tseslint.config(
       "react-refresh": reactRefresh,
     },
     ignores: ["__generated__"],
-    files: ["src/**/*.ts", "src/**/*.tsx", "tests/service-worker/**/*.test.ts"],
+    files: [
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "tests/service-worker/**/*.test.ts",
+      "visual/**/*.ts",
+    ],
     rules: {
       ...reactHooks.configs.recommended.rules,
       "@typescript-eslint/no-explicit-any": "off",
@@ -51,5 +56,10 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    // Visual tests run in Node and, inside page.evaluate(), in the browser
+    files: ["visual/**/*.ts"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 );

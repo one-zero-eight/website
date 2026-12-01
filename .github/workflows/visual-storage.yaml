@@ -1,0 +1,33 @@
+name: Visual tests storage cleanup
+
+# Runs older than 30 days are deleted from the storage branch on every upload;
+# squashing its history frees their space.
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  squash:
+    name: Squash the storage branch
+    if: vars.VRT_STORAGE_REPO != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+
+      - name: Squash
+        run: node visual/scripts/ci-storage-squash.ts
+        env:
+          VRT_STORAGE_REPO: ${{ vars.VRT_STORAGE_REPO }}
+          VRT_STORAGE_BRANCH: ${{ vars.VRT_STORAGE_BRANCH }}
+          VRT_STORAGE_TOKEN: ${{ secrets.VRT_STORAGE_TOKEN }}

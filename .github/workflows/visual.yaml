@@ -1,0 +1,327 @@
+name: Visual tests
+
+# Screenshots of every page (see visual/ and README.md), compared with the
+# version the changes build upon: a commit comment on every push with visual
+# changes, one comment per pull request.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    types: [opened, reopened, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Screenshot jobs per version
+  VRT_SHARDS: 6
+
+jobs:
+  plan:
+    name: Plan
+    # A push to the branch of a pull request updates its comment itself; the
+    # pull request events are for new pull requests and for forks
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.action != 'synchronize' ||
+      github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
+      head_key: ${{ steps.plan.outputs.head_key }}
+      push_base_key: ${{ steps.plan.outputs.push_base_key }}
+      pr_base_key: ${{ steps.plan.outputs.pr_base_key }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # History without file contents: enough to find the base commits
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+
+      - name: Choose the versions to compare
+        id: plan
+        run: node visual/scripts/ci-plan.ts plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Look up the screenshots of this version
+        id: head-cache
+        if: steps.plan.outputs.head_key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .vrt/ci/sets/${{ steps.plan.outputs.head_key }}
+          key: ${{ steps.plan.outputs.head_key }}
+          lookup-only: true
+
+      - name: Look up the screenshots of the push base
+        id: push-base-cache
+        if: steps.plan.outputs.push_base_key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .vrt/ci/sets/${{ steps.plan.outputs.push_base_key }}
+          key: ${{ steps.plan.outputs.push_base_key }}
+          lookup-only: true
+
+      - name: Look up the screenshots of the pull request base
+        id: pr-base-cache
+        if: steps.plan.outputs.pr_base_key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .vrt/ci/sets/${{ steps.plan.outputs.pr_base_key }}
+          key: ${{ steps.plan.outputs.pr_base_key }}
+          lookup-only: true
+
+      - name: Choose the screenshots to take
+        id: matrix
+        run: node visual/scripts/ci-plan.ts matrix
+        env:
+          VRT_PLAN: ${{ steps.plan.outputs.plan }}
+          HEAD_CACHED: ${{ steps.head-cache.outputs.cache-hit }}
+          PUSH_BASE_CACHED: ${{ steps.push-base-cache.outputs.cache-hit }}
+          PR_BASE_CACHED: ${{ steps.pr-base-cache.outputs.cache-hit }}
+
+  shoot:
+    name: Screenshots of ${{ matrix.strict && 'this version' || 'the base' }} (${{ matrix.shard }}/${{ matrix.shards }})
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # The base version is built from its own commit
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Cache the browser
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install the browser
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Take screenshots
+        run: >-
+          node visual/scripts/ci-shoot.ts
+          --sha ${{ matrix.sha }} --key ${{ matrix.key }}
+          --shard ${{ matrix.shard }} --shards ${{ matrix.shards }}
+          ${{ matrix.strict && '--strict' || '' }}
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: vrt-shots-${{ matrix.key }}-${{ matrix.shard }}
+          path: .vrt/ci/shots/${{ matrix.key }}
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+  compare:
+    name: Compare
+    needs: [plan, shoot]
+    if: >-
+      always() && needs.plan.result == 'success' &&
+      (needs.shoot.result == 'success' || needs.shoot.result == 'skipped')
+    runs-on: ubuntu-latest
+    outputs:
+      problems: ${{ steps.compare.outputs.problems }}
+      artifact-url: ${{ steps.upload.outputs.artifact-url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # Every version: from the cache, or from the screenshot jobs (then cached)
+
+      - name: Restore the screenshots of this version
+        id: head-cache
+        if: needs.plan.outputs.head_key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .vrt/ci/sets/${{ needs.plan.outputs.head_key }}
+          key: ${{ needs.plan.outputs.head_key }}
+      - name: Collect the screenshots of this version
+        if: needs.plan.outputs.head_key != '' && steps.head-cache.outputs.cache-hit != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: vrt-shots-${{ needs.plan.outputs.head_key }}-*
+          path: .vrt/ci/sets/${{ needs.plan.outputs.head_key }}
+          merge-multiple: true
+      - name: Cache the screenshots of this version
+        if: needs.plan.outputs.head_key != '' && steps.head-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .vrt/ci/sets/${{ needs.plan.outputs.head_key }}
+          key: ${{ needs.plan.outputs.head_key }}
+
+      - name: Restore the screenshots of the push base
+        id: push-base-cache
+        if: needs.plan.outputs.push_base_key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .vrt/ci/sets/${{ needs.plan.outputs.push_base_key }}
+          key: ${{ needs.plan.outputs.push_base_key }}
+      - name: Collect the screenshots of the push base
+        if: needs.plan.outputs.push_base_key != '' && steps.push-base-cache.outputs.cache-hit != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: vrt-shots-${{ needs.plan.outputs.push_base_key }}-*
+          path: .vrt/ci/sets/${{ needs.plan.outputs.push_base_key }}
+          merge-multiple: true
+      - name: Cache the screenshots of the push base
+        if: needs.plan.outputs.push_base_key != '' && steps.push-base-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .vrt/ci/sets/${{ needs.plan.outputs.push_base_key }}
+          key: ${{ needs.plan.outputs.push_base_key }}
+
+      - name: Restore the screenshots of the pull request base
+        id: pr-base-cache
+        if: needs.plan.outputs.pr_base_key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .vrt/ci/sets/${{ needs.plan.outputs.pr_base_key }}
+          key: ${{ needs.plan.outputs.pr_base_key }}
+      - name: Collect the screenshots of the pull request base
+        if: needs.plan.outputs.pr_base_key != '' && steps.pr-base-cache.outputs.cache-hit != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          pattern: vrt-shots-${{ needs.plan.outputs.pr_base_key }}-*
+          path: .vrt/ci/sets/${{ needs.plan.outputs.pr_base_key }}
+          merge-multiple: true
+      - name: Cache the screenshots of the pull request base
+        if: needs.plan.outputs.pr_base_key != '' && steps.pr-base-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .vrt/ci/sets/${{ needs.plan.outputs.pr_base_key }}
+          key: ${{ needs.plan.outputs.pr_base_key }}
+
+      - name: Compare
+        id: compare
+        run: node visual/scripts/ci-compare.ts
+        env:
+          VRT_PLAN: ${{ needs.plan.outputs.plan }}
+
+      - name: Upload the results
+        id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: vrt-result
+          path: .vrt/ci/result
+          retention-days: 14
+          if-no-files-found: error
+
+  publish:
+    name: Comment
+    needs: [plan, compare]
+    # Pull requests of forks have no access to the secrets: see visual-fork.yaml
+    if: >-
+      always() && needs.compare.result == 'success' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit comments
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+
+      - name: Download the results
+        uses: actions/download-artifact@v8
+        with:
+          name: vrt-result
+          path: .vrt/ci/result
+
+      - name: Publish
+        run: node visual/scripts/ci-publish.ts .vrt/ci/result
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VRT_STORAGE_REPO: ${{ vars.VRT_STORAGE_REPO }}
+          VRT_STORAGE_BRANCH: ${{ vars.VRT_STORAGE_BRANCH }}
+          VRT_STORAGE_PAGES_URL: ${{ vars.VRT_STORAGE_PAGES_URL }}
+          VRT_STORAGE_TOKEN: ${{ secrets.VRT_STORAGE_TOKEN }}
+          VRT_ARTIFACT_URL: ${{ needs.compare.outputs.artifact-url }}
+
+  verdict:
+    name: Visual tests
+    needs: [plan, shoot, compare, publish]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the results
+        env:
+          PLAN: ${{ needs.plan.result }}
+          SHOOT: ${{ needs.shoot.result }}
+          COMPARE: ${{ needs.compare.result }}
+          PUBLISH: ${{ needs.publish.result }}
+          PROBLEMS: ${{ needs.compare.outputs.problems }}
+        run: |
+          echo "plan: $PLAN, screenshots: $SHOOT, compare: $COMPARE, comment: $PUBLISH"
+          for result in "$PLAN" "$SHOOT" "$COMPARE" "$PUBLISH"; do
+            if [[ $result == failure || $result == cancelled ]]; then
+              echo "::error::A job of the visual tests failed"
+              exit 1
+            fi
+          done
+          if [[ $PROBLEMS == true ]]; then
+            echo "::error::Some pages had problems (requests without mocks, page errors or pages that did not settle): see the summary of the Compare job"
+            exit 1
+          fi
+          # Visual changes are not errors: review them in the comments

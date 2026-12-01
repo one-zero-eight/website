@@ -235,6 +235,18 @@ Open on Android: https://local.innohassle.ru:3000/
   - `api/` - API clients and types
 - `public/` - static files
 
+### Visual tests
+
+Every page is screenshotted in English and Russian, light and dark themes, desktop, tablet and mobile widths, for the users the page looks different for (signed out, student, staff, admin, roles in the services). The screenshots are compared with the version the changes build upon, and the differences are posted as comments: on every push with visual changes — to the commit, on pull requests — one comment, updated on every push. Screenshots are never stored in this repository.
+
+The tests use a production build of the app with all its requests mocked: no real API is called, the time is frozen (Wednesday, 14 October 2026, 10:30 MSK), animations are disabled.
+
+Run them locally (Playwright's Chromium is required: `pnpm exec playwright install chromium`):
+
+- `pnpm vrt` — screenshots of the working tree, in `.vrt/local/shots/working/shots/`. Fails on pages with problems: requests without mocks, uncaught errors, pages that did not settle.
+- `pnpm vrt:diff` — compares the working tree with the fork point from `origin/main` (or `--base <ref>`) and prints the link to the HTML report. Screenshots of base commits are cached in `.vrt/cache/`.
+- Arguments after `--` go to Playwright: `pnpm vrt:diff -- --grep clubs --project desktop-light-en`, `pnpm vrt -- --ui`.
+
 ## Contributing
 
 We are open to contributions of any kind.

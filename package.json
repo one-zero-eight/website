@@ -27,6 +27,8 @@
     "test:sw": "vitest run tests/service-worker && playwright test --config playwright.sw.config.ts",
     "test:sw:preview": "node tests/service-worker/preview-new-tab.mjs",
     "test:e2e:ui": "playwright test --ui",
+    "vrt": "node visual/scripts/vrt.ts",
+    "vrt:diff": "node visual/scripts/vrt.ts diff",
     "lingui:extract": "lingui extract",
     "lingui:extract:watch": "lingui extract --watch"
   },
@@ -151,6 +153,10 @@
     "@playwright/test": "^1.61.1",
     "eslint-plugin-lingui": "^0.16.0",
     "jsdom": "^29.1.1",
+    "msw": "^3.0.8",
+    "openapi-msw": "^2.1.1",
+    "pixelmatch": "^8.0.0",
+    "sharp": "^0.35.6",
     "vitest": "^4.1.9"
   }
 }
