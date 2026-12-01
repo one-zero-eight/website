@@ -15,6 +15,9 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/service-worker"],
+  "include": [
+    "src/service-worker",
+    "tests/service-worker/ask-notifications.test.ts"
+  ],
   "exclude": ["src/service-worker/page"]
 }

@@ -1,5 +1,5 @@
 import { Topbar } from "@/components/layout/Topbar.tsx";
-import { SportInfoPage } from "@/components/sport/SportInfoPage.tsx";
+import { SportInfoPage } from "@/components/sport/info/SportInfoPage.tsx";
 import { SportTabs } from "@/components/sport/SportTabs.tsx";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { createFileRoute } from "@tanstack/react-router";
