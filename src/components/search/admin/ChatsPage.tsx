@@ -149,7 +149,7 @@ function ChatRow({ chat }: { chat: Chat }) {
   const body = (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="min-w-0 flex-1 font-medium break-words">
+        <span className="min-w-40 flex-1 font-medium break-words">
           {chat.title || <Trans>Untitled</Trans>}
         </span>
         {badges}
