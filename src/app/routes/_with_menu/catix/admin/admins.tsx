@@ -6,7 +6,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { Trans, useLingui } from "@lingui/react/macro";
 
-export const Route = createFileRoute("/_with_menu/search/admin/admins")({
+export const Route = createFileRoute("/_with_menu/catix/admin/admins")({
   component: RouteComponent,
 });
 

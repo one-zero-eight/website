@@ -15,6 +15,7 @@ import { Route as TimetableRouteImport } from "./routes/timetable";
 import { Route as With_menuRouteRouteImport } from "./routes/_with_menu/route";
 import { Route as IndexRouteImport } from "./routes/index";
 import { Route as ScheduleAssistantIndexRouteImport } from "./routes/schedule-assistant/index";
+import { Route as SearchSplatRouteImport } from "./routes/search.$";
 import { Route as ScheduleAssistantTimetableRouteImport } from "./routes/schedule-assistant/timetable";
 import { Route as RoomsRoomRouteImport } from "./routes/rooms.$room";
 import { Route as FormsSubmitRouteImport } from "./routes/forms.submit";
@@ -38,7 +39,6 @@ import { Route as With_menuWhen2meetIndexRouteImport } from "./routes/_with_menu
 import { Route as With_menuTabletennisIndexRouteImport } from "./routes/_with_menu/tabletennis/index";
 import { Route as With_menuStudentAffairsIndexRouteImport } from "./routes/_with_menu/student-affairs/index";
 import { Route as With_menuSportIndexRouteImport } from "./routes/_with_menu/sport/index";
-import { Route as With_menuSearchIndexRouteImport } from "./routes/_with_menu/search/index";
 import { Route as With_menuScheduleIndexRouteImport } from "./routes/_with_menu/schedule/index";
 import { Route as With_menuRoomBookingIndexRouteImport } from "./routes/_with_menu/room-booking/index";
 import { Route as With_menuPrintersIndexRouteImport } from "./routes/_with_menu/printers/index";
@@ -46,6 +46,7 @@ import { Route as With_menuMusicRoomIndexRouteImport } from "./routes/_with_menu
 import { Route as With_menuGuardIndexRouteImport } from "./routes/_with_menu/guard/index";
 import { Route as With_menuEventsIndexRouteImport } from "./routes/_with_menu/events/index";
 import { Route as With_menuClubsIndexRouteImport } from "./routes/_with_menu/clubs/index";
+import { Route as With_menuCatixIndexRouteImport } from "./routes/_with_menu/catix/index";
 import { Route as With_menuBoardGamesIndexRouteImport } from "./routes/_with_menu/board-games/index";
 import { Route as With_menuAdminIndexRouteImport } from "./routes/_with_menu/admin/index";
 import { Route as With_menuAccountIndexRouteImport } from "./routes/_with_menu/account/index";
@@ -60,7 +61,6 @@ import { Route as With_menuSportTrainerRouteImport } from "./routes/_with_menu/s
 import { Route as With_menuSportProfileRouteImport } from "./routes/_with_menu/sport/profile";
 import { Route as With_menuSportInfoRouteImport } from "./routes/_with_menu/sport/info";
 import { Route as With_menuSportHistoryRouteImport } from "./routes/_with_menu/sport/history";
-import { Route as With_menuSearchAskRouteImport } from "./routes/_with_menu/search/ask";
 import { Route as With_menuScheduleCategoryRouteImport } from "./routes/_with_menu/schedule/$category";
 import { Route as With_menuRoomBookingRulesRouteImport } from "./routes/_with_menu/room-booking/rules";
 import { Route as With_menuRoomBookingListRouteImport } from "./routes/_with_menu/room-booking/list";
@@ -73,6 +73,7 @@ import { Route as With_menuGuardCopyRouteImport } from "./routes/_with_menu/guar
 import { Route as With_menuClubsNewRouteImport } from "./routes/_with_menu/clubs/new";
 import { Route as With_menuClubsLeagueRouteImport } from "./routes/_with_menu/clubs/league";
 import { Route as With_menuClubsAdminRouteImport } from "./routes/_with_menu/clubs/admin";
+import { Route as With_menuCatixAskRouteImport } from "./routes/_with_menu/catix/ask";
 import { Route as With_menuBoardGamesAdminRouteImport } from "./routes/_with_menu/board-games/admin";
 import { Route as With_menuAdminRoomsRouteImport } from "./routes/_with_menu/admin/rooms";
 import { Route as With_menuAdminPredefinedRouteImport } from "./routes/_with_menu/admin/predefined";
@@ -80,18 +81,15 @@ import { Route as With_menuAdminAcademicCalendarsRouteImport } from "./routes/_w
 import { Route as With_menuAccountTokenRouteImport } from "./routes/_with_menu/account/token";
 import { Route as With_menuAccountConnectTelegramRouteImport } from "./routes/_with_menu/account/connect-telegram";
 import { Route as With_menuWhen2meetMeetingIdIndexRouteImport } from "./routes/_with_menu/when2meet/$meetingId.index";
-import { Route as With_menuSearchAdminIndexRouteImport } from "./routes/_with_menu/search/admin/index";
 import { Route as With_menuRoomBookingRoomsIndexRouteImport } from "./routes/_with_menu/room-booking/rooms.index";
 import { Route as With_menuEventsSubmissionsIndexRouteImport } from "./routes/_with_menu/events/submissions/index";
 import { Route as With_menuEventsDraftsIndexRouteImport } from "./routes/_with_menu/events/drafts/index";
 import { Route as With_menuClubsReviewIndexRouteImport } from "./routes/_with_menu/clubs/review.index";
 import { Route as With_menuClubsSlugIndexRouteImport } from "./routes/_with_menu/clubs/$slug.index";
+import { Route as With_menuCatixAdminIndexRouteImport } from "./routes/_with_menu/catix/admin/index";
 import { Route as With_menuBoardGamesAdminIndexRouteImport } from "./routes/_with_menu/board-games/admin/index";
 import { Route as With_menuAdminUsersIndexRouteImport } from "./routes/_with_menu/admin/users.index";
 import { Route as With_menuWhen2meetMeetingIdEditRouteImport } from "./routes/_with_menu/when2meet/$meetingId.edit";
-import { Route as With_menuSearchAdminProposalsRouteImport } from "./routes/_with_menu/search/admin/proposals";
-import { Route as With_menuSearchAdminAdminsRouteImport } from "./routes/_with_menu/search/admin/admins";
-import { Route as With_menuSearchAdminAbuseRouteImport } from "./routes/_with_menu/search/admin/abuse";
 import { Route as With_menuScheduleEventGroupsAliasRouteImport } from "./routes/_with_menu/schedule/event-groups.$alias";
 import { Route as With_menuRoomBookingRoomsRoomRouteImport } from "./routes/_with_menu/room-booking/rooms.$room";
 import { Route as With_menuEventsSubmissionsIdRouteImport } from "./routes/_with_menu/events/submissions/$id";
@@ -99,11 +97,14 @@ import { Route as With_menuEventsPIdRouteImport } from "./routes/_with_menu/even
 import { Route as With_menuEventsDraftsIdRouteImport } from "./routes/_with_menu/events/drafts/$id";
 import { Route as With_menuClubsSlugReviewRouteImport } from "./routes/_with_menu/clubs/$slug.review";
 import { Route as With_menuClubsSlugEditRouteImport } from "./routes/_with_menu/clubs/$slug.edit";
+import { Route as With_menuCatixAdminProposalsRouteImport } from "./routes/_with_menu/catix/admin/proposals";
+import { Route as With_menuCatixAdminAdminsRouteImport } from "./routes/_with_menu/catix/admin/admins";
+import { Route as With_menuCatixAdminAbuseRouteImport } from "./routes/_with_menu/catix/admin/abuse";
 import { Route as With_menuBoardGamesAdminReservationsRouteImport } from "./routes/_with_menu/board-games/admin/reservations";
 import { Route as With_menuAdminUsersIdRouteImport } from "./routes/_with_menu/admin/users.$id";
 import { Route as GuardGoogleFilesSlugJoinRouteImport } from "./routes/guard.google.files.$slug.join";
-import { Route as With_menuSearchAdminTelegramChatIdRouteImport } from "./routes/_with_menu/search/admin/telegram.$chatId";
-import { Route as With_menuSearchAdminMaxChatIdRouteImport } from "./routes/_with_menu/search/admin/max.$chatId";
+import { Route as With_menuCatixAdminTelegramChatIdRouteImport } from "./routes/_with_menu/catix/admin/telegram.$chatId";
+import { Route as With_menuCatixAdminMaxChatIdRouteImport } from "./routes/_with_menu/catix/admin/max.$chatId";
 
 const TvLazyRouteImport = createFileRoute("/tv")();
 const ScheduleAssistantRouteLazyRouteImport = createFileRoute(
@@ -177,6 +178,11 @@ const ScheduleAssistantForInstructorsRouteLazyRoute =
       (d) => d.Route,
     ),
   );
+const SearchSplatRoute = SearchSplatRouteImport.update({
+  id: "/search/$",
+  path: "/search/$",
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ScheduleAssistantTimetableRoute =
   ScheduleAssistantTimetableRouteImport.update({
     id: "/timetable",
@@ -303,11 +309,6 @@ const With_menuSportIndexRoute = With_menuSportIndexRouteImport.update({
   path: "/sport/",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
-const With_menuSearchIndexRoute = With_menuSearchIndexRouteImport.update({
-  id: "/search/",
-  path: "/search/",
-  getParentRoute: () => With_menuRouteRoute,
-} as any);
 const With_menuScheduleIndexRoute = With_menuScheduleIndexRouteImport.update({
   id: "/schedule/",
   path: "/schedule/",
@@ -342,6 +343,11 @@ const With_menuEventsIndexRoute = With_menuEventsIndexRouteImport.update({
 const With_menuClubsIndexRoute = With_menuClubsIndexRouteImport.update({
   id: "/clubs/",
   path: "/clubs/",
+  getParentRoute: () => With_menuRouteRoute,
+} as any);
+const With_menuCatixIndexRoute = With_menuCatixIndexRouteImport.update({
+  id: "/catix/",
+  path: "/catix/",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
 const With_menuBoardGamesIndexRoute =
@@ -425,11 +431,6 @@ const With_menuSportHistoryRoute = With_menuSportHistoryRouteImport.update({
   path: "/sport/history",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
-const With_menuSearchAskRoute = With_menuSearchAskRouteImport.update({
-  id: "/search/ask",
-  path: "/search/ask",
-  getParentRoute: () => With_menuRouteRoute,
-} as any);
 const With_menuScheduleCategoryRoute =
   With_menuScheduleCategoryRouteImport.update({
     id: "/schedule/$category",
@@ -494,6 +495,11 @@ const With_menuClubsAdminRoute = With_menuClubsAdminRouteImport.update({
   path: "/clubs/admin",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
+const With_menuCatixAskRoute = With_menuCatixAskRouteImport.update({
+  id: "/catix/ask",
+  path: "/catix/ask",
+  getParentRoute: () => With_menuRouteRoute,
+} as any);
 const With_menuBoardGamesAdminRoute =
   With_menuBoardGamesAdminRouteImport.update({
     id: "/board-games/admin",
@@ -534,12 +540,6 @@ const With_menuWhen2meetMeetingIdIndexRoute =
     path: "/when2meet/$meetingId/",
     getParentRoute: () => With_menuRouteRoute,
   } as any);
-const With_menuSearchAdminIndexRoute =
-  With_menuSearchAdminIndexRouteImport.update({
-    id: "/search/admin/",
-    path: "/search/admin/",
-    getParentRoute: () => With_menuRouteRoute,
-  } as any);
 const With_menuRoomBookingRoomsIndexRoute =
   With_menuRoomBookingRoomsIndexRouteImport.update({
     id: "/room-booking/rooms/",
@@ -569,6 +569,12 @@ const With_menuClubsSlugIndexRoute = With_menuClubsSlugIndexRouteImport.update({
   path: "/clubs/$slug/",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
+const With_menuCatixAdminIndexRoute =
+  With_menuCatixAdminIndexRouteImport.update({
+    id: "/catix/admin/",
+    path: "/catix/admin/",
+    getParentRoute: () => With_menuRouteRoute,
+  } as any);
 const With_menuBoardGamesAdminIndexRoute =
   With_menuBoardGamesAdminIndexRouteImport.update({
     id: "/",
@@ -585,24 +591,6 @@ const With_menuWhen2meetMeetingIdEditRoute =
   With_menuWhen2meetMeetingIdEditRouteImport.update({
     id: "/when2meet/$meetingId/edit",
     path: "/when2meet/$meetingId/edit",
-    getParentRoute: () => With_menuRouteRoute,
-  } as any);
-const With_menuSearchAdminProposalsRoute =
-  With_menuSearchAdminProposalsRouteImport.update({
-    id: "/search/admin/proposals",
-    path: "/search/admin/proposals",
-    getParentRoute: () => With_menuRouteRoute,
-  } as any);
-const With_menuSearchAdminAdminsRoute =
-  With_menuSearchAdminAdminsRouteImport.update({
-    id: "/search/admin/admins",
-    path: "/search/admin/admins",
-    getParentRoute: () => With_menuRouteRoute,
-  } as any);
-const With_menuSearchAdminAbuseRoute =
-  With_menuSearchAdminAbuseRouteImport.update({
-    id: "/search/admin/abuse",
-    path: "/search/admin/abuse",
     getParentRoute: () => With_menuRouteRoute,
   } as any);
 const With_menuScheduleEventGroupsAliasRoute =
@@ -644,6 +632,24 @@ const With_menuClubsSlugEditRoute = With_menuClubsSlugEditRouteImport.update({
   path: "/clubs/$slug/edit",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
+const With_menuCatixAdminProposalsRoute =
+  With_menuCatixAdminProposalsRouteImport.update({
+    id: "/catix/admin/proposals",
+    path: "/catix/admin/proposals",
+    getParentRoute: () => With_menuRouteRoute,
+  } as any);
+const With_menuCatixAdminAdminsRoute =
+  With_menuCatixAdminAdminsRouteImport.update({
+    id: "/catix/admin/admins",
+    path: "/catix/admin/admins",
+    getParentRoute: () => With_menuRouteRoute,
+  } as any);
+const With_menuCatixAdminAbuseRoute =
+  With_menuCatixAdminAbuseRouteImport.update({
+    id: "/catix/admin/abuse",
+    path: "/catix/admin/abuse",
+    getParentRoute: () => With_menuRouteRoute,
+  } as any);
 const With_menuBoardGamesAdminReservationsRoute =
   With_menuBoardGamesAdminReservationsRouteImport.update({
     id: "/reservations",
@@ -661,16 +667,16 @@ const GuardGoogleFilesSlugJoinRoute =
     path: "/guard/google/files/$slug/join",
     getParentRoute: () => rootRouteImport,
   } as any);
-const With_menuSearchAdminTelegramChatIdRoute =
-  With_menuSearchAdminTelegramChatIdRouteImport.update({
-    id: "/search/admin/telegram/$chatId",
-    path: "/search/admin/telegram/$chatId",
+const With_menuCatixAdminTelegramChatIdRoute =
+  With_menuCatixAdminTelegramChatIdRouteImport.update({
+    id: "/catix/admin/telegram/$chatId",
+    path: "/catix/admin/telegram/$chatId",
     getParentRoute: () => With_menuRouteRoute,
   } as any);
-const With_menuSearchAdminMaxChatIdRoute =
-  With_menuSearchAdminMaxChatIdRouteImport.update({
-    id: "/search/admin/max/$chatId",
-    path: "/search/admin/max/$chatId",
+const With_menuCatixAdminMaxChatIdRoute =
+  With_menuCatixAdminMaxChatIdRouteImport.update({
+    id: "/catix/admin/max/$chatId",
+    path: "/catix/admin/max/$chatId",
     getParentRoute: () => With_menuRouteRoute,
   } as any);
 
@@ -696,6 +702,7 @@ export interface FileRoutesByFullPath {
   "/forms/submit": typeof FormsSubmitRoute;
   "/rooms/$room": typeof RoomsRoomRoute;
   "/schedule-assistant/timetable": typeof ScheduleAssistantTimetableRoute;
+  "/search/$": typeof SearchSplatRoute;
   "/schedule-assistant/for-instructors": typeof ScheduleAssistantForInstructorsRouteLazyRouteWithChildren;
   "/schedule-assistant/bookings": typeof ScheduleAssistantBookingsLazyRoute;
   "/schedule-assistant/checks": typeof ScheduleAssistantChecksLazyRoute;
@@ -706,6 +713,7 @@ export interface FileRoutesByFullPath {
   "/admin/predefined": typeof With_menuAdminPredefinedRoute;
   "/admin/rooms": typeof With_menuAdminRoomsRoute;
   "/board-games/admin": typeof With_menuBoardGamesAdminRouteWithChildren;
+  "/catix/ask": typeof With_menuCatixAskRoute;
   "/clubs/admin": typeof With_menuClubsAdminRoute;
   "/clubs/league": typeof With_menuClubsLeagueRoute;
   "/clubs/new": typeof With_menuClubsNewRoute;
@@ -718,7 +726,6 @@ export interface FileRoutesByFullPath {
   "/room-booking/list": typeof With_menuRoomBookingListRoute;
   "/room-booking/rules": typeof With_menuRoomBookingRulesRoute;
   "/schedule/$category": typeof With_menuScheduleCategoryRoute;
-  "/search/ask": typeof With_menuSearchAskRoute;
   "/sport/history": typeof With_menuSportHistoryRoute;
   "/sport/info": typeof With_menuSportInfoRoute;
   "/sport/profile": typeof With_menuSportProfileRoute;
@@ -733,6 +740,7 @@ export interface FileRoutesByFullPath {
   "/account/": typeof With_menuAccountIndexRoute;
   "/admin/": typeof With_menuAdminIndexRoute;
   "/board-games/": typeof With_menuBoardGamesIndexRoute;
+  "/catix/": typeof With_menuCatixIndexRoute;
   "/clubs/": typeof With_menuClubsIndexRoute;
   "/events/": typeof With_menuEventsIndexRoute;
   "/guard/": typeof With_menuGuardIndexRoute;
@@ -740,7 +748,6 @@ export interface FileRoutesByFullPath {
   "/printers/": typeof With_menuPrintersIndexRoute;
   "/room-booking/": typeof With_menuRoomBookingIndexRoute;
   "/schedule/": typeof With_menuScheduleIndexRoute;
-  "/search/": typeof With_menuSearchIndexRoute;
   "/sport/": typeof With_menuSportIndexRoute;
   "/student-affairs/": typeof With_menuStudentAffairsIndexRoute;
   "/tabletennis/": typeof With_menuTabletennisIndexRoute;
@@ -749,6 +756,9 @@ export interface FileRoutesByFullPath {
   "/schedule-assistant/settings/": typeof ScheduleAssistantSettingsIndexRoute;
   "/admin/users/$id": typeof With_menuAdminUsersIdRoute;
   "/board-games/admin/reservations": typeof With_menuBoardGamesAdminReservationsRoute;
+  "/catix/admin/abuse": typeof With_menuCatixAdminAbuseRoute;
+  "/catix/admin/admins": typeof With_menuCatixAdminAdminsRoute;
+  "/catix/admin/proposals": typeof With_menuCatixAdminProposalsRoute;
   "/clubs/$slug/edit": typeof With_menuClubsSlugEditRoute;
   "/clubs/$slug/review": typeof With_menuClubsSlugReviewRoute;
   "/events/drafts/$id": typeof With_menuEventsDraftsIdRoute;
@@ -756,21 +766,18 @@ export interface FileRoutesByFullPath {
   "/events/submissions/$id": typeof With_menuEventsSubmissionsIdRoute;
   "/room-booking/rooms/$room": typeof With_menuRoomBookingRoomsRoomRoute;
   "/schedule/event-groups/$alias": typeof With_menuScheduleEventGroupsAliasRoute;
-  "/search/admin/abuse": typeof With_menuSearchAdminAbuseRoute;
-  "/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
-  "/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
   "/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/admin/users/": typeof With_menuAdminUsersIndexRoute;
   "/board-games/admin/": typeof With_menuBoardGamesAdminIndexRoute;
+  "/catix/admin/": typeof With_menuCatixAdminIndexRoute;
   "/clubs/$slug/": typeof With_menuClubsSlugIndexRoute;
   "/clubs/review/": typeof With_menuClubsReviewIndexRoute;
   "/events/drafts/": typeof With_menuEventsDraftsIndexRoute;
   "/events/submissions/": typeof With_menuEventsSubmissionsIndexRoute;
   "/room-booking/rooms/": typeof With_menuRoomBookingRoomsIndexRoute;
-  "/search/admin/": typeof With_menuSearchAdminIndexRoute;
   "/when2meet/$meetingId/": typeof With_menuWhen2meetMeetingIdIndexRoute;
-  "/search/admin/max/$chatId": typeof With_menuSearchAdminMaxChatIdRoute;
-  "/search/admin/telegram/$chatId": typeof With_menuSearchAdminTelegramChatIdRoute;
+  "/catix/admin/max/$chatId": typeof With_menuCatixAdminMaxChatIdRoute;
+  "/catix/admin/telegram/$chatId": typeof With_menuCatixAdminTelegramChatIdRoute;
   "/guard/google/files/$slug/join": typeof GuardGoogleFilesSlugJoinRoute;
 }
 export interface FileRoutesByTo {
@@ -794,6 +801,7 @@ export interface FileRoutesByTo {
   "/forms/submit": typeof FormsSubmitRoute;
   "/rooms/$room": typeof RoomsRoomRoute;
   "/schedule-assistant/timetable": typeof ScheduleAssistantTimetableRoute;
+  "/search/$": typeof SearchSplatRoute;
   "/schedule-assistant/bookings": typeof ScheduleAssistantBookingsLazyRoute;
   "/schedule-assistant/checks": typeof ScheduleAssistantChecksLazyRoute;
   "/schedule-assistant": typeof ScheduleAssistantIndexRoute;
@@ -802,6 +810,7 @@ export interface FileRoutesByTo {
   "/admin/academic-calendars": typeof With_menuAdminAcademicCalendarsRoute;
   "/admin/predefined": typeof With_menuAdminPredefinedRoute;
   "/admin/rooms": typeof With_menuAdminRoomsRoute;
+  "/catix/ask": typeof With_menuCatixAskRoute;
   "/clubs/admin": typeof With_menuClubsAdminRoute;
   "/clubs/league": typeof With_menuClubsLeagueRoute;
   "/clubs/new": typeof With_menuClubsNewRoute;
@@ -814,7 +823,6 @@ export interface FileRoutesByTo {
   "/room-booking/list": typeof With_menuRoomBookingListRoute;
   "/room-booking/rules": typeof With_menuRoomBookingRulesRoute;
   "/schedule/$category": typeof With_menuScheduleCategoryRoute;
-  "/search/ask": typeof With_menuSearchAskRoute;
   "/sport/history": typeof With_menuSportHistoryRoute;
   "/sport/info": typeof With_menuSportInfoRoute;
   "/sport/profile": typeof With_menuSportProfileRoute;
@@ -829,6 +837,7 @@ export interface FileRoutesByTo {
   "/account": typeof With_menuAccountIndexRoute;
   "/admin": typeof With_menuAdminIndexRoute;
   "/board-games": typeof With_menuBoardGamesIndexRoute;
+  "/catix": typeof With_menuCatixIndexRoute;
   "/clubs": typeof With_menuClubsIndexRoute;
   "/events": typeof With_menuEventsIndexRoute;
   "/guard": typeof With_menuGuardIndexRoute;
@@ -836,7 +845,6 @@ export interface FileRoutesByTo {
   "/printers": typeof With_menuPrintersIndexRoute;
   "/room-booking": typeof With_menuRoomBookingIndexRoute;
   "/schedule": typeof With_menuScheduleIndexRoute;
-  "/search": typeof With_menuSearchIndexRoute;
   "/sport": typeof With_menuSportIndexRoute;
   "/student-affairs": typeof With_menuStudentAffairsIndexRoute;
   "/tabletennis": typeof With_menuTabletennisIndexRoute;
@@ -845,6 +853,9 @@ export interface FileRoutesByTo {
   "/schedule-assistant/settings": typeof ScheduleAssistantSettingsIndexRoute;
   "/admin/users/$id": typeof With_menuAdminUsersIdRoute;
   "/board-games/admin/reservations": typeof With_menuBoardGamesAdminReservationsRoute;
+  "/catix/admin/abuse": typeof With_menuCatixAdminAbuseRoute;
+  "/catix/admin/admins": typeof With_menuCatixAdminAdminsRoute;
+  "/catix/admin/proposals": typeof With_menuCatixAdminProposalsRoute;
   "/clubs/$slug/edit": typeof With_menuClubsSlugEditRoute;
   "/clubs/$slug/review": typeof With_menuClubsSlugReviewRoute;
   "/events/drafts/$id": typeof With_menuEventsDraftsIdRoute;
@@ -852,21 +863,18 @@ export interface FileRoutesByTo {
   "/events/submissions/$id": typeof With_menuEventsSubmissionsIdRoute;
   "/room-booking/rooms/$room": typeof With_menuRoomBookingRoomsRoomRoute;
   "/schedule/event-groups/$alias": typeof With_menuScheduleEventGroupsAliasRoute;
-  "/search/admin/abuse": typeof With_menuSearchAdminAbuseRoute;
-  "/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
-  "/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
   "/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/admin/users": typeof With_menuAdminUsersIndexRoute;
   "/board-games/admin": typeof With_menuBoardGamesAdminIndexRoute;
+  "/catix/admin": typeof With_menuCatixAdminIndexRoute;
   "/clubs/$slug": typeof With_menuClubsSlugIndexRoute;
   "/clubs/review": typeof With_menuClubsReviewIndexRoute;
   "/events/drafts": typeof With_menuEventsDraftsIndexRoute;
   "/events/submissions": typeof With_menuEventsSubmissionsIndexRoute;
   "/room-booking/rooms": typeof With_menuRoomBookingRoomsIndexRoute;
-  "/search/admin": typeof With_menuSearchAdminIndexRoute;
   "/when2meet/$meetingId": typeof With_menuWhen2meetMeetingIdIndexRoute;
-  "/search/admin/max/$chatId": typeof With_menuSearchAdminMaxChatIdRoute;
-  "/search/admin/telegram/$chatId": typeof With_menuSearchAdminTelegramChatIdRoute;
+  "/catix/admin/max/$chatId": typeof With_menuCatixAdminMaxChatIdRoute;
+  "/catix/admin/telegram/$chatId": typeof With_menuCatixAdminTelegramChatIdRoute;
   "/guard/google/files/$slug/join": typeof GuardGoogleFilesSlugJoinRoute;
 }
 export interface FileRoutesById {
@@ -893,6 +901,7 @@ export interface FileRoutesById {
   "/forms/submit": typeof FormsSubmitRoute;
   "/rooms/$room": typeof RoomsRoomRoute;
   "/schedule-assistant/timetable": typeof ScheduleAssistantTimetableRoute;
+  "/search/$": typeof SearchSplatRoute;
   "/schedule-assistant/for-instructors": typeof ScheduleAssistantForInstructorsRouteLazyRouteWithChildren;
   "/schedule-assistant/bookings": typeof ScheduleAssistantBookingsLazyRoute;
   "/schedule-assistant/checks": typeof ScheduleAssistantChecksLazyRoute;
@@ -903,6 +912,7 @@ export interface FileRoutesById {
   "/_with_menu/admin/predefined": typeof With_menuAdminPredefinedRoute;
   "/_with_menu/admin/rooms": typeof With_menuAdminRoomsRoute;
   "/_with_menu/board-games/admin": typeof With_menuBoardGamesAdminRouteWithChildren;
+  "/_with_menu/catix/ask": typeof With_menuCatixAskRoute;
   "/_with_menu/clubs/admin": typeof With_menuClubsAdminRoute;
   "/_with_menu/clubs/league": typeof With_menuClubsLeagueRoute;
   "/_with_menu/clubs/new": typeof With_menuClubsNewRoute;
@@ -915,7 +925,6 @@ export interface FileRoutesById {
   "/_with_menu/room-booking/list": typeof With_menuRoomBookingListRoute;
   "/_with_menu/room-booking/rules": typeof With_menuRoomBookingRulesRoute;
   "/_with_menu/schedule/$category": typeof With_menuScheduleCategoryRoute;
-  "/_with_menu/search/ask": typeof With_menuSearchAskRoute;
   "/_with_menu/sport/history": typeof With_menuSportHistoryRoute;
   "/_with_menu/sport/info": typeof With_menuSportInfoRoute;
   "/_with_menu/sport/profile": typeof With_menuSportProfileRoute;
@@ -930,6 +939,7 @@ export interface FileRoutesById {
   "/_with_menu/account/": typeof With_menuAccountIndexRoute;
   "/_with_menu/admin/": typeof With_menuAdminIndexRoute;
   "/_with_menu/board-games/": typeof With_menuBoardGamesIndexRoute;
+  "/_with_menu/catix/": typeof With_menuCatixIndexRoute;
   "/_with_menu/clubs/": typeof With_menuClubsIndexRoute;
   "/_with_menu/events/": typeof With_menuEventsIndexRoute;
   "/_with_menu/guard/": typeof With_menuGuardIndexRoute;
@@ -937,7 +947,6 @@ export interface FileRoutesById {
   "/_with_menu/printers/": typeof With_menuPrintersIndexRoute;
   "/_with_menu/room-booking/": typeof With_menuRoomBookingIndexRoute;
   "/_with_menu/schedule/": typeof With_menuScheduleIndexRoute;
-  "/_with_menu/search/": typeof With_menuSearchIndexRoute;
   "/_with_menu/sport/": typeof With_menuSportIndexRoute;
   "/_with_menu/student-affairs/": typeof With_menuStudentAffairsIndexRoute;
   "/_with_menu/tabletennis/": typeof With_menuTabletennisIndexRoute;
@@ -946,6 +955,9 @@ export interface FileRoutesById {
   "/schedule-assistant/settings/": typeof ScheduleAssistantSettingsIndexRoute;
   "/_with_menu/admin/users/$id": typeof With_menuAdminUsersIdRoute;
   "/_with_menu/board-games/admin/reservations": typeof With_menuBoardGamesAdminReservationsRoute;
+  "/_with_menu/catix/admin/abuse": typeof With_menuCatixAdminAbuseRoute;
+  "/_with_menu/catix/admin/admins": typeof With_menuCatixAdminAdminsRoute;
+  "/_with_menu/catix/admin/proposals": typeof With_menuCatixAdminProposalsRoute;
   "/_with_menu/clubs/$slug/edit": typeof With_menuClubsSlugEditRoute;
   "/_with_menu/clubs/$slug/review": typeof With_menuClubsSlugReviewRoute;
   "/_with_menu/events/drafts/$id": typeof With_menuEventsDraftsIdRoute;
@@ -953,21 +965,18 @@ export interface FileRoutesById {
   "/_with_menu/events/submissions/$id": typeof With_menuEventsSubmissionsIdRoute;
   "/_with_menu/room-booking/rooms/$room": typeof With_menuRoomBookingRoomsRoomRoute;
   "/_with_menu/schedule/event-groups/$alias": typeof With_menuScheduleEventGroupsAliasRoute;
-  "/_with_menu/search/admin/abuse": typeof With_menuSearchAdminAbuseRoute;
-  "/_with_menu/search/admin/admins": typeof With_menuSearchAdminAdminsRoute;
-  "/_with_menu/search/admin/proposals": typeof With_menuSearchAdminProposalsRoute;
   "/_with_menu/when2meet/$meetingId/edit": typeof With_menuWhen2meetMeetingIdEditRoute;
   "/_with_menu/admin/users/": typeof With_menuAdminUsersIndexRoute;
   "/_with_menu/board-games/admin/": typeof With_menuBoardGamesAdminIndexRoute;
+  "/_with_menu/catix/admin/": typeof With_menuCatixAdminIndexRoute;
   "/_with_menu/clubs/$slug/": typeof With_menuClubsSlugIndexRoute;
   "/_with_menu/clubs/review/": typeof With_menuClubsReviewIndexRoute;
   "/_with_menu/events/drafts/": typeof With_menuEventsDraftsIndexRoute;
   "/_with_menu/events/submissions/": typeof With_menuEventsSubmissionsIndexRoute;
   "/_with_menu/room-booking/rooms/": typeof With_menuRoomBookingRoomsIndexRoute;
-  "/_with_menu/search/admin/": typeof With_menuSearchAdminIndexRoute;
   "/_with_menu/when2meet/$meetingId/": typeof With_menuWhen2meetMeetingIdIndexRoute;
-  "/_with_menu/search/admin/max/$chatId": typeof With_menuSearchAdminMaxChatIdRoute;
-  "/_with_menu/search/admin/telegram/$chatId": typeof With_menuSearchAdminTelegramChatIdRoute;
+  "/_with_menu/catix/admin/max/$chatId": typeof With_menuCatixAdminMaxChatIdRoute;
+  "/_with_menu/catix/admin/telegram/$chatId": typeof With_menuCatixAdminTelegramChatIdRoute;
   "/guard/google/files/$slug/join": typeof GuardGoogleFilesSlugJoinRoute;
 }
 export interface FileRouteTypes {
@@ -994,6 +1003,7 @@ export interface FileRouteTypes {
     | "/forms/submit"
     | "/rooms/$room"
     | "/schedule-assistant/timetable"
+    | "/search/$"
     | "/schedule-assistant/for-instructors"
     | "/schedule-assistant/bookings"
     | "/schedule-assistant/checks"
@@ -1004,6 +1014,7 @@ export interface FileRouteTypes {
     | "/admin/predefined"
     | "/admin/rooms"
     | "/board-games/admin"
+    | "/catix/ask"
     | "/clubs/admin"
     | "/clubs/league"
     | "/clubs/new"
@@ -1016,7 +1027,6 @@ export interface FileRouteTypes {
     | "/room-booking/list"
     | "/room-booking/rules"
     | "/schedule/$category"
-    | "/search/ask"
     | "/sport/history"
     | "/sport/info"
     | "/sport/profile"
@@ -1031,6 +1041,7 @@ export interface FileRouteTypes {
     | "/account/"
     | "/admin/"
     | "/board-games/"
+    | "/catix/"
     | "/clubs/"
     | "/events/"
     | "/guard/"
@@ -1038,7 +1049,6 @@ export interface FileRouteTypes {
     | "/printers/"
     | "/room-booking/"
     | "/schedule/"
-    | "/search/"
     | "/sport/"
     | "/student-affairs/"
     | "/tabletennis/"
@@ -1047,6 +1057,9 @@ export interface FileRouteTypes {
     | "/schedule-assistant/settings/"
     | "/admin/users/$id"
     | "/board-games/admin/reservations"
+    | "/catix/admin/abuse"
+    | "/catix/admin/admins"
+    | "/catix/admin/proposals"
     | "/clubs/$slug/edit"
     | "/clubs/$slug/review"
     | "/events/drafts/$id"
@@ -1054,21 +1067,18 @@ export interface FileRouteTypes {
     | "/events/submissions/$id"
     | "/room-booking/rooms/$room"
     | "/schedule/event-groups/$alias"
-    | "/search/admin/abuse"
-    | "/search/admin/admins"
-    | "/search/admin/proposals"
     | "/when2meet/$meetingId/edit"
     | "/admin/users/"
     | "/board-games/admin/"
+    | "/catix/admin/"
     | "/clubs/$slug/"
     | "/clubs/review/"
     | "/events/drafts/"
     | "/events/submissions/"
     | "/room-booking/rooms/"
-    | "/search/admin/"
     | "/when2meet/$meetingId/"
-    | "/search/admin/max/$chatId"
-    | "/search/admin/telegram/$chatId"
+    | "/catix/admin/max/$chatId"
+    | "/catix/admin/telegram/$chatId"
     | "/guard/google/files/$slug/join";
   fileRoutesByTo: FileRoutesByTo;
   to:
@@ -1092,6 +1102,7 @@ export interface FileRouteTypes {
     | "/forms/submit"
     | "/rooms/$room"
     | "/schedule-assistant/timetable"
+    | "/search/$"
     | "/schedule-assistant/bookings"
     | "/schedule-assistant/checks"
     | "/schedule-assistant"
@@ -1100,6 +1111,7 @@ export interface FileRouteTypes {
     | "/admin/academic-calendars"
     | "/admin/predefined"
     | "/admin/rooms"
+    | "/catix/ask"
     | "/clubs/admin"
     | "/clubs/league"
     | "/clubs/new"
@@ -1112,7 +1124,6 @@ export interface FileRouteTypes {
     | "/room-booking/list"
     | "/room-booking/rules"
     | "/schedule/$category"
-    | "/search/ask"
     | "/sport/history"
     | "/sport/info"
     | "/sport/profile"
@@ -1127,6 +1138,7 @@ export interface FileRouteTypes {
     | "/account"
     | "/admin"
     | "/board-games"
+    | "/catix"
     | "/clubs"
     | "/events"
     | "/guard"
@@ -1134,7 +1146,6 @@ export interface FileRouteTypes {
     | "/printers"
     | "/room-booking"
     | "/schedule"
-    | "/search"
     | "/sport"
     | "/student-affairs"
     | "/tabletennis"
@@ -1143,6 +1154,9 @@ export interface FileRouteTypes {
     | "/schedule-assistant/settings"
     | "/admin/users/$id"
     | "/board-games/admin/reservations"
+    | "/catix/admin/abuse"
+    | "/catix/admin/admins"
+    | "/catix/admin/proposals"
     | "/clubs/$slug/edit"
     | "/clubs/$slug/review"
     | "/events/drafts/$id"
@@ -1150,21 +1164,18 @@ export interface FileRouteTypes {
     | "/events/submissions/$id"
     | "/room-booking/rooms/$room"
     | "/schedule/event-groups/$alias"
-    | "/search/admin/abuse"
-    | "/search/admin/admins"
-    | "/search/admin/proposals"
     | "/when2meet/$meetingId/edit"
     | "/admin/users"
     | "/board-games/admin"
+    | "/catix/admin"
     | "/clubs/$slug"
     | "/clubs/review"
     | "/events/drafts"
     | "/events/submissions"
     | "/room-booking/rooms"
-    | "/search/admin"
     | "/when2meet/$meetingId"
-    | "/search/admin/max/$chatId"
-    | "/search/admin/telegram/$chatId"
+    | "/catix/admin/max/$chatId"
+    | "/catix/admin/telegram/$chatId"
     | "/guard/google/files/$slug/join";
   id:
     | "__root__"
@@ -1190,6 +1201,7 @@ export interface FileRouteTypes {
     | "/forms/submit"
     | "/rooms/$room"
     | "/schedule-assistant/timetable"
+    | "/search/$"
     | "/schedule-assistant/for-instructors"
     | "/schedule-assistant/bookings"
     | "/schedule-assistant/checks"
@@ -1200,6 +1212,7 @@ export interface FileRouteTypes {
     | "/_with_menu/admin/predefined"
     | "/_with_menu/admin/rooms"
     | "/_with_menu/board-games/admin"
+    | "/_with_menu/catix/ask"
     | "/_with_menu/clubs/admin"
     | "/_with_menu/clubs/league"
     | "/_with_menu/clubs/new"
@@ -1212,7 +1225,6 @@ export interface FileRouteTypes {
     | "/_with_menu/room-booking/list"
     | "/_with_menu/room-booking/rules"
     | "/_with_menu/schedule/$category"
-    | "/_with_menu/search/ask"
     | "/_with_menu/sport/history"
     | "/_with_menu/sport/info"
     | "/_with_menu/sport/profile"
@@ -1227,6 +1239,7 @@ export interface FileRouteTypes {
     | "/_with_menu/account/"
     | "/_with_menu/admin/"
     | "/_with_menu/board-games/"
+    | "/_with_menu/catix/"
     | "/_with_menu/clubs/"
     | "/_with_menu/events/"
     | "/_with_menu/guard/"
@@ -1234,7 +1247,6 @@ export interface FileRouteTypes {
     | "/_with_menu/printers/"
     | "/_with_menu/room-booking/"
     | "/_with_menu/schedule/"
-    | "/_with_menu/search/"
     | "/_with_menu/sport/"
     | "/_with_menu/student-affairs/"
     | "/_with_menu/tabletennis/"
@@ -1243,6 +1255,9 @@ export interface FileRouteTypes {
     | "/schedule-assistant/settings/"
     | "/_with_menu/admin/users/$id"
     | "/_with_menu/board-games/admin/reservations"
+    | "/_with_menu/catix/admin/abuse"
+    | "/_with_menu/catix/admin/admins"
+    | "/_with_menu/catix/admin/proposals"
     | "/_with_menu/clubs/$slug/edit"
     | "/_with_menu/clubs/$slug/review"
     | "/_with_menu/events/drafts/$id"
@@ -1250,21 +1265,18 @@ export interface FileRouteTypes {
     | "/_with_menu/events/submissions/$id"
     | "/_with_menu/room-booking/rooms/$room"
     | "/_with_menu/schedule/event-groups/$alias"
-    | "/_with_menu/search/admin/abuse"
-    | "/_with_menu/search/admin/admins"
-    | "/_with_menu/search/admin/proposals"
     | "/_with_menu/when2meet/$meetingId/edit"
     | "/_with_menu/admin/users/"
     | "/_with_menu/board-games/admin/"
+    | "/_with_menu/catix/admin/"
     | "/_with_menu/clubs/$slug/"
     | "/_with_menu/clubs/review/"
     | "/_with_menu/events/drafts/"
     | "/_with_menu/events/submissions/"
     | "/_with_menu/room-booking/rooms/"
-    | "/_with_menu/search/admin/"
     | "/_with_menu/when2meet/$meetingId/"
-    | "/_with_menu/search/admin/max/$chatId"
-    | "/_with_menu/search/admin/telegram/$chatId"
+    | "/_with_menu/catix/admin/max/$chatId"
+    | "/_with_menu/catix/admin/telegram/$chatId"
     | "/guard/google/files/$slug/join";
   fileRoutesById: FileRoutesById;
 }
@@ -1276,6 +1288,7 @@ export interface RootRouteChildren {
   TvLazyRoute: typeof TvLazyRoute;
   FormsSubmitRoute: typeof FormsSubmitRoute;
   RoomsRoomRoute: typeof RoomsRoomRoute;
+  SearchSplatRoute: typeof SearchSplatRoute;
   GuardGoogleFilesSlugJoinRoute: typeof GuardGoogleFilesSlugJoinRoute;
 }
 
@@ -1343,6 +1356,13 @@ declare module "@tanstack/react-router" {
       fullPath: "/schedule-assistant/for-instructors";
       preLoaderRoute: typeof ScheduleAssistantForInstructorsRouteLazyRouteImport;
       parentRoute: typeof ScheduleAssistantRouteLazyRoute;
+    };
+    "/search/$": {
+      id: "/search/$";
+      path: "/search/$";
+      fullPath: "/search/$";
+      preLoaderRoute: typeof SearchSplatRouteImport;
+      parentRoute: typeof rootRouteImport;
     };
     "/schedule-assistant/timetable": {
       id: "/schedule-assistant/timetable";
@@ -1505,13 +1525,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuSportIndexRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
-    "/_with_menu/search/": {
-      id: "/_with_menu/search/";
-      path: "/search";
-      fullPath: "/search/";
-      preLoaderRoute: typeof With_menuSearchIndexRouteImport;
-      parentRoute: typeof With_menuRouteRoute;
-    };
     "/_with_menu/schedule/": {
       id: "/_with_menu/schedule/";
       path: "/schedule";
@@ -1559,6 +1572,13 @@ declare module "@tanstack/react-router" {
       path: "/clubs";
       fullPath: "/clubs/";
       preLoaderRoute: typeof With_menuClubsIndexRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
+    "/_with_menu/catix/": {
+      id: "/_with_menu/catix/";
+      path: "/catix";
+      fullPath: "/catix/";
+      preLoaderRoute: typeof With_menuCatixIndexRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
     "/_with_menu/board-games/": {
@@ -1659,13 +1679,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuSportHistoryRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
-    "/_with_menu/search/ask": {
-      id: "/_with_menu/search/ask";
-      path: "/search/ask";
-      fullPath: "/search/ask";
-      preLoaderRoute: typeof With_menuSearchAskRouteImport;
-      parentRoute: typeof With_menuRouteRoute;
-    };
     "/_with_menu/schedule/$category": {
       id: "/_with_menu/schedule/$category";
       path: "/schedule/$category";
@@ -1750,6 +1763,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuClubsAdminRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
+    "/_with_menu/catix/ask": {
+      id: "/_with_menu/catix/ask";
+      path: "/catix/ask";
+      fullPath: "/catix/ask";
+      preLoaderRoute: typeof With_menuCatixAskRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
     "/_with_menu/board-games/admin": {
       id: "/_with_menu/board-games/admin";
       path: "/board-games/admin";
@@ -1799,13 +1819,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuWhen2meetMeetingIdIndexRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
-    "/_with_menu/search/admin/": {
-      id: "/_with_menu/search/admin/";
-      path: "/search/admin";
-      fullPath: "/search/admin/";
-      preLoaderRoute: typeof With_menuSearchAdminIndexRouteImport;
-      parentRoute: typeof With_menuRouteRoute;
-    };
     "/_with_menu/room-booking/rooms/": {
       id: "/_with_menu/room-booking/rooms/";
       path: "/room-booking/rooms";
@@ -1841,6 +1854,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuClubsSlugIndexRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
+    "/_with_menu/catix/admin/": {
+      id: "/_with_menu/catix/admin/";
+      path: "/catix/admin";
+      fullPath: "/catix/admin/";
+      preLoaderRoute: typeof With_menuCatixAdminIndexRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
     "/_with_menu/board-games/admin/": {
       id: "/_with_menu/board-games/admin/";
       path: "/";
@@ -1860,27 +1880,6 @@ declare module "@tanstack/react-router" {
       path: "/when2meet/$meetingId/edit";
       fullPath: "/when2meet/$meetingId/edit";
       preLoaderRoute: typeof With_menuWhen2meetMeetingIdEditRouteImport;
-      parentRoute: typeof With_menuRouteRoute;
-    };
-    "/_with_menu/search/admin/proposals": {
-      id: "/_with_menu/search/admin/proposals";
-      path: "/search/admin/proposals";
-      fullPath: "/search/admin/proposals";
-      preLoaderRoute: typeof With_menuSearchAdminProposalsRouteImport;
-      parentRoute: typeof With_menuRouteRoute;
-    };
-    "/_with_menu/search/admin/admins": {
-      id: "/_with_menu/search/admin/admins";
-      path: "/search/admin/admins";
-      fullPath: "/search/admin/admins";
-      preLoaderRoute: typeof With_menuSearchAdminAdminsRouteImport;
-      parentRoute: typeof With_menuRouteRoute;
-    };
-    "/_with_menu/search/admin/abuse": {
-      id: "/_with_menu/search/admin/abuse";
-      path: "/search/admin/abuse";
-      fullPath: "/search/admin/abuse";
-      preLoaderRoute: typeof With_menuSearchAdminAbuseRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
     "/_with_menu/schedule/event-groups/$alias": {
@@ -1932,6 +1931,27 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuClubsSlugEditRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
+    "/_with_menu/catix/admin/proposals": {
+      id: "/_with_menu/catix/admin/proposals";
+      path: "/catix/admin/proposals";
+      fullPath: "/catix/admin/proposals";
+      preLoaderRoute: typeof With_menuCatixAdminProposalsRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
+    "/_with_menu/catix/admin/admins": {
+      id: "/_with_menu/catix/admin/admins";
+      path: "/catix/admin/admins";
+      fullPath: "/catix/admin/admins";
+      preLoaderRoute: typeof With_menuCatixAdminAdminsRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
+    "/_with_menu/catix/admin/abuse": {
+      id: "/_with_menu/catix/admin/abuse";
+      path: "/catix/admin/abuse";
+      fullPath: "/catix/admin/abuse";
+      preLoaderRoute: typeof With_menuCatixAdminAbuseRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
     "/_with_menu/board-games/admin/reservations": {
       id: "/_with_menu/board-games/admin/reservations";
       path: "/reservations";
@@ -1953,18 +1973,18 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof GuardGoogleFilesSlugJoinRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    "/_with_menu/search/admin/telegram/$chatId": {
-      id: "/_with_menu/search/admin/telegram/$chatId";
-      path: "/search/admin/telegram/$chatId";
-      fullPath: "/search/admin/telegram/$chatId";
-      preLoaderRoute: typeof With_menuSearchAdminTelegramChatIdRouteImport;
+    "/_with_menu/catix/admin/telegram/$chatId": {
+      id: "/_with_menu/catix/admin/telegram/$chatId";
+      path: "/catix/admin/telegram/$chatId";
+      fullPath: "/catix/admin/telegram/$chatId";
+      preLoaderRoute: typeof With_menuCatixAdminTelegramChatIdRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
-    "/_with_menu/search/admin/max/$chatId": {
-      id: "/_with_menu/search/admin/max/$chatId";
-      path: "/search/admin/max/$chatId";
-      fullPath: "/search/admin/max/$chatId";
-      preLoaderRoute: typeof With_menuSearchAdminMaxChatIdRouteImport;
+    "/_with_menu/catix/admin/max/$chatId": {
+      id: "/_with_menu/catix/admin/max/$chatId";
+      path: "/catix/admin/max/$chatId";
+      fullPath: "/catix/admin/max/$chatId";
+      preLoaderRoute: typeof With_menuCatixAdminMaxChatIdRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
   }
@@ -2008,6 +2028,7 @@ interface With_menuRouteRouteChildren {
   With_menuAdminPredefinedRoute: typeof With_menuAdminPredefinedRoute;
   With_menuAdminRoomsRoute: typeof With_menuAdminRoomsRoute;
   With_menuBoardGamesAdminRoute: typeof With_menuBoardGamesAdminRouteWithChildren;
+  With_menuCatixAskRoute: typeof With_menuCatixAskRoute;
   With_menuClubsAdminRoute: typeof With_menuClubsAdminRoute;
   With_menuClubsLeagueRoute: typeof With_menuClubsLeagueRoute;
   With_menuClubsNewRoute: typeof With_menuClubsNewRoute;
@@ -2020,7 +2041,6 @@ interface With_menuRouteRouteChildren {
   With_menuRoomBookingListRoute: typeof With_menuRoomBookingListRoute;
   With_menuRoomBookingRulesRoute: typeof With_menuRoomBookingRulesRoute;
   With_menuScheduleCategoryRoute: typeof With_menuScheduleCategoryRoute;
-  With_menuSearchAskRoute: typeof With_menuSearchAskRoute;
   With_menuSportHistoryRoute: typeof With_menuSportHistoryRoute;
   With_menuSportInfoRoute: typeof With_menuSportInfoRoute;
   With_menuSportProfileRoute: typeof With_menuSportProfileRoute;
@@ -2034,6 +2054,7 @@ interface With_menuRouteRouteChildren {
   With_menuAccountIndexRoute: typeof With_menuAccountIndexRoute;
   With_menuAdminIndexRoute: typeof With_menuAdminIndexRoute;
   With_menuBoardGamesIndexRoute: typeof With_menuBoardGamesIndexRoute;
+  With_menuCatixIndexRoute: typeof With_menuCatixIndexRoute;
   With_menuClubsIndexRoute: typeof With_menuClubsIndexRoute;
   With_menuEventsIndexRoute: typeof With_menuEventsIndexRoute;
   With_menuGuardIndexRoute: typeof With_menuGuardIndexRoute;
@@ -2041,12 +2062,14 @@ interface With_menuRouteRouteChildren {
   With_menuPrintersIndexRoute: typeof With_menuPrintersIndexRoute;
   With_menuRoomBookingIndexRoute: typeof With_menuRoomBookingIndexRoute;
   With_menuScheduleIndexRoute: typeof With_menuScheduleIndexRoute;
-  With_menuSearchIndexRoute: typeof With_menuSearchIndexRoute;
   With_menuSportIndexRoute: typeof With_menuSportIndexRoute;
   With_menuStudentAffairsIndexRoute: typeof With_menuStudentAffairsIndexRoute;
   With_menuTabletennisIndexRoute: typeof With_menuTabletennisIndexRoute;
   With_menuWhen2meetIndexRoute: typeof With_menuWhen2meetIndexRoute;
   With_menuAdminUsersIdRoute: typeof With_menuAdminUsersIdRoute;
+  With_menuCatixAdminAbuseRoute: typeof With_menuCatixAdminAbuseRoute;
+  With_menuCatixAdminAdminsRoute: typeof With_menuCatixAdminAdminsRoute;
+  With_menuCatixAdminProposalsRoute: typeof With_menuCatixAdminProposalsRoute;
   With_menuClubsSlugEditRoute: typeof With_menuClubsSlugEditRoute;
   With_menuClubsSlugReviewRoute: typeof With_menuClubsSlugReviewRoute;
   With_menuEventsDraftsIdRoute: typeof With_menuEventsDraftsIdRoute;
@@ -2054,20 +2077,17 @@ interface With_menuRouteRouteChildren {
   With_menuEventsSubmissionsIdRoute: typeof With_menuEventsSubmissionsIdRoute;
   With_menuRoomBookingRoomsRoomRoute: typeof With_menuRoomBookingRoomsRoomRoute;
   With_menuScheduleEventGroupsAliasRoute: typeof With_menuScheduleEventGroupsAliasRoute;
-  With_menuSearchAdminAbuseRoute: typeof With_menuSearchAdminAbuseRoute;
-  With_menuSearchAdminAdminsRoute: typeof With_menuSearchAdminAdminsRoute;
-  With_menuSearchAdminProposalsRoute: typeof With_menuSearchAdminProposalsRoute;
   With_menuWhen2meetMeetingIdEditRoute: typeof With_menuWhen2meetMeetingIdEditRoute;
   With_menuAdminUsersIndexRoute: typeof With_menuAdminUsersIndexRoute;
+  With_menuCatixAdminIndexRoute: typeof With_menuCatixAdminIndexRoute;
   With_menuClubsSlugIndexRoute: typeof With_menuClubsSlugIndexRoute;
   With_menuClubsReviewIndexRoute: typeof With_menuClubsReviewIndexRoute;
   With_menuEventsDraftsIndexRoute: typeof With_menuEventsDraftsIndexRoute;
   With_menuEventsSubmissionsIndexRoute: typeof With_menuEventsSubmissionsIndexRoute;
   With_menuRoomBookingRoomsIndexRoute: typeof With_menuRoomBookingRoomsIndexRoute;
-  With_menuSearchAdminIndexRoute: typeof With_menuSearchAdminIndexRoute;
   With_menuWhen2meetMeetingIdIndexRoute: typeof With_menuWhen2meetMeetingIdIndexRoute;
-  With_menuSearchAdminMaxChatIdRoute: typeof With_menuSearchAdminMaxChatIdRoute;
-  With_menuSearchAdminTelegramChatIdRoute: typeof With_menuSearchAdminTelegramChatIdRoute;
+  With_menuCatixAdminMaxChatIdRoute: typeof With_menuCatixAdminMaxChatIdRoute;
+  With_menuCatixAdminTelegramChatIdRoute: typeof With_menuCatixAdminTelegramChatIdRoute;
 }
 
 const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
@@ -2091,6 +2111,7 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuAdminPredefinedRoute: With_menuAdminPredefinedRoute,
   With_menuAdminRoomsRoute: With_menuAdminRoomsRoute,
   With_menuBoardGamesAdminRoute: With_menuBoardGamesAdminRouteWithChildren,
+  With_menuCatixAskRoute: With_menuCatixAskRoute,
   With_menuClubsAdminRoute: With_menuClubsAdminRoute,
   With_menuClubsLeagueRoute: With_menuClubsLeagueRoute,
   With_menuClubsNewRoute: With_menuClubsNewRoute,
@@ -2103,7 +2124,6 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuRoomBookingListRoute: With_menuRoomBookingListRoute,
   With_menuRoomBookingRulesRoute: With_menuRoomBookingRulesRoute,
   With_menuScheduleCategoryRoute: With_menuScheduleCategoryRoute,
-  With_menuSearchAskRoute: With_menuSearchAskRoute,
   With_menuSportHistoryRoute: With_menuSportHistoryRoute,
   With_menuSportInfoRoute: With_menuSportInfoRoute,
   With_menuSportProfileRoute: With_menuSportProfileRoute,
@@ -2117,6 +2137,7 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuAccountIndexRoute: With_menuAccountIndexRoute,
   With_menuAdminIndexRoute: With_menuAdminIndexRoute,
   With_menuBoardGamesIndexRoute: With_menuBoardGamesIndexRoute,
+  With_menuCatixIndexRoute: With_menuCatixIndexRoute,
   With_menuClubsIndexRoute: With_menuClubsIndexRoute,
   With_menuEventsIndexRoute: With_menuEventsIndexRoute,
   With_menuGuardIndexRoute: With_menuGuardIndexRoute,
@@ -2124,12 +2145,14 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuPrintersIndexRoute: With_menuPrintersIndexRoute,
   With_menuRoomBookingIndexRoute: With_menuRoomBookingIndexRoute,
   With_menuScheduleIndexRoute: With_menuScheduleIndexRoute,
-  With_menuSearchIndexRoute: With_menuSearchIndexRoute,
   With_menuSportIndexRoute: With_menuSportIndexRoute,
   With_menuStudentAffairsIndexRoute: With_menuStudentAffairsIndexRoute,
   With_menuTabletennisIndexRoute: With_menuTabletennisIndexRoute,
   With_menuWhen2meetIndexRoute: With_menuWhen2meetIndexRoute,
   With_menuAdminUsersIdRoute: With_menuAdminUsersIdRoute,
+  With_menuCatixAdminAbuseRoute: With_menuCatixAdminAbuseRoute,
+  With_menuCatixAdminAdminsRoute: With_menuCatixAdminAdminsRoute,
+  With_menuCatixAdminProposalsRoute: With_menuCatixAdminProposalsRoute,
   With_menuClubsSlugEditRoute: With_menuClubsSlugEditRoute,
   With_menuClubsSlugReviewRoute: With_menuClubsSlugReviewRoute,
   With_menuEventsDraftsIdRoute: With_menuEventsDraftsIdRoute,
@@ -2138,21 +2161,18 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuRoomBookingRoomsRoomRoute: With_menuRoomBookingRoomsRoomRoute,
   With_menuScheduleEventGroupsAliasRoute:
     With_menuScheduleEventGroupsAliasRoute,
-  With_menuSearchAdminAbuseRoute: With_menuSearchAdminAbuseRoute,
-  With_menuSearchAdminAdminsRoute: With_menuSearchAdminAdminsRoute,
-  With_menuSearchAdminProposalsRoute: With_menuSearchAdminProposalsRoute,
   With_menuWhen2meetMeetingIdEditRoute: With_menuWhen2meetMeetingIdEditRoute,
   With_menuAdminUsersIndexRoute: With_menuAdminUsersIndexRoute,
+  With_menuCatixAdminIndexRoute: With_menuCatixAdminIndexRoute,
   With_menuClubsSlugIndexRoute: With_menuClubsSlugIndexRoute,
   With_menuClubsReviewIndexRoute: With_menuClubsReviewIndexRoute,
   With_menuEventsDraftsIndexRoute: With_menuEventsDraftsIndexRoute,
   With_menuEventsSubmissionsIndexRoute: With_menuEventsSubmissionsIndexRoute,
   With_menuRoomBookingRoomsIndexRoute: With_menuRoomBookingRoomsIndexRoute,
-  With_menuSearchAdminIndexRoute: With_menuSearchAdminIndexRoute,
   With_menuWhen2meetMeetingIdIndexRoute: With_menuWhen2meetMeetingIdIndexRoute,
-  With_menuSearchAdminMaxChatIdRoute: With_menuSearchAdminMaxChatIdRoute,
-  With_menuSearchAdminTelegramChatIdRoute:
-    With_menuSearchAdminTelegramChatIdRoute,
+  With_menuCatixAdminMaxChatIdRoute: With_menuCatixAdminMaxChatIdRoute,
+  With_menuCatixAdminTelegramChatIdRoute:
+    With_menuCatixAdminTelegramChatIdRoute,
 };
 
 const With_menuRouteRouteWithChildren = With_menuRouteRoute._addFileChildren(
@@ -2210,6 +2230,7 @@ const rootRouteChildren: RootRouteChildren = {
   TvLazyRoute: TvLazyRoute,
   FormsSubmitRoute: FormsSubmitRoute,
   RoomsRoomRoute: RoomsRoomRoute,
+  SearchSplatRoute: SearchSplatRoute,
   GuardGoogleFilesSlugJoinRoute: GuardGoogleFilesSlugJoinRoute,
 };
 export const routeTree = rootRouteImport

@@ -15,7 +15,7 @@ type AskParams = {
   chat?: string;
 };
 
-export const Route = createFileRoute("/_with_menu/search/ask")({
+export const Route = createFileRoute("/_with_menu/catix/ask")({
   component: RouteComponent,
   validateSearch: (ask: Record<string, unknown>): AskParams => {
     // The router parses numeric values like "123" into numbers
