@@ -32,7 +32,7 @@ async function openChat(chatId: string | null) {
     return;
   }
 
-  const destination = new URL("/catix/ask", self.location.origin);
+  const destination = new URL("/catix", self.location.origin);
   if (chatId) {
     destination.search = new URLSearchParams({ chat: chatId }).toString();
   }

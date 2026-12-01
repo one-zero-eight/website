@@ -7,7 +7,7 @@ import { useUnreadAnswers } from "./ask-unread";
 export function AskUnreadBadge() {
   const { chatId } = useAskSession();
   const isOnAskPage = useLocation({
-    select: (location) => location.pathname.startsWith("/catix/ask"),
+    select: (location) => location.pathname.replace(/\/$/, "") === "/catix",
   });
   const { data: chats } = $search.useQuery("get", "/ask/chats", undefined, {
     refetchInterval: (query) =>

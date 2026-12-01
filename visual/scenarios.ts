@@ -218,15 +218,15 @@ export const routes: Record<RoutePath, RouteEntry> = {
     personaVariants: { anon: authWall },
   },
 
-  "/catix/": { skip: "Redirects to /catix/ask" },
-  "/catix/ask": [
+  "/catix/": [
     { personas: ["anon", "student"], personaVariants: { anon: authWall } },
     {
       name: "chat",
-      url: `/catix/ask?chat=${ids.askChatId}`,
+      url: `/catix?chat=${ids.askChatId}`,
       personas: ["student"],
     },
   ],
+  "/catix/ask": { skip: "Redirects to /catix" },
   "/catix/admin/": { personas: ["student", "admin"] },
   "/catix/admin/abuse": { personas: ["admin"] },
   "/catix/admin/admins": { personas: ["admin"] },

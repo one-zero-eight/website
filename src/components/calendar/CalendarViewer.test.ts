@@ -218,7 +218,7 @@ it.each(["en", "ru"])(
     const row = container.querySelector<HTMLElement>(".fc-list-event")!;
     await act(async () => row.click());
     const link = document.querySelector<HTMLAnchorElement>(
-      '[role="dialog"] a[href^="/catix/ask?"]',
+      '[role="dialog"] a[href^="/catix?"]',
     );
     expect(link).not.toBeNull();
     expect(link!.textContent).toBe(
@@ -245,7 +245,7 @@ it("does not offer local-calendar editing for public calendar events", async () 
     container.querySelector<HTMLElement>(".fc-list-event")!.click(),
   );
   expect(
-    document.querySelector('[role="dialog"] a[href^="/catix/ask?"]'),
+    document.querySelector('[role="dialog"] a[href^="/catix?"]'),
   ).toBeNull();
 });
 
