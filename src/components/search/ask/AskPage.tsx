@@ -236,21 +236,38 @@ export function AskPage({
             >
               <span className="icon-[material-symbols--chat-outline] text-lg" />
               <Trans>Chats</Trans>
-              <span
-                className={
-                  isChatListOpen
-                    ? "icon-[material-symbols--expand-less-rounded]"
-                    : "icon-[material-symbols--expand-more-rounded]"
-                }
-              />
+              <span className="icon-[material-symbols--chevron-right-rounded]" />
             </button>
             {!isEmpty && <NewChatButton />}
           </div>
-          {isChatListOpen && (
-            <div className="flex max-h-64 flex-col gap-1 overflow-y-auto pt-2">
+          <div
+            className={`fixed inset-0 z-50 @4xl/content:hidden ${isChatListOpen ? "" : "pointer-events-none"}`}
+          >
+            <div
+              className={`absolute inset-0 bg-black/50 transition-opacity duration-200 ${isChatListOpen ? "opacity-100" : "opacity-0"}`}
+              onClick={() => setIsChatListOpen(false)}
+            />
+            <aside
+              className={`bg-base-100 border-base-300 absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col gap-1 overflow-y-auto border-r p-2 transition-transform duration-200 ${isChatListOpen ? "translate-x-0" : "-translate-x-full"}`}
+              inert={!isChatListOpen}
+            >
+              <div className="flex items-center justify-between pb-1">
+                <span className="px-2 font-semibold">
+                  <Trans>Chats</Trans>
+                </span>
+                <button
+                  type="button"
+                  title={t`Close`}
+                  aria-label={t`Close`}
+                  className="btn btn-circle btn-ghost btn-sm"
+                  onClick={() => setIsChatListOpen(false)}
+                >
+                  ✕
+                </button>
+              </div>
               <AskChatList onSelect={() => setIsChatListOpen(false)} />
-            </div>
-          )}
+            </aside>
+          </div>
         </div>
 
         <>
