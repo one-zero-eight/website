@@ -21,6 +21,7 @@
   "include": ["src", "tests/service-worker/**/*.test.ts"],
   "exclude": [
     "src/service-worker/worker",
+    "tests/service-worker/ask-notifications.test.ts",
     "tests/service-worker/build-labels.test.ts"
   ]
 }
