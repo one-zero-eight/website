@@ -167,7 +167,7 @@ export function CalendarEventPopover({
 
               {canClarifyEnd && (
                 <a
-                  href={`/search/ask?${new URLSearchParams({ q: clarifyQuery })}`}
+                  href={`/catix/ask?${new URLSearchParams({ q: clarifyQuery })}`}
                   className="btn btn-sm btn-outline h-auto py-2 whitespace-normal"
                 >
                   <Trans>Clarify end time with the assistant</Trans>

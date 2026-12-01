@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AskNotifications } from "./AskNotifications";
 
 const app = vi.hoisted(() => ({
-  pathname: "/search/ask",
+  pathname: "/catix/ask",
   navigate: vi.fn(),
   showToast: vi.fn(),
 }));
@@ -62,7 +62,7 @@ describe("reply notifications", () => {
     close.mockClear();
     localStorage.clear();
     localStorage.setItem("catix-answer-notifications", "enabled");
-    app.pathname = "/search/ask";
+    app.pathname = "/catix/ask";
     app.navigate.mockReset().mockResolvedValue(undefined);
     app.showToast.mockReset();
     vi.spyOn(document, "hasFocus").mockReturnValue(true);
@@ -105,7 +105,7 @@ describe("reply notifications", () => {
     expect(toast.action.label).toBe("Open chat");
     await act(async () => toast.action.onClick());
     expect(app.navigate).toHaveBeenCalledWith({
-      to: "/search/ask",
+      to: "/catix/ask",
       search: { chat: "chat-1" },
     });
     expect(showNotification).not.toHaveBeenCalled();
@@ -158,7 +158,7 @@ describe("reply notifications", () => {
     await act(async () => notification.onclick?.());
     expect(window.focus).toHaveBeenCalledOnce();
     expect(app.navigate).toHaveBeenCalledWith({
-      to: "/search/ask",
+      to: "/catix/ask",
       search: { chat: "chat-1" },
     });
     expect(close).toHaveBeenCalledOnce();
@@ -173,7 +173,7 @@ describe("reply notifications", () => {
       );
     });
     expect(app.navigate).toHaveBeenCalledExactlyOnceWith({
-      to: "/search/ask",
+      to: "/catix/ask",
       search: { chat: "chat-2" },
     });
   });

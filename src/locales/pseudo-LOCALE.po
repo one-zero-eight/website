@@ -783,7 +783,7 @@ msgstr ""
 #~ msgid "Account: online"
 #~ msgstr ""
 
-#: src/app/routes/_with_menu/search/act.tsx:28
+#: src/app/routes/_with_menu/catix/act.tsx:28
 #: src/components/search/SearchField.tsx:52
 #~ msgid "Act"
 #~ msgstr ""
@@ -1242,7 +1242,7 @@ msgstr ""
 msgid "Art & Culture"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/ask.tsx:28
+#: src/app/routes/_with_menu/catix/ask.tsx:28
 #: src/components/search/SearchField.tsx:52
 #: src/components/search/ToggleGroup.tsx:30
 #~ msgid "Ask"
@@ -1260,7 +1260,7 @@ msgstr ""
 #~ msgid "Ask cAtIx"
 #~ msgstr ""
 
-#: src/app/routes/_with_menu/search/ask.tsx:42
+#: src/app/routes/_with_menu/catix/ask.tsx:42
 msgid "Ask questions or find answers at Innopolis University."
 msgstr ""
 
@@ -1926,44 +1926,44 @@ msgstr ""
 msgid "Catch-up:"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/abuse.tsx:23
-#: src/app/routes/_with_menu/search/admin/admins.tsx:23
-#: src/app/routes/_with_menu/search/admin/index.tsx:23
-#: src/app/routes/_with_menu/search/admin/max.$chatId.tsx:24
-#: src/app/routes/_with_menu/search/admin/proposals.tsx:23
-#: src/app/routes/_with_menu/search/admin/telegram.$chatId.tsx:26
+#: src/app/routes/_with_menu/catix/admin/abuse.tsx:23
+#: src/app/routes/_with_menu/catix/admin/admins.tsx:23
+#: src/app/routes/_with_menu/catix/admin/index.tsx:23
+#: src/app/routes/_with_menu/catix/admin/max.$chatId.tsx:24
+#: src/app/routes/_with_menu/catix/admin/proposals.tsx:23
+#: src/app/routes/_with_menu/catix/admin/telegram.$chatId.tsx:26
 msgid "cAtIx admin"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/abuse.tsx:19
+#: src/app/routes/_with_menu/catix/admin/abuse.tsx:19
 msgid "cAtIx admin: abuse"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/admins.tsx:19
+#: src/app/routes/_with_menu/catix/admin/admins.tsx:19
 msgid "cAtIx admin: admins"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/index.tsx:19
 msgid "cAtIx admin: chats"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/max.index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/max.index.tsx:19
 #~ msgid "cAtIx admin: MAX"
 #~ msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/max.$chatId.tsx:20
+#: src/app/routes/_with_menu/catix/admin/max.$chatId.tsx:20
 msgid "cAtIx admin: MAX source"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/proposals.tsx:19
+#: src/app/routes/_with_menu/catix/admin/proposals.tsx:19
 msgid "cAtIx admin: proposals"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/index.tsx:19
 #~ msgid "cAtIx admin: Telegram"
 #~ msgstr ""
 
-#: src/app/routes/_with_menu/search/admin/telegram.$chatId.tsx:22
+#: src/app/routes/_with_menu/catix/admin/telegram.$chatId.tsx:22
 msgid "cAtIx admin: Telegram chat"
 msgstr ""
 
@@ -8743,7 +8743,7 @@ msgstr ""
 msgid "Search any place"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/index.tsx:32
+#: src/app/routes/_with_menu/catix/index.tsx:32
 #~ msgid "Search anything at Innopolis University."
 #~ msgstr ""
 
@@ -9957,7 +9957,7 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: src/app/routes/_with_menu/search/act.tsx:31
+#: src/app/routes/_with_menu/catix/act.tsx:31
 #~ msgid "Take actions based on search results or suggestions."
 #~ msgstr ""
 

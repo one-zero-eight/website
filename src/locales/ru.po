@@ -783,7 +783,7 @@ msgstr "Настройки аккаунта"
 #~ msgid "Account: online"
 #~ msgstr "Аккаунт: онлайн"
 
-#: src/app/routes/_with_menu/search/act.tsx:28
+#: src/app/routes/_with_menu/catix/act.tsx:28
 #: src/components/search/SearchField.tsx:52
 #~ msgid "Act"
 #~ msgstr "Агент"
@@ -1242,7 +1242,7 @@ msgstr "Искусство / Культура"
 msgid "Art & Culture"
 msgstr "Искусство и культура"
 
-#: src/app/routes/_with_menu/search/ask.tsx:28
+#: src/app/routes/_with_menu/catix/ask.tsx:28
 #: src/components/search/SearchField.tsx:52
 #: src/components/search/ToggleGroup.tsx:30
 #~ msgid "Ask"
@@ -1256,7 +1256,7 @@ msgstr "Задайте вопрос..."
 msgid "Ask catix"
 msgstr "Спросить catix"
 
-#: src/app/routes/_with_menu/search/ask.tsx:42
+#: src/app/routes/_with_menu/catix/ask.tsx:42
 msgid "Ask questions or find answers at Innopolis University."
 msgstr "Задавайте вопросы или ищите ответы в Университете Иннополис."
 
@@ -1922,44 +1922,44 @@ msgstr "Catan"
 msgid "Catch-up:"
 msgstr "Восстановление разрыва:"
 
-#: src/app/routes/_with_menu/search/admin/abuse.tsx:23
-#: src/app/routes/_with_menu/search/admin/admins.tsx:23
-#: src/app/routes/_with_menu/search/admin/index.tsx:23
-#: src/app/routes/_with_menu/search/admin/max.$chatId.tsx:24
-#: src/app/routes/_with_menu/search/admin/proposals.tsx:23
-#: src/app/routes/_with_menu/search/admin/telegram.$chatId.tsx:26
+#: src/app/routes/_with_menu/catix/admin/abuse.tsx:23
+#: src/app/routes/_with_menu/catix/admin/admins.tsx:23
+#: src/app/routes/_with_menu/catix/admin/index.tsx:23
+#: src/app/routes/_with_menu/catix/admin/max.$chatId.tsx:24
+#: src/app/routes/_with_menu/catix/admin/proposals.tsx:23
+#: src/app/routes/_with_menu/catix/admin/telegram.$chatId.tsx:26
 msgid "cAtIx admin"
 msgstr "Администрирование cAtIx"
 
-#: src/app/routes/_with_menu/search/admin/abuse.tsx:19
+#: src/app/routes/_with_menu/catix/admin/abuse.tsx:19
 msgid "cAtIx admin: abuse"
 msgstr "Администрирование cAtIx: нарушения"
 
-#: src/app/routes/_with_menu/search/admin/admins.tsx:19
+#: src/app/routes/_with_menu/catix/admin/admins.tsx:19
 msgid "cAtIx admin: admins"
 msgstr "Администрирование cAtIx: администраторы"
 
-#: src/app/routes/_with_menu/search/admin/index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/index.tsx:19
 msgid "cAtIx admin: chats"
 msgstr "Администрирование cAtIx: чаты"
 
-#: src/app/routes/_with_menu/search/admin/max.index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/max.index.tsx:19
 #~ msgid "cAtIx admin: MAX"
 #~ msgstr "Администрирование cAtIx: MAX"
 
-#: src/app/routes/_with_menu/search/admin/max.$chatId.tsx:20
+#: src/app/routes/_with_menu/catix/admin/max.$chatId.tsx:20
 msgid "cAtIx admin: MAX source"
 msgstr "Администрирование cAtIx: источник MAX"
 
-#: src/app/routes/_with_menu/search/admin/proposals.tsx:19
+#: src/app/routes/_with_menu/catix/admin/proposals.tsx:19
 msgid "cAtIx admin: proposals"
 msgstr "Администрирование cAtIx: заявки на чаты"
 
-#: src/app/routes/_with_menu/search/admin/index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/index.tsx:19
 #~ msgid "cAtIx admin: Telegram"
 #~ msgstr "Администрирование cAtIx: Telegram"
 
-#: src/app/routes/_with_menu/search/admin/telegram.$chatId.tsx:22
+#: src/app/routes/_with_menu/catix/admin/telegram.$chatId.tsx:22
 msgid "cAtIx admin: Telegram chat"
 msgstr "Администрирование cAtIx: чат Telegram"
 
@@ -8739,7 +8739,7 @@ msgstr "Ищите и проверяйте бронирования настол
 msgid "Search any place"
 msgstr "Найти место"
 
-#: src/app/routes/_with_menu/search/index.tsx:32
+#: src/app/routes/_with_menu/catix/index.tsx:32
 #~ msgid "Search anything at Innopolis University."
 #~ msgstr "Ищите что угодно в Университете Иннополис."
 
@@ -9953,7 +9953,7 @@ msgstr "Вкладки, известные этому воркеру"
 msgid "Tags"
 msgstr "Теги"
 
-#: src/app/routes/_with_menu/search/act.tsx:31
+#: src/app/routes/_with_menu/catix/act.tsx:31
 #~ msgid "Take actions based on search results or suggestions."
 #~ msgstr "Выполняйте действия по результатам поиска или предложениям."
 

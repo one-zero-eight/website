@@ -18,7 +18,7 @@ export function AskNotifications() {
 
     function openChat(chatId: string | null) {
       void navigate({
-        to: "/search/ask",
+        to: "/catix/ask",
         search: chatId ? { chat: chatId } : {},
       });
     }
@@ -69,7 +69,7 @@ export function AskNotifications() {
         void showSystemNotification(chatId, title);
         return;
       }
-      if (pathname.replace(/\/$/, "") === "/search/ask") return;
+      if (pathname.replace(/\/$/, "") === "/catix/ask") return;
       showToast({
         type: "info",
         title,
