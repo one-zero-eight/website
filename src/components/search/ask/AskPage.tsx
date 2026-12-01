@@ -167,12 +167,35 @@ export function AskPage({
     setQuote("");
   };
 
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+
   const isEmpty =
     messages.length === 0 && !isPending && !isOpening && !openingError;
   const lastMessage = messages.at(-1);
 
   return (
-    <div className="flex min-h-0 grow">
+    <div
+      className="flex min-h-0 grow"
+      onTouchStart={(e) => {
+        const touch = e.touches[0];
+        swipeStart.current =
+          e.touches.length === 1
+            ? { x: touch.clientX, y: touch.clientY }
+            : null;
+      }}
+      onTouchEnd={(e) => {
+        const start = swipeStart.current;
+        swipeStart.current = null;
+        if (!start) return;
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) / 2) return;
+        if (dx < 0 && !isChatListOpen && start.x > window.innerWidth * 0.7)
+          setIsChatListOpen(true);
+        else if (dx > 0 && isChatListOpen) setIsChatListOpen(false);
+      }}
+    >
       {!isSidebarHidden && (
         <aside className="border-base-300 hidden w-64 shrink-0 flex-col gap-1 overflow-y-auto border-r p-2 @4xl/content:flex">
           <div className="flex items-center justify-end gap-1">
