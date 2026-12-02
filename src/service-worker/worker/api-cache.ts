@@ -24,6 +24,9 @@ function apiPath(url: URL, base: string | undefined) {
 
 function selectCache(url: URL) {
   const schedule = apiPath(url, import.meta.env.VITE_SCHEDULE_API_URL) ?? "";
+  // The combined export preview must reflect the current visibility settings.
+  if (schedule === "/users/me/all.ics") return null;
+
   const when2meet = apiPath(url, import.meta.env.VITE_WHEN2MEET_API_URL) ?? "";
   const maps = apiPath(url, import.meta.env.VITE_MAPS_API_URL) ?? "";
   const accounts = apiPath(url, import.meta.env.VITE_ACCOUNTS_API_URL);

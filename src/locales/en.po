@@ -885,7 +885,7 @@ msgstr "Add email to this group..."
 msgid "Add external host"
 msgstr "Add external host"
 
-#: src/components/calendar/ConfigCalendarDialog.tsx:144
+#: src/components/calendar/ConfigCalendarDialog.tsx:155
 msgid "Add favorite calendars using star button or <0>import your own calendars</0> to InNoHassle."
 msgstr "Add favorite calendars using star button or <0>import your own calendars</0> to InNoHassle."
 
@@ -2743,11 +2743,11 @@ msgstr "Copy sheet — Guard"
 msgid "Copy the game URL from your browser’s address bar."
 msgstr "Copy the game URL from your browser’s address bar."
 
-#: src/components/calendar/ExportModal.tsx:107
+#: src/components/calendar/ExportModal.tsx:122
 msgid "Copy the link."
 msgstr "Copy the link."
 
-#: src/components/calendar/ExportModal.tsx:293
+#: src/components/calendar/ExportModal.tsx:328
 msgid "Copy the private link."
 msgstr "Copy the private link."
 
@@ -2978,7 +2978,7 @@ msgstr "Create a new protected Google Spreadsheet with SSO join access."
 msgid "Create a new protected spreadsheet from scratch"
 msgstr "Create a new protected spreadsheet from scratch"
 
-#: src/components/calendar/ExportModal.tsx:257
+#: src/components/calendar/ExportModal.tsx:292
 msgid "Create a private link to subscribe to AI Calendar events. Creating it does not add anything to your calendar."
 msgstr "Create a private link to subscribe to AI Calendar events. Creating it does not add anything to your calendar."
 
@@ -3003,7 +3003,7 @@ msgstr "Create class"
 msgid "Create draft"
 msgstr "Create draft"
 
-#: src/components/calendar/ExportModal.tsx:274
+#: src/components/calendar/ExportModal.tsx:309
 msgid "Create link"
 msgstr "Create link"
 
@@ -4242,7 +4242,7 @@ msgstr "Expand Your CV"
 msgid "Expires at: {0}"
 msgstr "Expires at: {0}"
 
-#: src/components/calendar/ConfigCalendarDialog.tsx:157
+#: src/components/calendar/ConfigCalendarDialog.tsx:168
 msgid "Explore schedules"
 msgstr "Explore schedules"
 
@@ -4251,13 +4251,18 @@ msgstr "Explore schedules"
 msgid "Export"
 msgstr "Export"
 
-#: src/components/calendar/ExportModal.tsx:88
+#: src/components/calendar/ExportModal.tsx:103
 msgid "Export AI Calendar"
 msgstr "Export AI Calendar"
 
 #: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1716
 msgid "Export all sections to XLSX"
 msgstr "Export all sections to XLSX"
+
+#: src/components/calendar/ConfigCalendarDialog.tsx:56
+#: src/components/calendar/ExportModal.tsx:386
+msgid "Export entire schedule"
+msgstr "Export entire schedule"
 
 #: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:529
 msgid "Export error"
@@ -4272,11 +4277,11 @@ msgstr "Export failed"
 msgid "Export is not available on the instructor and location tabs"
 msgstr "Export is not available on the instructor and location tabs"
 
-#: src/components/calendar/ExportModal.tsx:361
+#: src/components/calendar/ExportModal.tsx:401
 msgid "Export Moodle deadlines"
 msgstr "Export Moodle deadlines"
 
-#: src/components/calendar/ExportModal.tsx:351
+#: src/components/calendar/ExportModal.tsx:391
 msgid "Export music room bookings"
 msgstr "Export music room bookings"
 
@@ -4284,16 +4289,16 @@ msgstr "Export music room bookings"
 msgid "Export PDF"
 msgstr "Export PDF"
 
-#: src/components/calendar/ExportModal.tsx:366
+#: src/components/calendar/ExportModal.tsx:406
 msgid "Export room bookings"
 msgstr "Export room bookings"
 
-#: src/components/calendar/ExportModal.tsx:356
+#: src/components/calendar/ExportModal.tsx:396
 msgid "Export sport trainings"
 msgstr "Export sport trainings"
 
-#: src/components/calendar/ExportModal.tsx:91
-#: src/components/calendar/ExportModal.tsx:372
+#: src/components/calendar/ExportModal.tsx:106
+#: src/components/calendar/ExportModal.tsx:412
 msgid "Export to your calendar"
 msgstr "Export to your calendar"
 
@@ -4552,7 +4557,7 @@ msgstr "Floor"
 msgid "Football, Basketball, Volleyball, Badminton, Yoga"
 msgstr "Football, Basketball, Volleyball, Badminton, Yoga"
 
-#: src/components/calendar/ExportModal.tsx:312
+#: src/components/calendar/ExportModal.tsx:347
 msgid "For other apps, find the add-by-URL option in settings."
 msgstr "For other apps, find the add-by-URL option in settings."
 
@@ -4848,8 +4853,8 @@ msgstr "Go today"
 msgid "Goal"
 msgstr "Goal"
 
-#: src/components/calendar/ExportModal.tsx:123
-#: src/components/calendar/ExportModal.tsx:309
+#: src/components/calendar/ExportModal.tsx:158
+#: src/components/calendar/ExportModal.tsx:344
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
@@ -5202,7 +5207,7 @@ msgstr "in template"
 msgid "In template: {patternLabel}"
 msgstr "In template: {patternLabel}"
 
-#: src/components/calendar/ExportModal.tsx:302
+#: src/components/calendar/ExportModal.tsx:337
 msgid "In your calendar app, add a calendar by URL."
 msgstr "In your calendar app, add a calendar by URL."
 
@@ -6145,7 +6150,7 @@ msgstr "Monday"
 msgid "Month"
 msgstr "Month"
 
-#: src/components/calendar/ConfigCalendarDialog.tsx:101
+#: src/components/calendar/ConfigCalendarDialog.tsx:112
 #: src/components/search/ask/AskResult.tsx:383
 msgid "Moodle"
 msgstr "Moodle"
@@ -6189,7 +6194,7 @@ msgstr "Move up"
 #: src/app/routes/_with_menu/music-room.index.tsx:24
 #: src/app/routes/_with_menu/music-room.instructions.tsx:17
 #: src/app/routes/_with_menu/music-room.instructions.tsx:24
-#: src/components/calendar/ConfigCalendarDialog.tsx:87
+#: src/components/calendar/ConfigCalendarDialog.tsx:98
 #: src/components/search/ask/AskApproval.tsx:313
 msgid "Music room"
 msgstr "Music room"
@@ -7301,7 +7306,7 @@ msgstr "Open the chat to read the reply."
 msgid "Open the manifest used by this tab"
 msgstr "Open the manifest used by this tab"
 
-#: src/components/calendar/ExportModal.tsx:114
+#: src/components/calendar/ExportModal.tsx:149
 msgid "Open your calendar settings to add a calendar by URL."
 msgstr "Open your calendar settings to add a calendar by URL."
 
@@ -7344,7 +7349,7 @@ msgstr "Other"
 msgid "Other and new topics"
 msgstr "Other and new topics"
 
-#: src/components/calendar/ExportModal.tsx:127
+#: src/components/calendar/ExportModal.tsx:162
 msgid "Other applications: find in settings"
 msgstr "Other applications: find in settings"
 
@@ -7507,11 +7512,11 @@ msgstr "Past week"
 msgid "Paste from clipboard"
 msgstr "Paste from clipboard"
 
-#: src/components/calendar/ExportModal.tsx:318
+#: src/components/calendar/ExportModal.tsx:353
 msgid "Paste the link and add it."
 msgstr "Paste the link and add it."
 
-#: src/components/calendar/ExportModal.tsx:131
+#: src/components/calendar/ExportModal.tsx:166
 msgid "Paste the link and click Add."
 msgstr "Paste the link and click Add."
 
@@ -8470,7 +8475,8 @@ msgstr "Retake"
 #: src/components/admin/AdminPredefinedPage.tsx:86
 #: src/components/admin/AdminRoomsPage.tsx:170
 #: src/components/admin/AdminUserPage.tsx:70
-#: src/components/calendar/ExportModal.tsx:247
+#: src/components/calendar/ExportModal.tsx:143
+#: src/components/calendar/ExportModal.tsx:282
 #: src/components/events/calendar/EventsCardsView.tsx:45
 #: src/components/events/drafts/DraftPage.tsx:272
 #: src/components/events/drafts/DraftsPage.tsx:99
@@ -8583,7 +8589,7 @@ msgstr "Review event submissions."
 msgid "Review Events"
 msgstr "Review Events"
 
-#: src/components/calendar/ExportModal.tsx:334
+#: src/components/calendar/ExportModal.tsx:369
 msgid "Revoke link"
 msgstr "Revoke link"
 
@@ -8608,7 +8614,7 @@ msgstr "Room booked"
 #: src/app/routes/_with_menu/room-booking/list.tsx:25
 #: src/app/routes/_with_menu/room-booking/rooms.index.tsx:25
 #: src/app/routes/_with_menu/room-booking/rules.tsx:24
-#: src/components/calendar/ConfigCalendarDialog.tsx:113
+#: src/components/calendar/ConfigCalendarDialog.tsx:124
 msgid "Room booking"
 msgstr "Room booking"
 
@@ -9592,7 +9598,6 @@ msgstr "Split players into groups"
 #: src/app/routes/_with_menu/sport/info.tsx:24
 #: src/app/routes/_with_menu/sport/profile.tsx:26
 #: src/app/routes/_with_menu/sport/trainer.tsx:26
-#: src/components/calendar/ConfigCalendarDialog.tsx:73
 #: src/components/sport/fitness-test/FitnessTestShell.tsx:16
 msgid "Sport"
 msgstr "Sport"
@@ -10002,6 +10007,10 @@ msgstr "Submitted, waiting for review"
 #: src/components/clubs/ClubReviewChangesPage.tsx:77
 msgid "Submitted: <0>{0}</0>"
 msgstr "Submitted: <0>{0}</0>"
+
+#: src/components/calendar/ExportModal.tsx:387
+msgid "Subscribe to your visible schedule groups in one calendar. It will update when your schedule changes."
+msgstr "Subscribe to your visible schedule groups in one calendar. It will update when your schedule changes."
 
 #: src/components/search/SourceRequests.tsx:153
 #~ msgid "Submitting a request does not join the chat. A cAtIx administrator must review it first. Approval queues the account worker to join the Telegram or MAX chat automatically. The chat administrator may still need to approve the join request. Indexing and history loading start only after chat access is confirmed."
@@ -10641,7 +10650,7 @@ msgstr "This page"
 msgid "This page is available only for InNoHassle admins."
 msgstr "This page is available only for InNoHassle admins."
 
-#: src/components/calendar/ExportModal.tsx:284
+#: src/components/calendar/ExportModal.tsx:319
 msgid "This private link grants read access to your AI Calendar. External calendar apps refresh on their own schedule; revoking the link cannot erase events already copied by an app. The feed includes only AI Calendar events and does not include their source-message provenance."
 msgstr "This private link grants read access to your AI Calendar. External calendar apps refresh on their own schedule; revoking the link cannot erase events already copied by an app. The feed includes only AI Calendar events and does not include their source-message provenance."
 
@@ -11892,24 +11901,24 @@ msgstr "You are outside this map"
 msgid "You are signed up"
 msgstr "You are signed up"
 
-#: src/components/calendar/ExportModal.tsx:362
+#: src/components/calendar/ExportModal.tsx:402
 msgid "You can add deadlines from your Moodle courses to your favorite calendar application and it will be updated on changes."
 msgstr "You can add deadlines from your Moodle courses to your favorite calendar application and it will be updated on changes."
 
-#: src/components/calendar/ExportModal.tsx:103
-#: src/components/calendar/ExportModal.tsx:373
+#: src/components/calendar/ExportModal.tsx:118
+#: src/components/calendar/ExportModal.tsx:413
 msgid "You can add the schedule to your favorite calendar application and it will be updated on schedule changes."
 msgstr "You can add the schedule to your favorite calendar application and it will be updated on schedule changes."
 
-#: src/components/calendar/ExportModal.tsx:352
+#: src/components/calendar/ExportModal.tsx:392
 msgid "You can add your personal music room schedule to your favorite calendar application and it will be updated on changes."
 msgstr "You can add your personal music room schedule to your favorite calendar application and it will be updated on changes."
 
-#: src/components/calendar/ExportModal.tsx:357
+#: src/components/calendar/ExportModal.tsx:397
 msgid "You can add your personal sport trainings schedule to your favorite calendar application and it will be updated on changes."
 msgstr "You can add your personal sport trainings schedule to your favorite calendar application and it will be updated on changes."
 
-#: src/components/calendar/ExportModal.tsx:367
+#: src/components/calendar/ExportModal.tsx:407
 msgid "You can add your room bookings to your favorite calendar application and it will be updated on changes."
 msgstr "You can add your room bookings to your favorite calendar application and it will be updated on changes."
 
@@ -12069,11 +12078,11 @@ msgstr "Your groups and teaching classes were not found yet. You can still brows
 msgid "Your medical group ({medicalGroup}) is not eligible for this training."
 msgstr "Your medical group ({medicalGroup}) is not eligible for this training."
 
-#: src/components/calendar/ConfigCalendarDialog.tsx:102
+#: src/components/calendar/ConfigCalendarDialog.tsx:113
 msgid "Your Moodle deadlines"
 msgstr "Your Moodle deadlines"
 
-#: src/components/calendar/ConfigCalendarDialog.tsx:88
+#: src/components/calendar/ConfigCalendarDialog.tsx:99
 msgid "Your music room bookings"
 msgstr "Your music room bookings"
 
@@ -12089,7 +12098,7 @@ msgstr "Your reservation was removed."
 msgid "Your reservations"
 msgstr "Your reservations"
 
-#: src/components/calendar/ConfigCalendarDialog.tsx:114
+#: src/components/calendar/ConfigCalendarDialog.tsx:125
 msgid "Your room bookings"
 msgstr "Your room bookings"
 
@@ -12114,7 +12123,7 @@ msgstr "Your Sheets"
 msgid "Your sheets — Guard"
 msgstr "Your sheets — Guard"
 
-#: src/components/calendar/ConfigCalendarDialog.tsx:74
+#: src/components/calendar/ConfigCalendarDialog.tsx:85
 msgid "Your sport checkins"
 msgstr "Your sport checkins"
 

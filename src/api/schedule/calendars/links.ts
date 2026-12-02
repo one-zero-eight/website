@@ -23,6 +23,10 @@ export function getMusicRoomLink() {
   return `${SCHEDULE_API_URL}/music-room.ics`;
 }
 
+export function getMyScheduleLink() {
+  return `${SCHEDULE_API_URL}/users/me/all.ics`;
+}
+
 export function getMyMusicRoomLink() {
   return `${SCHEDULE_API_URL}/users/me/music-room.ics`;
 }
