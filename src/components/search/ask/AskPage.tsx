@@ -167,12 +167,35 @@ export function AskPage({
     setQuote("");
   };
 
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+
   const isEmpty =
     messages.length === 0 && !isPending && !isOpening && !openingError;
   const lastMessage = messages.at(-1);
 
   return (
-    <div className="flex min-h-0 grow">
+    <div
+      className="flex min-h-0 grow"
+      onTouchStart={(e) => {
+        const touch = e.touches[0];
+        swipeStart.current =
+          e.touches.length === 1
+            ? { x: touch.clientX, y: touch.clientY }
+            : null;
+      }}
+      onTouchEnd={(e) => {
+        const start = swipeStart.current;
+        swipeStart.current = null;
+        if (!start) return;
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) / 2) return;
+        if (dx < 0 && !isChatListOpen && start.x > window.innerWidth * 0.7)
+          setIsChatListOpen(true);
+        else if (dx > 0 && isChatListOpen) setIsChatListOpen(false);
+      }}
+    >
       {!isSidebarHidden && (
         <aside className="border-base-300 hidden w-64 shrink-0 flex-col gap-1 overflow-y-auto border-r p-2 @4xl/content:flex">
           <div className="flex items-center justify-end gap-1">
@@ -236,21 +259,38 @@ export function AskPage({
             >
               <span className="icon-[material-symbols--chat-outline] text-lg" />
               <Trans>Chats</Trans>
-              <span
-                className={
-                  isChatListOpen
-                    ? "icon-[material-symbols--expand-less-rounded]"
-                    : "icon-[material-symbols--expand-more-rounded]"
-                }
-              />
+              <span className="icon-[material-symbols--chevron-right-rounded]" />
             </button>
             {!isEmpty && <NewChatButton />}
           </div>
-          {isChatListOpen && (
-            <div className="flex max-h-64 flex-col gap-1 overflow-y-auto pt-2">
+          <div
+            className={`fixed inset-0 z-50 @4xl/content:hidden ${isChatListOpen ? "" : "pointer-events-none"}`}
+          >
+            <div
+              className={`absolute inset-0 bg-black/50 transition-opacity duration-200 ${isChatListOpen ? "opacity-100" : "opacity-0"}`}
+              onClick={() => setIsChatListOpen(false)}
+            />
+            <aside
+              className={`bg-base-100 border-base-300 absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col gap-1 overflow-y-auto border-r p-2 transition-transform duration-200 ${isChatListOpen ? "translate-x-0" : "-translate-x-full"}`}
+              inert={!isChatListOpen}
+            >
+              <div className="flex items-center justify-between pb-1">
+                <span className="px-2 font-semibold">
+                  <Trans>Chats</Trans>
+                </span>
+                <button
+                  type="button"
+                  title={t`Close`}
+                  aria-label={t`Close`}
+                  className="btn btn-circle btn-ghost btn-sm"
+                  onClick={() => setIsChatListOpen(false)}
+                >
+                  ✕
+                </button>
+              </div>
               <AskChatList onSelect={() => setIsChatListOpen(false)} />
-            </div>
-          )}
+            </aside>
+          </div>
         </div>
 
         <>

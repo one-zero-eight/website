@@ -11,9 +11,11 @@ import type { ReactNode } from "react";
 export function SportPageShell({
   children,
   centered = false,
+  adminOnly = false,
 }: {
   children: ReactNode;
   centered?: boolean;
+  adminOnly?: boolean;
 }) {
   const sport = useSportProfile();
   const layoutClassName = centered
@@ -29,7 +31,7 @@ export function SportPageShell({
     );
   }
 
-  if (sport.profileError || !sport.profile) {
+  if ((sport.profileError && !adminOnly) || !sport.profile) {
     return (
       <div className={layoutClassName}>
         <div className="card card-border border-error bg-base-100">
@@ -56,7 +58,17 @@ export function SportPageShell({
     );
   }
 
-  if (!sport.hasSportAccess) {
+  if (adminOnly && !sport.isAdmin) {
+    return (
+      <div className={layoutClassName}>
+        <div className="alert alert-error">
+          <Trans>Only sport administrators can access this page.</Trans>
+        </div>
+      </div>
+    );
+  }
+
+  if (!adminOnly && !sport.hasSportAccess) {
     return (
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-4 py-6">
         <div className="card card-border bg-base-100 mx-auto w-full max-w-xl">
@@ -76,6 +88,14 @@ export function SportPageShell({
 
   return (
     <div className={cn("flex w-full flex-col gap-6", layoutClassName)}>
+      {adminOnly && sport.profileError ? (
+        <div className="alert alert-warning">
+          <Trans>
+            Sport profile could not be refreshed. Your unsaved results are still
+            available.
+          </Trans>
+        </div>
+      ) : null}
       {children}
     </div>
   );

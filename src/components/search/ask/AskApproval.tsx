@@ -1,6 +1,8 @@
 import { searchTypes } from "@/api/search";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
+import { formatEventInterval } from "./calendar-interval";
+import { fieldValue, incomplete, isForm } from "./ask-approval";
 import { decideApproval } from "./ask-session";
 
 type Values = Record<string, string>;
@@ -21,6 +23,8 @@ export function AskApproval({
 }) {
   const [values, setValues] = useState<Record<number, Values>>({});
   const editable = isLast && !isPending;
+  const blocked = incomplete(approval, values);
+  const form = isForm(approval);
 
   function change(index: number, field: string, value: string) {
     setValues((all) => ({
@@ -34,10 +38,7 @@ export function AskApproval({
     return approval.actions.flatMap((action, index) => {
       const changed = Object.fromEntries(
         action.fields
-          .filter(
-            (field) =>
-              (values[index]?.[field.name] ?? field.value) !== field.value,
-          )
+          .filter((field) => fieldValue(values[index], field) !== field.value)
           .map((field) => [field.name, values[index][field.name]]),
       );
       return Object.keys(changed).length ? [{ index, values: changed }] : [];
@@ -47,7 +48,11 @@ export function AskApproval({
   return (
     <div className="border-base-300 bg-base-100 rounded-field flex flex-col gap-2 border! p-3">
       <span className="font-medium">
-        <Trans>The assistant needs your approval to do this:</Trans>
+        {form ? (
+          <Trans>The assistant needs a few details:</Trans>
+        ) : (
+          <Trans>The assistant needs your approval to do this:</Trans>
+        )}
       </span>
       <ul className="flex flex-col gap-3">
         {approval.actions.map((action, index) => (
@@ -60,7 +65,7 @@ export function AskApproval({
                   <ActionField
                     key={field.name}
                     field={field}
-                    value={values[index]?.[field.name] ?? field.value}
+                    value={fieldValue(values[index], field)}
                     disabled={!editable}
                     onChange={(value) => change(index, field.name, value)}
                   />
@@ -77,22 +82,30 @@ export function AskApproval({
       ) : isPending ? (
         <span className="loading loading-spinner loading-sm" />
       ) : (
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={() => decideApproval("approve", edits())}
-          >
-            <Trans>Confirm</Trans>
-          </button>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={() => decideApproval("reject")}
-          >
-            <Trans>Decline</Trans>
-          </button>
-        </div>
+        <>
+          {blocked && (
+            <span className="text-base-content/60 text-sm">
+              <Trans>Fill in the fields marked *</Trans>
+            </span>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              disabled={blocked}
+              onClick={() => decideApproval("approve", edits())}
+            >
+              {form ? <Trans>Send</Trans> : <Trans>Confirm</Trans>}
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => decideApproval("reject")}
+            >
+              {form ? <Trans>Cancel</Trans> : <Trans>Decline</Trans>}
+            </button>
+          </div>
+        </>
       )}
     </div>
   );
@@ -129,13 +142,13 @@ function ActionTitle({ action }: { action: searchTypes.SchemaAskAction }) {
   const title = (() => {
     switch (action.target) {
       case "rooms_book_room":
-        return t`Book room ${id("room_id")}`;
+        return a.room_id ? t`Book room ${id("room_id")}` : t`Book a room`;
       case "music_book_music_room":
         return t`Book the music room (sports complex)`;
       case "account_cancel_booking":
         return a.service === "music_room"
-          ? t`Cancel your music room booking ${id("booking_id")}`
-          : t`Cancel your room booking ${id("booking_id")}`;
+          ? t`Cancel your music room booking`
+          : t`Cancel your room booking`;
       case "events_enroll_in_event":
         return a.leave
           ? t`Cancel your enrolment in event ${id("event_id")}`
@@ -160,6 +173,8 @@ function ActionTitle({ action }: { action: searchTypes.SchemaAskAction }) {
         return t`Remove event #${id("calendar_event_id")} from your AI Calendar`;
       case "leave_feedback":
         return t`Send feedback to the InNoHassle team`;
+      case "request_details":
+        return text(a.title) || t`Fill in the details`;
       default:
         return t`Run ${action.target}`;
     }
@@ -169,7 +184,7 @@ function ActionTitle({ action }: { action: searchTypes.SchemaAskAction }) {
 
 // The arguments the user cannot change but should see before approving
 function ActionRows({ action }: { action: searchTypes.SchemaAskAction }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const a = action.args;
   const rows: Row[] = [];
   const add = (label: string, value: unknown) => {
@@ -206,6 +221,22 @@ function ActionRows({ action }: { action: searchTypes.SchemaAskAction }) {
           `${text(a.proposed_duration_minutes)} (${t`no end was specified`})`,
         );
       break;
+    case "account_cancel_booking": {
+      const d = action.details;
+      if (d) {
+        add(t`Title`, d.title);
+        if (d.starts_at)
+          add(
+            t`When`,
+            formatEventInterval(
+              { starts_at: d.starts_at, ends_at: d.ends_at, all_day: false },
+              i18n.locale,
+            ),
+          );
+        add(t`Room`, d.place);
+      }
+      break;
+    }
     default:
   }
   if (!rows.length) return null;
@@ -233,40 +264,57 @@ function ActionField({
   onChange: (value: string) => void;
 }) {
   const { t } = useLingui();
-  const label = (() => {
-    switch (field.name) {
-      case "title":
-        return t`Title`;
-      case "day":
-        return t`Date`;
-      case "start_time":
-        return t`Start`;
-      case "end_time":
-        return t`End`;
-      case "time_from":
-        return t`From`;
-      case "time_to":
-        return t`To`;
-      case "room":
-        return t`Place`;
-      case "name":
-        return t`Name`;
-      case "description":
-        return t`Description`;
-      case "starts_at":
-        return t`Start`;
-      case "location":
-        return t`Location`;
-      case "duration_hours":
-        return t`Duration, hours`;
-      case "subject":
-        return t`Subject`;
-      case "feedback":
-        return t`Feedback`;
-      default:
-        return field.name;
-    }
-  })();
+  const label =
+    field.label ??
+    (() => {
+      switch (field.name) {
+        case "title":
+          return t`Title`;
+        case "day":
+          return t`Date`;
+        case "start_time":
+          return t`Start`;
+        case "end_time":
+          return t`End`;
+        case "time_from":
+          return t`From`;
+        case "time_to":
+          return t`To`;
+        case "room":
+          return t`Place`;
+        case "name":
+          return t`Name`;
+        case "description":
+          return t`Description`;
+        case "starts_at":
+          return t`Start`;
+        case "location":
+          return t`Location`;
+        case "duration_hours":
+          return t`Duration, hours`;
+        case "subject":
+          return t`Subject`;
+        case "feedback":
+          return t`Feedback`;
+        case "service":
+          return t`Booking type`;
+        case "booking_id":
+          return t`Booking`;
+        case "training_id":
+          return t`Training`;
+        case "room_id":
+          return t`Room`;
+        default:
+          return field.name;
+      }
+    })();
+  const optionLabel = (name: string, option: string) => {
+    if (name === "service" && option === "room") return t`Room`;
+    if (name === "service" && option === "music_room") return t`Music room`;
+    if (option === "true") return t`yes`;
+    if (option === "false") return t`no`;
+    return option;
+  };
   const common = {
     value,
     disabled,
@@ -278,7 +326,10 @@ function ActionField({
     <label
       className={`flex flex-col gap-1 text-sm ${field.kind === "textarea" ? "sm:col-span-2" : ""}`}
     >
-      <span className="text-base-content/70">{label}</span>
+      <span className="text-base-content/70">
+        {label}
+        {field.required ? " *" : ""}
+      </span>
       {field.kind === "textarea" ? (
         <textarea
           {...common}
@@ -286,6 +337,21 @@ function ActionField({
           className="textarea textarea-sm w-full"
           onChange={(e) => onChange(e.target.value)}
         />
+      ) : field.kind === "select" ? (
+        <select
+          {...common}
+          className="select select-sm w-full"
+          onChange={(e) => onChange(e.target.value)}
+        >
+          <option value="" disabled>
+            —
+          </option>
+          {(field.options ?? []).map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label ?? optionLabel(field.name, option.value)}
+            </option>
+          ))}
+        </select>
       ) : field.name === "starts_at" ? (
         <input
           {...common}

@@ -4,16 +4,16 @@ import { Link, ValidateLinkOptions } from "@tanstack/react-router";
 export function CatixAdminTabs() {
   return (
     <div className="border-base-300 flex shrink-0 flex-row gap-2 overflow-x-auto border-b px-1 whitespace-nowrap">
-      <TabLink to="/search/admin" exact>
+      <TabLink to="/catix/admin" exact>
         <Trans>Chats</Trans>
       </TabLink>
-      <TabLink to="/search/admin/proposals" exact>
+      <TabLink to="/catix/admin/proposals" exact>
         <Trans>Proposals</Trans>
       </TabLink>
-      <TabLink to="/search/admin/abuse" exact>
+      <TabLink to="/catix/admin/abuse" exact>
         <Trans>Abuse</Trans>
       </TabLink>
-      <TabLink to="/search/admin/admins" exact>
+      <TabLink to="/catix/admin/admins" exact>
         <Trans>Admins</Trans>
       </TabLink>
     </div>

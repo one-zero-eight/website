@@ -15,12 +15,15 @@ type AskParams = {
   chat?: string;
 };
 
-export const Route = createFileRoute("/_with_menu/search/ask")({
+export const Route = createFileRoute("/_with_menu/catix/")({
   component: RouteComponent,
   validateSearch: (ask: Record<string, unknown>): AskParams => {
     // The router parses numeric values like "123" into numbers
     return {
-      q: ask.q === undefined || ask.q === null ? "" : String(ask.q),
+      q:
+        ask.q === undefined || ask.q === null || ask.q === ""
+          ? undefined
+          : String(ask.q),
       chat: ask.chat ? String(ask.chat) : undefined,
     };
   },

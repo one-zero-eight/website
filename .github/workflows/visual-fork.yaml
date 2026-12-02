@@ -1,0 +1,68 @@
+name: Visual tests (pull requests from forks)
+
+# Pull requests from forks run "Visual tests" without secrets and with a
+# read-only token. This workflow runs the trusted code of the default branch
+# after them and comments on the pull request with their results.
+
+on:
+  workflow_run:
+    workflows: [Visual tests]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Comment
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name != github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+
+      - name: Find the pull request
+        id: pull-request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          number=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$HEAD" \
+            --jq "map(select(.head.sha == \"$HEAD_SHA\")) | .[0].number // empty")
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Download the results
+        id: download
+        if: steps.pull-request.outputs.number != ''
+        # The run may have stopped before comparing
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: vrt-result
+          path: .vrt/ci/result
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Publish
+        if: steps.download.outcome == 'success'
+        run: node visual/scripts/ci-publish.ts .vrt/ci/result
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_RUN_ID: ${{ github.event.workflow_run.id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          VRT_ONLY_PULL_REQUEST: ${{ steps.pull-request.outputs.number }}
+          VRT_STORAGE_REPO: ${{ vars.VRT_STORAGE_REPO }}
+          VRT_STORAGE_BRANCH: ${{ vars.VRT_STORAGE_BRANCH }}
+          VRT_STORAGE_PAGES_URL: ${{ vars.VRT_STORAGE_PAGES_URL }}
+          VRT_STORAGE_TOKEN: ${{ secrets.VRT_STORAGE_TOKEN }}

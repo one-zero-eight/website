@@ -88,7 +88,7 @@ export const items: ItemType[] = [
   {
     type: "local",
     title: "Catix",
-    to: "/search",
+    to: "/catix",
     badge: (
       <>
         <span className="bg-primary ml-2 rounded-full px-2 py-0.5 text-xs font-medium text-white">

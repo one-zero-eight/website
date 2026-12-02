@@ -65,7 +65,7 @@ msgstr "\"{trimmedName}\" is ready for participants."
 msgid "\"{trimmedName}\" was saved."
 msgstr "\"{trimmedName}\" was saved."
 
-#: src/components/sport/SportOverviewSection.tsx:139
+#: src/components/sport/SportOverviewSection.tsx:128
 msgid "({daysLeft, plural, one {# day left} other {# days left}})"
 msgstr "({daysLeft, plural, one {# day left} other {# days left}})"
 
@@ -444,7 +444,7 @@ msgstr "{size} MB"
 msgid "{timesPerWeek, plural, one {# time per week} other {# times per week}}"
 msgstr "{timesPerWeek, plural, one {# time per week} other {# times per week}}"
 
-#: src/components/sport/SportHistoryPage.tsx:369
+#: src/components/sport/SportHistoryPage.tsx:370
 msgid "{totalScore}/{maxScore} {totalScore, plural, one {point} other {points}}"
 msgstr "{totalScore}/{maxScore} {totalScore, plural, one {point} other {points}}"
 
@@ -688,7 +688,7 @@ msgstr "A history page could not be fetched."
 msgid "a new series will be created"
 msgstr "a new series will be created"
 
-#: src/components/clubs/ClubPage.tsx:165
+#: src/components/clubs/ClubPage.tsx:167
 #: src/components/clubs/EditClubPage.tsx:904
 msgid "About"
 msgstr "About"
@@ -783,7 +783,7 @@ msgstr "Account settings"
 #~ msgid "Account: online"
 #~ msgstr "Account: online"
 
-#: src/app/routes/_with_menu/search/act.tsx:28
+#: src/app/routes/_with_menu/catix/act.tsx:28
 #: src/components/search/SearchField.tsx:52
 #~ msgid "Act"
 #~ msgstr "Act"
@@ -813,11 +813,12 @@ msgstr "Active tournaments"
 msgid "Active worker of a registration; not necessarily this page's controller."
 msgstr "Active worker of a registration; not necessarily this page's controller."
 
-#: src/components/sport/SportOverviewSection.tsx:407
+#: src/components/sport/SportOverviewSection.tsx:399
 msgid "Activity link"
 msgstr "Activity link"
 
 #: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1263
+#: src/components/sport/fitness-test/FitnessStudentAddField.tsx:141
 #: src/components/sport/SportTrainerTrainingModal.tsx:601
 #: src/components/tabletennis/LiveTournament.tsx:280
 msgid "Add"
@@ -826,6 +827,10 @@ msgstr "Add"
 #: src/components/sport/SportTrainerTrainingModal.tsx:603
 msgid "Add {maxHours}"
 msgstr "Add {maxHours}"
+
+#: src/components/sport/fitness-test/FitnessStudentAddField.tsx:92
+msgid "Add a student"
+msgstr "Add a student"
 
 #: src/components/search/admin/CatixAdminsPage.tsx:120
 msgid "Add admin"
@@ -929,7 +934,7 @@ msgstr "Add to favorites"
 msgid "Add to home screen and use it like a native app."
 msgstr "Add to home screen and use it like a native app."
 
-#: src/components/search/ask/AskApproval.tsx:156
+#: src/components/search/ask/AskApproval.tsx:169
 msgid "Add to your AI Calendar"
 msgstr "Add to your AI Calendar"
 
@@ -972,7 +977,7 @@ msgstr "admin"
 #: src/app/routes/_with_menu/admin/users.index.tsx:29
 #: src/components/board-games/BoardGamesTabs.tsx:16
 #: src/components/clubs/ClubsTabs.tsx:22
-#: src/components/sport/SportTabs.tsx:39
+#: src/components/sport/SportTabs.tsx:47
 msgid "Admin"
 msgstr "Admin"
 
@@ -1049,9 +1054,13 @@ msgstr "All 0h"
 #~ msgid "All cAtIx users"
 #~ msgstr "All cAtIx users"
 
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:251
+#~ msgid "All changes saved"
+#~ msgstr "All changes saved"
+
 #: src/components/calendar/CalendarEventPopover.tsx:162
 #: src/components/calendar/CalendarViewer.tsx:451
-#: src/components/search/ask/AskApproval.tsx:201
+#: src/components/search/ask/AskApproval.tsx:216
 #: src/components/search/ask/AskSignupOffers.tsx:234
 msgid "All day"
 msgstr "All day"
@@ -1076,6 +1085,10 @@ msgstr "All reservations"
 #: src/app/routes/_with_menu/room-booking/rooms.index.tsx:21
 msgid "All rooms available for booking in Innopolis University."
 msgstr "All rooms available for booking in Innopolis University."
+
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:90
+msgid "All students have complete results."
+msgstr "All students have complete results."
 
 #: src/components/search/admin/max-labels.ts:15
 msgid "all the history available to the account through the API is loaded"
@@ -1242,7 +1255,7 @@ msgstr "Art / Culture"
 msgid "Art & Culture"
 msgstr "Art & Culture"
 
-#: src/app/routes/_with_menu/search/ask.tsx:28
+#: src/app/routes/_with_menu/catix/ask.tsx:28
 #: src/components/search/SearchField.tsx:52
 #: src/components/search/ToggleGroup.tsx:30
 #~ msgid "Ask"
@@ -1256,7 +1269,7 @@ msgstr "Ask a question..."
 msgid "Ask catix"
 msgstr "Ask catix"
 
-#: src/app/routes/_with_menu/search/ask.tsx:42
+#: src/app/routes/_with_menu/catix/index.tsx:45
 msgid "Ask questions or find answers at Innopolis University."
 msgstr "Ask questions or find answers at Innopolis University."
 
@@ -1349,7 +1362,7 @@ msgstr "Available copies"
 msgid "Available in storage"
 msgstr "Available in storage"
 
-#: src/components/sport/SportOverviewSection.tsx:547
+#: src/components/sport/SportOverviewSection.tsx:539
 msgid "Available medical groups"
 msgstr "Available medical groups"
 
@@ -1486,6 +1499,10 @@ msgstr "Bold"
 msgid "Book"
 msgstr "Book"
 
+#: src/components/search/ask/AskApproval.tsx:145
+msgid "Book a room"
+msgstr "Book a room"
+
 #: src/app/routes/_with_menu/room-booking/index.tsx:38
 msgid "Book auditoriums and meeting rooms in Innopolis University."
 msgstr "Book auditoriums and meeting rooms in Innopolis University."
@@ -1500,11 +1517,11 @@ msgid "Book room"
 msgstr "Book room"
 
 #. placeholder {0}: id("room_id")
-#: src/components/search/ask/AskApproval.tsx:132
+#: src/components/search/ask/AskApproval.tsx:145
 msgid "Book room {0}"
 msgstr "Book room {0}"
 
-#: src/components/search/ask/AskApproval.tsx:134
+#: src/components/search/ask/AskApproval.tsx:147
 msgid "Book the music room (sports complex)"
 msgstr "Book the music room (sports complex)"
 
@@ -1527,6 +1544,7 @@ msgid "Booked room"
 msgstr "Booked room"
 
 #: src/components/layout/BottomNavigation.tsx:57
+#: src/components/search/ask/AskApproval.tsx:302
 msgid "Booking"
 msgstr "Booking"
 
@@ -1554,6 +1572,10 @@ msgstr "Booking subject must be 100 characters or fewer."
 msgid "Booking time differs from the selected meeting time."
 msgstr "Booking time differs from the selected meeting time."
 
+#: src/components/search/ask/AskApproval.tsx:300
+msgid "Booking type"
+msgstr "Booking type"
+
 #: src/components/search/ask/AskSignupOffers.tsx:313
 msgid "Booking unavailable"
 msgstr "Booking unavailable"
@@ -1577,7 +1599,7 @@ msgstr "Borrower"
 #~ msgstr "Borrower name <0>*</0>"
 
 #: src/components/search/admin/TelegramChatPage.tsx:181
-#: src/components/sport/SportTabs.tsx:34
+#: src/components/sport/SportTabs.tsx:42
 msgid "Bot"
 msgstr "Bot"
 
@@ -1752,6 +1774,7 @@ msgstr "Can be played now"
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:296
 #: src/components/schedule-assistant/timetable/UnarrangedLessonsPanel.tsx:73
 #: src/components/schedule/linked-card/RemoveButtonLinked.tsx:86
+#: src/components/search/ask/AskApproval.tsx:105
 #: src/components/tabletennis/ArchivedTournament.tsx:65
 #: src/components/tabletennis/CreateTournamentForm.tsx:120
 #: src/components/tabletennis/LiveTournament.tsx:262
@@ -1828,24 +1851,32 @@ msgid "Cancel upload"
 msgstr "Cancel upload"
 
 #. placeholder {0}: id("training_id")
-#: src/components/search/ask/AskApproval.tsx:145
+#: src/components/search/ask/AskApproval.tsx:158
 msgid "Cancel your check-in to training #{0}"
 msgstr "Cancel your check-in to training #{0}"
 
 #. placeholder {0}: id("event_id")
-#: src/components/search/ask/AskApproval.tsx:141
+#: src/components/search/ask/AskApproval.tsx:154
 msgid "Cancel your enrolment in event {0}"
 msgstr "Cancel your enrolment in event {0}"
 
-#. placeholder {0}: id("booking_id")
-#: src/components/search/ask/AskApproval.tsx:137
-msgid "Cancel your music room booking {0}"
-msgstr "Cancel your music room booking {0}"
+#: src/components/search/ask/AskApproval.tsx:150
+msgid "Cancel your music room booking"
+msgstr "Cancel your music room booking"
 
 #. placeholder {0}: id("booking_id")
-#: src/components/search/ask/AskApproval.tsx:138
-msgid "Cancel your room booking {0}"
-msgstr "Cancel your room booking {0}"
+#: src/components/search/ask/AskApproval.tsx:149
+#~ msgid "Cancel your music room booking {0}"
+#~ msgstr "Cancel your music room booking {0}"
+
+#: src/components/search/ask/AskApproval.tsx:151
+msgid "Cancel your room booking"
+msgstr "Cancel your room booking"
+
+#. placeholder {0}: id("booking_id")
+#: src/components/search/ask/AskApproval.tsx:150
+#~ msgid "Cancel your room booking {0}"
+#~ msgstr "Cancel your room booking {0}"
 
 #: src/components/search/ask/AskAnnouncements.tsx:25
 #~ msgid "Cancellation"
@@ -1922,44 +1953,44 @@ msgstr "Catan"
 msgid "Catch-up:"
 msgstr "Catch-up:"
 
-#: src/app/routes/_with_menu/search/admin/abuse.tsx:23
-#: src/app/routes/_with_menu/search/admin/admins.tsx:23
-#: src/app/routes/_with_menu/search/admin/index.tsx:23
-#: src/app/routes/_with_menu/search/admin/max.$chatId.tsx:24
-#: src/app/routes/_with_menu/search/admin/proposals.tsx:23
-#: src/app/routes/_with_menu/search/admin/telegram.$chatId.tsx:26
+#: src/app/routes/_with_menu/catix/admin/abuse.tsx:23
+#: src/app/routes/_with_menu/catix/admin/admins.tsx:23
+#: src/app/routes/_with_menu/catix/admin/index.tsx:23
+#: src/app/routes/_with_menu/catix/admin/max.$chatId.tsx:24
+#: src/app/routes/_with_menu/catix/admin/proposals.tsx:23
+#: src/app/routes/_with_menu/catix/admin/telegram.$chatId.tsx:26
 msgid "cAtIx admin"
 msgstr "cAtIx admin"
 
-#: src/app/routes/_with_menu/search/admin/abuse.tsx:19
+#: src/app/routes/_with_menu/catix/admin/abuse.tsx:19
 msgid "cAtIx admin: abuse"
 msgstr "cAtIx admin: abuse"
 
-#: src/app/routes/_with_menu/search/admin/admins.tsx:19
+#: src/app/routes/_with_menu/catix/admin/admins.tsx:19
 msgid "cAtIx admin: admins"
 msgstr "cAtIx admin: admins"
 
-#: src/app/routes/_with_menu/search/admin/index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/index.tsx:19
 msgid "cAtIx admin: chats"
 msgstr "cAtIx admin: chats"
 
-#: src/app/routes/_with_menu/search/admin/max.index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/max.index.tsx:19
 #~ msgid "cAtIx admin: MAX"
 #~ msgstr "cAtIx admin: MAX"
 
-#: src/app/routes/_with_menu/search/admin/max.$chatId.tsx:20
+#: src/app/routes/_with_menu/catix/admin/max.$chatId.tsx:20
 msgid "cAtIx admin: MAX source"
 msgstr "cAtIx admin: MAX source"
 
-#: src/app/routes/_with_menu/search/admin/proposals.tsx:19
+#: src/app/routes/_with_menu/catix/admin/proposals.tsx:19
 msgid "cAtIx admin: proposals"
 msgstr "cAtIx admin: proposals"
 
-#: src/app/routes/_with_menu/search/admin/index.tsx:19
+#: src/app/routes/_with_menu/catix/admin/index.tsx:19
 #~ msgid "cAtIx admin: Telegram"
 #~ msgstr "cAtIx admin: Telegram"
 
-#: src/app/routes/_with_menu/search/admin/telegram.$chatId.tsx:22
+#: src/app/routes/_with_menu/catix/admin/telegram.$chatId.tsx:22
 msgid "cAtIx admin: Telegram chat"
 msgstr "cAtIx admin: Telegram chat"
 
@@ -1979,7 +2010,7 @@ msgstr "Caution"
 msgid "CAUTION"
 msgstr "CAUTION"
 
-#: src/components/sport/SportOverviewSection.tsx:235
+#: src/components/sport/SportOverviewSection.tsx:227
 msgid "Change"
 msgstr "Change"
 
@@ -1995,7 +2026,7 @@ msgstr "Change Leader"
 #~ msgid "Change medical group"
 #~ msgstr "Change medical group"
 
-#: src/components/sport/SportOverviewSection.tsx:534
+#: src/components/sport/SportOverviewSection.tsx:526
 #: src/components/sport/SportProfilePage.tsx:243
 msgid "Change Medical Group"
 msgstr "Change Medical Group"
@@ -2101,7 +2132,7 @@ msgid "Check the service before trying again. Do not repeat an uncertain registr
 msgstr "Check the service before trying again. Do not repeat an uncertain registration."
 
 #. placeholder {0}: id("training_id")
-#: src/components/search/ask/AskApproval.tsx:146
+#: src/components/search/ask/AskApproval.tsx:159
 msgid "Check you in to training #{0}"
 msgstr "Check you in to training #{0}"
 
@@ -2143,7 +2174,7 @@ msgstr "Checking rules..."
 msgid "Checking the request"
 msgstr "Checking the request"
 
-#: src/components/sport/SportOverviewSection.tsx:376
+#: src/components/sport/SportOverviewSection.tsx:368
 msgid "Checking your workouts <0>can take up to 2 weeks.</0>"
 msgstr "Checking your workouts <0>can take up to 2 weeks.</0>"
 
@@ -2259,6 +2290,14 @@ msgstr "Clear all"
 msgid "Clear ALL caches, unregister, and reload"
 msgstr "Clear ALL caches, unregister, and reload"
 
+#: src/components/sport/SportRequirementsList.tsx:39
+#~ msgid "Clear debt {paidDebt}/{debt} sport hours"
+#~ msgstr "Clear debt {paidDebt}/{debt} sport hours"
+
+#: src/components/sport/SportRequirementsList.tsx:37
+msgid "Clear debt of {debt} sport hours"
+msgstr "Clear debt of {debt} sport hours"
+
 #: src/components/board-games/ReservationsAdminPage.tsx:191
 msgid "Clear filters"
 msgstr "Clear filters"
@@ -2297,7 +2336,7 @@ msgstr "Click to upload or paste an image"
 #: src/components/search/ask/AskPage.tsx:208
 #: src/components/search/ask/AskPage.tsx:209
 #: src/components/search/IframePreviewCard.tsx:111
-#: src/components/sport/SportOverviewSection.tsx:719
+#: src/components/sport/SportOverviewSection.tsx:711
 #: src/components/sport/SportStudentTrainingModal.tsx:394
 #: src/components/sport/SportTrainerAttendanceModal.tsx:148
 #: src/components/sport/SportTrainerTrainingModal.tsx:91
@@ -2333,7 +2372,7 @@ msgstr "Club Fest"
 msgid "Club Fest page."
 msgstr "Club Fest page."
 
-#: src/components/search/ask/AskApproval.tsx:184
+#: src/components/search/ask/AskApproval.tsx:199
 msgid "Club host"
 msgstr "Club host"
 
@@ -2341,7 +2380,7 @@ msgstr "Club host"
 msgid "Club is active <0>(show in the list of clubs)</0>"
 msgstr "Club is active <0>(show in the list of clubs)</0>"
 
-#: src/components/clubs/ClubPage.tsx:269
+#: src/components/clubs/ClubPage.tsx:271
 #: src/components/clubs/EditClubPage.tsx:950
 msgid "Club Leader"
 msgstr "Club Leader"
@@ -2520,6 +2559,10 @@ msgstr "Complete"
 msgid "Complete the official registration form with all required information about your club. You'll need to provide:"
 msgstr "Complete the official registration form with all required information about your club. You'll need to provide:"
 
+#: src/components/sport/SportRequirementsList.tsx:86
+msgid "Completed"
+msgstr "Completed"
+
 #: src/components/tabletennis/TabletennisTournaments.tsx:269
 msgid "Completed tournaments"
 msgstr "Completed tournaments"
@@ -2549,7 +2592,7 @@ msgstr "Configure settings and start scanning — preview will appear here"
 #: src/components/onboarding/OnboardingSteps.tsx:371
 #: src/components/room-booking/timeline/BookingModal.tsx:712
 #: src/components/room-booking/timeline/BookingModal.tsx:742
-#: src/components/search/ask/AskApproval.tsx:86
+#: src/components/search/ask/AskApproval.tsx:98
 #: src/components/tabletennis/LiveTournament.tsx:366
 #: src/components/tabletennis/PlayerActionMenu.tsx:240
 #: src/components/toast/ConfirmDialog.tsx:22
@@ -2910,7 +2953,7 @@ msgid "Course not found in the configuration."
 msgstr "Course not found in the configuration."
 
 #: src/components/scholarship/ScholarshipCalculator.tsx:228
-#: src/components/sport/SportOverviewSection.tsx:241
+#: src/components/sport/SportOverviewSection.tsx:233
 msgid "Course:"
 msgstr "Course:"
 
@@ -2939,7 +2982,7 @@ msgstr "Create a new protected spreadsheet from scratch"
 msgid "Create a private link to subscribe to AI Calendar events. Creating it does not add anything to your calendar."
 msgstr "Create a private link to subscribe to AI Calendar events. Creating it does not add anything to your calendar."
 
-#: src/components/search/ask/AskApproval.tsx:152
+#: src/components/search/ask/AskApproval.tsx:165
 msgid "Create a When2Meet poll"
 msgstr "Create a When2Meet poll"
 
@@ -2947,7 +2990,7 @@ msgstr "Create a When2Meet poll"
 msgid "Create an <0>avatar or logo</0> for your club."
 msgstr "Create an <0>avatar or logo</0> for your club."
 
-#: src/components/search/ask/AskApproval.tsx:148
+#: src/components/search/ask/AskApproval.tsx:161
 msgid "Create an event draft (not submitted for moderation, not published)"
 msgstr "Create an event draft (not submitted for moderation, not published)"
 
@@ -2985,6 +3028,10 @@ msgstr "Create new meeting"
 #: src/components/dorms/DormsPage.tsx:32
 msgid "Create regular or manual tasks"
 msgstr "Create regular or manual tasks"
+
+#: src/components/sport/fitness-test/FitnessTestListPage.tsx:75
+msgid "Create session"
+msgstr "Create session"
 
 #: src/components/guard/CreateSheetPage.tsx:160
 #: src/components/guard/GuardLandingPage.tsx:45
@@ -3041,7 +3088,7 @@ msgstr "Creating..."
 msgid "Criteria from the official table"
 msgstr "Criteria from the official table"
 
-#: src/components/sport/SportOverviewSection.tsx:247
+#: src/components/sport/SportOverviewSection.tsx:239
 msgid "Curator:"
 msgstr "Curator:"
 
@@ -3124,7 +3171,7 @@ msgid "Dashboard"
 msgstr "Dashboard"
 
 #: src/components/schedule-assistant/timetable/meetingComponentContext.ts:558
-#: src/components/search/ask/AskApproval.tsx:241
+#: src/components/search/ask/AskApproval.tsx:274
 msgid "Date"
 msgstr "Date"
 
@@ -3144,7 +3191,7 @@ msgstr "Date and time"
 msgid "Date is outside the allowed period"
 msgstr "Date is outside the allowed period"
 
-#: src/components/search/ask/AskApproval.tsx:188
+#: src/components/search/ask/AskApproval.tsx:203
 msgid "dates"
 msgstr "dates"
 
@@ -3166,7 +3213,7 @@ msgstr "Day / time"
 msgid "dd.mm.yyyy"
 msgstr "dd.mm.yyyy"
 
-#: src/components/sport/SportOverviewSection.tsx:131
+#: src/components/sport/SportOverviewSection.tsx:120
 msgid "Deadline:"
 msgstr "Deadline:"
 
@@ -3187,7 +3234,7 @@ msgstr "Debt: {debt}h"
 #: src/components/events/submissions/SubmissionPage.tsx:207
 #: src/components/events/submissions/SubmissionPage.tsx:368
 #: src/components/events/submissions/SubmissionPage.tsx:382
-#: src/components/search/ask/AskApproval.tsx:93
+#: src/components/search/ask/AskApproval.tsx:105
 msgid "Decline"
 msgstr "Decline"
 
@@ -3389,7 +3436,7 @@ msgstr "Depersonate"
 #: src/components/board-games/BoardGamesPage.tsx:467
 #: src/components/calendar/import/ImportModal.tsx:185
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:351
-#: src/components/search/ask/AskApproval.tsx:255
+#: src/components/search/ask/AskApproval.tsx:288
 #: src/components/sport/SportStudentTrainingModal.tsx:360
 #: src/components/sport/SportStudentTrainingModal.tsx:367
 #: src/components/sport/SportStudentTrainingModal.tsx:376
@@ -3586,7 +3633,7 @@ msgstr "Drop your file here"
 msgid "Duration"
 msgstr "Duration"
 
-#: src/components/search/ask/AskApproval.tsx:261
+#: src/components/search/ask/AskApproval.tsx:294
 msgid "Duration, hours"
 msgstr "Duration, hours"
 
@@ -3601,6 +3648,14 @@ msgstr "e.g., CSE electives"
 #: src/components/search/ask/AskInput.tsx:95
 msgid "Each file must be no larger than 10 MiB."
 msgstr "Each file must be no larger than 10 MiB."
+
+#: src/components/sport/SportRequirementsList.tsx:45
+#~ msgid "Earn {earnedHours}/{requiredHours} sport hours"
+#~ msgstr "Earn {earnedHours}/{requiredHours} sport hours"
+
+#: src/components/sport/SportRequirementsList.tsx:41
+msgid "Earn {requiredHours} sport hours"
+msgstr "Earn {requiredHours} sport hours"
 
 #: src/components/sport/SportStudentTrainingModal.tsx:288
 #: src/components/sport/SportTrainingsCalendarList.tsx:319
@@ -3633,7 +3688,7 @@ msgstr "Edit an event draft."
 msgid "Edit board game"
 msgstr "Edit board game"
 
-#: src/components/clubs/ClubPage.tsx:143
+#: src/components/clubs/ClubPage.tsx:145
 msgid "Edit club"
 msgstr "Edit club"
 
@@ -3727,7 +3782,7 @@ msgstr "Enable"
 #~ msgstr "enabled"
 
 #: src/components/room-booking/timeline/BookingModal.tsx:585
-#: src/components/search/ask/AskApproval.tsx:245
+#: src/components/search/ask/AskApproval.tsx:278
 #: src/components/tabletennis/LiveTournament.tsx:222
 msgid "End"
 msgstr "End"
@@ -3736,11 +3791,11 @@ msgstr "End"
 #~ msgid "End (inclusive)"
 #~ msgstr "End (inclusive)"
 
-#: src/components/sport/SportOverviewSection.tsx:695
+#: src/components/sport/SportOverviewSection.tsx:687
 msgid "End date"
 msgstr "End date"
 
-#: src/components/search/ask/AskApproval.tsx:202
+#: src/components/search/ask/AskApproval.tsx:217
 msgid "End day"
 msgstr "End day"
 
@@ -3774,7 +3829,7 @@ msgid "Engage with Diverse Groups"
 msgstr "Engage with Diverse Groups"
 
 #. placeholder {0}: id("event_id")
-#: src/components/search/ask/AskApproval.tsx:142
+#: src/components/search/ask/AskApproval.tsx:155
 msgid "Enrol you in event {0}"
 msgstr "Enrol you in event {0}"
 
@@ -3950,9 +4005,9 @@ msgstr "Equipment"
 #: src/components/search/admin/TelegramChatPage.tsx:81
 #: src/components/search/admin/TelegramChatPage.tsx:245
 #: src/components/search/admin/TelegramChatPage.tsx:256
-#: src/components/sport/SportOverviewSection.tsx:308
-#: src/components/sport/SportOverviewSection.tsx:509
-#: src/components/sport/SportOverviewSection.tsx:626
+#: src/components/sport/SportOverviewSection.tsx:300
+#: src/components/sport/SportOverviewSection.tsx:501
+#: src/components/sport/SportOverviewSection.tsx:618
 #: src/components/tabletennis/ArchivedTournament.tsx:57
 #: src/components/tabletennis/CreateTournamentForm.tsx:59
 #: src/components/tabletennis/LiveTournament.tsx:100
@@ -4058,6 +4113,10 @@ msgstr "Events"
 #: src/components/calendar/AiCalendarCard.tsx:27
 msgid "Events you added under the assistant's answers"
 msgstr "Events you added under the assistant's answers"
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:288
+#~ msgid "Every change is saved automatically. Tab: next exercise. Enter / Shift+Enter: next / previous student."
+#~ msgstr "Every change is saved automatically. Tab: next exercise. Enter / Shift+Enter: next / previous student."
 
 #: src/components/clubs/ClubLeaguePage.tsx:156
 msgid "Every criterion requires proof"
@@ -4170,7 +4229,7 @@ msgstr "Everything is scheduled"
 msgid "Examples: <0>{examples}</0>"
 msgstr "Examples: <0>{examples}</0>"
 
-#: src/components/sport/SportHistoryPage.tsx:387
+#: src/components/sport/SportHistoryPage.tsx:398
 msgid "Exercise"
 msgstr "Exercise"
 
@@ -4270,7 +4329,7 @@ msgstr "External enrollment"
 msgid "External host name is required."
 msgstr "External host name is required."
 
-#: src/components/search/ask/AskApproval.tsx:183
+#: src/components/search/ask/AskApproval.tsx:198
 msgid "External registration"
 msgstr "External registration"
 
@@ -4278,7 +4337,7 @@ msgstr "External registration"
 msgid "External URL"
 msgstr "External URL"
 
-#: src/components/sport/SportHistoryPage.tsx:380
+#: src/components/sport/SportHistoryPage.tsx:390
 msgid "Fail"
 msgstr "Fail"
 
@@ -4330,7 +4389,7 @@ msgstr "Failed to load TV page"
 msgid "Failed to load your groups: {errorMessage}"
 msgstr "Failed to load your groups: {errorMessage}"
 
-#: src/components/sport/SportOverviewSection.tsx:510
+#: src/components/sport/SportOverviewSection.tsx:502
 msgid "Failed to submit medical group change request."
 msgstr "Failed to submit medical group change request."
 
@@ -4338,7 +4397,7 @@ msgstr "Failed to submit medical group change request."
 #~ msgid "Failed to submit medical leave reference."
 #~ msgstr "Failed to submit medical leave reference."
 
-#: src/components/sport/SportOverviewSection.tsx:308
+#: src/components/sport/SportOverviewSection.tsx:300
 msgid "Failed to submit self-sport report."
 msgstr "Failed to submit self-sport report."
 
@@ -4366,7 +4425,7 @@ msgid "Features:"
 msgstr "Features:"
 
 #: src/components/events/submissions/SubmissionPage.tsx:357
-#: src/components/search/ask/AskApproval.tsx:265
+#: src/components/search/ask/AskApproval.tsx:298
 msgid "Feedback"
 msgstr "Feedback"
 
@@ -4389,6 +4448,14 @@ msgstr "File is too large!"
 #: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4226
 msgid "fill {fillPercent}"
 msgstr "fill {fillPercent}"
+
+#: src/components/search/ask/AskApproval.tsx:177
+msgid "Fill in the details"
+msgstr "Fill in the details"
+
+#: src/components/search/ask/AskApproval.tsx:88
+msgid "Fill in the fields marked *"
+msgstr "Fill in the fields marked *"
 
 #: src/components/dashboard/links/Links.tsx:155
 msgid "Filter"
@@ -4458,6 +4525,20 @@ msgstr "First name"
 #: src/components/tabletennis/QualificationMatches.tsx:308
 msgid "First-round pairs from the same group (highlighted): {sameGroupPairs}."
 msgstr "First-round pairs from the same group (highlighted): {sameGroupPairs}."
+
+#: src/components/sport/fitness-test/FitnessTestListPage.tsx:58
+#: src/components/sport/fitness-test/FitnessTestShell.tsx:14
+#: src/components/sport/SportTabs.tsx:33
+msgid "Fitness test"
+msgstr "Fitness test"
+
+#: src/components/sport/SportRequirementsList.tsx:48
+msgid "Fitness test results could not be loaded."
+msgstr "Fitness test results could not be loaded."
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:233
+msgid "Fitness tests"
+msgstr "Fitness tests"
 
 #: src/components/search/admin/CatixAdminsPage.tsx:87
 msgid "Fixed"
@@ -4546,7 +4627,7 @@ msgstr "Fri"
 msgid "Friday"
 msgstr "Friday"
 
-#: src/components/search/ask/AskApproval.tsx:247
+#: src/components/search/ask/AskApproval.tsx:280
 msgid "From"
 msgstr "From"
 
@@ -5126,13 +5207,17 @@ msgid "In your calendar app, add a calendar by URL."
 msgstr "In your calendar app, add a calendar by URL."
 
 #: src/components/clubs/ClubAdminCard.tsx:53
-#: src/components/clubs/ClubPage.tsx:133
+#: src/components/clubs/ClubPage.tsx:135
 msgid "Inactive"
 msgstr "Inactive"
 
 #: src/components/schedule-assistant/timetable/SessionWindowFields.tsx:203
 #~ msgid "inclusive; days: {dayCount}"
 #~ msgstr "inclusive; days: {dayCount}"
+
+#: src/components/sport/SportHistoryPage.tsx:386
+msgid "Incomplete"
+msgstr "Incomplete"
 
 #: src/components/search/admin/max-labels.ts:35
 msgid "incomplete (partial)"
@@ -5159,7 +5244,7 @@ msgstr "Increased State Social Scholarship for bachelor's and master's students 
 #~ msgstr "Indexed messages will be visible to students verified for the selected study group, including students who are not chat members."
 
 #: src/components/guard/GuardTabs.tsx:8
-#: src/components/sport/SportTabs.tsx:29
+#: src/components/sport/SportTabs.tsx:37
 #: src/components/web-print/WebPrintTabs.tsx:8
 msgid "Info"
 msgstr "Info"
@@ -5397,6 +5482,10 @@ msgstr "Just a moment, we're redirecting you to the helpdesk..."
 msgid "Keep"
 msgstr "Keep"
 
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:316
+msgid "Keep mine"
+msgstr "Keep mine"
+
 #: src/components/when2meet/MeetingRoomModal.tsx:236
 msgid "Keep room"
 msgstr "Keep room"
@@ -5413,7 +5502,7 @@ msgstr "Keep submitted logo"
 msgid "Label (Optional)"
 msgstr "Label (Optional)"
 
-#: src/components/search/ask/AskApproval.tsx:182
+#: src/components/search/ask/AskApproval.tsx:197
 msgid "Language"
 msgstr "Language"
 
@@ -5485,9 +5574,9 @@ msgstr "Learn more"
 msgid "Learn More About Yourself"
 msgstr "Learn More About Yourself"
 
-#: src/components/sport/SportOverviewSection.tsx:444
-#: src/components/sport/SportOverviewSection.tsx:570
-#: src/components/sport/SportOverviewSection.tsx:708
+#: src/components/sport/SportOverviewSection.tsx:436
+#: src/components/sport/SportOverviewSection.tsx:562
+#: src/components/sport/SportOverviewSection.tsx:700
 msgid "Leave comments here (optional)"
 msgstr "Leave comments here (optional)"
 
@@ -5667,7 +5756,7 @@ msgstr "location"
 #: src/components/events/shared/LocationField.tsx:73
 #: src/components/schedule-assistant/timetable/MeetingInstanceMetadata.tsx:128
 #: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:938
-#: src/components/search/ask/AskApproval.tsx:259
+#: src/components/search/ask/AskApproval.tsx:292
 #: src/components/sport/SportStudentTrainingModal.tsx:271
 msgid "Location"
 msgstr "Location"
@@ -5755,7 +5844,7 @@ msgstr "Manage board games"
 msgid "Manage clubs"
 msgstr "Manage clubs"
 
-#: src/components/clubs/ClubPage.tsx:188
+#: src/components/clubs/ClubPage.tsx:190
 msgid "Manage events"
 msgstr "Manage events"
 
@@ -5867,7 +5956,7 @@ msgstr "MAX: login required, run <0>catix-maxuserbot login</0> in the terminal"
 msgid "Medical group change request · In review"
 msgstr "Medical group change request · In review"
 
-#: src/components/sport/SportOverviewSection.tsx:497
+#: src/components/sport/SportOverviewSection.tsx:489
 msgid "Medical group change request was submitted."
 msgstr "Medical group change request was submitted."
 
@@ -5879,7 +5968,7 @@ msgstr "Medical group change request was submitted."
 msgid "Medical group history could not be loaded."
 msgstr "Medical group history could not be loaded."
 
-#: src/components/sport/SportOverviewSection.tsx:223
+#: src/components/sport/SportOverviewSection.tsx:215
 msgid "Medical group: <0>{medicalGroup}</0>"
 msgstr "Medical group: <0>{medicalGroup}</0>"
 
@@ -5887,7 +5976,7 @@ msgstr "Medical group: <0>{medicalGroup}</0>"
 msgid "Medical groups"
 msgstr "Medical groups"
 
-#: src/components/sport/SportOverviewSection.tsx:154
+#: src/components/sport/SportOverviewSection.tsx:146
 #: src/components/sport/SportProfilePage.tsx:189
 msgid "Medical leave"
 msgstr "Medical leave"
@@ -5900,11 +5989,11 @@ msgstr "Medical leave"
 msgid "Medical leave history could not be loaded."
 msgstr "Medical leave history could not be loaded."
 
-#: src/components/sport/SportOverviewSection.tsx:613
+#: src/components/sport/SportOverviewSection.tsx:605
 msgid "Medical leave reference was submitted."
 msgstr "Medical leave reference was submitted."
 
-#: src/components/sport/SportOverviewSection.tsx:649
+#: src/components/sport/SportOverviewSection.tsx:641
 msgid "Medical Reference Submission"
 msgstr "Medical Reference Submission"
 
@@ -6029,7 +6118,7 @@ msgstr "Missing a training session may lead to certain consequences, including t
 
 #: src/components/schedule-assistant/courses/CourseComponentDetailsView.tsx:659
 #: src/components/search/admin/TelegramChatPage.tsx:142
-#: src/components/search/ask/AskApproval.tsx:188
+#: src/components/search/ask/AskApproval.tsx:203
 #: src/components/web-print/ScanPage.tsx:555
 msgid "Mode"
 msgstr "Mode"
@@ -6101,6 +6190,7 @@ msgstr "Move up"
 #: src/app/routes/_with_menu/music-room.instructions.tsx:17
 #: src/app/routes/_with_menu/music-room.instructions.tsx:24
 #: src/components/calendar/ConfigCalendarDialog.tsx:87
+#: src/components/search/ask/AskApproval.tsx:313
 msgid "Music room"
 msgstr "Music room"
 
@@ -6152,11 +6242,11 @@ msgstr "My upcoming trainings"
 
 #: src/components/admin/AdminUserDetails.tsx:267
 #: src/components/calendar/import/ImportModal.tsx:163
-#: src/components/clubs/ClubPage.tsx:278
+#: src/components/clubs/ClubPage.tsx:280
 #: src/components/clubs/EditClubPage.tsx:967
 #: src/components/events/drafts/DraftHostsSection.tsx:560
 #: src/components/schedule-assistant/timetable/InstructorDetailPanel.tsx:73
-#: src/components/search/ask/AskApproval.tsx:253
+#: src/components/search/ask/AskApproval.tsx:286
 #: src/components/tabletennis/TabletennisPlayersTop.tsx:338
 msgid "Name"
 msgstr "Name"
@@ -6279,6 +6369,10 @@ msgstr "Next week"
 #: src/components/tabletennis/MergeGuestModal.tsx:107
 msgid "Nickname or email"
 msgstr "Nickname or email"
+
+#: src/components/search/ask/AskApproval.tsx:315
+msgid "no"
+msgstr "no"
 
 #: src/components/admin/AdminUserDetails.tsx:39
 msgid "No"
@@ -6462,7 +6556,7 @@ msgstr "No document specified"
 msgid "No drafts yet."
 msgstr "No drafts yet."
 
-#: src/components/search/ask/AskApproval.tsx:206
+#: src/components/search/ask/AskApproval.tsx:221
 msgid "no end was specified"
 msgstr "no end was specified"
 
@@ -6475,9 +6569,13 @@ msgstr "No events this month"
 msgid "No events this month."
 msgstr "No events this month."
 
-#: src/components/clubs/ClubPage.tsx:200
+#: src/components/clubs/ClubPage.tsx:202
 msgid "No events yet."
 msgstr "No events yet."
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:274
+msgid "No exercises configured. Configure the fitness test in the sport admin."
+msgstr "No exercises configured. Configure the fitness test in the sport admin."
 
 #: src/components/sport/SportFaqPage.tsx:29
 #~ msgid "No FAQ entries."
@@ -6499,6 +6597,10 @@ msgstr "No files found."
 #: src/components/guard/FilesList.tsx:51
 msgid "No files match your search."
 msgstr "No files match your search."
+
+#: src/components/sport/fitness-test/FitnessTestListPage.tsx:85
+msgid "No fitness tests today. You can create a session."
+msgstr "No fitness tests today. You can create a session."
 
 #: src/components/search/admin/MaxSourcePage.tsx:129
 #: src/components/search/admin/MaxSourcePage.tsx:273
@@ -6565,7 +6667,7 @@ msgstr "No issues"
 msgid "No joins match your search"
 msgstr "No joins match your search"
 
-#: src/components/clubs/ClubPage.tsx:332
+#: src/components/clubs/ClubPage.tsx:334
 msgid "No leader information available."
 msgstr "No leader information available."
 
@@ -6747,9 +6849,14 @@ msgstr "No sport hours history yet."
 msgid "No stored manifests."
 msgstr "No stored manifests."
 
+#: src/components/sport/fitness-test/FitnessStudentAddField.tsx:169
 #: src/components/sport/SportTrainerTrainingModal.tsx:584
 msgid "No students found."
 msgstr "No students found."
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:300
+msgid "No students yet. Add a student above."
+msgstr "No students yet. Add a student above."
 
 #: src/components/debug/WorkerDiagnostics.tsx:42
 msgid "No tabs or stored pins."
@@ -6801,7 +6908,7 @@ msgstr "No weeks"
 msgid "None"
 msgstr "None"
 
-#: src/components/search/ask/AskApproval.tsx:196
+#: src/components/search/ask/AskApproval.tsx:211
 msgid "none (clears all)"
 msgstr "none (clears all)"
 
@@ -6826,11 +6933,15 @@ msgstr "not available for this meeting"
 msgid "Not available for this meeting"
 msgstr "Not available for this meeting"
 
+#: src/components/sport/SportRequirementsList.tsx:86
+msgid "Not completed"
+msgstr "Not completed"
+
 #: src/components/search/admin/ChatsPage.tsx:144
 msgid "Not connected"
 msgstr "Not connected"
 
-#: src/components/search/ask/AskApproval.tsx:75
+#: src/components/search/ask/AskApproval.tsx:80
 msgid "Not done: a newer question was asked."
 msgstr "Not done: a newer question was asked."
 
@@ -6855,6 +6966,11 @@ msgstr "Not now"
 msgid "Not provided"
 msgstr "Not provided"
 
+#: src/components/sport/fitness-test/FitnessResultSelect.tsx:39
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:305
+msgid "Not recorded"
+msgstr "Not recorded"
+
 #: src/components/tabletennis/ValidationMatches.tsx:259
 msgid "Not removed"
 msgstr "Not removed"
@@ -6866,6 +6982,10 @@ msgstr "not requested"
 #: src/components/tabletennis/ValidationMatches.tsx:549
 msgid "Not saved"
 msgstr "Not saved"
+
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:292
+msgid "Not saved: enter a valid result."
+msgstr "Not saved: enter a valid result."
 
 #: src/components/schedule-assistant/timetable/createMeetingUtils.ts:574
 msgid "not scheduled"
@@ -6942,7 +7062,7 @@ msgstr "Nothing to import"
 msgid "Now impersonating {0}"
 msgstr "Now impersonating {0}"
 
-#: src/components/sport/SportOverviewSection.tsx:436
+#: src/components/sport/SportOverviewSection.tsx:428
 msgid "Number of sport hours"
 msgstr "Number of sport hours"
 
@@ -7097,6 +7217,10 @@ msgstr "Only administrators can create tournaments"
 #: src/components/search/SourceRequests.tsx:264
 #~ msgid "Only groups verified for your account can be selected."
 #~ msgstr "Only groups verified for your account can be selected."
+
+#: src/components/sport/SportPageShell.tsx:65
+msgid "Only sport administrators can access this page."
+msgstr "Only sport administrators can access this page."
 
 #: src/components/when2meet/CreationPage.tsx:140
 msgid "Only the meeting owner can edit this event."
@@ -7330,7 +7454,7 @@ msgstr "Paper {0}%"
 msgid "Paper unknown"
 msgstr "Paper unknown"
 
-#: src/components/sport/SportOverviewSection.tsx:435
+#: src/components/sport/SportOverviewSection.tsx:427
 msgid "Parsing activity link"
 msgstr "Parsing activity link"
 
@@ -7359,9 +7483,13 @@ msgstr "Participants can now add their availability."
 msgid "Participating in"
 msgstr "Participating in"
 
-#: src/components/sport/SportHistoryPage.tsx:380
+#: src/components/sport/SportHistoryPage.tsx:388
 msgid "Pass"
 msgstr "Pass"
+
+#: src/components/sport/SportRequirementsList.tsx:44
+msgid "Pass the fitness test"
+msgstr "Pass the fitness test"
 
 #: src/components/events/shared/EventsByDate.tsx:127
 msgid "Past"
@@ -7477,7 +7605,7 @@ msgstr "Pink"
 msgid "Pl"
 msgstr "Pl"
 
-#: src/components/search/ask/AskApproval.tsx:251
+#: src/components/search/ask/AskApproval.tsx:284
 #: src/components/tabletennis/TabletennisPage.tsx:151
 msgid "Place"
 msgstr "Place"
@@ -7538,15 +7666,15 @@ msgstr "Please enter a valid URL"
 msgid "Please select an image file"
 msgstr "Please select an image file"
 
-#: src/components/sport/SportOverviewSection.tsx:351
+#: src/components/sport/SportOverviewSection.tsx:343
 msgid "Please submit <0>a link</0> to your <1>Strava</1> or <2>TrainingPeaks</2> activity."
 msgstr "Please submit <0>a link</0> to your <1>Strava</1> or <2>TrainingPeaks</2> activity."
 
-#: src/components/sport/SportOverviewSection.tsx:653
+#: src/components/sport/SportOverviewSection.tsx:645
 msgid "Please submit an image of the medical reference. Specify the range of dates (illness period) and leave comments if necessary."
 msgstr "Please submit an image of the medical reference. Specify the range of dates (illness period) and leave comments if necessary."
 
-#: src/components/sport/SportOverviewSection.tsx:538
+#: src/components/sport/SportOverviewSection.tsx:530
 msgid "Please submit an image of the reference document (e.g. a medical certificate) that supports your request to change medical group."
 msgstr "Please submit an image of the reference document (e.g. a medical certificate) that supports your request to change medical group."
 
@@ -7554,7 +7682,7 @@ msgstr "Please submit an image of the reference document (e.g. a medical certifi
 msgid "Please, reload the page."
 msgstr "Please, reload the page."
 
-#: src/components/sport/SportHistoryPage.tsx:393
+#: src/components/sport/SportHistoryPage.tsx:404
 msgid "Points"
 msgstr "Points"
 
@@ -7860,6 +7988,14 @@ msgstr "Raw data"
 msgid "raw ID"
 msgstr "raw ID"
 
+#: src/components/sport/fitness-test/FitnessTestListPage.tsx:113
+msgid "Read only"
+msgstr "Read only"
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:266
+msgid "Read only. Results can be changed throughout the session day (Moscow time)."
+msgstr "Read only. Results can be changed throughout the session day (Moscow time)."
+
 #: src/components/music-room/MusicRoomPage.tsx:49
 msgid "Read rules and guides on how to access the Music room. Every visitor should accept these conditions."
 msgstr "Read rules and guides on how to access the Music room. Every visitor should accept these conditions."
@@ -8085,7 +8221,7 @@ msgid "Remove calendar {calendarName}?"
 msgstr "Remove calendar {calendarName}?"
 
 #. placeholder {0}: id("calendar_event_id")
-#: src/components/search/ask/AskApproval.tsx:160
+#: src/components/search/ask/AskApproval.tsx:173
 msgid "Remove event #{0} from your AI Calendar"
 msgstr "Remove event #{0} from your AI Calendar"
 
@@ -8156,7 +8292,7 @@ msgid "Reopen tournament"
 msgstr "Reopen tournament"
 
 #. placeholder {0}: id("meeting_ref")
-#: src/components/search/ask/AskApproval.tsx:154
+#: src/components/search/ask/AskApproval.tsx:167
 msgid "Replace all your marked slots in When2Meet {0}"
 msgstr "Replace all your marked slots in When2Meet {0}"
 
@@ -8287,7 +8423,7 @@ msgstr "Reset to results"
 msgid "Resetting…"
 msgstr "Resetting…"
 
-#: src/components/clubs/ClubPage.tsx:234
+#: src/components/clubs/ClubPage.tsx:236
 #: src/components/clubs/EditClubPage.tsx:1130
 msgid "Resources & Links"
 msgstr "Resources & Links"
@@ -8315,7 +8451,7 @@ msgstr "Restore draft"
 msgid "Restore slot"
 msgstr "Restore slot"
 
-#: src/components/sport/SportHistoryPage.tsx:390
+#: src/components/sport/SportHistoryPage.tsx:401
 msgid "Result"
 msgstr "Result"
 
@@ -8327,7 +8463,7 @@ msgstr "Result"
 msgid "Resume"
 msgstr "Resume"
 
-#: src/components/sport/SportHistoryPage.tsx:363
+#: src/components/sport/SportHistoryPage.tsx:364
 msgid "Retake"
 msgstr "Retake"
 
@@ -8348,6 +8484,9 @@ msgstr "Retake"
 #: src/components/search/ask/AskChatList.tsx:53
 #: src/components/search/ask/AskPage.tsx:332
 #: src/components/search/ask/AskSources.tsx:74
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:336
+#: src/components/sport/fitness-test/FitnessTestFeedback.tsx:16
+#: src/components/sport/SportRequirementsList.tsx:55
 #: src/components/sport/SportStudentTrainingModal.tsx:445
 #: src/components/sport/SportStudentTrainingModal.tsx:494
 #: src/components/sport/SportTrainingsCalendarList.tsx:267
@@ -8454,6 +8593,9 @@ msgstr "Role granted when someone joins via the link"
 
 #: src/components/admin/AdminRoomsPage.tsx:141
 #: src/components/room-booking/room-page/RoomPage.tsx:245
+#: src/components/search/ask/AskApproval.tsx:236
+#: src/components/search/ask/AskApproval.tsx:306
+#: src/components/search/ask/AskApproval.tsx:312
 msgid "Room"
 msgstr "Room"
 
@@ -8545,7 +8687,7 @@ msgid "Rules of room booking in Innopolis University."
 msgstr "Rules of room booking in Innopolis University."
 
 #. placeholder {0}: action.target
-#: src/components/search/ask/AskApproval.tsx:164
+#: src/components/search/ask/AskApproval.tsx:179
 msgid "Run {0}"
 msgstr "Run {0}"
 
@@ -8613,6 +8755,7 @@ msgstr "Save timeslots"
 #: src/components/search/admin/MaxSourcePage.tsx:118
 #: src/components/search/admin/OfficialToggle.tsx:24
 #: src/components/search/admin/TelegramChatPage.tsx:77
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:285
 msgid "Saved"
 msgstr "Saved"
 
@@ -8739,7 +8882,7 @@ msgstr "Search and review all board game reservations."
 msgid "Search any place"
 msgstr "Search any place"
 
-#: src/app/routes/_with_menu/search/index.tsx:32
+#: src/app/routes/_with_menu/catix/index.tsx:32
 #~ msgid "Search anything at Innopolis University."
 #~ msgstr "Search anything at Innopolis University."
 
@@ -8930,7 +9073,7 @@ msgstr "Select the timeslots that participants can choose, then click Save times
 msgid "Select this and all following"
 msgstr "Select this and all following"
 
-#: src/components/sport/SportOverviewSection.tsx:390
+#: src/components/sport/SportOverviewSection.tsx:382
 msgid "Select your training type"
 msgstr "Select your training type"
 
@@ -8968,7 +9111,7 @@ msgstr "Selected: {pendingMeetingTimeLabel}"
 msgid "Selected: {selectedCount}"
 msgstr "Selected: {selectedCount}"
 
-#: src/components/sport/SportOverviewSection.tsx:348
+#: src/components/sport/SportOverviewSection.tsx:340
 msgid "Self Sport Upload"
 msgstr "Self Sport Upload"
 
@@ -8982,7 +9125,7 @@ msgstr "Self-sport"
 msgid "Self-sport ({0}h)"
 msgstr "Self-sport ({0}h)"
 
-#: src/components/sport/SportOverviewSection.tsx:293
+#: src/components/sport/SportOverviewSection.tsx:285
 msgid "Self-sport report was submitted."
 msgstr "Self-sport report was submitted."
 
@@ -9003,6 +9146,7 @@ msgstr "Self-sport: {0}h"
 msgid "Semestral Budget"
 msgstr "Semestral Budget"
 
+#: src/components/search/ask/AskApproval.tsx:98
 #: src/components/search/ask/AskFeedback.tsx:116
 #: src/components/search/ask/AskInput.tsx:347
 msgid "Send"
@@ -9012,7 +9156,7 @@ msgstr "Send"
 msgid "Send after the answer"
 msgstr "Send after the answer"
 
-#: src/components/search/ask/AskApproval.tsx:162
+#: src/components/search/ask/AskApproval.tsx:175
 msgid "Send feedback to the InNoHassle team"
 msgstr "Send feedback to the InNoHassle team"
 
@@ -9045,6 +9189,10 @@ msgstr "Series template"
 #~ msgid "Series window"
 #~ msgstr "Series window"
 
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:301
+msgid "Server value:"
+msgstr "Server value:"
+
 #: src/app/routes/_with_menu/board-games/index.tsx:28
 msgid "Service for board games reservation."
 msgstr "Service for board games reservation."
@@ -9056,6 +9204,11 @@ msgstr "Service workers are not supported in this browser."
 #: src/app/routes/_with_menu/menu.tsx:16
 msgid "Services list for navigation."
 msgstr "Services list for navigation."
+
+#: src/components/sport/fitness-test/FitnessTestListPage.tsx:102
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:238
+msgid "Session"
+msgstr "Session"
 
 #: src/components/events/utils/datetime.ts:102
 msgid "Set a start time before the end time."
@@ -9239,6 +9392,10 @@ msgstr "Show on map"
 msgid "Show on timeline"
 msgstr "Show on timeline"
 
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:295
+msgid "Show only incomplete"
+msgstr "Show only incomplete"
+
 #: src/components/when2meet/AvailabilitySelector.tsx:1446
 msgid "Show other participants' availability"
 msgstr "Show other participants' availability"
@@ -9323,8 +9480,8 @@ msgstr "Skip"
 msgid "Slot"
 msgstr "Slot"
 
-#: src/components/search/ask/AskApproval.tsx:189
-#: src/components/search/ask/AskApproval.tsx:193
+#: src/components/search/ask/AskApproval.tsx:204
+#: src/components/search/ask/AskApproval.tsx:208
 msgid "Slots"
 msgstr "Slots"
 
@@ -9360,6 +9517,14 @@ msgstr "Some error occurred"
 #: src/components/tabletennis/CreateTournamentForm.tsx:51
 msgid "Some players were not found, see the list below"
 msgstr "Some players were not found, see the list below"
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:252
+msgid "Some results are not saved"
+msgstr "Some results are not saved"
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:166
+msgid "Some results have not been saved. Leave and discard these changes?"
+msgstr "Some results have not been saved. Leave and discard these changes?"
 
 #: src/components/search/SearchPage.tsx:249
 #~ msgid "Sorry, something gone wrong."
@@ -9428,6 +9593,7 @@ msgstr "Split players into groups"
 #: src/app/routes/_with_menu/sport/profile.tsx:26
 #: src/app/routes/_with_menu/sport/trainer.tsx:26
 #: src/components/calendar/ConfigCalendarDialog.tsx:73
+#: src/components/sport/fitness-test/FitnessTestShell.tsx:16
 msgid "Sport"
 msgstr "Sport"
 
@@ -9486,7 +9652,11 @@ msgstr "Sport information at Innopolis University."
 msgid "Sport profile"
 msgstr "Sport profile"
 
-#: src/components/sport/SportPageShell.tsx:38
+#: src/components/sport/SportPageShell.tsx:93
+msgid "Sport profile could not be refreshed. Your unsaved results are still available."
+msgstr "Sport profile could not be refreshed. Your unsaved results are still available."
+
+#: src/components/sport/SportPageShell.tsx:40
 msgid "Sport profile unavailable"
 msgstr "Sport profile unavailable"
 
@@ -9538,8 +9708,8 @@ msgid "Standings"
 msgstr "Standings"
 
 #: src/components/room-booking/timeline/BookingModal.tsx:572
-#: src/components/search/ask/AskApproval.tsx:243
-#: src/components/search/ask/AskApproval.tsx:257
+#: src/components/search/ask/AskApproval.tsx:276
+#: src/components/search/ask/AskApproval.tsx:290
 #: src/components/tabletennis/ValidationMatches.tsx:815
 #: src/components/timer/TimerPage.tsx:285
 msgid "Start"
@@ -9555,7 +9725,7 @@ msgstr "Start"
 msgid "Start {0} vs {1}"
 msgstr "Start {0} vs {1}"
 
-#: src/components/sport/SportOverviewSection.tsx:684
+#: src/components/sport/SportOverviewSection.tsx:676
 msgid "Start date"
 msgstr "Start date"
 
@@ -9626,7 +9796,7 @@ msgid "Status updated"
 msgstr "Status updated"
 
 #. placeholder {0}: roleLabels.join(", ")
-#: src/components/sport/SportOverviewSection.tsx:204
+#: src/components/sport/SportOverviewSection.tsx:196
 msgid "Status: <0>{0}</0>"
 msgstr "Status: <0>{0}</0>"
 
@@ -9702,6 +9872,8 @@ msgstr "Strikethrough"
 #: src/components/admin/utils.ts:34
 #: src/components/admin/utils.ts:49
 #: src/components/dashboard/AccountWidget.tsx:13
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:111
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:140
 #: src/components/sport/SportProfilePage.tsx:25
 msgid "Student"
 msgstr "Student"
@@ -9717,11 +9889,15 @@ msgstr "Student"
 msgid "Student Clubs"
 msgstr "Student Clubs"
 
+#: src/components/sport/fitness-test/FitnessStudentAddField.tsx:122
+msgid "Student ID, name or email"
+msgstr "Student ID, name or email"
+
 #: src/components/sport/SportTrainerTrainingModal.tsx:542
 msgid "Student name"
 msgstr "Student name"
 
-#: src/components/sport/SportOverviewSection.tsx:214
+#: src/components/sport/SportOverviewSection.tsx:206
 msgid "Student status:"
 msgstr "Student status:"
 
@@ -9759,7 +9935,7 @@ msgstr "Study group verification is unavailable. Common sources are still availa
 msgid "Study groups"
 msgstr "Study groups"
 
-#: src/components/search/ask/AskApproval.tsx:263
+#: src/components/search/ask/AskApproval.tsx:296
 msgid "Subject"
 msgstr "Subject"
 
@@ -9772,9 +9948,9 @@ msgid "Submissions"
 msgstr "Submissions"
 
 #: src/components/calendar/import/ImportModal.tsx:241
-#: src/components/sport/SportOverviewSection.tsx:465
-#: src/components/sport/SportOverviewSection.tsx:585
-#: src/components/sport/SportOverviewSection.tsx:730
+#: src/components/sport/SportOverviewSection.tsx:457
+#: src/components/sport/SportOverviewSection.tsx:577
+#: src/components/sport/SportOverviewSection.tsx:722
 msgid "Submit"
 msgstr "Submit"
 
@@ -9794,9 +9970,9 @@ msgstr "Submit on review"
 #~ msgid "Submit request"
 #~ msgstr "Submit request"
 
-#: src/components/sport/SportOverviewSection.tsx:293
-#: src/components/sport/SportOverviewSection.tsx:496
-#: src/components/sport/SportOverviewSection.tsx:612
+#: src/components/sport/SportOverviewSection.tsx:285
+#: src/components/sport/SportOverviewSection.tsx:488
+#: src/components/sport/SportOverviewSection.tsx:604
 msgid "Submitted"
 msgstr "Submitted"
 
@@ -9854,7 +10030,7 @@ msgstr "Success!"
 msgid "Such file is not supported!"
 msgstr "Such file is not supported!"
 
-#: src/components/search/ask/AskApproval.tsx:205
+#: src/components/search/ask/AskApproval.tsx:220
 msgid "Suggested duration, minutes"
 msgstr "Suggested duration, minutes"
 
@@ -9908,7 +10084,7 @@ msgstr "Sync success"
 msgid "Sync updated at"
 msgstr "Sync updated at"
 
-#: src/components/sport/SportOverviewSection.tsx:418
+#: src/components/sport/SportOverviewSection.tsx:410
 msgid "System <0>automatically set the number of hours</0> you have accumulated during the training. <1>Change it if something went wrong.</1>"
 msgstr "System <0>automatically set the number of hours</0> you have accumulated during the training. <1>Change it if something went wrong.</1>"
 
@@ -9953,7 +10129,7 @@ msgstr "Tabs known to this worker"
 msgid "Tags"
 msgstr "Tags"
 
-#: src/app/routes/_with_menu/search/act.tsx:31
+#: src/app/routes/_with_menu/catix/act.tsx:31
 #~ msgid "Take actions based on search results or suggestions."
 #~ msgstr "Take actions based on search results or suggestions."
 
@@ -10105,7 +10281,7 @@ msgstr "Thank you, we will look into it"
 msgid "Thank you!"
 msgstr "Thank you!"
 
-#: src/components/sport/SportOverviewSection.tsx:661
+#: src/components/sport/SportOverviewSection.tsx:653
 msgid "The <0>week missed</0> due to illness is <1>compensated by two sports hours.</1>"
 msgstr "The <0>week missed</0> due to illness is <1>compensated by two sports hours.</1>"
 
@@ -10125,7 +10301,11 @@ msgstr "The assistant asks for confirmation before changing data in services."
 msgid "The assistant is temporarily unavailable. Questions are answered by search: you can also start a message with /search or /поиск."
 msgstr "The assistant is temporarily unavailable. Questions are answered by search: you can also start a message with /search or /поиск."
 
-#: src/components/search/ask/AskApproval.tsx:50
+#: src/components/search/ask/AskApproval.tsx:52
+msgid "The assistant needs a few details:"
+msgstr "The assistant needs a few details:"
+
+#: src/components/search/ask/AskApproval.tsx:54
 msgid "The assistant needs your approval to do this:"
 msgstr "The assistant needs your approval to do this:"
 
@@ -10157,7 +10337,7 @@ msgstr "the chat is unavailable to the account"
 msgid "The chat status is unknown; reading is not allowed."
 msgstr "The chat status is unknown; reading is not allowed."
 
-#: src/components/clubs/ClubPage.tsx:313
+#: src/components/clubs/ClubPage.tsx:315
 msgid "The club leader should connect their Telegram account to InNoHassle using the <0>link</0>."
 msgstr "The club leader should connect their Telegram account to InNoHassle using the <0>link</0>."
 
@@ -10168,6 +10348,10 @@ msgstr "The club manager collects orders from the club leaders in advance, and l
 #: src/components/search/ask/ask-session.ts:397
 msgid "The connection ended before the response was complete."
 msgstr "The connection ended before the response was complete."
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:258
+msgid "The exercises or semester changed in the sport admin. Reload this page before continuing; unsaved results are still shown below."
+msgstr "The exercises or semester changed in the sport admin. Reload this page before continuing; unsaved results are still shown below."
 
 #: src/components/sport/SportTrainerBaamImportButton.tsx:147
 msgid "The file contains no student emails."
@@ -10549,7 +10733,7 @@ msgstr "Time Restrictions"
 msgid "Time you will have"
 msgstr "Time you will have"
 
-#: src/components/search/ask/AskApproval.tsx:187
+#: src/components/search/ask/AskApproval.tsx:202
 msgid "Time zone"
 msgstr "Time zone"
 
@@ -10580,7 +10764,7 @@ msgstr "Timer set to maximum (99:59:59)"
 msgid "Timer title..."
 msgstr "Timer title..."
 
-#: src/components/search/ask/AskApproval.tsx:188
+#: src/components/search/ask/AskApproval.tsx:203
 msgid "times"
 msgstr "times"
 
@@ -10611,7 +10795,8 @@ msgstr "TIP"
 #: src/components/guard/CreateSheetPage.tsx:101
 #: src/components/room-booking/tv/RoomTvPage.tsx:194
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:354
-#: src/components/search/ask/AskApproval.tsx:239
+#: src/components/search/ask/AskApproval.tsx:227
+#: src/components/search/ask/AskApproval.tsx:272
 msgid "Title"
 msgstr "Title"
 
@@ -10631,7 +10816,7 @@ msgstr "Title and Slug are required"
 msgid "Title is required"
 msgstr "Title is required"
 
-#: src/components/search/ask/AskApproval.tsx:249
+#: src/components/search/ask/AskApproval.tsx:282
 msgid "To"
 msgstr "To"
 
@@ -10648,8 +10833,8 @@ msgid "To integrate competition element into student clubs' life in order to sti
 msgstr "To integrate competition element into student clubs' life in order to stimulate such clubs to grow and set targets"
 
 #: src/components/sport/SportOverviewSection.tsx:120
-msgid "To pass the sport course you must get <0>{remaining, plural, one {# hour} other {# hours}}</0> more and pass fitness test."
-msgstr "To pass the sport course you must get <0>{remaining, plural, one {# hour} other {# hours}}</0> more and pass fitness test."
+#~ msgid "To pass the sport course you must get <0>{remaining, plural, one {# hour} other {# hours}}</0> more and pass fitness test."
+#~ msgstr "To pass the sport course you must get <0>{remaining, plural, one {# hour} other {# hours}}</0> more and pass fitness test."
 
 #: src/components/clubs/ClubLeaguePage.tsx:30
 msgid "To promote the IU by contributing to the development of the educational institution and the formation of a strong student community"
@@ -10676,9 +10861,14 @@ msgstr "To teach student club leaders to run reports"
 #: src/components/calendar/CalendarViewer.tsx:657
 #: src/components/room-booking/room-page/RoomCalendarViewer.tsx:297
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:647
+#: src/components/sport/fitness-test/FitnessTestListPage.tsx:61
 #: src/components/sport/SportSchedulePage.tsx:241
 msgid "Today"
 msgstr "Today"
+
+#: src/components/sport/fitness-test/FitnessTestSessionPage.tsx:221
+#~ msgid "Today's fitness tests"
+#~ msgstr "Today's fitness tests"
 
 #: src/components/editor/menus/BlockTypeDropdown.tsx:90
 msgid "Toggle"
@@ -10751,6 +10941,7 @@ msgstr "Trainer tools for sport groups at Innopolis University."
 msgid "Trainers"
 msgstr "Trainers"
 
+#: src/components/search/ask/AskApproval.tsx:304
 #: src/components/sport/sport-training-label.ts:25
 #: src/components/sport/SportHistoryPage.tsx:132
 msgid "Training"
@@ -10768,7 +10959,7 @@ msgstr "Training duration is unavailable."
 msgid "Training eligibility could not be fully loaded."
 msgstr "Training eligibility could not be fully loaded."
 
-#: src/components/sport/SportOverviewSection.tsx:400
+#: src/components/sport/SportOverviewSection.tsx:392
 msgid "Training types could not be loaded."
 msgstr "Training types could not be loaded."
 
@@ -10824,6 +11015,10 @@ msgstr "Two printers are available on campus right now:"
 #: src/components/clubs/EditClubPage.tsx:1186
 msgid "Type"
 msgstr "Type"
+
+#: src/components/sport/fitness-test/FitnessStudentAddField.tsx:158
+msgid "Type at least two characters, or a student ID."
+msgstr "Type at least two characters, or a student ID."
 
 #: src/components/when2meet/MeetingPage.tsx:1567
 msgid "Unable to load booking details."
@@ -10964,7 +11159,7 @@ msgstr "Untitled"
 msgid "Untitled event"
 msgstr "Untitled event"
 
-#: src/components/clubs/ClubPage.tsx:184
+#: src/components/clubs/ClubPage.tsx:186
 msgid "Upcoming Events"
 msgstr "Upcoming Events"
 
@@ -10973,12 +11168,12 @@ msgid "Upcoming Trainings"
 msgstr "Upcoming Trainings"
 
 #. placeholder {0}: id("calendar_event_id")
-#: src/components/search/ask/AskApproval.tsx:158
+#: src/components/search/ask/AskApproval.tsx:171
 msgid "Update event #{0} in your AI Calendar"
 msgstr "Update event #{0} in your AI Calendar"
 
 #. placeholder {0}: id("draft_id")
-#: src/components/search/ask/AskApproval.tsx:150
+#: src/components/search/ask/AskApproval.tsx:163
 msgid "Update event draft {0} (not submitted for moderation, not published)"
 msgstr "Update event draft {0} (not submitted for moderation, not published)"
 
@@ -11033,7 +11228,7 @@ msgstr "Upload config.yaml in the “Settings” tab."
 msgid "Upload new logo"
 msgstr "Upload new logo"
 
-#: src/components/sport/SportOverviewSection.tsx:151
+#: src/components/sport/SportOverviewSection.tsx:143
 #: src/components/sport/SportProfilePage.tsx:300
 msgid "Upload self-sport"
 msgstr "Upload self-sport"
@@ -11078,6 +11273,10 @@ msgstr "URL-friendly identifier for the club"
 #: src/components/account/MyTokenPage.tsx:72
 msgid "Use only for development. Do not send it to untrusted people or applications!"
 msgstr "Use only for development. Do not send it to untrusted people or applications!"
+
+#: src/components/sport/fitness-test/FitnessResultsTable.tsx:325
+msgid "Use server value"
+msgstr "Use server value"
 
 #: src/components/search/SourceRequests.tsx:214
 #~ msgid "Use t.me/username or max.ru/username for a public chat or channel, t.me/+HASH or t.me/joinchat/HASH for a private Telegram invitation, or max.ru/join/HASH for a private MAX invitation. Links with https:// are also supported."
@@ -11489,6 +11688,10 @@ msgstr "What was announced in my available chats this week?"
 msgid "What was wrong?"
 msgstr "What was wrong?"
 
+#: src/components/search/ask/AskApproval.tsx:230
+msgid "When"
+msgstr "When"
+
 #: src/components/board-games/BoardGamesAdminPage.tsx:353
 #: src/components/board-games/UserReservationDetailsModal.tsx:115
 #: src/components/board-games/UserReservationDetailsModal.tsx:380
@@ -11640,7 +11843,8 @@ msgstr "Yellow (for students)"
 msgid "Yellow access level (for students)"
 msgstr "Yellow access level (for students)"
 
-#: src/components/search/ask/AskApproval.tsx:201
+#: src/components/search/ask/AskApproval.tsx:216
+#: src/components/search/ask/AskApproval.tsx:314
 msgid "yes"
 msgstr "yes"
 
@@ -11664,7 +11868,7 @@ msgstr "You are all set"
 msgid "You are better than <0>{betterThan}%</0> of the students!"
 msgstr "You are better than <0>{betterThan}%</0> of the students!"
 
-#: src/components/sport/SportPageShell.tsx:66
+#: src/components/sport/SportPageShell.tsx:78
 msgid "You are not a student"
 msgstr "You are not a student"
 
@@ -11795,7 +11999,7 @@ msgstr "You have no reservations yet."
 msgid "You have unsaved changes. Are you sure you want to leave?"
 msgstr "You have unsaved changes. Are you sure you want to leave?"
 
-#: src/components/sport/SportPageShell.tsx:48
+#: src/components/sport/SportPageShell.tsx:50
 msgid "You may not be registered in the sport system yet."
 msgstr "You may not be registered in the sport system yet."
 
@@ -11803,7 +12007,7 @@ msgstr "You may not be registered in the sport system yet."
 msgid "You need <0>at least two responsible clubmates</0> to set up a club. Think about positions like communications officer, marketing assistant, treasurer, etc."
 msgstr "You need <0>at least two responsible clubmates</0> to set up a club. Think about positions like communications officer, marketing assistant, treasurer, etc."
 
-#: src/components/sport/SportPageShell.tsx:69
+#: src/components/sport/SportPageShell.tsx:81
 msgid "You will get access after the semester start."
 msgstr "You will get access after the semester start."
 

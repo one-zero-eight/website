@@ -79,7 +79,7 @@ export function ClubPage({ clubSlug }: { clubSlug: string }) {
   const canEditClub = canUserEditClub(clubsUser, club.id);
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-4">
+    <div className="@container/content mx-auto w-full max-w-5xl space-y-6 px-4 py-4">
       <Helmet>
         <title>{club.title}</title>
         <meta name="description" content={club.short_description} />
@@ -125,9 +125,11 @@ export function ClubPage({ clubSlug }: { clubSlug: string }) {
           />
         </div>
         <div className="card-body">
-          <div className="flex items-center justify-between gap-2">
-            <h1 className="card-title text-3xl font-bold">{club.title}</h1>
-            <div className="flex shrink-0 items-center gap-2">
+          <div className="flex flex-col items-start justify-between gap-2 @2xl/content:flex-row @2xl/content:items-center">
+            <h1 className="card-title min-w-0 text-3xl font-bold wrap-break-word">
+              {club.title}
+            </h1>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
               {!club.is_active && (
                 <span className="badge badge-error">
                   <Trans>Inactive</Trans>

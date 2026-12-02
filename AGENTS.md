@@ -168,6 +168,15 @@ If you create a new service, most probably you need to add it to the sidebar in 
 
 `src/components/clubs/ClubsTabs.tsx` is a good example of tabs component.
 
+### Visual (screenshot) tests
+
+Every route is screenshotted in CI (EN/RU × light/dark × desktop/tablet/mobile × different roles) against a production build with all API requests mocked. The harness lives in `visual/`; see the "Visual tests" section of `README.md` for details.
+
+- **New page:** add the route to `visual/scenarios.ts`. Its type requires every route from `src/app/route-tree.gen.ts`, so `pnpm run typecheck` fails until the route is added. Set `url` with real params (ids from `visual/mocks/data/ids.ts`) for routes with `$params`, or use `{ skip: "reason" }` for redirects and layouts. Optional: `states` (interactions such as opening a modal), `mask` (parts that change by themselves), `storage` (extra localStorage), `variants`/`personaVariants` (fewer variants, e.g. `authWall` for a signed-out persona that only sees the auth wall).
+- **Personas (users and roles):** list only the personas the page content differs for in the scenario's `personas` (the sidebar is covered by `/dashboard` and `/menu`). Personas are defined in `visual/personas.ts`: a base account (or `null` for signed out) plus roles in services. A new service role is a new field there, a new persona if needed, and the mock of that service's "who am I" endpoint reading it.
+- **Mocks:** handlers are in `visual/mocks/handlers/<service>.ts` (registered in `handlers/index.ts`), shared fixtures in `visual/mocks/data/`. Use the typed factories from `visual/mocks/http.ts` (`api.<service>.get("/path", ({ response }) => response(200).json(...))`), so the mocks follow `src/api/*/types.ts`; use helpers from `handlers/common.ts` for error responses and `msw`'s `http` with a full URL only for endpoints missing from the schema (`.ics`, static files). Keep data deterministic: fixed dates around the frozen time (2026-10-14 10:30 MSK), no randomness. A page calling an endpoint without a mock fails with `Request without a mock: GET https://…`: add the handler. After `pnpm run gen:api`, fix the mocks the typecheck points to.
+- **Checks:** do not run the whole screenshot suite (`pnpm vrt`, `pnpm vrt:diff` without filters, or Playwright with `visual/playwright.config.ts` over all tests) unless the user explicitly asks: it takes minutes and loads the machine. To check your change, run `pnpm run typecheck` and, if really needed, a filtered run of the affected pages, e.g. `pnpm vrt -- --grep "clubs" --project desktop-light-en`.
+
 ### API calls
 
 We use TanStack Query with OpenAPI-TypeScript to call the API.

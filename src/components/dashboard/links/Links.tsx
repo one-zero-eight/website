@@ -137,7 +137,7 @@ const Links = () => {
           />
           {!import.meta.env.VITE_PRODUCTION && (
             <Link
-              to="/search/ask"
+              to="/catix"
               search={{ q: searchQuery }}
               className="btn btn-primary btn-outline shrink-0"
             >

@@ -95,7 +95,7 @@ export function ChatsPage() {
           </li>
         ))}
       </ul>
-      <Link to="/search/admin/proposals" className="link w-fit">
+      <Link to="/catix/admin/proposals" className="link w-fit">
         <Trans>Chats proposed from Moodle courses</Trans>
       </Link>
     </div>
@@ -149,7 +149,7 @@ function ChatRow({ chat }: { chat: Chat }) {
   const body = (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="min-w-0 flex-1 font-medium break-words">
+        <span className="min-w-40 flex-1 font-medium break-words">
           {chat.title || <Trans>Untitled</Trans>}
         </span>
         {badges}
@@ -169,7 +169,7 @@ function ChatRow({ chat }: { chat: Chat }) {
   if (chat.platform === "telegram") {
     return (
       <Link
-        to="/search/admin/telegram/$chatId"
+        to="/catix/admin/telegram/$chatId"
         params={{ chatId: chat.chat_id }}
         className={className}
       >
@@ -179,7 +179,7 @@ function ChatRow({ chat }: { chat: Chat }) {
   }
   return (
     <Link
-      to="/search/admin/max/$chatId"
+      to="/catix/admin/max/$chatId"
       params={{ chatId: chat.chat_id }}
       className={className}
     >
