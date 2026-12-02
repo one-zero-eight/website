@@ -42,7 +42,22 @@ export const routes: Record<RoutePath, RouteEntry> = {
   "/extension": { personas: ["anon"] },
   "/scholarship": { personas: ["anon"] },
   "/start": { personas: ["anon"] },
-  "/timer": { personas: ["anon"] },
+  "/timer/": { personas: ["anon"] },
+  "/timer/pomodoro": { personas: ["anon"] },
+  "/timer/hackathon/": {
+    personas: ["anon"],
+    personaVariants: { anon: authWall },
+  },
+  "/timer/hackathon/$id": {
+    url: "/timer/hackathon/1",
+    personas: ["anon"],
+    personaVariants: { anon: authWall },
+  },
+  "/timer/join/$code": {
+    url: "/timer/join/00000000-0000-4000-8000-000000000001",
+    personas: ["anon"],
+    personaVariants: { anon: authWall },
+  },
   "/workshops": { personas: ["anon"] },
   "/calendar": {
     personas: ["anon", "student"],
