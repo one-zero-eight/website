@@ -13,14 +13,14 @@ function RouteComponent() {
   return (
     <>
       <Helmet>
-        <title>Hackathon Timer</title>
+        <title>Checkpoint Timer</title>
         <meta
           name="description"
-          content="Track milestones and time left until the next event of a hackathon or release."
+          content="Track milestones and see how much time is left until the next checkpoint."
         />
       </Helmet>
 
-      <Topbar title="Hackathon Timer" />
+      <Topbar title="Checkpoint Timer" />
       <TimerPageTabs />
       <RequireAuth>
         <HackathonStartPage />

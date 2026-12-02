@@ -6,7 +6,7 @@ export function TimerPageTabs() {
       <TabLink to="/timer">Countdown</TabLink>
       <TabLink to="/timer/pomodoro">Pomodoro</TabLink>
       <TabLink to="/timer/hackathon" activeOptions={{ exact: false }}>
-        Hackathon
+        Checkpoint
       </TabLink>
     </div>
   );

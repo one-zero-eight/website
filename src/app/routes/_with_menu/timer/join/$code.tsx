@@ -18,11 +18,11 @@ function RouteComponent() {
         <title>Join Timer</title>
         <meta
           name="description"
-          content="Join a hackathon timer by invitation link."
+          content="Join a checkpoint timer by invitation link."
         />
       </Helmet>
 
-      <Topbar title="Hackathon Timer" />
+      <Topbar title="Checkpoint Timer" />
       <TimerPageTabs />
       <RequireAuth>
         <JoinTimerPage invitation={code} />
