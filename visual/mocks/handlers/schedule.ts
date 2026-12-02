@@ -179,20 +179,35 @@ export function scheduleHandlers(persona: Persona) {
       }),
     ),
 
-    api.schedule.post("/users/me/get-schedule-access-key", ({ response }) =>
-      me
-        ? response(200).json({
-            new: false,
-            access_key: {
-              user_id: me.id,
-              access_key: "visual-access-key",
-              resource_path: "/users/me/music-room.ics",
-            },
-          })
-        : notAuthenticated(),
+    api.schedule.post(
+      "/users/me/get-schedule-access-key",
+      ({ query, response }) =>
+        me
+          ? response(200).json({
+              new: false,
+              access_key: {
+                user_id: me.id,
+                access_key: "visual-access-key",
+                resource_path:
+                  query.get("resource_path") === `/users/${me.id}/all.ics`
+                    ? `/users/${me.id}/all.ics`
+                    : "/users/me/music-room.ics",
+              },
+            })
+          : notAuthenticated(),
     ),
 
     // Calendars
+    http.get(`${apiUrls.schedule}/users/me/all.ics`, () =>
+      me
+        ? icsResponse(
+            "Schedule",
+            [ids.eventGroupAlias, ...(me.favorite_event_groups ?? [])]
+              .filter((alias) => !me.hidden_event_groups?.includes(alias))
+              .flatMap(groupClasses),
+          )
+        : notAuthenticated(),
+    ),
     http.get(`${apiUrls.schedule}/users/me/music-room.ics`, () =>
       icsResponse("Music room", musicRoomEvents.slice(0, 1)),
     ),

@@ -12,12 +12,17 @@ import { Modal } from "@/components/common/Modal.tsx";
 import ScheduleLinkCopy from "@/components/schedule/ScheduleLinkCopy.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { getICSLink, getPersonalLink } from "@/api/schedule/calendars/links.ts";
+import {
+  getICSLink,
+  getMyScheduleLink,
+  getPersonalLink,
+} from "@/api/schedule/calendars/links.ts";
 import { TargetForExport } from "@/api/schedule/types.ts";
 
 export type ExportTarget =
   | { type: "event-group"; alias: string }
   | { type: "personal"; target: TargetForExport }
+  | { type: "all-schedule" }
   | { type: "ai-calendar" };
 
 export function ExportModal({
@@ -33,7 +38,12 @@ export function ExportModal({
 }) {
   const { t, i18n } = useLingui();
   const eventGroupAlias = target?.type === "event-group" ? target.alias : null;
-  const personalTarget = target?.type === "personal" ? target.target : null;
+  const isAllScheduleTarget = target?.type === "all-schedule";
+  const personalTarget = isAllScheduleTarget
+    ? "all"
+    : target?.type === "personal"
+      ? target.target
+      : null;
   const isAiCalendarTarget = target?.type === "ai-calendar";
   const { data: scheduleUser } = $schedule.useQuery("get", "/users/me");
   const { data: eventGroup } = $schedule.useQuery(
@@ -47,7 +57,7 @@ export function ExportModal({
     },
   );
 
-  const { data: scheduleKey } = $schedule.useQuery(
+  const scheduleKeyQuery = $schedule.useQuery(
     "post",
     "/users/me/get-schedule-access-key",
     {
@@ -58,7 +68,10 @@ export function ExportModal({
       },
     },
     {
-      enabled: personalTarget !== null && scheduleUser !== undefined,
+      enabled:
+        personalTarget !== null &&
+        scheduleUser !== undefined &&
+        (!isAllScheduleTarget || open),
       refetchOnMount: false,
       refetchOnReconnect: false,
       refetchOnWindowFocus: false,
@@ -72,12 +85,14 @@ export function ExportModal({
     calendarURL = getICSLink(eventGroupAlias, scheduleUser?.id, "url");
   }
 
-  if (personalTarget && scheduleKey) {
+  if (personalTarget && scheduleKeyQuery.data) {
+    const { access_key: scheduleKey } = scheduleKeyQuery.data;
     calendarURL = getPersonalLink(
-      scheduleKey.access_key.resource_path,
-      scheduleKey.access_key.access_key,
+      scheduleKey.resource_path,
+      scheduleKey.access_key,
     );
   }
+  const previewURL = isAllScheduleTarget ? getMyScheduleLink() : calendarURL;
 
   return (
     <Modal
@@ -106,9 +121,29 @@ export function ExportModal({
             <li>
               <Trans>Copy the link.</Trans>
               <ScheduleLinkCopy
-                url={calendarURL || ""}
+                url={calendarURL}
                 copyButtonRef={copyButtonRef}
+                sensitive={isAllScheduleTarget}
+                disabled={isAllScheduleTarget && !calendarURL}
               />
+              {isAllScheduleTarget && scheduleKeyQuery.isFetching && (
+                <span className="loading loading-spinner loading-sm" />
+              )}
+              {isAllScheduleTarget && scheduleKeyQuery.isError && (
+                <div className="flex items-center gap-2">
+                  <p className="text-error">
+                    {formatApiErrorMessage(scheduleKeyQuery.error)}
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    disabled={scheduleKeyQuery.isFetching}
+                    onClick={() => void scheduleKeyQuery.refetch()}
+                  >
+                    <Trans>Retry</Trans>
+                  </button>
+                </div>
+              )}
             </li>
             <li>
               <Trans>
@@ -134,8 +169,8 @@ export function ExportModal({
           <div className="-m-4">
             <Calendar
               config={{
-                urls: calendarURL
-                  ? [{ url: calendarURL, eventGroup: eventGroup }]
+                urls: previewURL
+                  ? [{ url: previewURL, eventGroup: eventGroup }]
                   : [],
               }}
               viewStorageId="popup"
@@ -344,8 +379,13 @@ function AiCalendarExport({ open }: { open: boolean }) {
   );
 }
 
-function getExportModalText(target: TargetForExport) {
+function getExportModalText(target: TargetForExport | "all") {
   switch (target) {
+    case "all":
+      return {
+        title: msg`Export entire schedule`,
+        description: msg`Subscribe to your visible schedule groups in one calendar. It will update when your schedule changes.`,
+      };
     case TargetForExport.music_room:
       return {
         title: msg`Export music room bookings`,

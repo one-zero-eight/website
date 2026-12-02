@@ -5,7 +5,8 @@ import { I18nProvider } from "@lingui/react";
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { ExportModal } from "./ExportModal";
+import { ExportModal, type ExportTarget } from "./ExportModal";
+import { getMyScheduleLink } from "@/api/schedule/calendars/links.ts";
 import { TargetForExport } from "@/api/schedule/types.ts";
 
 const mocks = vi.hoisted(() => ({
@@ -94,10 +95,13 @@ vi.mock("@/api/schedule", () => ({
       const [, path] = args as [string, string];
       if (path === "/users/me") return { data: { id: 42 } };
       if (path === "/users/me/get-schedule-access-key") {
+        const { params } = args[2] as {
+          params: { query: { resource_path: string } };
+        };
         return {
           data: {
             access_key: {
-              resource_path: "/users/42/sport.ics",
+              resource_path: params.query.resource_path,
               access_key: "legacy-calendar-secret",
             },
           },
@@ -157,10 +161,7 @@ afterEach(() => {
 
 function renderExportModal(
   open: boolean,
-  target:
-    | { type: "ai-calendar" }
-    | { type: "event-group"; alias: string }
-    | { type: "personal"; target: TargetForExport } = { type: "ai-calendar" },
+  target: ExportTarget = { type: "ai-calendar" },
   locale = "en",
 ) {
   return act(async () => {
@@ -412,6 +413,26 @@ it("keeps existing personal calendar exports on their existing flow", async () =
   expect(
     container.querySelector(".calendar-preview")?.getAttribute("data-urls"),
   ).toContain("legacy-calendar-secret");
+});
+
+it("exports the combined schedule with a private link and authenticated preview", async () => {
+  await renderExportModal(true, { type: "all-schedule" });
+
+  expect(mocks.scheduleQueries).toContainEqual([
+    "post",
+    "/users/me/get-schedule-access-key",
+    { params: { query: { resource_path: "/users/42/all.ics" } } },
+    expect.objectContaining({ enabled: true }),
+  ]);
+  expect(container.querySelector<HTMLInputElement>("input")?.value).toContain(
+    "/users/42/all.ics?access_key=legacy-calendar-secret",
+  );
+  expect(container.querySelector("input")?.className).toContain(
+    "ym-disable-keys",
+  );
+  expect(
+    container.querySelector(".calendar-preview")?.getAttribute("data-urls"),
+  ).toBe(getMyScheduleLink());
 });
 
 it("invalidates export-key data after a revoke completes after closing", async () => {
