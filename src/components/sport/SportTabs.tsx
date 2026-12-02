@@ -25,6 +25,14 @@ export function SportTabs() {
           <Trans>Trainer</Trans>
         </TabLink>
       ) : null}
+      {isAdmin ? (
+        <TabLink
+          to="/sport/fitness-test"
+          activeOptions={{ exact: false, includeSearch: false }}
+        >
+          <Trans>Fitness test</Trans>
+        </TabLink>
+      ) : null}
       <TabLink to="/sport/info">
         <Trans>Info</Trans>
       </TabLink>

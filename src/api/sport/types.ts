@@ -419,10 +419,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /**
-     * Get Exercises
-     * @description Get all fitness test exercises for a specific semester.
-     */
+    /** Get Exercises */
     get: operations["fitness_test_get_exercises"];
     put?: never;
     post?: never;
@@ -439,13 +436,11 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /**
-     * Get Sessions
-     * @description Get all fitness test sessions for a specific semester or all.
-     */
+    /** Get Sessions */
     get: operations["fitness_test_get_sessions"];
     put?: never;
-    post?: never;
+    /** Create Session */
+    post: operations["fitness_test_create_session"];
     delete?: never;
     options?: never;
     head?: never;
@@ -459,41 +454,65 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /**
-     * Get Fitness Test Session
-     * @description Get grouped fitness test results for a session.
-     */
-    get: operations["fitness_test_get_fitness_test_session"];
-    put?: never;
-    /**
-     * Upload Fitness Test Results
-     * @description Upload or update student fitness test results.
-     */
-    post: operations["fitness_test_upload_fitness_test_results"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/fitness-test/suggest-student": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Suggest Fitness Test Student
-     * @description Suggest students based on a search term for fitness test.
-     */
-    get: operations["fitness_test_suggest_fitness_test_student"];
+    /** Get Session */
+    get: operations["fitness_test_get_session"];
     put?: never;
     post?: never;
     delete?: never;
     options?: never;
     head?: never;
     patch?: never;
+    trace?: never;
+  };
+  "/fitness-test/sessions/{session_id}/suggest-student": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Suggest Student */
+    get: operations["fitness_test_suggest_student"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/fitness-test/sessions/{session_id}/students/{student_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Add Student */
+    put: operations["fitness_test_add_student"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/fitness-test/sessions/{session_id}/results": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Save Results */
+    patch: operations["fitness_test_save_results"];
     trace?: never;
   };
   "/references/medical-leave": {
@@ -820,6 +839,75 @@ export interface components {
       /** Groups */
       groups: components["schemas"]["ShortSportGroupSchema"][];
     };
+    /** FitnessTestCellErrorSchema */
+    FitnessTestCellErrorSchema: {
+      /** Student Id */
+      student_id: number;
+      /** Exercise Id */
+      exercise_id: number;
+      /** Message */
+      message: string;
+      /** Current Value */
+      current_value?: number | null;
+    };
+    /** FitnessTestCellSchema */
+    FitnessTestCellSchema: {
+      /** Student Id */
+      student_id: number;
+      /** Exercise Id */
+      exercise_id: number;
+      /** Value */
+      value: number | null;
+    };
+    /** FitnessTestChangeSchema */
+    FitnessTestChangeSchema: {
+      /** Student Id */
+      student_id: number;
+      /** Exercise Id */
+      exercise_id: number;
+      /** Value */
+      value: number | null;
+      /** Expected Value */
+      expected_value: number | null;
+    };
+    /** FitnessTestChangesSchema */
+    FitnessTestChangesSchema: {
+      /** Semester Id */
+      semester_id: number;
+      /** Changes */
+      changes: components["schemas"]["FitnessTestChangeSchema"][];
+    };
+    /** FitnessTestCreateSchema */
+    FitnessTestCreateSchema: {
+      /** Training Id */
+      training_id?: number | null;
+    };
+    /** FitnessTestDetailSchema */
+    FitnessTestDetailSchema: {
+      session: components["schemas"]["FitnessTestListItemSchema"];
+      /**
+       * Server Now
+       * Format: date-time
+       */
+      server_now: string;
+      /** Exercises */
+      exercises: components["schemas"]["FitnessTestExerciseSchema"][];
+      /** Students */
+      students: components["schemas"]["FitnessTestStudentSchema"][];
+    };
+    /** FitnessTestErrorDetailSchema */
+    FitnessTestErrorDetailSchema: {
+      /** Code */
+      code: string;
+      /** Message */
+      message: string;
+      /** Cells */
+      cells?: components["schemas"]["FitnessTestCellErrorSchema"][];
+    };
+    /** FitnessTestErrorSchema */
+    FitnessTestErrorSchema: {
+      detail: components["schemas"]["FitnessTestErrorDetailSchema"];
+    };
     /** FitnessTestExerciseResultSchema */
     FitnessTestExerciseResultSchema: {
       /** Exercise Id */
@@ -844,13 +932,72 @@ export interface components {
       /** Name */
       name: string;
       /** Unit */
-      unit?: string | null;
+      unit: string | null;
       /** Threshold */
-      threshold?: number | null;
+      threshold: number;
       /** Select */
-      select?: string[];
+      select: string[];
     };
-    /** FitnessTestSessionSchema */
+    /** FitnessTestListItemSchema */
+    FitnessTestListItemSchema: {
+      /** Session Id */
+      session_id: number | null;
+      /** Training Id */
+      training_id: number | null;
+      /** Title */
+      title: string | null;
+      /**
+       * Date
+       * Format: date-time
+       */
+      date: string;
+      /** End */
+      end: string | null;
+      /** Location */
+      location: string | null;
+      /** Semester Id */
+      semester_id: number;
+      /** Semester Name */
+      semester_name: string;
+      /** Can Edit */
+      can_edit: boolean;
+      /**
+       * Editable Until
+       * Format: date-time
+       */
+      editable_until: string;
+    };
+    /** FitnessTestListSchema */
+    FitnessTestListSchema: {
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /**
+       * Server Now
+       * Format: date-time
+       */
+      server_now: string;
+      /**
+       * Timezone
+       * @default Europe/Moscow
+       */
+      timezone: string;
+      /** Items */
+      items: components["schemas"]["FitnessTestListItemSchema"][];
+    };
+    /** FitnessTestRequestValidationErrorSchema */
+    FitnessTestRequestValidationErrorSchema: {
+      /** Detail */
+      detail: {
+        [key: string]: unknown;
+      }[];
+    };
+    /**
+     * FitnessTestSessionSchema
+     * @description The session metadata also used in student history.
+     */
     FitnessTestSessionSchema: {
       /** Id */
       id: number;
@@ -866,45 +1013,20 @@ export interface components {
       /** Teacher */
       teacher: string;
     };
-    /** FitnessTestSessionWithGroupedResultsSchema */
-    FitnessTestSessionWithGroupedResultsSchema: {
-      session: components["schemas"]["FitnessTestSessionSchema"];
-      /** Exercises */
-      exercises: components["schemas"]["FitnessTestExerciseSchema"][];
-      /** Results */
-      results: {
-        [
-          key: string
-        ]: components["schemas"]["FitnessTestStudentGroupedResultSchema"];
-      };
-    };
-    /** FitnessTestStudentExerciseResultSchema */
-    FitnessTestStudentExerciseResultSchema: {
-      /** Exercise Id */
-      exercise_id: number;
-      /** Exercise Name */
-      exercise_name: string;
-      /** Unit */
-      unit: string | null;
-      /** Value */
-      value: string;
-    };
-    /** FitnessTestStudentGroupedResultSchema */
-    FitnessTestStudentGroupedResultSchema: {
-      student: components["schemas"]["FitnessTestStudentInfoSchema"];
-      /** Exercise Results */
-      exercise_results: components["schemas"]["FitnessTestStudentExerciseResultSchema"][];
-    };
-    /** FitnessTestStudentInfoSchema */
-    FitnessTestStudentInfoSchema: {
-      /** User Id */
-      user_id: number;
-      /** Email */
-      email: string;
+    /** FitnessTestStudentSchema */
+    FitnessTestStudentSchema: {
+      /** Student Id */
+      student_id: number;
       /** First Name */
       first_name: string;
       /** Last Name */
       last_name: string;
+      /** Email */
+      email: string;
+      /** Values */
+      values: {
+        [key: string]: number | null;
+      };
     };
     /** FitnessTestStudentSessionResultSchema */
     FitnessTestStudentSessionResultSchema: {
@@ -917,24 +1039,8 @@ export interface components {
       max_score: number;
       /** Passed */
       passed: boolean;
-    };
-    /** FitnessTestUpdateEntrySchema */
-    FitnessTestUpdateEntrySchema: {
-      /** Student Id */
-      student_id: number;
-      /** Exercise Id */
-      exercise_id: number;
-      /** Value */
-      value: string;
-    };
-    /** FitnessTestUploadSchema */
-    FitnessTestUploadSchema: {
-      /** Semester Id */
-      semester_id: number;
-      /** Retake */
-      retake: boolean;
-      /** Results */
-      results: components["schemas"]["FitnessTestUpdateEntrySchema"][];
+      /** Is Complete */
+      is_complete: boolean;
     };
     /** GradeSetSchema */
     GradeSetSchema: {
@@ -1054,16 +1160,6 @@ export interface components {
       hours: number;
       /** Approved */
       approved: boolean;
-    };
-    /** PostStudentExerciseResultSchema */
-    PostStudentExerciseResultSchema: {
-      /**
-       * Result
-       * @default ok
-       */
-      result: string;
-      /** Session Id */
-      session_id: number;
     };
     /** ReferenceUploadResponseSchema */
     ReferenceUploadResponseSchema: {
@@ -1251,17 +1347,6 @@ export interface components {
       name: string;
       /** Description */
       description: string;
-    };
-    /** SuggestionSchema */
-    SuggestionSchema: {
-      /** Id */
-      id: number;
-      /** First Name */
-      first_name: string;
-      /** Last Name */
-      last_name: string;
-      /** Email */
-      email: string;
     };
     /** TrainerInfoSchema */
     TrainerInfoSchema: {
@@ -1458,26 +1543,38 @@ export type SchemaCourseCuratorSchema =
   components["schemas"]["CourseCuratorSchema"];
 export type SchemaDetailedSportSchema =
   components["schemas"]["DetailedSportSchema"];
+export type SchemaFitnessTestCellErrorSchema =
+  components["schemas"]["FitnessTestCellErrorSchema"];
+export type SchemaFitnessTestCellSchema =
+  components["schemas"]["FitnessTestCellSchema"];
+export type SchemaFitnessTestChangeSchema =
+  components["schemas"]["FitnessTestChangeSchema"];
+export type SchemaFitnessTestChangesSchema =
+  components["schemas"]["FitnessTestChangesSchema"];
+export type SchemaFitnessTestCreateSchema =
+  components["schemas"]["FitnessTestCreateSchema"];
+export type SchemaFitnessTestDetailSchema =
+  components["schemas"]["FitnessTestDetailSchema"];
+export type SchemaFitnessTestErrorDetailSchema =
+  components["schemas"]["FitnessTestErrorDetailSchema"];
+export type SchemaFitnessTestErrorSchema =
+  components["schemas"]["FitnessTestErrorSchema"];
 export type SchemaFitnessTestExerciseResultSchema =
   components["schemas"]["FitnessTestExerciseResultSchema"];
 export type SchemaFitnessTestExerciseSchema =
   components["schemas"]["FitnessTestExerciseSchema"];
+export type SchemaFitnessTestListItemSchema =
+  components["schemas"]["FitnessTestListItemSchema"];
+export type SchemaFitnessTestListSchema =
+  components["schemas"]["FitnessTestListSchema"];
+export type SchemaFitnessTestRequestValidationErrorSchema =
+  components["schemas"]["FitnessTestRequestValidationErrorSchema"];
 export type SchemaFitnessTestSessionSchema =
   components["schemas"]["FitnessTestSessionSchema"];
-export type SchemaFitnessTestSessionWithGroupedResultsSchema =
-  components["schemas"]["FitnessTestSessionWithGroupedResultsSchema"];
-export type SchemaFitnessTestStudentExerciseResultSchema =
-  components["schemas"]["FitnessTestStudentExerciseResultSchema"];
-export type SchemaFitnessTestStudentGroupedResultSchema =
-  components["schemas"]["FitnessTestStudentGroupedResultSchema"];
-export type SchemaFitnessTestStudentInfoSchema =
-  components["schemas"]["FitnessTestStudentInfoSchema"];
+export type SchemaFitnessTestStudentSchema =
+  components["schemas"]["FitnessTestStudentSchema"];
 export type SchemaFitnessTestStudentSessionResultSchema =
   components["schemas"]["FitnessTestStudentSessionResultSchema"];
-export type SchemaFitnessTestUpdateEntrySchema =
-  components["schemas"]["FitnessTestUpdateEntrySchema"];
-export type SchemaFitnessTestUploadSchema =
-  components["schemas"]["FitnessTestUploadSchema"];
 export type SchemaGradeSetSchema = components["schemas"]["GradeSetSchema"];
 export type SchemaHttpValidationError =
   components["schemas"]["HTTPValidationError"];
@@ -1493,8 +1590,6 @@ export type SchemaMedicalLeaveReferenceSchema =
   components["schemas"]["MedicalLeaveReferenceSchema"];
 export type SchemaParsedStravaSchema =
   components["schemas"]["ParsedStravaSchema"];
-export type SchemaPostStudentExerciseResultSchema =
-  components["schemas"]["PostStudentExerciseResultSchema"];
 export type SchemaReferenceUploadResponseSchema =
   components["schemas"]["ReferenceUploadResponseSchema"];
 export type SchemaSelfSportReportCreateSchema =
@@ -1514,7 +1609,6 @@ export type SchemaStudentInfoSchema =
   components["schemas"]["StudentInfoSchema"];
 export type SchemaStudentStatusSchema =
   components["schemas"]["StudentStatusSchema"];
-export type SchemaSuggestionSchema = components["schemas"]["SuggestionSchema"];
 export type SchemaTrainerInfoSchema =
   components["schemas"]["TrainerInfoSchema"];
 export type SchemaTrainerSchema = components["schemas"]["TrainerSchema"];
@@ -2641,7 +2735,7 @@ export interface operations {
   fitness_test_get_exercises: {
     parameters: {
       query?: {
-        /** @description Semester ID; if omitted, current semester is used if available */
+        /** @description Defaults to the current semester */
         semester_id?: number | null;
       };
       header?: never;
@@ -2650,7 +2744,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Get fitness test exercises */
+      /** @description Successful Response */
       200: {
         headers: {
           [name: string]: unknown;
@@ -2687,8 +2781,8 @@ export interface operations {
   fitness_test_get_sessions: {
     parameters: {
       query?: {
-        /** @description Semester ID; if omitted, all sessions are returned */
-        semester_id?: number | null;
+        /** @description Date in Europe/Moscow; defaults to today */
+        date?: string | null;
       };
       header?: never;
       path?: never;
@@ -2696,13 +2790,13 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Get fitness test sessions */
+      /** @description Successful Response */
       200: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["FitnessTestSessionSchema"][];
+          "application/json": components["schemas"]["FitnessTestListSchema"];
         };
       };
       /** @description Invalid token */
@@ -2730,7 +2824,63 @@ export interface operations {
       };
     };
   };
-  fitness_test_get_fitness_test_session: {
+  fitness_test_create_session: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["FitnessTestCreateSchema"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FitnessTestListItemSchema"];
+        };
+      };
+      /** @description Invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Unauthorized */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FitnessTestErrorSchema"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  fitness_test_get_session: {
     parameters: {
       query?: never;
       header?: never;
@@ -2741,13 +2891,13 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Get fitness test session results */
+      /** @description Successful Response */
       200: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["FitnessTestSessionWithGroupedResultsSchema"];
+          "application/json": components["schemas"]["FitnessTestDetailSchema"];
         };
       };
       /** @description Invalid token */
@@ -2764,8 +2914,48 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description No results found */
-      404: {
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  fitness_test_suggest_student: {
+    parameters: {
+      query: {
+        term: string;
+      };
+      header?: never;
+      path: {
+        session_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FitnessTestStudentSchema"][];
+        };
+      };
+      /** @description Invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Unauthorized */
+      403: {
         headers: {
           [name: string]: unknown;
         };
@@ -2782,7 +2972,62 @@ export interface operations {
       };
     };
   };
-  fitness_test_upload_fitness_test_results: {
+  fitness_test_add_student: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        session_id: number;
+        student_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FitnessTestStudentSchema"];
+        };
+      };
+      /** @description Invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Unauthorized */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FitnessTestErrorSchema"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  fitness_test_save_results: {
     parameters: {
       query?: never;
       header?: never;
@@ -2793,7 +3038,7 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["FitnessTestUploadSchema"];
+        "application/json": components["schemas"]["FitnessTestChangesSchema"];
       };
     };
     responses: {
@@ -2803,74 +3048,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["PostStudentExerciseResultSchema"];
-        };
-      };
-      /** @description Upload or update student fitness test results */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Invalid data */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Invalid token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Unauthorized */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  fitness_test_suggest_fitness_test_student: {
-    parameters: {
-      query: {
-        /** @description Search term */
-        term: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Suggest students for fitness test */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SuggestionSchema"][];
+          "application/json": components["schemas"]["FitnessTestCellSchema"][];
         };
       };
       /** @description Invalid token */
@@ -2887,13 +3065,24 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Validation Error */
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FitnessTestErrorSchema"];
+        };
+      };
+      /** @description Unprocessable Entity */
       422: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
+          "application/json":
+            | components["schemas"]["FitnessTestErrorSchema"]
+            | components["schemas"]["FitnessTestRequestValidationErrorSchema"];
         };
       };
     };

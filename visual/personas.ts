@@ -87,6 +87,14 @@ export const personas = {
     ...student,
     sport: { admin: false, student: false, trainer: true },
   },
+  "sport-admin-trainer": {
+    ...student,
+    sport: { admin: true, student: false, trainer: true },
+  },
+  "sport-admin": {
+    ...student,
+    sport: { admin: true, student: false, trainer: false },
+  },
 } satisfies Record<string, Persona>;
 
 export type PersonaId = keyof typeof personas;

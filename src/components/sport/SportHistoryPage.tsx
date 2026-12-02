@@ -342,6 +342,7 @@ function FitnessTestResultRow({
     total_score: totalScore,
     max_score: maxScore,
     passed,
+    is_complete: isComplete,
   } = fitnessTest;
   const date = toDateSafe(session.date);
 
@@ -374,10 +375,20 @@ function FitnessTestResultRow({
           <span
             className={cn(
               "badge badge-sm",
-              passed ? "badge-success" : "badge-error",
+              !isComplete
+                ? "badge-warning"
+                : passed
+                  ? "badge-success"
+                  : "badge-error",
             )}
           >
-            {passed ? <Trans>Pass</Trans> : <Trans>Fail</Trans>}
+            {!isComplete ? (
+              <Trans>Incomplete</Trans>
+            ) : passed ? (
+              <Trans>Pass</Trans>
+            ) : (
+              <Trans>Fail</Trans>
+            )}
           </span>
         </div>
       </div>

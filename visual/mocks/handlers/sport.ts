@@ -9,6 +9,7 @@ import { people } from "../data/people.ts";
 import { toMoscowIso } from "../data/time.ts";
 import { api } from "../http.ts";
 import { notAuthenticated, notFound } from "./common.ts";
+import { fitnessTestHandlers } from "./fitness-test.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -173,6 +174,7 @@ export function sportHandlers(persona: Persona) {
     !!account && (sport.student || sport.trainer || sport.admin);
 
   return [
+    ...fitnessTestHandlers(persona),
     api.sport.get("/users/me", ({ response }) => {
       if (!account) return notAuthenticated();
       return response(200).json({
@@ -333,6 +335,7 @@ export function sportHandlers(persona: Persona) {
               total_score: 8,
               max_score: 10,
               passed: true,
+              is_complete: true,
             },
           ],
         },

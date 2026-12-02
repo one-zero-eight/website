@@ -3,6 +3,7 @@ import { users } from "./people.ts";
 /** Ids of fixture entities that the scenarios open. */
 export const ids = {
   userId: users[0].id,
+  fitnessSessionId: 701,
   formSlug: "dorm-feedback",
   clubSlug: "chess",
   clubWithUpdateSlug: "robotics",

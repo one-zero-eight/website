@@ -1,6 +1,6 @@
 import { $sport } from "@/api/sport";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { msg, plural } from "@lingui/core/macro";
 import type {
   SchemaParsedStravaSchema,
@@ -12,6 +12,7 @@ import { useToast } from "@/components/toast";
 import { queryClient } from "@/app/query-client.ts";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { SportRequirementsList } from "./SportRequirementsList";
 
 export function SportProgressSection({
   hours,
@@ -49,7 +50,6 @@ export function SportProgressSection({
         )
       : 0;
   const debtPct = totalRequired > 0 ? (debt / totalRequired) * 100 : 0;
-  const remaining = Math.max(0, totalRequired - earned);
   const deadline = currentSemester?.end ? new Date(currentSemester.end) : null;
   const daysLeft =
     deadline != null
@@ -115,17 +115,6 @@ export function SportProgressSection({
               ) : null}
             </div>
           </div>
-          {remaining > 0 ? (
-            <p className="text-base-content/75 text-center text-sm">
-              <Trans>
-                To pass the sport course you must get{" "}
-                <span className="text-base-content font-semibold">
-                  <Plural value={remaining} one="# hour" other="# hours" />
-                </span>{" "}
-                more and pass fitness test.
-              </Trans>
-            </p>
-          ) : null}
           {deadline != null && daysLeft != null ? (
             <p className="text-base-content/75 text-center text-sm">
               <Trans>Deadline:</Trans>{" "}
@@ -142,6 +131,9 @@ export function SportProgressSection({
               })})`}
             </p>
           ) : null}
+          {studentId != null && (
+            <SportRequirementsList hours={hours} studentId={studentId} />
+          )}
           <div className="flex flex-wrap justify-center gap-2 pt-1">
             <button
               type="button"
