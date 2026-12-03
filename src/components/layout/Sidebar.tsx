@@ -1,13 +1,13 @@
 import { useMe } from "@/api/accounts/user.ts";
 import { LeaveFeedbackButton } from "@/components/layout/LeaveFeedbackButton.tsx";
 import { useImpersonatingUser } from "@/components/admin/useImpersonation.ts";
-import { useTimerMenuItems } from "@/components/timer/lib/useTimerMenuItems.ts";
 import {
   isMenuItemVisible,
+  items,
   LinkItemType,
 } from "@/components/layout/menu-links.tsx";
 import { Trans } from "@lingui/react/macro";
-import { Link } from "@tanstack/react-router";
+import { Link, useMatchRoute } from "@tanstack/react-router";
 import { cn } from "@/lib/ui/cn";
 import { useLocalStorage } from "usehooks-ts";
 import Logo from "../icons/Logo";
@@ -18,7 +18,6 @@ export default function Sidebar() {
     false,
   );
   const { me } = useMe();
-  const items = useTimerMenuItems();
   const [impersonatingUser] = useImpersonatingUser();
 
   return (
@@ -124,6 +123,7 @@ function SidebarLink({
 }: LinkItemType & {
   isMinimized: boolean;
 }) {
+  const matchRoute = useMatchRoute();
   const children = (
     <>
       {icon}
@@ -159,6 +159,7 @@ function SidebarLink({
     );
   } else if (props.type === "local") {
     const {
+      activeMatchTo,
       staff_only: _staff_only,
       innohassle_admin_only: _innohassle_admin_only,
       hideOnMore: _hideOnMore,
@@ -171,6 +172,9 @@ function SidebarLink({
           "text-base-content/50 hover:bg-base-300 flex w-full rounded-sm py-0.5 select-none",
           "[&.is-active]:text-primary",
           !isMinimized ? "px-2 text-2xl" : "justify-center px-0.5 text-2xl",
+          activeMatchTo &&
+            matchRoute({ to: activeMatchTo, fuzzy: true }) &&
+            "is-active",
         )}
         activeProps={{ className: "is-active" }}
         {...linkProps}

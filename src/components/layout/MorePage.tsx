@@ -5,18 +5,17 @@ import { SwitchLocaleButton } from "@/components/layout/SwitchLocaleButton.tsx";
 import SwitchThemeButton from "@/components/layout/SwitchThemeButton.tsx";
 import UserMenu from "@/components/layout/UserMenu.tsx";
 import { useImpersonatingUser } from "@/components/admin/useImpersonation.ts";
-import { useTimerMenuItems } from "@/components/timer/lib/useTimerMenuItems.ts";
 import {
   isMenuItemVisible,
+  items,
   LinkItemType,
 } from "@/components/layout/menu-links.tsx";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Link } from "@tanstack/react-router";
+import { Link, useMatchRoute } from "@tanstack/react-router";
 import { cn } from "@/lib/ui/cn";
 
 export function MorePage() {
   const { me } = useMe();
-  const items = useTimerMenuItems();
   const [impersonatingUser] = useImpersonatingUser();
   const { t } = useLingui();
 
@@ -85,6 +84,7 @@ export function MorePage() {
 }
 
 function MenuLink({ icon, title, badge, ...props }: LinkItemType) {
+  const matchRoute = useMatchRoute();
   const children = (
     <>
       {icon}
@@ -116,6 +116,7 @@ function MenuLink({ icon, title, badge, ...props }: LinkItemType) {
     );
   } else if (props.type === "local") {
     const {
+      activeMatchTo,
       staff_only: _staff_only,
       innohassle_admin_only: _innohassle_admin_only,
       hideOnMore: _hideOnMore,
@@ -128,6 +129,9 @@ function MenuLink({ icon, title, badge, ...props }: LinkItemType) {
           "text-base-content/70 hover:bg-base-300 flex w-full rounded-xl py-2 select-none",
           "[&.is-active]:text-primary",
           "px-4 text-2xl",
+          activeMatchTo &&
+            matchRoute({ to: activeMatchTo, fuzzy: true }) &&
+            "is-active",
         )}
         activeProps={{ className: "is-active" }}
         {...linkProps}

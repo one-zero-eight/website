@@ -35,6 +35,7 @@ export type LocalLink = {
   title: string;
   icon: React.ReactNode;
   badge?: React.ReactNode;
+  activeMatchTo?: ValidateLinkOptions["to"];
 } & ValidateLinkOptions;
 
 export type ExternalLink = {
@@ -206,7 +207,8 @@ export const items: ItemType[] = [
   {
     type: "local",
     title: "Timer",
-    to: "/timer",
+    to: "/timer/latest",
+    activeMatchTo: "/timer",
     icon: <span className="icon-[material-symbols--timer-outline-rounded]" />,
   },
   {
