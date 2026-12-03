@@ -17,6 +17,7 @@ import { scheduleHandlers } from "./schedule.ts";
 import { searchHandlers } from "./search.ts";
 import { sportHandlers } from "./sport.ts";
 import { tabletennisHandlers } from "./tabletennis.ts";
+import { timerHandlers } from "./timer.ts";
 import { when2meetHandlers } from "./when2meet.ts";
 
 export { buildAccountUser } from "./accounts.ts";
@@ -39,6 +40,7 @@ export function buildHandlers(persona: Persona): RequestHandler[] {
     ...sportHandlers(persona),
     ...studentAffairsHandlers(),
     ...tabletennisHandlers(persona),
+    ...timerHandlers(persona),
     ...when2meetHandlers(persona),
   ];
 }

@@ -16,5 +16,6 @@ export const ids = {
   maxChatId: "-72000000001",
   telegramChatId: "-1001234567890",
   meetingId: "team-sync",
+  timerId: 1,
   askChatId: "chat-dorms",
 };

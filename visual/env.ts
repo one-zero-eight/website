@@ -36,6 +36,7 @@ export const apiUrls = {
   studentAffairs: requireEnv("VITE_STUDENT_AFFAIRS_API_URL"),
   forms: requireEnv("VITE_FORMS_API_URL"),
   tabletennis: requireEnv("VITE_TABLETENNIS_API_URL"),
+  timer: requireEnv("VITE_TIMER_API_URL"),
   scheduleAssistant: requireEnv("VITE_SCHEDULE_ASSISTANT_API_URL"),
   printers: requireEnv("VITE_PRINTERS_API_URL"),
   sport: requireEnv("VITE_INNOSPORT_API_URL"),
