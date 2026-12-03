@@ -134,8 +134,8 @@ msgstr ""
 #. placeholder {0}: Math.round(actualSecondsAdded / 60)
 #: src/components/timer/countdown/lib/useTimer.ts:394
 #: src/components/timer/countdown/lib/useTimer.ts:448
-msgid "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
-msgstr ""
+#~ msgid "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
+#~ msgstr ""
 
 #. placeholder {0}: fitnessTests.length
 #: src/components/sport/SportHistoryPage.tsx:257
@@ -705,8 +705,8 @@ msgstr ""
 msgid "About one-zero-eight"
 msgstr ""
 
-#: src/components/layout/MorePage.tsx:77
-#: src/components/layout/Sidebar.tsx:105
+#: src/components/layout/MorePage.tsx:76
+#: src/components/layout/Sidebar.tsx:104
 msgid "About us"
 msgstr ""
 
@@ -4808,7 +4808,7 @@ msgstr ""
 msgid "Get started"
 msgstr ""
 
-#: src/components/layout/MorePage.tsx:27
+#: src/components/layout/MorePage.tsx:26
 msgid "GitHub"
 msgstr ""
 
@@ -10257,7 +10257,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/admin/AdminUserDetails.tsx:298
-#: src/components/layout/MorePage.tsx:37
+#: src/components/layout/MorePage.tsx:36
 #: src/components/onboarding/OnboardingProgress.tsx:8
 msgid "Telegram"
 msgstr ""
@@ -10788,7 +10788,7 @@ msgstr ""
 msgid "Time & date"
 msgstr ""
 
-#: src/components/timer/countdown/lib/useTimer.ts:487
+#: src/components/timer/countdown/lib/useTimer.ts:459
 msgid "Time is up!"
 msgstr ""
 
@@ -10820,13 +10820,13 @@ msgstr ""
 
 #: src/components/timer/countdown/lib/useTimer.ts:371
 #: src/components/timer/countdown/lib/useTimer.ts:415
-msgid "Timer is already at maximum (99:59:59)"
-msgstr ""
+#~ msgid "Timer is already at maximum (99:59:59)"
+#~ msgstr ""
 
 #: src/components/timer/countdown/lib/useTimer.ts:391
 #: src/components/timer/countdown/lib/useTimer.ts:445
-msgid "Timer set to maximum (99:59:59)"
-msgstr ""
+#~ msgid "Timer set to maximum (99:59:59)"
+#~ msgstr ""
 
 #: src/components/timer/countdown/TimerPage.tsx:206
 msgid "Timer title..."

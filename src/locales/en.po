@@ -134,8 +134,8 @@ msgstr "{0, plural, one {# training} other {# trainings}}"
 #. placeholder {0}: Math.round(actualSecondsAdded / 60)
 #: src/components/timer/countdown/lib/useTimer.ts:394
 #: src/components/timer/countdown/lib/useTimer.ts:448
-msgid "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
-msgstr "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
+#~ msgid "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
+#~ msgstr "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
 
 #. placeholder {0}: fitnessTests.length
 #: src/components/sport/SportHistoryPage.tsx:257
@@ -705,8 +705,8 @@ msgstr "About"
 msgid "About one-zero-eight"
 msgstr "About one-zero-eight"
 
-#: src/components/layout/MorePage.tsx:77
-#: src/components/layout/Sidebar.tsx:105
+#: src/components/layout/MorePage.tsx:76
+#: src/components/layout/Sidebar.tsx:104
 msgid "About us"
 msgstr "About us"
 
@@ -4804,7 +4804,7 @@ msgstr "Get hands-on experience in your field of study in a safe environment whe
 msgid "Get started"
 msgstr "Get started"
 
-#: src/components/layout/MorePage.tsx:27
+#: src/components/layout/MorePage.tsx:26
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -10253,7 +10253,7 @@ msgstr "Technical"
 #~ msgstr "Tel: {phoneNumber}"
 
 #: src/components/admin/AdminUserDetails.tsx:298
-#: src/components/layout/MorePage.tsx:37
+#: src/components/layout/MorePage.tsx:36
 #: src/components/onboarding/OnboardingProgress.tsx:8
 msgid "Telegram"
 msgstr "Telegram"
@@ -10784,7 +10784,7 @@ msgstr "Time"
 msgid "Time & date"
 msgstr "Time & date"
 
-#: src/components/timer/countdown/lib/useTimer.ts:487
+#: src/components/timer/countdown/lib/useTimer.ts:459
 msgid "Time is up!"
 msgstr "Time is up!"
 
@@ -10816,13 +10816,13 @@ msgstr "Timer"
 
 #: src/components/timer/countdown/lib/useTimer.ts:371
 #: src/components/timer/countdown/lib/useTimer.ts:415
-msgid "Timer is already at maximum (99:59:59)"
-msgstr "Timer is already at maximum (99:59:59)"
+#~ msgid "Timer is already at maximum (99:59:59)"
+#~ msgstr "Timer is already at maximum (99:59:59)"
 
 #: src/components/timer/countdown/lib/useTimer.ts:391
 #: src/components/timer/countdown/lib/useTimer.ts:445
-msgid "Timer set to maximum (99:59:59)"
-msgstr "Timer set to maximum (99:59:59)"
+#~ msgid "Timer set to maximum (99:59:59)"
+#~ msgstr "Timer set to maximum (99:59:59)"
 
 #: src/components/timer/countdown/TimerPage.tsx:206
 msgid "Timer title..."
