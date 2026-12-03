@@ -28,5 +28,5 @@ export function useLastUsedTimer(openedTimer?: TimerType) {
 }
 
 function isTimerType(value: string): value is TimerType {
-  return value in TIMER_PATHS;
+  return Object.hasOwn(TIMER_PATHS, value);
 }
