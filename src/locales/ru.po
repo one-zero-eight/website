@@ -134,8 +134,8 @@ msgstr "{0, plural, one {# тренировка} few {# тренировки} ma
 #. placeholder {0}: Math.round(actualSecondsAdded / 60)
 #: src/components/timer/countdown/lib/useTimer.ts:394
 #: src/components/timer/countdown/lib/useTimer.ts:448
-msgid "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
-msgstr "{0, plural, one {К таймеру добавлена # минута} few {К таймеру добавлено # минуты} many {К таймеру добавлено # минут} other {К таймеру добавлено # минут}}"
+#~ msgid "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
+#~ msgstr "{0, plural, one {К таймеру добавлена # минута} few {К таймеру добавлено # минуты} many {К таймеру добавлено # минут} other {К таймеру добавлено # минут}}"
 
 #. placeholder {0}: fitnessTests.length
 #: src/components/sport/SportHistoryPage.tsx:257
@@ -705,8 +705,8 @@ msgstr "О клубе"
 msgid "About one-zero-eight"
 msgstr "О one-zero-eight"
 
-#: src/components/layout/MorePage.tsx:77
-#: src/components/layout/Sidebar.tsx:105
+#: src/components/layout/MorePage.tsx:76
+#: src/components/layout/Sidebar.tsx:104
 msgid "About us"
 msgstr "О нас"
 
@@ -4813,7 +4813,7 @@ msgstr "Получайте практический опыт в своей об�
 msgid "Get started"
 msgstr "Приступим"
 
-#: src/components/layout/MorePage.tsx:27
+#: src/components/layout/MorePage.tsx:26
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -10316,7 +10316,7 @@ msgstr "Технические"
 #~ msgstr "Тел.: {phoneNumber}"
 
 #: src/components/admin/AdminUserDetails.tsx:298
-#: src/components/layout/MorePage.tsx:37
+#: src/components/layout/MorePage.tsx:36
 #: src/components/onboarding/OnboardingProgress.tsx:8
 msgid "Telegram"
 msgstr "Telegram"
@@ -10859,7 +10859,7 @@ msgstr "Время"
 msgid "Time & date"
 msgstr "Время и дата"
 
-#: src/components/timer/countdown/lib/useTimer.ts:487
+#: src/components/timer/countdown/lib/useTimer.ts:459
 msgid "Time is up!"
 msgstr "Время вышло!"
 
@@ -10891,13 +10891,13 @@ msgstr "Таймер"
 
 #: src/components/timer/countdown/lib/useTimer.ts:371
 #: src/components/timer/countdown/lib/useTimer.ts:415
-msgid "Timer is already at maximum (99:59:59)"
-msgstr "Таймер уже на максимуме (99:59:59)"
+#~ msgid "Timer is already at maximum (99:59:59)"
+#~ msgstr "Таймер уже на максимуме (99:59:59)"
 
 #: src/components/timer/countdown/lib/useTimer.ts:391
 #: src/components/timer/countdown/lib/useTimer.ts:445
-msgid "Timer set to maximum (99:59:59)"
-msgstr "Таймер установлен на максимум (99:59:59)"
+#~ msgid "Timer set to maximum (99:59:59)"
+#~ msgstr "Таймер установлен на максимум (99:59:59)"
 
 #: src/components/timer/countdown/TimerPage.tsx:206
 msgid "Timer title..."

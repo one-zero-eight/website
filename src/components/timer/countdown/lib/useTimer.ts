@@ -1,4 +1,4 @@
-import { msg, plural } from "@lingui/core/macro";
+import { msg } from "@lingui/core/macro";
 import { useToast } from "@/components/toast";
 import { Dispatch, SetStateAction, useCallback, useRef, useState } from "react";
 import { useLastUsedTimer } from "@/components/timer/lib/useLastUsedTimer";
@@ -23,7 +23,7 @@ export const useTimer = ({
   const [minutes, setMinutes] = useState<string>("00");
   const [seconds, setSeconds] = useState<string>("00");
   const [targetEndTime, setTargetEndTime] = useState<number | null>(null);
-  const { showInfo, showSuccess, showError, showWarning } = useToast();
+  const { showInfo, showSuccess, showError } = useToast();
   const wakeLock = useWakeLock();
   const { setLastUsedTimer } = useLastUsedTimer();
 
@@ -367,10 +367,7 @@ export const useTimer = ({
       const newSecondsLeft = Math.min(secondsLeft + secondsToAdd, MAX_SECONDS);
       const actualSecondsAdded = newSecondsLeft - secondsLeft;
 
-      if (actualSecondsAdded <= 0) {
-        showWarning(msg`Timer is already at maximum (99:59:59)`);
-        return;
-      }
+      if (actualSecondsAdded <= 0) return;
 
       const newInitialSeconds = initialSeconds + actualSecondsAdded;
       setInitialSeconds(newInitialSeconds);
@@ -386,17 +383,6 @@ export const useTimer = ({
         pausedSecondsLeft: newSecondsLeft,
       };
       localStorage.setItem("timerState", JSON.stringify(stateToSave));
-
-      if (newSecondsLeft >= MAX_SECONDS) {
-        showWarning(msg`Timer set to maximum (99:59:59)`);
-      } else {
-        showSuccess(
-          msg`${plural(Math.round(actualSecondsAdded / 60), {
-            one: "Added # minute to timer",
-            other: "Added # minutes to timer",
-          })}`,
-        );
-      }
     } else if (targetEndTime) {
       // Timer is actively running - calculate current remaining time and add
       const now = Date.now();
@@ -411,10 +397,7 @@ export const useTimer = ({
       );
       const actualSecondsAdded = newSecondsLeft - currentRemainingSeconds;
 
-      if (actualSecondsAdded <= 0) {
-        showWarning(msg`Timer is already at maximum (99:59:59)`);
-        return;
-      }
+      if (actualSecondsAdded <= 0) return;
 
       const millisecondsToAdd = actualSecondsAdded * 1000;
       const newTargetEndTime = targetEndTime + millisecondsToAdd;
@@ -440,17 +423,6 @@ export const useTimer = ({
         targetEndTime: newTargetEndTime,
       };
       localStorage.setItem("timerState", JSON.stringify(stateToSave));
-
-      if (newSecondsLeft >= MAX_SECONDS) {
-        showWarning(msg`Timer set to maximum (99:59:59)`);
-      } else {
-        showSuccess(
-          msg`${plural(Math.round(actualSecondsAdded / 60), {
-            one: "Added # minute to timer",
-            other: "Added # minutes to timer",
-          })}`,
-        );
-      }
     }
   };
   const handleTimerComplete = useCallback(async () => {
