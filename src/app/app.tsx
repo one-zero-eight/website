@@ -6,6 +6,7 @@ import { PwaPromptProvider } from "@/app/pwa-prompt.tsx";
 import { queryClient } from "@/app/query-client.ts";
 import { UserInfoTracker } from "@/app/tracking/UserInfoTracker.tsx";
 import { YandexMetrika } from "@/app/tracking/YandexMetrika.tsx";
+import { PomodoroProvider } from "@/components/timer/pomodoro/PomodoroProvider.tsx";
 import { ToastContainer, ToastProvider } from "@/components/toast";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
@@ -21,7 +22,9 @@ export function App({ router }: { router: Register["router"] }) {
       <QueryClientProvider client={queryClient}>
         <PwaPromptProvider>
           <ToastProvider>
-            <AppRouter router={router} />
+            <PomodoroProvider>
+              <AppRouter router={router} />
+            </PomodoroProvider>
             <AppUpdatePrompt />
             <ToastContainer />
           </ToastProvider>
