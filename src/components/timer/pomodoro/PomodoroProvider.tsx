@@ -3,7 +3,7 @@ import { useLastUsedTimer } from "@/components/timer/lib/useLastUsedTimer";
 import { usePomodoro } from "./lib/usePomodoro";
 import { usePomodoroAlerts } from "./lib/usePomodoroAlerts";
 
-// Lives in the app layout, so the timer keeps running (and rings) on any page, not only on the Pomodoro page
+// Lives above the router so the timer keeps running across route changes.
 export function PomodoroProvider({ children }: { children: React.ReactNode }) {
   const alerts = usePomodoroAlerts();
   const { setLastUsedTimer } = useLastUsedTimer();
