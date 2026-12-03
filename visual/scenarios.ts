@@ -45,12 +45,12 @@ export const routes: Record<RoutePath, RouteEntry> = {
   "/timer/": { personas: ["anon"] },
   "/timer/pomodoro": { personas: ["anon"] },
   "/timer/hackathon/": {
-    personas: ["anon"],
+    personas: ["anon", "student"],
     personaVariants: { anon: authWall },
   },
   "/timer/hackathon/$id": {
-    url: "/timer/hackathon/1",
-    personas: ["anon"],
+    url: `/timer/hackathon/${ids.timerId}`,
+    personas: ["anon", "student"],
     personaVariants: { anon: authWall },
   },
   "/timer/join/$code": {

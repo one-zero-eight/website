@@ -15,6 +15,7 @@ import type { paths as SearchPaths } from "../../src/api/search/types.ts";
 import type { paths as SportPaths } from "../../src/api/sport/types.ts";
 import type { paths as StudentAffairsPaths } from "../../src/api/student-affairs/types.ts";
 import type { paths as TabletennisPaths } from "../../src/api/tabletennis/types.ts";
+import type { paths as TimerPaths } from "../../src/api/timer/types.ts";
 import type { paths as When2meetPaths } from "../../src/api/when2meet/types.ts";
 import { apiUrls } from "../env.ts";
 
@@ -46,5 +47,6 @@ export const api = {
   tabletennis: createOpenApiHttp<TabletennisPaths>({
     baseUrl: apiUrls.tabletennis,
   }),
+  timer: createOpenApiHttp<TimerPaths>({ baseUrl: apiUrls.timer }),
   when2meet: createOpenApiHttp<When2meetPaths>({ baseUrl: apiUrls.when2meet }),
 };
