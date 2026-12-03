@@ -250,7 +250,16 @@ export const routes: Record<RoutePath, RouteEntry> = {
   "/catix/admin/": { personas: ["student", "admin"] },
   "/catix/admin/abuse": { personas: ["admin"] },
   "/catix/admin/admins": { personas: ["admin"] },
-  "/catix/admin/proposals": { personas: ["admin"] },
+  "/catix/admin/proposals": {
+    personas: ["admin"],
+    states: {
+      connect: (page) =>
+        page
+          .getByRole("button", { name: /^(Connect|Подключить)$/ })
+          .first()
+          .click(),
+    },
+  },
   "/catix/admin/max/$chatId": {
     url: `/catix/admin/max/${ids.maxChatId}`,
     personas: ["admin"],

@@ -73,7 +73,7 @@ msgstr ""
 msgid "(current semester)"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:217
+#: src/components/search/admin/MaxSourcePage.tsx:220
 msgid "(matches raw ID)"
 msgstr ""
 
@@ -132,8 +132,8 @@ msgid "{0, plural, one {# training} other {# trainings}}"
 msgstr ""
 
 #. placeholder {0}: Math.round(actualSecondsAdded / 60)
-#: src/components/timer/lib/useTimer.ts:392
-#: src/components/timer/lib/useTimer.ts:446
+#: src/components/timer/countdown/lib/useTimer.ts:394
+#: src/components/timer/countdown/lib/useTimer.ts:448
 msgid "{0, plural, one {Added # minute to timer} other {Added # minutes to timer}}"
 msgstr ""
 
@@ -291,6 +291,10 @@ msgstr ""
 msgid "{fileLabel} was sent to the printer"
 msgstr ""
 
+#: src/components/search/admin/ChatProposalsPage.tsx:222
+msgid "{finders, plural, one {Found by # student} other {Found by # students}}"
+msgstr ""
+
 #. placeholder {0}: players.length
 #: src/components/tabletennis/ValidationMatches.tsx:748
 msgid "{finishedCount} of {totalGames} games played · {leftCount} left · {0} players"
@@ -339,7 +343,7 @@ msgstr ""
 msgid "{maximum, plural, one {{countLabel} class} other {{countLabel} classes}}"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:215
+#: src/components/search/admin/MaxSourcePage.tsx:218
 msgid "{messageCount} messages"
 msgstr ""
 
@@ -486,7 +490,7 @@ msgstr ""
 msgid "+ Slot"
 msgstr ""
 
-#: src/components/timer/components/AddTimeButtons.tsx:28
+#: src/components/timer/countdown/components/AddTimeButtons.tsx:28
 msgid "+{minutes} min"
 msgstr ""
 
@@ -603,7 +607,7 @@ msgstr ""
 msgid "➕ Add to my calendar: {title} · {start}"
 msgstr ""
 
-#: src/components/timer/lib/constants.ts:7
+#: src/components/timer/countdown/lib/constants.ts:7
 msgid "1 hour"
 msgstr ""
 
@@ -611,7 +615,7 @@ msgstr ""
 msgid "1 page"
 msgstr ""
 
-#: src/components/timer/lib/constants.ts:8
+#: src/components/timer/countdown/lib/constants.ts:8
 msgid "1.5 hours"
 msgstr ""
 
@@ -627,7 +631,7 @@ msgstr ""
 msgid "1st Semester"
 msgstr ""
 
-#: src/components/timer/lib/constants.ts:9
+#: src/components/timer/countdown/lib/constants.ts:9
 msgid "2 hours"
 msgstr ""
 
@@ -644,7 +648,7 @@ msgstr ""
 msgid "3 days"
 msgstr ""
 
-#: src/components/timer/lib/constants.ts:5
+#: src/components/timer/countdown/lib/constants.ts:5
 msgid "30 mins"
 msgstr ""
 
@@ -664,7 +668,7 @@ msgstr ""
 msgid "404 / not found"
 msgstr ""
 
-#: src/components/timer/lib/constants.ts:6
+#: src/components/timer/countdown/lib/constants.ts:6
 msgid "45 mins"
 msgstr ""
 
@@ -678,6 +682,10 @@ msgstr ""
 
 #: src/components/web-print/LayoutSelector.tsx:39
 msgid "9 pages"
+msgstr ""
+
+#: src/components/search/admin/GroupCodesInput.tsx:84
+msgid "A code also covers its groups: B26-CSE covers B26-CSE-01, B26-CSE-02 and the next ones."
 msgstr ""
 
 #: src/components/search/admin/max-labels.ts:49
@@ -697,8 +705,8 @@ msgstr ""
 msgid "About one-zero-eight"
 msgstr ""
 
-#: src/components/layout/MorePage.tsx:76
-#: src/components/layout/Sidebar.tsx:104
+#: src/components/layout/MorePage.tsx:77
+#: src/components/layout/Sidebar.tsx:105
 msgid "About us"
 msgstr ""
 
@@ -758,7 +766,7 @@ msgstr ""
 msgid "Access paused"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:427
+#: src/components/search/ask/AskPage.tsx:467
 msgid "Access to the assistant is paused"
 msgstr ""
 
@@ -818,6 +826,7 @@ msgid "Activity link"
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1263
+#: src/components/search/admin/GroupCodesInput.tsx:80
 #: src/components/sport/fitness-test/FitnessStudentAddField.tsx:141
 #: src/components/sport/SportTrainerTrainingModal.tsx:601
 #: src/components/tabletennis/LiveTournament.tsx:280
@@ -1015,7 +1024,7 @@ msgstr ""
 msgid "Admins only"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:320
+#: src/components/search/admin/MaxSourcePage.tsx:323
 #: src/components/search/admin/TelegramChatPage.tsx:285
 #: src/components/tabletennis/TabletennisPage.tsx:127
 #: src/components/tabletennis/TabletennisPlayersTop.tsx:218
@@ -1074,7 +1083,7 @@ msgstr ""
 msgid "All meetings"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:63
+#: src/components/search/admin/ChatsPage.tsx:62
 msgid "All platforms"
 msgstr ""
 
@@ -1238,7 +1247,7 @@ msgstr ""
 msgid "Are you sure you want to finish <0>{0}</0>? It can be reopened from the archive later."
 msgstr ""
 
-#: src/components/timer/components/StopDialog.tsx:21
+#: src/components/timer/countdown/components/StopDialog.tsx:21
 msgid "Are you sure you want to stop the timer? This action cannot be undone."
 msgstr ""
 
@@ -1281,7 +1290,7 @@ msgstr ""
 msgid "Ask the assistant"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:206
+#: src/components/search/admin/useRefreshTelegram.ts:17
 msgid "Asked the userbot to refresh; it takes up to 15 seconds"
 msgstr ""
 
@@ -1310,7 +1319,7 @@ msgstr ""
 msgid "Attendance updated"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:160
+#: src/components/search/admin/MaxSourcePage.tsx:159
 msgid "Audience"
 msgstr ""
 
@@ -1607,7 +1616,8 @@ msgstr ""
 msgid "Bot"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:122
+#: src/components/search/admin/ChatsPage.tsx:121
+#: src/components/search/admin/ConnectProposalModal.tsx:226
 msgid "Bot in chat"
 msgstr ""
 
@@ -1787,8 +1797,8 @@ msgstr ""
 #: src/components/tabletennis/PlayerActionMenu.tsx:229
 #: src/components/tabletennis/PlayerActionMenu.tsx:298
 #: src/components/tabletennis/QualificationMatches.tsx:339
-#: src/components/timer/components/CustomTimeModal.tsx:156
-#: src/components/timer/components/StopDialog.tsx:27
+#: src/components/timer/countdown/components/CustomTimeModal.tsx:156
+#: src/components/timer/countdown/components/StopDialog.tsx:27
 #: src/components/toast/ConfirmDialog.tsx:23
 #: src/components/toast/ToastProvider.test.ts:130
 #: src/components/web-print/PrintPage.tsx:505
@@ -1917,7 +1927,7 @@ msgstr ""
 msgid "Cannot select a past time"
 msgstr ""
 
-#: src/components/timer/lib/useTimer.ts:68
+#: src/components/timer/countdown/lib/useTimer.ts:70
 msgid "Cannot set the timer to 0 seconds"
 msgstr ""
 
@@ -1941,11 +1951,12 @@ msgstr ""
 msgid "Cards"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:217
+#: src/components/search/admin/ChatsPage.tsx:209
+#: src/components/search/admin/ConnectProposalModal.tsx:62
 msgid "Catalog refresh requested"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:243
+#: src/components/search/admin/ChatsPage.tsx:235
 msgid "Catalog:"
 msgstr ""
 
@@ -2058,6 +2069,10 @@ msgstr ""
 msgid "Chat"
 msgstr ""
 
+#: src/components/search/admin/ConnectProposalModal.tsx:78
+msgid "Chat connected"
+msgstr ""
+
 #: src/components/search/ask/AskChatList.tsx:175
 msgid "Chat name"
 msgstr ""
@@ -2076,12 +2091,13 @@ msgid "Chat sources"
 msgstr ""
 
 #: src/components/search/admin/CatixAdminTabs.tsx:8
-#: src/components/search/ask/AskPage.tsx:225
-#: src/components/search/ask/AskPage.tsx:238
+#: src/components/search/ask/AskPage.tsx:248
+#: src/components/search/ask/AskPage.tsx:261
+#: src/components/search/ask/AskPage.tsx:279
 msgid "Chats"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:99
+#: src/components/search/admin/ChatsPage.tsx:98
 msgid "Chats proposed from Moodle courses"
 msgstr ""
 
@@ -2314,8 +2330,8 @@ msgstr ""
 msgid "Clear input"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:306
-#: src/components/search/admin/MaxSourcePage.tsx:333
+#: src/components/search/admin/MaxSourcePage.tsx:309
+#: src/components/search/admin/MaxSourcePage.tsx:336
 #: src/components/search/admin/TelegramChatPage.tsx:262
 #: src/components/search/admin/TelegramChatPage.tsx:298
 msgid "Clear messages"
@@ -2337,8 +2353,10 @@ msgstr ""
 #: src/components/schedule-assistant/timetable/EditClassModal.tsx:702
 #: src/components/search/ask/AskInput.tsx:205
 #: src/components/search/ask/AskInput.tsx:206
-#: src/components/search/ask/AskPage.tsx:208
-#: src/components/search/ask/AskPage.tsx:209
+#: src/components/search/ask/AskPage.tsx:231
+#: src/components/search/ask/AskPage.tsx:232
+#: src/components/search/ask/AskPage.tsx:283
+#: src/components/search/ask/AskPage.tsx:284
 #: src/components/search/IframePreviewCard.tsx:111
 #: src/components/sport/SportOverviewSection.tsx:711
 #: src/components/sport/SportStudentTrainingModal.tsx:394
@@ -2619,6 +2637,14 @@ msgstr ""
 msgid "Congratulations! You've Unlocked a Special Link!"
 msgstr ""
 
+#: src/components/search/admin/ChatProposalsPage.tsx:69
+msgid "Connect"
+msgstr ""
+
+#: src/components/search/admin/ConnectProposalModal.tsx:152
+msgid "Connect chat"
+msgstr ""
+
 #: src/components/dashboard/AccountWidget.tsx:58
 #: src/components/onboarding/OnboardingSteps.tsx:95
 #: src/components/onboarding/OnboardingSteps.tsx:121
@@ -2654,11 +2680,11 @@ msgstr ""
 msgid "Connect your Telegram"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:142
+#: src/components/search/admin/ChatsPage.tsx:143
 msgid "Connected"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:76
+#: src/components/search/admin/ChatsPage.tsx:75
 msgid "Connected only"
 msgstr ""
 
@@ -2787,7 +2813,7 @@ msgstr ""
 msgid "Could not check access"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:391
+#: src/components/search/ask/AskPage.tsx:431
 msgid "Could not complete the request."
 msgstr ""
 
@@ -2868,7 +2894,7 @@ msgstr ""
 msgid "Could not mark attendance"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:322
+#: src/components/search/ask/AskPage.tsx:362
 msgid "Could not open the chat"
 msgstr ""
 
@@ -2931,12 +2957,11 @@ msgstr ""
 msgid "Couldn't connect to InNoHassle servers"
 msgstr ""
 
-#: src/app/routes/_with_menu/timer.tsx:23
+#: src/app/routes/_with_menu/timer/index.tsx:24
 msgid "Countdown Timer"
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:462
-#: src/components/search/admin/ChatProposalsPage.tsx:44
 msgid "Course"
 msgstr ""
 
@@ -2959,6 +2984,10 @@ msgstr ""
 #: src/components/scholarship/ScholarshipCalculator.tsx:228
 #: src/components/sport/SportOverviewSection.tsx:233
 msgid "Course:"
+msgstr ""
+
+#: src/components/search/admin/ChatProposalsPage.tsx:132
+msgid "Courses"
 msgstr ""
 
 #: src/components/clubs/AddClubDialog.tsx:178
@@ -3308,7 +3337,7 @@ msgstr ""
 msgid "Delete {gameTitle} from the inventory? This action cannot be undone."
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:307
+#: src/components/search/admin/MaxSourcePage.tsx:310
 #: src/components/search/admin/TelegramChatPage.tsx:263
 msgid "Delete all {count} messages and their embeddings? This cannot be undone. The chat, its study group and its settings stay."
 msgstr ""
@@ -3361,7 +3390,7 @@ msgstr ""
 msgid "Delete meeting"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:308
+#: src/components/search/admin/MaxSourcePage.tsx:311
 #: src/components/search/admin/TelegramChatPage.tsx:264
 msgid "Delete messages"
 msgstr ""
@@ -4001,14 +4030,17 @@ msgstr ""
 #: src/components/search/admin/AbusePage.tsx:88
 #: src/components/search/admin/CatixAdminsPage.tsx:35
 #: src/components/search/admin/CatixAdminsPage.tsx:48
-#: src/components/search/admin/ChatsPage.tsx:211
-#: src/components/search/admin/ChatsPage.tsx:220
+#: src/components/search/admin/ChatProposalsPage.tsx:35
+#: src/components/search/admin/ChatsPage.tsx:212
+#: src/components/search/admin/ConnectProposalModal.tsx:65
+#: src/components/search/admin/ConnectProposalModal.tsx:95
 #: src/components/search/admin/MaxSourcePage.tsx:133
-#: src/components/search/admin/MaxSourcePage.tsx:277
+#: src/components/search/admin/MaxSourcePage.tsx:280
 #: src/components/search/admin/OfficialToggle.tsx:27
 #: src/components/search/admin/TelegramChatPage.tsx:81
 #: src/components/search/admin/TelegramChatPage.tsx:245
 #: src/components/search/admin/TelegramChatPage.tsx:256
+#: src/components/search/admin/useRefreshTelegram.ts:22
 #: src/components/sport/SportOverviewSection.tsx:300
 #: src/components/sport/SportOverviewSection.tsx:501
 #: src/components/sport/SportOverviewSection.tsx:618
@@ -4209,7 +4241,7 @@ msgstr ""
 msgid "Every week"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:169
+#: src/components/search/admin/MaxSourcePage.tsx:168
 msgid "Everyone"
 msgstr ""
 
@@ -4530,8 +4562,9 @@ msgstr ""
 msgid "First-round pairs from the same group (highlighted): {sameGroupPairs}."
 msgstr ""
 
+#: src/app/routes/_with_menu/sport/fitness-test/$sessionId.tsx:30
+#: src/app/routes/_with_menu/sport/fitness-test/index.tsx:19
 #: src/components/sport/fitness-test/FitnessTestListPage.tsx:58
-#: src/components/sport/fitness-test/FitnessTestShell.tsx:14
 #: src/components/sport/SportTabs.tsx:33
 msgid "Fitness test"
 msgstr ""
@@ -4603,12 +4636,17 @@ msgstr ""
 msgid "Forms"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:117
+#: src/components/search/admin/ChatsPage.tsx:116
+#: src/components/search/admin/ConnectProposalModal.tsx:221
 msgid "Forum"
 msgstr ""
 
-#: src/components/search/admin/ChatProposalsPage.tsx:47
+#: src/components/search/admin/ChatProposalsPage.tsx:138
 msgid "Found"
+msgstr ""
+
+#: src/components/search/admin/ChatProposalsPage.tsx:141
+msgid "Found by"
 msgstr ""
 
 #: src/components/about/TeamMembers.tsx:106
@@ -4770,7 +4808,7 @@ msgstr ""
 msgid "Get started"
 msgstr ""
 
-#: src/components/layout/MorePage.tsx:26
+#: src/components/layout/MorePage.tsx:27
 msgid "GitHub"
 msgstr ""
 
@@ -4992,6 +5030,11 @@ msgstr ""
 msgid "Hidden from calendar"
 msgstr ""
 
+#: src/components/search/admin/ChatProposalsPage.tsx:51
+#: src/components/search/admin/ChatProposalsPage.tsx:76
+msgid "Hide"
+msgstr ""
+
 #: src/components/when2meet/MeetingMobileBar.tsx:193
 #: src/components/when2meet/MeetingPage.tsx:1746
 msgid "Hide all"
@@ -5005,7 +5048,7 @@ msgstr ""
 msgid "Hide calendar events"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:183
+#: src/components/search/ask/AskPage.tsx:206
 msgid "Hide chats"
 msgstr ""
 
@@ -5030,6 +5073,14 @@ msgstr ""
 msgid "Hide preview"
 msgstr ""
 
+#: src/components/search/admin/ChatProposalsPage.tsx:49
+msgid "Hide proposal"
+msgstr ""
+
+#: src/components/search/admin/ChatProposalsPage.tsx:50
+msgid "Hide this link? It will not be proposed again."
+msgstr ""
+
 #: src/components/clubs/HowToCreateClubPage.tsx:101
 msgid "Higher Scholarship"
 msgstr ""
@@ -5042,7 +5093,7 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:298
+#: src/components/search/admin/MaxSourcePage.tsx:301
 msgid "History reload requested"
 msgstr ""
 
@@ -5066,7 +5117,7 @@ msgstr ""
 msgid "Hosts"
 msgstr ""
 
-#: src/components/timer/components/TimerInput.tsx:34
+#: src/components/timer/countdown/components/TimerInput.tsx:34
 msgid "Hours"
 msgstr ""
 
@@ -5094,7 +5145,7 @@ msgstr ""
 msgid "HTML and App build IDs match."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:267
+#: src/components/search/ask/AskPage.tsx:307
 msgid "I can help with your schedule, university rules, announcements and available rooms."
 msgstr ""
 
@@ -5458,6 +5509,10 @@ msgstr ""
 msgid "Join telegram chat to receive latest news about Music room and ask questions."
 msgstr ""
 
+#: src/components/search/admin/ConnectProposalModal.tsx:171
+msgid "Join the chat yourself, then refresh the list"
+msgstr ""
+
 #: src/components/about/AboutPage.tsx:299
 msgid "Join us"
 msgstr ""
@@ -5600,7 +5655,7 @@ msgstr ""
 msgid "Let us know if you have ideas for our projects or run into any issues."
 msgstr ""
 
-#: src/components/search/admin/GroupCodeInput.tsx:36
+#: src/components/search/admin/GroupCodesInput.tsx:96
 msgid "Letters, digits, dot, dash and underscore; up to 40 characters."
 msgstr ""
 
@@ -5614,7 +5669,7 @@ msgstr ""
 
 #: src/components/clubs/constants.ts:91
 #: src/components/editor/menus/LinkButton.tsx:34
-#: src/components/search/admin/ChatProposalsPage.tsx:38
+#: src/components/search/admin/ChatProposalsPage.tsx:129
 #: src/components/sport/SportProfilePage.tsx:430
 #: src/components/tabletennis/MergeGuestModal.tsx:149
 msgid "Link"
@@ -5822,7 +5877,7 @@ msgstr ""
 msgid "Make a protected copy of an existing spreadsheet"
 msgstr ""
 
-#: src/app/routes/_with_menu/timer.tsx:19
+#: src/app/routes/_with_menu/timer/index.tsx:20
 msgid "Make a time deadline for any task with this timer."
 msgstr ""
 
@@ -5924,11 +5979,11 @@ msgstr ""
 #~ msgid "MAX"
 #~ msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:239
+#: src/components/search/admin/ChatsPage.tsx:231
 msgid "MAX account: offline"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:237
+#: src/components/search/admin/ChatsPage.tsx:229
 msgid "MAX account: online"
 msgstr ""
 
@@ -5948,7 +6003,7 @@ msgstr ""
 msgid "MAX raw ID:"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:232
+#: src/components/search/admin/ChatsPage.tsx:224
 msgid "MAX: login required, run <0>catix-maxuserbot login</0> in the terminal"
 msgstr ""
 
@@ -6090,12 +6145,12 @@ msgstr ""
 #~ msgid "Message"
 #~ msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:287
+#: src/components/search/admin/MaxSourcePage.tsx:290
 #: src/components/search/admin/TelegramChatPage.tsx:242
 msgid "Messages deleted: {deleted}"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:325
+#: src/components/search/admin/MaxSourcePage.tsx:328
 #: src/components/search/admin/TelegramChatPage.tsx:290
 msgid "Messages stored: {count}"
 msgstr ""
@@ -6112,7 +6167,7 @@ msgstr ""
 msgid "Minimum participants"
 msgstr ""
 
-#: src/components/timer/components/TimerInput.tsx:34
+#: src/components/timer/countdown/components/TimerInput.tsx:34
 msgid "Minutes"
 msgstr ""
 
@@ -6166,7 +6221,7 @@ msgstr ""
 msgid "More groups"
 msgstr ""
 
-#: src/components/timer/components/AddTimeButtons.tsx:18
+#: src/components/timer/countdown/components/AddTimeButtons.tsx:18
 msgid "More time:"
 msgstr ""
 
@@ -6299,7 +6354,7 @@ msgstr ""
 msgid "Neutral time"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:476
+#: src/components/search/ask/AskPage.tsx:516
 msgid "New"
 msgstr ""
 
@@ -6345,7 +6400,7 @@ msgstr ""
 msgid "New Year countdown"
 msgstr ""
 
-#: src/components/search/admin/ChatProposalsPage.tsx:99
+#: src/components/search/admin/ChatProposalsPage.tsx:203
 #: src/components/when2meet/CreationPage.tsx:461
 #: src/components/when2meet/MeetingRoomModal.tsx:374
 msgid "Next"
@@ -6463,11 +6518,11 @@ msgstr ""
 msgid "No chats yet"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:82
+#: src/components/search/admin/ChatsPage.tsx:81
 msgid "No chats."
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:84
+#: src/components/search/admin/ChatsPage.tsx:83
 msgid "No chats. For MAX, log in with the account, then refresh the catalog: the chats and channels it sees appear here."
 msgstr ""
 
@@ -6606,8 +6661,9 @@ msgstr ""
 msgid "No fitness tests today. You can create a session."
 msgstr ""
 
+#: src/components/search/admin/ConnectProposalModal.tsx:91
 #: src/components/search/admin/MaxSourcePage.tsx:129
-#: src/components/search/admin/MaxSourcePage.tsx:273
+#: src/components/search/admin/MaxSourcePage.tsx:276
 msgid "No fresh access confirmation; catalog refresh requested. Try again after it."
 msgstr ""
 
@@ -6684,7 +6740,7 @@ msgid "No links added yet. Click \"Add Link\" to add resources."
 msgstr ""
 
 #: src/components/events/drafts/DraftLinksSection.tsx:194
-#: src/components/search/admin/ChatProposalsPage.tsx:30
+#: src/components/search/admin/ChatProposalsPage.tsx:86
 msgid "No links yet."
 msgstr ""
 
@@ -6737,7 +6793,7 @@ msgstr ""
 msgid "No offenders."
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:209
+#: src/components/search/admin/MaxSourcePage.tsx:212
 msgid "No old source"
 msgstr ""
 
@@ -6887,6 +6943,10 @@ msgstr ""
 msgid "No trainings match the selected filters."
 msgstr ""
 
+#: src/components/search/admin/ConnectProposalModal.tsx:194
+msgid "No unconnected chats. Join the chat, then refresh the list."
+msgstr ""
+
 #: src/components/sport/SportTrainerPage.tsx:209
 msgid "No upcoming trainings"
 msgstr ""
@@ -6941,7 +7001,7 @@ msgstr ""
 msgid "Not completed"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:144
+#: src/components/search/admin/ChatsPage.tsx:145
 msgid "Not connected"
 msgstr ""
 
@@ -7079,7 +7139,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/search/admin/admin-utils.ts:14
-#: src/components/search/admin/MaxSourcePage.tsx:195
+#: src/components/search/admin/MaxSourcePage.tsx:198
 msgid "Off"
 msgstr ""
 
@@ -7087,7 +7147,7 @@ msgstr ""
 msgid "Off: new messages are not stored and Telegram search is off. Stored messages stay until you clear the history."
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:132
+#: src/components/search/admin/ChatsPage.tsx:131
 #: src/components/search/ask/AskResult.tsx:159
 msgid "Official"
 msgstr ""
@@ -7110,7 +7170,7 @@ msgstr ""
 msgid "Offline"
 msgstr ""
 
-#: src/components/timer/components/TimeUpMessage.tsx:30
+#: src/components/timer/countdown/components/TimeUpMessage.tsx:30
 msgid "OK"
 msgstr ""
 
@@ -7118,7 +7178,7 @@ msgstr ""
 msgid "Okay"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:202
+#: src/components/search/admin/MaxSourcePage.tsx:205
 msgid "Old source (archive)"
 msgstr ""
 
@@ -7156,7 +7216,7 @@ msgstr ""
 msgid "on Saturdays"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:223
+#: src/components/search/admin/MaxSourcePage.tsx:226
 msgid "On save with reading on, the old archive is hidden from search; this link cannot be changed."
 msgstr ""
 
@@ -7423,7 +7483,6 @@ msgstr ""
 msgid "override: {overriddenFields}"
 msgstr ""
 
-#: src/components/search/admin/ChatProposalsPage.tsx:50
 #: src/components/when2meet/MeetingPage.tsx:1848
 msgid "Owner"
 msgstr ""
@@ -7523,7 +7582,7 @@ msgstr ""
 msgid "Paste your link here..."
 msgstr ""
 
-#: src/components/timer/TimerPage.tsx:305
+#: src/components/timer/countdown/TimerPage.tsx:313
 msgid "Pause"
 msgstr ""
 
@@ -7727,7 +7786,7 @@ msgstr ""
 msgid "Preparing the action"
 msgstr ""
 
-#: src/components/search/admin/ChatProposalsPage.tsx:87
+#: src/components/search/admin/ChatProposalsPage.tsx:191
 msgid "Prev"
 msgstr ""
 
@@ -7954,7 +8013,7 @@ msgstr ""
 msgid "Quick links to your courses and IU resources"
 msgstr ""
 
-#: src/components/timer/components/PresetButtons.tsx:20
+#: src/components/timer/countdown/components/PresetButtons.tsx:20
 msgid "Quick Presets:"
 msgstr ""
 
@@ -7988,7 +8047,7 @@ msgstr ""
 msgid "Raw data"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:159
+#: src/components/search/admin/ChatsPage.tsx:160
 msgid "raw ID"
 msgstr ""
 
@@ -8005,14 +8064,14 @@ msgid "Read rules and guides on how to access the Music room. Every visitor shou
 msgstr ""
 
 #: src/components/search/admin/ChatProposalsPage.tsx:26
-msgid "Read-only: connect a chat on the Telegram tab."
-msgstr ""
+#~ msgid "Read-only: connect a chat on the Telegram tab."
+#~ msgstr ""
 
 #: src/components/guard/JoinsList.tsx:150
 msgid "Reader"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:187
+#: src/components/search/admin/MaxSourcePage.tsx:190
 #: src/components/search/ask/ask-mood.ts:20
 msgid "Reading"
 msgstr ""
@@ -8021,7 +8080,7 @@ msgstr ""
 msgid "Receive a monthly stipend from IU alumni"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:371
+#: src/components/search/ask/AskPage.tsx:411
 msgid "Receiving answer"
 msgstr ""
 
@@ -8100,11 +8159,11 @@ msgstr ""
 #~ msgid "Refresh catalog"
 #~ msgstr ""
 
-#: src/components/search/admin/TelegramChatsPage.tsx:64
-#~ msgid "Refresh list"
-#~ msgstr ""
+#: src/components/search/admin/ConnectProposalModal.tsx:182
+msgid "Refresh list"
+msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:264
+#: src/components/search/admin/ChatsPage.tsx:256
 msgid "Refresh MAX catalog"
 msgstr ""
 
@@ -8116,7 +8175,7 @@ msgstr ""
 msgid "Refresh snapshot"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:256
+#: src/components/search/admin/ChatsPage.tsx:248
 msgid "Refresh Telegram list"
 msgstr ""
 
@@ -8237,7 +8296,7 @@ msgstr ""
 msgid "Remove from calendar"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:520
+#: src/components/search/ask/AskPage.tsx:560
 msgid "Remove from the queue"
 msgstr ""
 
@@ -8463,7 +8522,7 @@ msgstr ""
 #~ msgid "Results for: {searchedFor}"
 #~ msgstr ""
 
-#: src/components/timer/TimerPage.tsx:296
+#: src/components/timer/countdown/TimerPage.tsx:304
 msgid "Resume"
 msgstr ""
 
@@ -8486,7 +8545,7 @@ msgstr ""
 #: src/components/schedule/SchedulePage.tsx:124
 #: src/components/search/admin/AdminStates.tsx:27
 #: src/components/search/ask/AskChatList.tsx:53
-#: src/components/search/ask/AskPage.tsx:332
+#: src/components/search/ask/AskPage.tsx:372
 #: src/components/search/ask/AskSources.tsx:74
 #: src/components/sport/fitness-test/FitnessResultsTable.tsx:336
 #: src/components/sport/fitness-test/FitnessTestFeedback.tsx:16
@@ -8502,7 +8561,7 @@ msgstr ""
 msgid "Retry"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:348
+#: src/components/search/admin/MaxSourcePage.tsx:351
 msgid "Retry history"
 msgstr ""
 
@@ -8722,7 +8781,8 @@ msgstr ""
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:243
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:310
 #: src/components/schedule-assistant/timetable/EditClassModal.tsx:711
-#: src/components/search/admin/MaxSourcePage.tsx:238
+#: src/components/search/admin/ConnectProposalModal.tsx:267
+#: src/components/search/admin/MaxSourcePage.tsx:241
 #: src/components/search/admin/TelegramChatPage.tsx:199
 #: src/components/tabletennis/PlayerActionMenu.tsx:310
 #: src/components/when2meet/CreationPage.tsx:477
@@ -8902,7 +8962,8 @@ msgstr ""
 msgid "Search by Telegram alias"
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:54
+#: src/components/search/admin/ChatsPage.tsx:53
+#: src/components/search/admin/ConnectProposalModal.tsx:202
 msgid "Search by title or id"
 msgstr ""
 
@@ -8938,7 +8999,7 @@ msgid "Search meeting name..."
 msgstr ""
 
 #: src/components/search/admin/admin-utils.ts:13
-#: src/components/search/admin/ChatsPage.tsx:127
+#: src/components/search/admin/ChatsPage.tsx:126
 msgid "Search only"
 msgstr ""
 
@@ -8983,7 +9044,7 @@ msgstr ""
 msgid "Searching on request"
 msgstr ""
 
-#: src/components/timer/components/TimerInput.tsx:34
+#: src/components/timer/countdown/components/TimerInput.tsx:34
 msgid "Seconds"
 msgstr ""
 
@@ -9048,7 +9109,7 @@ msgstr ""
 msgid "Select a series, then click an empty slot."
 msgstr ""
 
-#: src/components/timer/components/CustomTimeModal.tsx:107
+#: src/components/timer/countdown/components/CustomTimeModal.tsx:107
 msgid "Select a specific date and time in the future. The timer will count down until that moment."
 msgstr ""
 
@@ -9065,7 +9126,7 @@ msgstr ""
 msgid "Select all"
 msgstr ""
 
-#: src/components/timer/components/CustomTimeModal.tsx:102
+#: src/components/timer/countdown/components/CustomTimeModal.tsx:102
 msgid "Select Target Time"
 msgstr ""
 
@@ -9168,7 +9229,7 @@ msgstr ""
 msgid "Send your InNoHassle id to a cAtIx admin:"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:372
+#: src/components/search/ask/AskPage.tsx:412
 msgid "Sending request"
 msgstr ""
 
@@ -9251,8 +9312,9 @@ msgstr ""
 msgid "Sets won"
 msgstr ""
 
+#: src/components/search/admin/ConnectProposalModal.tsx:85
 #: src/components/search/admin/MaxSourcePage.tsx:123
-#: src/components/search/admin/MaxSourcePage.tsx:267
+#: src/components/search/admin/MaxSourcePage.tsx:270
 msgid "Settings or access changed; reloaded"
 msgstr ""
 
@@ -9590,6 +9652,8 @@ msgstr ""
 msgid "Split players into groups"
 msgstr ""
 
+#: src/app/routes/_with_menu/sport/fitness-test/$sessionId.tsx:32
+#: src/app/routes/_with_menu/sport/fitness-test/index.tsx:21
 #: src/app/routes/_with_menu/sport/history.tsx:26
 #: src/app/routes/_with_menu/sport/index.tsx:19
 #: src/app/routes/_with_menu/sport/index.tsx:26
@@ -9597,7 +9661,6 @@ msgstr ""
 #: src/app/routes/_with_menu/sport/profile.tsx:26
 #: src/app/routes/_with_menu/sport/trainer.tsx:26
 #: src/components/calendar/ConfigCalendarDialog.tsx:73
-#: src/components/sport/fitness-test/FitnessTestShell.tsx:16
 msgid "Sport"
 msgstr ""
 
@@ -9715,7 +9778,7 @@ msgstr ""
 #: src/components/search/ask/AskApproval.tsx:276
 #: src/components/search/ask/AskApproval.tsx:290
 #: src/components/tabletennis/ValidationMatches.tsx:815
-#: src/components/timer/TimerPage.tsx:285
+#: src/components/timer/countdown/TimerPage.tsx:293
 msgid "Start"
 msgstr ""
 
@@ -9753,7 +9816,7 @@ msgstr ""
 msgid "Start time cannot be in the past."
 msgstr ""
 
-#: src/components/timer/components/CustomTimeModal.tsx:167
+#: src/components/timer/countdown/components/CustomTimeModal.tsx:167
 msgid "Start Timer"
 msgstr ""
 
@@ -9829,12 +9892,12 @@ msgid "Still answering"
 msgstr ""
 
 #: src/components/search/ask/AskInput.tsx:338
-#: src/components/timer/TimerPage.tsx:315
+#: src/components/timer/countdown/TimerPage.tsx:323
 msgid "Stop"
 msgstr ""
 
-#: src/components/timer/components/StopDialog.tsx:18
-#: src/components/timer/components/StopDialog.tsx:30
+#: src/components/timer/countdown/components/StopDialog.tsx:18
+#: src/components/timer/countdown/components/StopDialog.tsx:30
 msgid "Stop Timer"
 msgstr ""
 
@@ -9848,7 +9911,7 @@ msgid "Stopping booking..."
 msgstr ""
 
 #: src/components/search/admin/admin-utils.ts:12
-#: src/components/search/admin/MaxSourcePage.tsx:194
+#: src/components/search/admin/MaxSourcePage.tsx:197
 msgid "Store"
 msgstr ""
 
@@ -9918,7 +9981,8 @@ msgstr ""
 msgid "Students not found"
 msgstr ""
 
-#: src/components/search/admin/MaxSourcePage.tsx:178
+#: src/components/search/admin/ConnectProposalModal.tsx:239
+#: src/components/search/admin/MaxSourcePage.tsx:177
 #: src/components/search/admin/TelegramChatPage.tsx:110
 msgid "Study group"
 msgstr ""
@@ -9935,7 +9999,7 @@ msgstr ""
 msgid "Study group verification is unavailable. Common sources are still available."
 msgstr ""
 
-#: src/components/search/admin/ChatProposalsPage.tsx:41
+#: src/components/search/admin/ChatProposalsPage.tsx:135
 msgid "Study groups"
 msgstr ""
 
@@ -10157,7 +10221,7 @@ msgstr ""
 msgid "Tap two players to swap them, or hold one and drag it onto another."
 msgstr ""
 
-#: src/components/timer/components/CustomTimeModal.tsx:116
+#: src/components/timer/countdown/components/CustomTimeModal.tsx:116
 msgid "Target Date & Time"
 msgstr ""
 
@@ -10193,7 +10257,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/admin/AdminUserDetails.tsx:298
-#: src/components/layout/MorePage.tsx:36
+#: src/components/layout/MorePage.tsx:37
 #: src/components/onboarding/OnboardingProgress.tsx:8
 msgid "Telegram"
 msgstr ""
@@ -10293,15 +10357,15 @@ msgstr ""
 msgid "The access information could not be updated."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:407
+#: src/components/search/ask/AskPage.tsx:447
 msgid "The action result could not be confirmed. Check the service before trying again."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:304
+#: src/components/search/ask/AskPage.tsx:344
 msgid "The assistant asks for confirmation before changing data in services."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:201
+#: src/components/search/ask/AskPage.tsx:224
 msgid "The assistant is temporarily unavailable. Questions are answered by search: you can also start a message with /search or /поиск."
 msgstr ""
 
@@ -10389,8 +10453,8 @@ msgstr ""
 msgid "The MAX answer does not match the expected protocol."
 msgstr ""
 
-#: src/components/timer/components/CustomTimeModal.tsx:89
-#: src/components/timer/lib/useTimer.ts:101
+#: src/components/timer/countdown/components/CustomTimeModal.tsx:89
+#: src/components/timer/countdown/lib/useTimer.ts:103
 msgid "The maximum countdown duration is 99:59:59"
 msgstr ""
 
@@ -10464,8 +10528,8 @@ msgstr ""
 msgid "The selected start time has passed. Choose another time."
 msgstr ""
 
-#: src/components/timer/components/CustomTimeModal.tsx:84
-#: src/components/timer/lib/useTimer.ts:95
+#: src/components/timer/countdown/components/CustomTimeModal.tsx:84
+#: src/components/timer/countdown/lib/useTimer.ts:97
 msgid "The selected time must be in the future"
 msgstr ""
 
@@ -10511,20 +10575,20 @@ msgstr ""
 msgid "The time boundary does not allow to continue the history; only a part is loaded."
 msgstr ""
 
-#: src/components/timer/lib/useTimer.ts:148
+#: src/components/timer/countdown/lib/useTimer.ts:150
 msgid "The timer paused"
 msgstr ""
 
-#: src/components/timer/lib/useTimer.ts:142
+#: src/components/timer/countdown/lib/useTimer.ts:144
 msgid "The timer resumed"
 msgstr ""
 
-#: src/components/timer/lib/useTimer.ts:84
-#: src/components/timer/lib/useTimer.ts:120
+#: src/components/timer/countdown/lib/useTimer.ts:86
+#: src/components/timer/countdown/lib/useTimer.ts:122
 msgid "The timer started"
 msgstr ""
 
-#: src/components/timer/lib/useTimer.ts:168
+#: src/components/timer/countdown/lib/useTimer.ts:170
 msgid "The timer stopped"
 msgstr ""
 
@@ -10724,7 +10788,7 @@ msgstr ""
 msgid "Time & date"
 msgstr ""
 
-#: src/components/timer/lib/useTimer.ts:484
+#: src/components/timer/countdown/lib/useTimer.ts:487
 msgid "Time is up!"
 msgstr ""
 
@@ -10733,7 +10797,7 @@ msgstr ""
 msgid "Time Restrictions"
 msgstr ""
 
-#: src/components/timer/components/CustomTimeModal.tsx:140
+#: src/components/timer/countdown/components/CustomTimeModal.tsx:140
 msgid "Time you will have"
 msgstr ""
 
@@ -10741,7 +10805,7 @@ msgstr ""
 msgid "Time zone"
 msgstr ""
 
-#: src/components/timer/components/TimeUpMessage.tsx:23
+#: src/components/timer/countdown/components/TimeUpMessage.tsx:23
 msgid "Time's Up!"
 msgstr ""
 
@@ -10750,21 +10814,21 @@ msgstr ""
 msgid "Timeline"
 msgstr ""
 
-#: src/app/routes/_with_menu/timer.tsx:16
+#: src/app/routes/_with_menu/timer/index.tsx:17
 msgid "Timer"
 msgstr ""
 
-#: src/components/timer/lib/useTimer.ts:369
-#: src/components/timer/lib/useTimer.ts:413
+#: src/components/timer/countdown/lib/useTimer.ts:371
+#: src/components/timer/countdown/lib/useTimer.ts:415
 msgid "Timer is already at maximum (99:59:59)"
 msgstr ""
 
-#: src/components/timer/lib/useTimer.ts:389
-#: src/components/timer/lib/useTimer.ts:443
+#: src/components/timer/countdown/lib/useTimer.ts:391
+#: src/components/timer/countdown/lib/useTimer.ts:445
 msgid "Timer set to maximum (99:59:59)"
 msgstr ""
 
-#: src/components/timer/TimerPage.tsx:202
+#: src/components/timer/countdown/TimerPage.tsx:206
 msgid "Timer title..."
 msgstr ""
 
@@ -10848,7 +10912,7 @@ msgstr ""
 msgid "To raise student clubs' prestige and promote them within student contingent and in outer environment, as well as to address strategic importance of non-formal education at Innopolis University"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:298
+#: src/components/search/ask/AskPage.tsx:338
 msgid "To search without the assistant, start a message with /search or /поиск."
 msgstr ""
 
@@ -11077,7 +11141,7 @@ msgstr ""
 msgid "University events calendar."
 msgstr ""
 
-#: src/components/search/admin/ChatsPage.tsx:244
+#: src/components/search/admin/ChatsPage.tsx:236
 msgid "unknown"
 msgstr ""
 
@@ -11144,14 +11208,15 @@ msgstr ""
 msgid "Unspent points from last semester expire"
 msgstr ""
 
-#: src/components/timer/TimerPage.tsx:222
+#: src/components/timer/countdown/TimerPage.tsx:226
 msgid "Until exact time"
 msgstr ""
 
 #: src/components/guard/EditTitleButton.tsx:54
 #: src/components/guard/FileDetails.tsx:72
 #: src/components/guard/FilesList.tsx:84
-#: src/components/search/admin/ChatsPage.tsx:153
+#: src/components/search/admin/ChatsPage.tsx:154
+#: src/components/search/admin/ConnectProposalModal.tsx:217
 #: src/components/search/admin/MaxSourcePage.tsx:67
 msgid "Untitled"
 msgstr ""
@@ -11746,6 +11811,7 @@ msgstr ""
 msgid "Who we are"
 msgstr ""
 
+#: src/components/search/admin/ConnectProposalModal.tsx:251
 #: src/components/search/admin/TelegramChatPage.tsx:120
 #: src/components/search/ask/AskSources.tsx:143
 msgid "Whole chat"
@@ -11925,7 +11991,7 @@ msgstr ""
 msgid "You can attach up to 3 files."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:292
+#: src/components/search/ask/AskPage.tsx:332
 msgid "You can attach up to 3 PDF, TXT or image files, up to 10 MiB each."
 msgstr ""
 
@@ -11941,7 +12007,7 @@ msgstr ""
 msgid "You can view this draft. Accept the host invitation to edit and submit."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:430
+#: src/components/search/ask/AskPage.tsx:470
 msgid "You can write again at {resumeTime}, in {countdown}"
 msgstr ""
 
@@ -12049,7 +12115,7 @@ msgstr ""
 msgid "Your document was sent to the printer"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:398
+#: src/components/search/ask/AskPage.tsx:438
 msgid "Your draft is below. You can edit it and send it again."
 msgstr ""
 

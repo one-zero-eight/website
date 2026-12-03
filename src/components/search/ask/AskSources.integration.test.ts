@@ -28,7 +28,7 @@ const catalogue = {
     {
       chat_id: "-1001",
       title: "Private group chat",
-      group_code: "B26",
+      group_codes: ["B26"],
       forum: false,
       default_mode: "store",
       topics: [],

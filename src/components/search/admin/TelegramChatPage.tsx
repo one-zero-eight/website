@@ -7,12 +7,12 @@ import { useState } from "react";
 import { AdminError, AdminLoading } from "./AdminStates";
 import {
   apiDetail,
-  GROUP_CODE_PATTERN,
+  areGroupCodesValid,
   MODE_LABELS,
   Mode,
   useInvalidateAdmin,
 } from "./admin-utils";
-import { GroupCodeInput } from "./GroupCodeInput";
+import { GroupCodesInput } from "./GroupCodesInput";
 import { OfficialToggle } from "./OfficialToggle";
 
 type Detail = searchTypes.SchemaTelegramChatDetail;
@@ -32,7 +32,7 @@ export function TelegramChatPage({ chatId }: { chatId: number }) {
   if (error || !chat) return <AdminError error={error} onRetry={refetch} />;
 
   const formKey = JSON.stringify([
-    chat.group_code,
+    chat.group_codes,
     chat.default_mode,
     chat.reader,
     chat.topics.map((topic) => topic.mode),
@@ -57,7 +57,7 @@ function TelegramChatForm({ chat }: { chat: Detail }) {
   const { i18n } = useLingui();
   const { showSuccess, showError } = useToast();
   const invalidateAdmin = useInvalidateAdmin();
-  const [groupCode, setGroupCode] = useState(chat.group_code);
+  const [groupCodes, setGroupCodes] = useState(chat.group_codes);
   const [defaultMode, setDefaultMode] = useState<Mode>(chat.default_mode);
   const [topicModes, setTopicModes] = useState<Record<number, Mode>>(
     Object.fromEntries(
@@ -86,7 +86,7 @@ function TelegramChatForm({ chat }: { chat: Detail }) {
   const modes = (Object.keys(MODE_LABELS) as Mode[]).filter(
     (mode) => mode !== "search" || !chat.bot_only,
   );
-  const isGroupValid = GROUP_CODE_PATTERN.test(groupCode);
+  const isGroupValid = areGroupCodesValid(groupCodes, true);
 
   function handleSave() {
     const changedTopics = Object.fromEntries(
@@ -95,7 +95,7 @@ function TelegramChatForm({ chat }: { chat: Detail }) {
     mutate({
       params: { path: { chat_id: chatId } },
       body: {
-        group_code: groupCode,
+        group_codes: groupCodes,
         default_mode: defaultMode,
         topic_modes: changedTopics,
         reader,
@@ -109,7 +109,7 @@ function TelegramChatForm({ chat }: { chat: Detail }) {
         <span className="font-medium">
           <Trans>Study group</Trans>
         </span>
-        <GroupCodeInput value={groupCode} onChange={setGroupCode} />
+        <GroupCodesInput value={groupCodes} onChange={setGroupCodes} allowAll />
       </label>
 
       <label className="flex flex-col gap-1">
@@ -202,7 +202,7 @@ function TelegramChatForm({ chat }: { chat: Detail }) {
   );
 }
 
-function ModeSelect({
+export function ModeSelect({
   value,
   modes,
   onChange,

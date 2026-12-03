@@ -860,6 +860,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/admin/chat-proposals/dismiss": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Dismiss Chat Proposal */
+    post: operations["admin_dismiss_chat_proposal"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/admin/abuse": {
     parameters: {
       query?: never;
@@ -998,8 +1015,8 @@ export interface components {
       chat_id: string;
       /** Title */
       title: string;
-      /** Group Code */
-      group_code: string;
+      /** Group Codes */
+      group_codes: string[];
       /** Official */
       official: boolean;
       /** Connected */
@@ -1058,8 +1075,8 @@ export interface components {
       raw_chat_id: string;
       /** Title */
       title: string;
-      /** Group Code */
-      group_code: string;
+      /** Group Codes */
+      group_codes: string[];
       /** Enabled */
       enabled: boolean;
       /** Access */
@@ -1085,8 +1102,10 @@ export interface components {
     };
     /** MaxSourceIn */
     MaxSourceIn: {
-      /** Group Code */
-      group_code: string;
+      /** Group Codes */
+      group_codes: string[];
+      /** Proposal Link */
+      proposal_link?: string | null;
       /** Enabled */
       enabled: boolean;
       /** Legacy Chat Id */
@@ -1113,21 +1132,33 @@ export interface components {
       /** Official */
       official: boolean;
     };
+    /** ProposalDismissIn */
+    ProposalDismissIn: {
+      /** Link */
+      link: string;
+    };
     /** ProposalView */
     ProposalView: {
       /** Link */
       link: string;
-      /** Owner */
-      owner: string;
-      /** Course */
-      course: string;
+      /**
+       * Platform
+       * @enum {string}
+       */
+      platform: "telegram" | "max";
+      /** Courses */
+      courses: string[];
+      /** Finders */
+      finders: number;
+      /** Study Groups */
+      study_groups: string[];
       /**
        * Found At
        * Format: date-time
        */
       found_at: string;
-      /** Study Groups */
-      study_groups: string[];
+      /** Match Chat Id */
+      match_chat_id: string | null;
     };
     /** ProposalsView */
     ProposalsView: {
@@ -1157,8 +1188,8 @@ export interface components {
        * @enum {string}
        */
       reader: "auto" | "userbot" | "bot" | "search";
-      /** Group Code */
-      group_code: string;
+      /** Group Codes */
+      group_codes: string[];
       /** Official */
       official: boolean;
       /**
@@ -1173,8 +1204,10 @@ export interface components {
     };
     /** TelegramChatIn */
     TelegramChatIn: {
-      /** Group Code */
-      group_code: string;
+      /** Group Codes */
+      group_codes: string[];
+      /** Proposal Link */
+      proposal_link?: string | null;
       /**
        * Default Mode
        * @enum {string}
@@ -2106,8 +2139,8 @@ export interface components {
       chat_id: string;
       /** Title */
       title: string;
-      /** Group Code */
-      group_code: string;
+      /** Group Codes */
+      group_codes: string[];
       /**
        * Platform
        * @enum {string}
@@ -4028,6 +4061,37 @@ export interface operations {
       };
     };
   };
+  admin_dismiss_chat_proposal: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ProposalDismissIn"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   admin_abuse_list: {
     parameters: {
       query?: never;
@@ -4147,6 +4211,8 @@ export type SchemaMaxSourceIn = components["schemas"]["MaxSourceIn"];
 export type SchemaMaxVersions = components["schemas"]["MaxVersions"];
 export type SchemaOfficialIn = components["schemas"]["OfficialIn"];
 export type SchemaOfficialView = components["schemas"]["OfficialView"];
+export type SchemaProposalDismissIn =
+  components["schemas"]["ProposalDismissIn"];
 export type SchemaProposalView = components["schemas"]["ProposalView"];
 export type SchemaProposalsView = components["schemas"]["ProposalsView"];
 export type SchemaTelegramChatDetail =

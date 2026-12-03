@@ -7,6 +7,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AdminError, AdminLoading } from "./AdminStates";
 import { useInvalidateAdmin } from "./admin-utils";
+import { useRefreshTelegram } from "./useRefreshTelegram";
 import {
   ACCESS_LABELS,
   CATALOG_LABELS,
@@ -15,8 +16,6 @@ import {
   REASON_LABELS,
   UNKNOWN_REASON,
 } from "./max-labels";
-
-const REFRESH_DELAY_MS = 15_000;
 
 type Platform = "all" | "telegram" | "max";
 type Chat = searchTypes.SchemaChatListItem;
@@ -104,7 +103,7 @@ export function ChatsPage() {
 
 function ChatRow({ chat }: { chat: Chat }) {
   const { i18n } = useLingui();
-  const groupCode = chat.group_code;
+  const groupCodes = chat.group_codes.filter((code) => code !== "all");
   const access = labelOf(ACCESS_LABELS, chat.access);
   const history = labelOf(HISTORY_LABELS, chat.history_status);
   const badges = (
@@ -132,9 +131,11 @@ function ChatRow({ chat }: { chat: Chat }) {
           <Trans>Official</Trans>
         </span>
       )}
-      {chat.group_code !== "all" && (
-        <span className="badge badge-soft">{groupCode}</span>
-      )}
+      {groupCodes.map((code) => (
+        <span key={code} className="badge badge-soft">
+          {code}
+        </span>
+      ))}
       <span
         className={chat.connected ? "badge badge-success" : "badge badge-ghost"}
       >
@@ -199,17 +200,8 @@ function ListRefreshButtons({
   const { i18n } = useLingui();
   const { showSuccess, showError } = useToast();
   const invalidateAdmin = useInvalidateAdmin();
-  const { mutate: refreshTelegram, isPending: isRefreshingTelegram } =
-    $search.useMutation("post", "/admin/telegram/refresh", {
-      onSuccess: () => {
-        showSuccess(
-          msg`Asked the userbot to refresh; it takes up to 15 seconds`,
-        );
-        setTimeout(onTelegramDone, REFRESH_DELAY_MS);
-      },
-      onError: (error) =>
-        showError(msg`Error`, formatApiErrorDescriptor(error)),
-    });
+  const { refresh: refreshTelegram, isPending: isRefreshingTelegram } =
+    useRefreshTelegram(onTelegramDone);
   const { mutate: refreshMax, isPending: isRefreshingMax } =
     $search.useMutation("post", "/admin/max/refresh", {
       onSuccess: () => {
@@ -251,7 +243,7 @@ function ListRefreshButtons({
           type="button"
           className="btn btn-sm"
           disabled={isRefreshingTelegram}
-          onClick={() => refreshTelegram({})}
+          onClick={refreshTelegram}
         >
           <Trans>Refresh Telegram list</Trans>
         </button>

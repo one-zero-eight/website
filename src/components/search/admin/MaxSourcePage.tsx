@@ -7,10 +7,10 @@ import { useState } from "react";
 import { AdminError, AdminLoading } from "./AdminStates";
 import {
   apiDetail,
-  GROUP_CODE_PATTERN,
+  areGroupCodesValid,
   useInvalidateAdmin,
 } from "./admin-utils";
-import { GroupCodeInput } from "./GroupCodeInput";
+import { GroupCodesInput } from "./GroupCodesInput";
 import {
   ACCESS_LABELS,
   CATCHUP_LABELS,
@@ -102,10 +102,10 @@ function MaxSourceForm({
   const { showSuccess, showError } = useToast();
   const invalidateAdmin = useInvalidateAdmin();
   const [audience, setAudience] = useState<"everyone" | "group">(
-    source.group_code === "all" ? "everyone" : "group",
+    source.group_codes.includes("all") ? "everyone" : "group",
   );
-  const [groupCode, setGroupCode] = useState(
-    source.group_code === "all" ? "" : source.group_code,
+  const [groupCodes, setGroupCodes] = useState(
+    source.group_codes.includes("all") ? [] : source.group_codes,
   );
   const [enabled, setEnabled] = useState(source.enabled);
   const [legacyChatId, setLegacyChatId] = useState("");
@@ -135,8 +135,7 @@ function MaxSourceForm({
     },
   );
   const isGroupValid =
-    audience === "everyone" ||
-    (GROUP_CODE_PATTERN.test(groupCode) && groupCode.toLowerCase() !== "all");
+    audience === "everyone" || areGroupCodesValid(groupCodes, false);
   const showLegacy =
     source.legacy_chat_id === null && source.legacy_candidates.length > 0;
 
@@ -144,7 +143,7 @@ function MaxSourceForm({
     mutate({
       params: { path: { chat_id: Number(source.chat_id) } },
       body: {
-        group_code: audience === "everyone" ? "all" : groupCode,
+        group_codes: audience === "everyone" ? ["all"] : groupCodes,
         enabled,
         legacy_chat_id: legacyChatId || null,
         config_version: source.config_version,
@@ -178,7 +177,11 @@ function MaxSourceForm({
           <Trans>Study group</Trans>
         </label>
         {audience === "group" && (
-          <GroupCodeInput value={groupCode} onChange={setGroupCode} />
+          <GroupCodesInput
+            value={groupCodes}
+            onChange={setGroupCodes}
+            allowAll={false}
+          />
         )}
       </fieldset>
 

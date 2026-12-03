@@ -13,7 +13,7 @@ import { buildIcs } from "../data/ics.ts";
 import { ids } from "../data/ids.ts";
 import { MY_ACCOUNT_ID } from "../data/me.ts";
 import { api } from "../http.ts";
-import { notAuthenticated, notFound } from "./common.ts";
+import { emptyResponse, notAuthenticated, notFound } from "./common.ts";
 
 const chats: SchemaAskChat[] = [
   {
@@ -125,7 +125,7 @@ export function searchHandlers(persona: Persona) {
           {
             chat_id: "tg-dorms",
             title: "Innopolis Dorms",
-            group_code: "",
+            group_codes: ["all"],
             platform: SourceViewPlatform.telegram,
             link: "https://t.me/innopolis_dorms",
             forum: false,
@@ -136,7 +136,7 @@ export function searchHandlers(persona: Persona) {
           {
             chat_id: "tg-b24-cse-01",
             title: "B24-CSE-01 group chat",
-            group_code: "B24-CSE-01",
+            group_codes: ["B24-CSE-01"],
             platform: SourceViewPlatform.telegram,
             link: null,
             forum: true,
@@ -158,7 +158,7 @@ export function searchHandlers(persona: Persona) {
           {
             chat_id: "max-student-council",
             title: "Студсовет",
-            group_code: "",
+            group_codes: ["all"],
             platform: SourceViewPlatform.max,
             link: null,
             forum: false,
@@ -191,7 +191,7 @@ export function searchHandlers(persona: Persona) {
             platform: "telegram",
             chat_id: ids.telegramChatId,
             title: "B24-CSE-01 group chat",
-            group_code: "B24-CSE-01",
+            group_codes: ["B24-CSE-01"],
             official: true,
             connected: true,
             forum: true,
@@ -205,7 +205,7 @@ export function searchHandlers(persona: Persona) {
             platform: "telegram",
             chat_id: "-1009876543210",
             title: "Innopolis Dorms",
-            group_code: "",
+            group_codes: ["all"],
             official: false,
             connected: true,
             forum: false,
@@ -216,10 +216,24 @@ export function searchHandlers(persona: Persona) {
             history_status: null,
           },
           {
+            platform: "telegram",
+            chat_id: "-1001111111111",
+            title: "Operating Systems 2026",
+            group_codes: ["all"],
+            official: false,
+            connected: false,
+            forum: false,
+            bot_in: false,
+            search_only: false,
+            raw_chat_id: null,
+            access: null,
+            history_status: null,
+          },
+          {
             platform: "max",
             chat_id: ids.maxChatId,
             title: "Студсовет",
-            group_code: "",
+            group_codes: ["all"],
             official: true,
             connected: false,
             forum: false,
@@ -246,21 +260,26 @@ export function searchHandlers(persona: Persona) {
         items: [
           {
             link: "https://t.me/+abcDEF123",
-            owner: "@timurkh",
-            course: "Operating Systems",
-            found_at: "2026-10-12T14:00:00Z",
+            platform: "telegram",
+            courses: ["Operating Systems", "Computer Architecture"],
+            finders: 2,
             study_groups: ["B24-CSE-01", "B24-CSE-02"],
+            found_at: "2026-10-12T14:00:00Z",
+            match_chat_id: "-1001111111111",
           },
           {
             link: "https://t.me/+xyzUVW789",
-            owner: "@alina_g",
-            course: "Философия",
-            found_at: "2026-10-11T09:30:00Z",
+            platform: "telegram",
+            courses: ["Философия"],
+            finders: 1,
             study_groups: ["B23-DSAI-01"],
+            found_at: "2026-10-11T09:30:00Z",
+            match_chat_id: null,
           },
         ],
       }),
     ),
+    api.search.post("/admin/chat-proposals/dismiss", () => emptyResponse(204)),
     api.search.get("/admin/abuse", ({ response }) =>
       response(200).json({
         window_hours: 24,
@@ -305,7 +324,7 @@ export function searchHandlers(persona: Persona) {
         bot_in: true,
         listened: true,
         reader: "auto",
-        group_code: "B24-CSE-01",
+        group_codes: ["B24-CSE-01"],
         official: true,
         default_mode: "search",
         topics: [
@@ -321,7 +340,7 @@ export function searchHandlers(persona: Persona) {
         chat_id: ids.maxChatId,
         raw_chat_id: "72000000001",
         title: "Студсовет",
-        group_code: "",
+        group_codes: ["all"],
         enabled: true,
         access: "member",
         history_status: "done",

@@ -128,10 +128,10 @@ function AskSourcesContent() {
                         {source.platform === "telegram" ? "Telegram" : "MAX"}
                       </span>
                       <span className="badge badge-outline">
-                        {source.group_code === "all" ? (
+                        {source.group_codes.includes("all") ? (
                           <Trans>Common source</Trans>
                         ) : (
-                          source.group_code
+                          source.group_codes.join(", ")
                         )}
                       </span>
                     </div>
