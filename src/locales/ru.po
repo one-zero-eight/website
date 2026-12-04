@@ -40,7 +40,7 @@ msgstr " (вместимость: {capacity} чел.)"
 #~ msgid "- Executing"
 #~ msgstr "- Выполняю"
 
-#: src/components/search/ask/AskResult.tsx:112
+#: src/components/search/ask/AskResult.tsx:113
 msgid "- Sorry, I can't help you with this question."
 msgstr "- Извините, я не могу помочь с этим вопросом."
 
@@ -115,7 +115,7 @@ msgid "{0, plural, one {# hour} other {# hours}}"
 msgstr "{0, plural, one {# час} few {# часа} many {# часов} other {# часа}}"
 
 #. placeholder {0}: attachment.pages
-#: src/components/search/ask/AskAttachment.tsx:23
+#: src/components/search/ask/AskAttachment.tsx:24
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# страница} few {# страницы} many {# страниц} other {# страницы}}"
 
@@ -432,7 +432,7 @@ msgstr "Данные игры «{savedTitle}» обновлены."
 msgid "{savedTitle} is now in the inventory."
 msgstr "Игра «{savedTitle}» добавлена в каталог."
 
-#: src/components/search/ask/AskAttachment.tsx:19
+#: src/components/search/ask/AskAttachment.tsx:20
 msgid "{size} bytes"
 msgstr "{size} байт"
 
@@ -1454,7 +1454,7 @@ msgstr "Заблокированные"
 msgid "banned {bannedAt}"
 msgstr "дата блокировки: {bannedAt}"
 
-#: src/components/search/ask/AskResult.tsx:202
+#: src/components/search/ask/AskResult.tsx:208
 msgid "Based on:"
 msgstr "На основе:"
 
@@ -2061,7 +2061,7 @@ msgid "Channel"
 msgstr "Канал"
 
 #: src/components/clubs/constants.ts:85
-#: src/components/search/ask/AskResult.tsx:385
+#: src/components/search/ask/AskResult.tsx:391
 msgid "Chat"
 msgstr "Чат"
 
@@ -2293,7 +2293,7 @@ msgstr "Даты занятий: {previewDates}."
 msgid "Classes this semester"
 msgstr "Занятия за семестр"
 
-#: src/components/search/ask/AskResult.tsx:192
+#: src/components/search/ask/AskResult.tsx:198
 msgid "Clauses:"
 msgstr "Пункты:"
 
@@ -3598,9 +3598,13 @@ msgstr "Скачать"
 msgid "Download & Finish"
 msgstr "Скачать и завершить"
 
-#: src/components/search/ask/AskAttachment.tsx:90
+#: src/components/search/ask/AskAttachment.tsx:65
 msgid "Download attachment"
 msgstr "Скачать вложение"
+
+#: src/components/search/ask/AskMoodleFile.tsx:40
+msgid "Download file"
+msgstr "Скачать файл"
 
 #: src/components/editor/menus/ImageMenuItems.tsx:95
 msgid "Download original"
@@ -3784,7 +3788,7 @@ msgstr "Редактировать календарь"
 msgid "Edit: {prefix}"
 msgstr "Изменить: {prefix}"
 
-#: src/components/search/ask/AskResult.tsx:377
+#: src/components/search/ask/AskResult.tsx:383
 msgid "EduWiki"
 msgstr "EduWiki"
 
@@ -4973,7 +4977,7 @@ msgstr "Только гости"
 msgid "Guests Role"
 msgstr "Роль гостей"
 
-#: src/components/search/ask/AskResult.tsx:375
+#: src/components/search/ask/AskResult.tsx:381
 msgid "Guide"
 msgstr "Справка"
 
@@ -6201,7 +6205,7 @@ msgid "Month"
 msgstr "Месяц"
 
 #: src/components/calendar/ConfigCalendarDialog.tsx:101
-#: src/components/search/ask/AskResult.tsx:383
+#: src/components/search/ask/AskResult.tsx:389
 msgid "Moodle"
 msgstr "Moodle"
 
@@ -7144,7 +7148,7 @@ msgid "Off: new messages are not stored and Telegram search is off. Stored messa
 msgstr "Выключен — новые сообщения не сохраняются, поиск Telegram отключён. Сохранённые сообщения остаются в базе знаний до явной очистки истории."
 
 #: src/components/search/admin/ChatsPage.tsx:131
-#: src/components/search/ask/AskResult.tsx:159
+#: src/components/search/ask/AskResult.tsx:160
 msgid "Official"
 msgstr "Официальный источник"
 
@@ -7152,7 +7156,7 @@ msgstr "Официальный источник"
 msgid "Official chat"
 msgstr "Официальный чат"
 
-#: src/components/search/ask/AskResult.tsx:373
+#: src/components/search/ask/AskResult.tsx:379
 msgid "Official document"
 msgstr "Документ университета"
 
@@ -7323,7 +7327,7 @@ msgstr "Открыть подробности"
 msgid "Open event page"
 msgstr "Открыть страницу мероприятия"
 
-#: src/components/search/ask/AskResult.tsx:359
+#: src/components/search/ask/AskResult.tsx:365
 msgid "Open in chat ->"
 msgstr "Открыть в чате →"
 
@@ -9048,7 +9052,7 @@ msgstr "Секунды"
 msgid "Section"
 msgstr "Секция"
 
-#: src/components/search/ask/AskResult.tsx:197
+#: src/components/search/ask/AskResult.tsx:203
 msgid "Sections:"
 msgstr "Разделы:"
 
@@ -9604,7 +9608,7 @@ msgstr "Извините, этот сайт не поддерживает пре
 msgid "Source:"
 msgstr "Источник:"
 
-#: src/components/search/ask/AskResult.tsx:135
+#: src/components/search/ask/AskResult.tsx:136
 msgid "Sources"
 msgstr "Источники"
 
@@ -11624,12 +11628,12 @@ msgstr "мы пишем код и поддерживаем продукты"
 msgid "Weak GPS signal (±{accuracyM}m)"
 msgstr "Слабый сигнал GPS (±{accuracyM} м)"
 
-#: src/components/search/ask/AskResult.tsx:381
+#: src/components/search/ask/AskResult.tsx:387
 msgid "Web search"
 msgstr "Веб-поиск"
 
 #: src/components/clubs/constants.ts:89
-#: src/components/search/ask/AskResult.tsx:379
+#: src/components/search/ask/AskResult.tsx:385
 msgid "Website"
 msgstr "Сайт"
 

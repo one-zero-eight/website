@@ -40,7 +40,7 @@ msgstr " (capacity: {capacity} people)"
 #~ msgid "- Executing"
 #~ msgstr "- Executing"
 
-#: src/components/search/ask/AskResult.tsx:112
+#: src/components/search/ask/AskResult.tsx:113
 msgid "- Sorry, I can't help you with this question."
 msgstr "- Sorry, I can't help you with this question."
 
@@ -115,7 +115,7 @@ msgid "{0, plural, one {# hour} other {# hours}}"
 msgstr "{0, plural, one {# hour} other {# hours}}"
 
 #. placeholder {0}: attachment.pages
-#: src/components/search/ask/AskAttachment.tsx:23
+#: src/components/search/ask/AskAttachment.tsx:24
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# page} other {# pages}}"
 
@@ -432,7 +432,7 @@ msgstr "{savedTitle} has been updated."
 msgid "{savedTitle} is now in the inventory."
 msgstr "{savedTitle} is now in the inventory."
 
-#: src/components/search/ask/AskAttachment.tsx:19
+#: src/components/search/ask/AskAttachment.tsx:20
 msgid "{size} bytes"
 msgstr "{size} bytes"
 
@@ -1454,7 +1454,7 @@ msgstr "Banned"
 msgid "banned {bannedAt}"
 msgstr "banned {bannedAt}"
 
-#: src/components/search/ask/AskResult.tsx:202
+#: src/components/search/ask/AskResult.tsx:208
 msgid "Based on:"
 msgstr "Based on:"
 
@@ -2061,7 +2061,7 @@ msgid "Channel"
 msgstr "Channel"
 
 #: src/components/clubs/constants.ts:85
-#: src/components/search/ask/AskResult.tsx:385
+#: src/components/search/ask/AskResult.tsx:391
 msgid "Chat"
 msgstr "Chat"
 
@@ -2293,7 +2293,7 @@ msgstr "Class dates: {previewDates}."
 msgid "Classes this semester"
 msgstr "Classes this semester"
 
-#: src/components/search/ask/AskResult.tsx:192
+#: src/components/search/ask/AskResult.tsx:198
 msgid "Clauses:"
 msgstr "Clauses:"
 
@@ -3598,9 +3598,13 @@ msgstr "Download"
 msgid "Download & Finish"
 msgstr "Download & Finish"
 
-#: src/components/search/ask/AskAttachment.tsx:90
+#: src/components/search/ask/AskAttachment.tsx:65
 msgid "Download attachment"
 msgstr "Download attachment"
+
+#: src/components/search/ask/AskMoodleFile.tsx:40
+msgid "Download file"
+msgstr "Download file"
 
 #: src/components/editor/menus/ImageMenuItems.tsx:95
 msgid "Download original"
@@ -3784,7 +3788,7 @@ msgstr "Edit this calendar"
 msgid "Edit: {prefix}"
 msgstr "Edit: {prefix}"
 
-#: src/components/search/ask/AskResult.tsx:377
+#: src/components/search/ask/AskResult.tsx:383
 msgid "EduWiki"
 msgstr "EduWiki"
 
@@ -4973,7 +4977,7 @@ msgstr "Guests only"
 msgid "Guests Role"
 msgstr "Guests Role"
 
-#: src/components/search/ask/AskResult.tsx:375
+#: src/components/search/ask/AskResult.tsx:381
 msgid "Guide"
 msgstr "Guide"
 
@@ -6201,7 +6205,7 @@ msgid "Month"
 msgstr "Month"
 
 #: src/components/calendar/ConfigCalendarDialog.tsx:101
-#: src/components/search/ask/AskResult.tsx:383
+#: src/components/search/ask/AskResult.tsx:389
 msgid "Moodle"
 msgstr "Moodle"
 
@@ -7144,7 +7148,7 @@ msgid "Off: new messages are not stored and Telegram search is off. Stored messa
 msgstr "Off: new messages are not stored and Telegram search is off. Stored messages stay until you clear the history."
 
 #: src/components/search/admin/ChatsPage.tsx:131
-#: src/components/search/ask/AskResult.tsx:159
+#: src/components/search/ask/AskResult.tsx:160
 msgid "Official"
 msgstr "Official"
 
@@ -7152,7 +7156,7 @@ msgstr "Official"
 msgid "Official chat"
 msgstr "Official chat"
 
-#: src/components/search/ask/AskResult.tsx:373
+#: src/components/search/ask/AskResult.tsx:379
 msgid "Official document"
 msgstr "Official document"
 
@@ -7323,7 +7327,7 @@ msgstr "Open details"
 msgid "Open event page"
 msgstr "Open event page"
 
-#: src/components/search/ask/AskResult.tsx:359
+#: src/components/search/ask/AskResult.tsx:365
 msgid "Open in chat ->"
 msgstr "Open in chat ->"
 
@@ -9048,7 +9052,7 @@ msgstr "Seconds"
 msgid "Section"
 msgstr "Section"
 
-#: src/components/search/ask/AskResult.tsx:197
+#: src/components/search/ask/AskResult.tsx:203
 msgid "Sections:"
 msgstr "Sections:"
 
@@ -9604,7 +9608,7 @@ msgstr "Sorry, this site does not support preview. Please, open it directly."
 msgid "Source:"
 msgstr "Source:"
 
-#: src/components/search/ask/AskResult.tsx:135
+#: src/components/search/ask/AskResult.tsx:136
 msgid "Sources"
 msgstr "Sources"
 
@@ -11624,12 +11628,12 @@ msgstr "we write code and maintain products"
 msgid "Weak GPS signal (±{accuracyM}m)"
 msgstr "Weak GPS signal (±{accuracyM}m)"
 
-#: src/components/search/ask/AskResult.tsx:381
+#: src/components/search/ask/AskResult.tsx:387
 msgid "Web search"
 msgstr "Web search"
 
 #: src/components/clubs/constants.ts:89
-#: src/components/search/ask/AskResult.tsx:379
+#: src/components/search/ask/AskResult.tsx:385
 msgid "Website"
 msgstr "Website"
 

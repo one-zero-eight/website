@@ -4,6 +4,7 @@ import { cn } from "@/lib/ui/cn";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { AskAnswerBody } from "./AskAnswerBody";
 import { AskImage } from "./AskImage";
+import { AskMoodleFile } from "./AskMoodleFile";
 import { AskApproval } from "./AskApproval";
 import { AskCalendarEvents } from "./AskCalendarEvents";
 import { AskSignupOffers } from "./AskSignupOffers";
@@ -50,7 +51,7 @@ function previewOf(
   if (source.kind === "chat")
     return source.text ? { message: source } : undefined;
   // An archive is opened by its member in the preview; a page of the web search is not in the knowledge base,
-  // nor is a Moodle file (private to the asker, the search API does not serve it). Those stay links.
+  // nor is a Moodle file (private to the asker: its button downloads it). Those stay links.
   // Only PDFs are previewed: a web page opens on its own site
   if (source.archive_document)
     return {
@@ -187,6 +188,11 @@ export function AskResult({
                       </>
                     )}
                   </div>
+                  {source.file && (
+                    <div className="mt-1">
+                      <AskMoodleFile file={source.file} />
+                    </div>
+                  )}
                   {!!source.clauses?.length && (
                     <div>
                       <Trans>Clauses:</Trans> {source.clauses.join(", ")}

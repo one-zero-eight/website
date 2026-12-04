@@ -1,7 +1,8 @@
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import { $search, type searchTypes } from "@/api/search";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useSaveBlob } from "./save-blob";
 
 export function AttachmentLabel({
   attachment,
@@ -46,39 +47,13 @@ export function AskAttachment({
     { enabled: false, gcTime: 0, staleTime: 0, retry: false },
   );
   const [downloadError, setDownloadError] = useState<unknown>(null);
-  const active = useRef(false);
-  const downloads = useRef(new Map<string, ReturnType<typeof setTimeout>>());
-  useEffect(() => {
-    active.current = true;
-    const urls = downloads.current;
-    return () => {
-      active.current = false;
-      urls.forEach((timer, url) => {
-        clearTimeout(timer);
-        URL.revokeObjectURL(url);
-      });
-      urls.clear();
-    };
-  }, []);
+  const save = useSaveBlob();
   const handleDownload = async () => {
     setDownloadError(null);
     try {
       const result = await refetch();
-      if (!active.current) return;
       if (result.error) throw result.error;
-      if (!result.data) return;
-      const url = URL.createObjectURL(result.data);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = attachment.filename;
-      link.click();
-      downloads.current.set(
-        url,
-        setTimeout(() => {
-          URL.revokeObjectURL(url);
-          downloads.current.delete(url);
-        }, 1000),
-      );
+      if (result.data) save(result.data, attachment.filename);
     } catch (error) {
       setDownloadError(error);
     }

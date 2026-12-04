@@ -151,6 +151,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/users/my-moodle/files/{sha256}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get File
+     * @description The original bytes of one of the user's course files (shown in the browser for PDF, images and text).
+     */
+    get: operations["moodle_get_file"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/ask/attachments/{attachment_id}": {
     parameters: {
       query?: never;
@@ -1351,6 +1371,8 @@ export interface components {
       text?: string | null;
       /** Images */
       images?: components["schemas"]["SourceImage"][];
+      /** File */
+      file?: components["schemas"]["MoodleFileLink"] | null;
       /**
        * Official
        * @default false
@@ -1800,6 +1822,13 @@ export interface components {
        */
       breadcrumbs: string[];
     };
+    /** MoodleFileLink */
+    MoodleFileLink: {
+      /** Sha256 */
+      sha256: string;
+      /** Filename */
+      filename: string;
+    };
     /** MoodleFileSource */
     MoodleFileSource: {
       /**
@@ -2234,6 +2263,7 @@ export type SchemaHttpValidationError =
   components["schemas"]["HTTPValidationError"];
 export type SchemaHotelSource = components["schemas"]["HotelSource"];
 export type SchemaMapsSource = components["schemas"]["MapsSource"];
+export type SchemaMoodleFileLink = components["schemas"]["MoodleFileLink"];
 export type SchemaMoodleFileSource = components["schemas"]["MoodleFileSource"];
 export type SchemaMoodleUnknownSource =
   components["schemas"]["MoodleUnknownSource"];
@@ -2525,6 +2555,51 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["AttachmentInfo"];
         };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  moodle_get_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        sha256: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The file as uploaded */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/octet-stream": string;
+        };
+      };
+      /** @description No token or a bad one */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Not a file of the user or of their study group */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Validation Error */
       422: {

@@ -16,6 +16,10 @@ vi.mock("./ask-session", () => ({
   decideApproval: vi.fn(),
   rememberFeedback: vi.fn(),
 }));
+vi.mock("./AskMoodleFile", () => ({
+  AskMoodleFile: ({ file }: { file: { sha256: string } }) =>
+    createElement("span", { "data-moodle-file": file.sha256 }),
+}));
 
 const response: searchTypes.SchemaAskResponses = {
   query: "подбери тренировку",
@@ -330,6 +334,39 @@ describe("AskResult approval", () => {
     expect(container.querySelector("strong")?.textContent).toBe("9 ноября");
     expect(container.querySelectorAll("button")).toHaveLength(2);
     expect(container.querySelector("ol")).toBeNull();
+  });
+
+  it("offers the download of a cited Moodle file only where the source carries one", () => {
+    const moodle = {
+      kind: AnswerSourceKind.moodle,
+      clauses: [],
+      sections: [],
+      based_on: [],
+      official: false,
+    };
+    render({
+      response: {
+        ...response,
+        approval: null,
+        answer: "Slides [1], notes [2]",
+        sources: [
+          {
+            ...moodle,
+            number: 1,
+            title: "Lecture 5.pdf",
+            file: { sha256: "ab".repeat(32), filename: "Lecture 5.pdf" },
+          },
+          { ...moodle, number: 2, title: "Notes" },
+        ],
+      },
+    });
+    const cards = Array.from(container.querySelectorAll("ol > li"));
+    expect(
+      cards[0]
+        .querySelector("[data-moodle-file]")
+        ?.getAttribute("data-moodle-file"),
+    ).toBe("ab".repeat(32));
+    expect(cards[1].querySelector("[data-moodle-file]")).toBeNull();
   });
 
   it("maps citation numbers to structured sources without renumbering or merging URLs", () => {
