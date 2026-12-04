@@ -4,6 +4,7 @@ import { useLingui } from "@lingui/react";
 import { useMe } from "@/api/accounts/user.ts";
 import { SignInButton } from "@/components/common/SignInButton.tsx";
 import React, { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useCopyToClipboard } from "usehooks-ts";
 
 export function MyTokenPage() {
@@ -89,6 +90,9 @@ export function MyTokenPage() {
           </button>
         </div>
       </div>
+      <Link to="/account/apps" className="text-primary hover:underline">
+        <Trans>Connected apps (MCP clients and others)</Trans>
+      </Link>
       {tokenExp && (
         <p className="text-base-content/75">
           <Trans>
