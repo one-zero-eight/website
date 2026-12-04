@@ -506,6 +506,228 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/.well-known/openid-configuration": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Authorization Server Metadata
+     * @description Authorization server metadata (RFC 8414).
+     */
+    get: operations["authorization_server_metadata__well_known_openid_configuration_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/.well-known/oauth-authorization-server": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Authorization Server Metadata
+     * @description Authorization server metadata (RFC 8414).
+     */
+    get: operations["authorization_server_metadata__well_known_oauth_authorization_server_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/register": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Register Client
+     * @description Dynamic client registration (RFC 7591). Every client is public: it authenticates with PKCE only.
+     */
+    post: operations["register_client_oauth_register_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/authorize": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Authorize
+     * @description Authorization endpoint. Redirects to the website, where the user approves the app.
+     *     Errors that cannot be trusted to a redirect (unknown client or redirect_uri) are answered as JSON.
+     */
+    get: operations["authorize_oauth_authorize_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/requests/{request_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Read Consent Request
+     * @description What the app asks for. Called by the website consent page.
+     */
+    get: operations["read_consent_request_oauth_requests__request_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/requests/{request_id}/approve": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Approve Consent Request
+     * @description The user allows the app. Returns the URL of the app with the authorization code.
+     */
+    post: operations["approve_consent_request_oauth_requests__request_id__approve_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/requests/{request_id}/deny": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Deny Consent Request
+     * @description The user denies the app. Returns the URL of the app with `error=access_denied`.
+     */
+    post: operations["deny_consent_request_oauth_requests__request_id__deny_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/token": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Token
+     * @description Token endpoint: `authorization_code`, `refresh_token` (rotating) and token exchange (RFC 8693) of an access token
+     *     for a Sport token (`audience=sport`).
+     */
+    post: operations["token_oauth_token_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/revoke": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Revoke
+     * @description Revoke a refresh token or an access token (RFC 7009): the app is disconnected. Always answers 200.
+     */
+    post: operations["revoke_oauth_revoke_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/grants": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Connected Apps
+     * @description Apps the user has allowed, the latest used first.
+     */
+    get: operations["list_connected_apps_oauth_grants_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/oauth/grants/{grant_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /**
+     * Revoke Connected App
+     * @description Disconnect an app: its refresh token stops working at once, and its access token within an hour.
+     */
+    delete: operations["revoke_connected_app_oauth_grants__grant_id__delete"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -688,6 +910,100 @@ export interface components {
       innohassle_admin: boolean;
       preferences?: components["schemas"]["UserPreferences"];
     };
+    Body_revoke_oauth_revoke_post: {
+      /** Token */
+      token?: string | null;
+      /** Token Type Hint */
+      token_type_hint?: string | null;
+      /** Client Id */
+      client_id?: string | null;
+    };
+    /** Body_token_oauth_token_post */
+    Body_token_oauth_token_post: {
+      /** Grant Type */
+      grant_type?: string | null;
+      /** Code */
+      code?: string | null;
+      /** Redirect Uri */
+      redirect_uri?: string | null;
+      /** Code Verifier */
+      code_verifier?: string | null;
+      /** Client Id */
+      client_id?: string | null;
+      /** Refresh Token */
+      refresh_token?: string | null;
+      /** Scope */
+      scope?: string | null;
+      /** Resource */
+      resource?: string | null;
+      /** Subject Token */
+      subject_token?: string | null;
+      /** Subject Token Type */
+      subject_token_type?: string | null;
+      /** Audience */
+      audience?: string | null;
+    };
+    /** BulkExportUser */
+    ClientRegistrationResponse: {
+      /** Client Id */
+      client_id: string;
+      /** Client Id Issued At */
+      client_id_issued_at: number;
+      /** Client Name */
+      client_name: string | null;
+      /** Redirect Uris */
+      redirect_uris: string[];
+      /** Grant Types */
+      grant_types: string[];
+      /** Response Types */
+      response_types: string[];
+      /** Token Endpoint Auth Method */
+      token_endpoint_auth_method: string;
+    };
+    /** ConnectedApp */
+    ConnectedApp: {
+      /** Id */
+      id: string;
+      /** Client Name */
+      client_name: string | null;
+      /** Scopes */
+      scopes: string[];
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Last Used At
+       * Format: date-time
+       */
+      last_used_at: string;
+    };
+    /** ConsentRequest */
+    ConsentRequest: {
+      /** Client Name */
+      client_name: string | null;
+      /** Redirect Uri */
+      redirect_uri: string;
+      /** Redirect Target */
+      redirect_target: string;
+      /** Scopes */
+      scopes: string[];
+      /**
+       * Expires At
+       * Format: date-time
+       */
+      expires_at: string;
+    };
+    /** DeviceFlowContainer */
+    RedirectTo: {
+      /** Redirect To */
+      redirect_to: string;
+    };
+    /**
+     * ServiceTokenExpiration
+     * @enum {string}
+     */
   };
   responses: never;
   parameters: never;
@@ -718,6 +1034,15 @@ export type SchemaUserPreferences = components["schemas"]["UserPreferences"];
 export type SchemaValidationError = components["schemas"]["ValidationError"];
 export type SchemaViewUser = components["schemas"]["ViewUser"];
 export type $defs = Record<string, never>;
+export type SchemaBodyRevokeOauthRevokePost =
+  components["schemas"]["Body_revoke_oauth_revoke_post"];
+export type SchemaBodyTokenOauthTokenPost =
+  components["schemas"]["Body_token_oauth_token_post"];
+export type SchemaClientRegistrationResponse =
+  components["schemas"]["ClientRegistrationResponse"];
+export type SchemaConnectedApp = components["schemas"]["ConnectedApp"];
+export type SchemaConsentRequest = components["schemas"]["ConsentRequest"];
+export type SchemaRedirectTo = components["schemas"]["RedirectTo"];
 export interface operations {
   get_me_users_me_get: {
     parameters: {
@@ -1721,6 +2046,363 @@ export interface operations {
         content?: never;
       };
       /** @description Device flow code not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  authorization_server_metadata__well_known_openid_configuration_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
+        };
+      };
+    };
+  };
+  authorization_server_metadata__well_known_oauth_authorization_server_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
+        };
+      };
+    };
+  };
+  register_client_oauth_register_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ClientRegistrationResponse"];
+        };
+      };
+    };
+  };
+  authorize_oauth_authorize_get: {
+    parameters: {
+      query?: {
+        response_type?: string | null;
+        client_id?: string | null;
+        redirect_uri?: string | null;
+        code_challenge?: string | null;
+        code_challenge_method?: string | null;
+        state?: string | null;
+        scope?: string | null;
+        resource?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      302: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  read_consent_request_oauth_requests__request_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        request_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConsentRequest"];
+        };
+      };
+      /** @description Object with such properties not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  approve_consent_request_oauth_requests__request_id__approve_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        request_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RedirectTo"];
+        };
+      };
+      /** @description Not enough permissions */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Object with such properties not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  deny_consent_request_oauth_requests__request_id__deny_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        request_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RedirectTo"];
+        };
+      };
+      /** @description Not enough permissions */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Object with such properties not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  token_oauth_token_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        "application/x-www-form-urlencoded": components["schemas"]["Body_token_oauth_token_post"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": unknown;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  revoke_oauth_revoke_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        "application/x-www-form-urlencoded": components["schemas"]["Body_revoke_oauth_revoke_post"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": unknown;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_connected_apps_oauth_grants_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ConnectedApp"][];
+        };
+      };
+    };
+  };
+  revoke_connected_app_oauth_grants__grant_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        grant_id: components["schemas"]["PydanticObjectId"];
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Not enough permissions */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Object with such properties not found */
       404: {
         headers: {
           [name: string]: unknown;

@@ -81,6 +81,8 @@ import { Route as With_menuAdminPredefinedRouteImport } from "./routes/_with_men
 import { Route as With_menuAdminAcademicCalendarsRouteImport } from "./routes/_with_menu/admin/academic-calendars";
 import { Route as With_menuAccountTokenRouteImport } from "./routes/_with_menu/account/token";
 import { Route as With_menuAccountConnectTelegramRouteImport } from "./routes/_with_menu/account/connect-telegram";
+import { Route as With_menuAccountAuthorizeRouteImport } from "./routes/_with_menu/account/authorize";
+import { Route as With_menuAccountAppsRouteImport } from "./routes/_with_menu/account/apps";
 import { Route as With_menuWhen2meetMeetingIdIndexRouteImport } from "./routes/_with_menu/when2meet/$meetingId.index";
 import { Route as With_menuTimerHackathonIndexRouteImport } from "./routes/_with_menu/timer/hackathon/index";
 import { Route as With_menuSportFitnessTestIndexRouteImport } from "./routes/_with_menu/sport/fitness-test/index";
@@ -545,6 +547,17 @@ const With_menuAccountConnectTelegramRoute =
     path: "/account/connect-telegram",
     getParentRoute: () => With_menuRouteRoute,
   } as any);
+const With_menuAccountAuthorizeRoute =
+  With_menuAccountAuthorizeRouteImport.update({
+    id: "/account/authorize",
+    path: "/account/authorize",
+    getParentRoute: () => With_menuRouteRoute,
+  } as any);
+const With_menuAccountAppsRoute = With_menuAccountAppsRouteImport.update({
+  id: "/account/apps",
+  path: "/account/apps",
+  getParentRoute: () => With_menuRouteRoute,
+} as any);
 const With_menuWhen2meetMeetingIdIndexRoute =
   With_menuWhen2meetMeetingIdIndexRouteImport.update({
     id: "/when2meet/$meetingId/",
@@ -746,6 +759,8 @@ export interface FileRoutesByFullPath {
   "/schedule-assistant/bookings": typeof ScheduleAssistantBookingsLazyRoute;
   "/schedule-assistant/checks": typeof ScheduleAssistantChecksLazyRoute;
   "/schedule-assistant/": typeof ScheduleAssistantIndexRoute;
+  "/account/apps": typeof With_menuAccountAppsRoute;
+  "/account/authorize": typeof With_menuAccountAuthorizeRoute;
   "/account/connect-telegram": typeof With_menuAccountConnectTelegramRoute;
   "/account/token": typeof With_menuAccountTokenRoute;
   "/admin/academic-calendars": typeof With_menuAdminAcademicCalendarsRoute;
@@ -850,6 +865,8 @@ export interface FileRoutesByTo {
   "/schedule-assistant/bookings": typeof ScheduleAssistantBookingsLazyRoute;
   "/schedule-assistant/checks": typeof ScheduleAssistantChecksLazyRoute;
   "/schedule-assistant": typeof ScheduleAssistantIndexRoute;
+  "/account/apps": typeof With_menuAccountAppsRoute;
+  "/account/authorize": typeof With_menuAccountAuthorizeRoute;
   "/account/connect-telegram": typeof With_menuAccountConnectTelegramRoute;
   "/account/token": typeof With_menuAccountTokenRoute;
   "/admin/academic-calendars": typeof With_menuAdminAcademicCalendarsRoute;
@@ -957,6 +974,8 @@ export interface FileRoutesById {
   "/schedule-assistant/bookings": typeof ScheduleAssistantBookingsLazyRoute;
   "/schedule-assistant/checks": typeof ScheduleAssistantChecksLazyRoute;
   "/schedule-assistant/": typeof ScheduleAssistantIndexRoute;
+  "/_with_menu/account/apps": typeof With_menuAccountAppsRoute;
+  "/_with_menu/account/authorize": typeof With_menuAccountAuthorizeRoute;
   "/_with_menu/account/connect-telegram": typeof With_menuAccountConnectTelegramRoute;
   "/_with_menu/account/token": typeof With_menuAccountTokenRoute;
   "/_with_menu/admin/academic-calendars": typeof With_menuAdminAcademicCalendarsRoute;
@@ -1065,6 +1084,8 @@ export interface FileRouteTypes {
     | "/schedule-assistant/bookings"
     | "/schedule-assistant/checks"
     | "/schedule-assistant/"
+    | "/account/apps"
+    | "/account/authorize"
     | "/account/connect-telegram"
     | "/account/token"
     | "/admin/academic-calendars"
@@ -1169,6 +1190,8 @@ export interface FileRouteTypes {
     | "/schedule-assistant/bookings"
     | "/schedule-assistant/checks"
     | "/schedule-assistant"
+    | "/account/apps"
+    | "/account/authorize"
     | "/account/connect-telegram"
     | "/account/token"
     | "/admin/academic-calendars"
@@ -1275,6 +1298,8 @@ export interface FileRouteTypes {
     | "/schedule-assistant/bookings"
     | "/schedule-assistant/checks"
     | "/schedule-assistant/"
+    | "/_with_menu/account/apps"
+    | "/_with_menu/account/authorize"
     | "/_with_menu/account/connect-telegram"
     | "/_with_menu/account/token"
     | "/_with_menu/admin/academic-calendars"
@@ -1895,6 +1920,20 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuAccountConnectTelegramRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
+    "/_with_menu/account/authorize": {
+      id: "/_with_menu/account/authorize";
+      path: "/account/authorize";
+      fullPath: "/account/authorize";
+      preLoaderRoute: typeof With_menuAccountAuthorizeRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
+    "/_with_menu/account/apps": {
+      id: "/_with_menu/account/apps";
+      path: "/account/apps";
+      fullPath: "/account/apps";
+      preLoaderRoute: typeof With_menuAccountAppsRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
     "/_with_menu/when2meet/$meetingId/": {
       id: "/_with_menu/when2meet/$meetingId/";
       path: "/when2meet/$meetingId";
@@ -2139,6 +2178,8 @@ interface With_menuRouteRouteChildren {
   With_menuScholarshipRoute: typeof With_menuScholarshipRoute;
   With_menuStartRoute: typeof With_menuStartRoute;
   With_menuWorkshopsRoute: typeof With_menuWorkshopsRoute;
+  With_menuAccountAppsRoute: typeof With_menuAccountAppsRoute;
+  With_menuAccountAuthorizeRoute: typeof With_menuAccountAuthorizeRoute;
   With_menuAccountConnectTelegramRoute: typeof With_menuAccountConnectTelegramRoute;
   With_menuAccountTokenRoute: typeof With_menuAccountTokenRoute;
   With_menuAdminAcademicCalendarsRoute: typeof With_menuAdminAcademicCalendarsRoute;
@@ -2228,6 +2269,8 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuScholarshipRoute: With_menuScholarshipRoute,
   With_menuStartRoute: With_menuStartRoute,
   With_menuWorkshopsRoute: With_menuWorkshopsRoute,
+  With_menuAccountAppsRoute: With_menuAccountAppsRoute,
+  With_menuAccountAuthorizeRoute: With_menuAccountAuthorizeRoute,
   With_menuAccountConnectTelegramRoute: With_menuAccountConnectTelegramRoute,
   With_menuAccountTokenRoute: With_menuAccountTokenRoute,
   With_menuAdminAcademicCalendarsRoute: With_menuAdminAcademicCalendarsRoute,

@@ -770,7 +770,7 @@ msgstr ""
 msgid "Access to the assistant is paused"
 msgstr ""
 
-#: src/components/account/MyTokenPage.tsx:64
+#: src/components/account/MyTokenPage.tsx:65
 msgid "Access token"
 msgstr ""
 
@@ -795,6 +795,10 @@ msgstr ""
 #: src/components/search/SearchField.tsx:52
 #~ msgid "Act"
 #~ msgstr ""
+
+#: src/components/account/oauthScopes.ts:5
+msgid "Act on your behalf in InNoHassle services: schedule, bookings, events, clubs, your calendar"
+msgstr ""
 
 #: src/components/dashboard/TelegramReconnectWidget.tsx:16
 msgid "Action Required"
@@ -1115,8 +1119,20 @@ msgstr ""
 msgid "All University Services"
 msgstr ""
 
+#: src/components/account/ConsentPage.tsx:142
+msgid "Allow"
+msgstr ""
+
+#: src/components/account/ConsentPage.tsx:100
+msgid "Allow {name} to access your InNoHassle account?"
+msgstr ""
+
 #: src/components/account/ConnectTelegramPage.tsx:91
 msgid "Allow <0>InNoHassle</0> to message you on Telegram."
+msgstr ""
+
+#: src/app/routes/_with_menu/account/authorize.tsx:28
+msgid "Allow an application to access your InNoHassle Account."
 msgstr ""
 
 #: src/components/onboarding/OnboardingSteps.tsx:128
@@ -1133,6 +1149,11 @@ msgstr ""
 
 #: src/components/clubs/EditClubPage.tsx:414
 msgid "An admin needs to review your changes before they go live."
+msgstr ""
+
+#: src/components/account/ConnectedAppsPage.tsx:52
+#: src/components/account/ConsentPage.tsx:93
+msgid "an unnamed app"
 msgstr ""
 
 #: src/components/admin/AdminUserDetails.tsx:218
@@ -1165,6 +1186,10 @@ msgstr ""
 
 #: src/components/web-print/ScanPage.tsx:608
 msgid "Applicable only for automatic mode"
+msgstr ""
+
+#: src/app/routes/_with_menu/account/apps.tsx:20
+msgid "Applications connected to your InNoHassle Account."
 msgstr ""
 
 #: src/components/clubs/HowToCreateClubPage.tsx:77
@@ -2641,6 +2666,10 @@ msgstr ""
 msgid "Connect"
 msgstr ""
 
+#: src/app/routes/_with_menu/account/authorize.tsx:25
+msgid "Connect an app"
+msgstr ""
+
 #: src/components/search/admin/ConnectProposalModal.tsx:152
 msgid "Connect chat"
 msgstr ""
@@ -2684,6 +2713,24 @@ msgstr ""
 msgid "Connected"
 msgstr ""
 
+#. placeholder {0}: formatDate(app.created_at)
+#: src/components/account/ConnectedAppsPage.tsx:75
+#~ msgid "Connected {0}"
+#~ msgstr ""
+
+#: src/components/account/ConnectedAppsPage.tsx:75
+msgid "Connected {connectedAt}"
+msgstr ""
+
+#: src/app/routes/_with_menu/account/apps.tsx:17
+#: src/components/account/ConnectedAppsPage.tsx:33
+msgid "Connected apps"
+msgstr ""
+
+#: src/components/account/MyTokenPage.tsx:94
+msgid "Connected apps (MCP clients and others)"
+msgstr ""
+
 #: src/components/search/admin/ChatsPage.tsx:75
 msgid "Connected only"
 msgstr ""
@@ -2724,7 +2771,7 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
-#: src/components/account/MyTokenPage.tsx:88
+#: src/components/account/MyTokenPage.tsx:89
 #: src/components/forms/GeneratedLink.tsx:33
 #: src/components/guard/CopyLinkButton.tsx:34
 #: src/components/guard/Instructions.tsx:29
@@ -2736,7 +2783,7 @@ msgstr ""
 msgid "Copies"
 msgstr ""
 
-#: src/components/account/MyTokenPage.tsx:88
+#: src/components/account/MyTokenPage.tsx:89
 #: src/components/forms/GeneratedLink.tsx:38
 #: src/components/schedule/ScheduleLinkCopy.tsx:54
 #: src/components/search/admin/RequireCatixAdmin.tsx:44
@@ -3460,6 +3507,10 @@ msgstr ""
 msgid "Deleting booking..."
 msgstr ""
 
+#: src/components/account/ConsentPage.tsx:131
+msgid "Deny"
+msgstr ""
+
 #: src/components/admin/ImpersonateCard.tsx:39
 msgid "Depersonate"
 msgstr ""
@@ -3977,6 +4028,8 @@ msgstr ""
 msgid "Equipment"
 msgstr ""
 
+#: src/components/account/ConnectedAppsPage.tsx:22
+#: src/components/account/ConsentPage.tsx:56
 #: src/components/admin/AdminRoomsPage.tsx:63
 #: src/components/admin/AdminRoomsPage.tsx:79
 #: src/components/admin/AdminRoomsPage.tsx:87
@@ -4278,7 +4331,7 @@ msgid "Expand Your CV"
 msgstr ""
 
 #. placeholder {0}: tokenExp.toLocaleDateString(i18n.locale, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", })
-#: src/components/account/MyTokenPage.tsx:94
+#: src/components/account/MyTokenPage.tsx:98
 msgid "Expires at: {0}"
 msgstr ""
 
@@ -5586,6 +5639,15 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#. placeholder {0}: formatDate(app.last_used_at)
+#: src/components/account/ConnectedAppsPage.tsx:77
+#~ msgid "Last used {0}"
+#~ msgstr ""
+
+#: src/components/account/ConnectedAppsPage.tsx:77
+msgid "Last used {lastUsedAt}"
+msgstr ""
+
 #: src/components/debug/AppDiagnostics.tsx:100
 msgid "Last worker notification observed by this App"
 msgstr ""
@@ -6265,6 +6327,8 @@ msgstr ""
 msgid "Music, Theater, Photography, Painting, Dance"
 msgstr ""
 
+#: src/app/routes/_with_menu/account/apps.tsx:27
+#: src/app/routes/_with_menu/account/authorize.tsx:35
 #: src/app/routes/_with_menu/account/connect-telegram.tsx:27
 #: src/app/routes/_with_menu/account/token.tsx:26
 msgid "My account"
@@ -6569,6 +6633,10 @@ msgstr ""
 
 #: src/components/clubs/ClubsAdminPage.tsx:114
 msgid "No clubs match your search"
+msgstr ""
+
+#: src/components/account/ConnectedAppsPage.tsx:39
+msgid "No connected apps."
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/CalendarCourseLegendPanel.tsx:21
@@ -8391,6 +8459,10 @@ msgstr ""
 msgid "Request declined"
 msgstr ""
 
+#: src/components/account/ConsentPage.tsx:21
+msgid "Request expired"
+msgstr ""
+
 #: src/components/search/SourceRequests.tsx:471
 #~ msgid "Request rejected"
 #~ msgstr ""
@@ -8605,6 +8677,10 @@ msgstr ""
 msgid "Returned"
 msgstr ""
 
+#: src/components/account/ConsentPage.tsx:88
+msgid "Returning to the app… You can close this tab."
+msgstr ""
+
 #: src/components/clubs/EditClubPage.tsx:1338
 msgid "Revert changes"
 msgstr ""
@@ -8648,6 +8724,10 @@ msgstr ""
 
 #: src/components/events/EventsTabs.tsx:20
 msgid "Review Events"
+msgstr ""
+
+#: src/components/account/ConnectedAppsPage.tsx:62
+msgid "Revoke"
 msgstr ""
 
 #: src/components/calendar/ExportModal.tsx:334
@@ -9510,7 +9590,7 @@ msgstr ""
 
 #: src/app/routes/_with_menu/tabletennis/index.tsx:32
 #: src/components/account/ConnectTelegramPage.tsx:54
-#: src/components/account/MyTokenPage.tsx:45
+#: src/components/account/MyTokenPage.tsx:46
 #: src/components/account/SignInModal.tsx:20
 #: src/components/common/AuthWall.tsx:10
 #: src/components/tabletennis/TableTennisMyMatches.tsx:68
@@ -10365,6 +10445,10 @@ msgstr ""
 msgid "The action result could not be confirmed. Check the service before trying again."
 msgstr ""
 
+#: src/components/account/ConsentPage.tsx:118
+msgid "The app chose its name itself. Allow only if you have just started connecting it."
+msgstr ""
+
 #: src/components/search/ask/AskPage.tsx:344
 msgid "The assistant asks for confirmation before changing data in services."
 msgstr ""
@@ -10717,6 +10801,10 @@ msgstr ""
 msgid "This private link grants read access to your AI Calendar. External calendar apps refresh on their own schedule; revoking the link cannot erase events already copied by an app. The feed includes only AI Calendar events and does not include their source-message provenance."
 msgstr ""
 
+#: src/components/account/ConsentPage.tsx:24
+msgid "This request has expired or was already used. Start connecting the app again in the app."
+msgstr ""
+
 #: src/components/when2meet/MeetingPage.tsx:1572
 msgid "This room booking no longer exists."
 msgstr ""
@@ -10726,7 +10814,7 @@ msgstr ""
 msgid "this same class"
 msgstr ""
 
-#: src/components/account/MyTokenPage.tsx:67
+#: src/components/account/MyTokenPage.tsx:68
 msgid "This token gives an application full access to your account."
 msgstr ""
 
@@ -11343,7 +11431,7 @@ msgstr ""
 msgid "URL-friendly identifier for the club"
 msgstr ""
 
-#: src/components/account/MyTokenPage.tsx:72
+#: src/components/account/MyTokenPage.tsx:73
 msgid "Use only for development. Do not send it to untrusted people or applications!"
 msgstr ""
 
@@ -11372,7 +11460,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/account/ConnectTelegramPage.tsx:57
-#: src/components/account/MyTokenPage.tsx:48
+#: src/components/account/MyTokenPage.tsx:49
 #: src/components/onboarding/OnboardingSteps.tsx:50
 msgid "Use your Innopolis account<0/>to access InNoHassle services."
 msgstr ""
@@ -12081,6 +12169,15 @@ msgstr ""
 msgid "You need <0>at least two responsible clubmates</0> to set up a club. Think about positions like communications officer, marketing assistant, treasurer, etc."
 msgstr ""
 
+#. placeholder {0}: data.redirect_target
+#: src/components/account/ConsentPage.tsx:112
+#~ msgid "You will be returned to {0}."
+#~ msgstr ""
+
+#: src/components/account/ConsentPage.tsx:115
+msgid "You will be returned to {redirectTarget}."
+msgstr ""
+
 #: src/components/sport/SportPageShell.tsx:81
 msgid "You will get access after the semester start."
 msgstr ""
@@ -12137,6 +12234,10 @@ msgstr ""
 
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:795
 msgid "Your groups and teaching classes were not found yet. You can still browse the whole timetable."
+msgstr ""
+
+#: src/components/account/oauthScopes.ts:6
+msgid "Your InNoHassle Sport: hours, trainings, check-in"
 msgstr ""
 
 #: src/components/sport/sport-checkin-utils.ts:94

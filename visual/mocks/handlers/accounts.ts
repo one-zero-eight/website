@@ -47,6 +47,30 @@ export function accountsHandlers(persona: Persona) {
     api.accounts.get("/tokens/generate-my-token", ({ response }) =>
       token ? response(200).json({ access_token: token }) : notAuthenticated(),
     ),
+    api.accounts.get("/oauth/requests/{request_id}", ({ response }) =>
+      me
+        ? response(200).json({
+            client_name: "Claude Code",
+            redirect_uri: "http://localhost:53682/callback",
+            redirect_target: "localhost",
+            scopes: ["me", "sport"],
+            expires_at: "2026-09-01T09:10:00Z",
+          })
+        : notAuthenticated(),
+    ),
+    api.accounts.get("/oauth/grants", ({ response }) =>
+      me
+        ? response(200).json([
+            {
+              id: "6a7f3e0a70169fa97930b0e7",
+              client_name: "Cursor",
+              scopes: ["me", "sport"],
+              created_at: "2026-08-20T10:00:00Z",
+              last_used_at: "2026-09-01T08:30:00Z",
+            },
+          ])
+        : notAuthenticated(),
+    ),
     api.accounts.get("/tokens/generate-my-sport-token", ({ response }) =>
       token ? response(200).json({ access_token: token }) : notAuthenticated(),
     ),

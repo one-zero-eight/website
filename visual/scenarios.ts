@@ -93,6 +93,15 @@ export const routes: Record<RoutePath, RouteEntry> = {
     personas: ["anon", "student"],
     personaVariants: { anon: authWall },
   },
+  "/account/authorize": {
+    url: "/account/authorize?request=visual-request",
+    personas: ["anon", "student"],
+    personaVariants: { anon: authWall },
+  },
+  "/account/apps": {
+    personas: ["anon", "student"],
+    personaVariants: { anon: authWall },
+  },
   "/account/token": {
     personas: ["anon", "student"],
     personaVariants: { anon: authWall },
