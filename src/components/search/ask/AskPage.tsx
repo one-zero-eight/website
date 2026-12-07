@@ -191,9 +191,9 @@ export function AskPage({
         const dx = touch.clientX - start.x;
         const dy = touch.clientY - start.y;
         if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) / 2) return;
-        if (dx < 0 && !isChatListOpen && start.x > window.innerWidth * 0.7)
+        if (dx > 0 && !isChatListOpen && start.x < window.innerWidth * 0.3)
           setIsChatListOpen(true);
-        else if (dx > 0 && isChatListOpen) setIsChatListOpen(false);
+        else if (dx < 0 && isChatListOpen) setIsChatListOpen(false);
       }}
     >
       {!isSidebarHidden && (
