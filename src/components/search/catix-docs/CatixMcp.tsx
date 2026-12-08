@@ -5,7 +5,7 @@ import McpRu from "./mcp.ru.mdx";
 export function CatixMcp() {
   const { i18n } = useLingui();
   return (
-    <div className="prose mx-auto px-4 py-4 lg:py-16">
+    <div className="prose prose-sm sm:prose-base prose-pre:whitespace-pre-wrap prose-pre:break-all mx-auto px-4 py-4 wrap-anywhere lg:py-16">
       {i18n.locale === "ru" ? <McpRu /> : <Mcp />}
     </div>
   );
