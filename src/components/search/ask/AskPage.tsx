@@ -3,7 +3,7 @@ import { $search, type searchTypes } from "@/api/search";
 import { cn } from "@/lib/ui/cn";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocalStorage } from "usehooks-ts";
+import { useDebounceValue, useLocalStorage } from "usehooks-ts";
 import AnimatedDots from "@/components/search/AnimatedDots";
 import { AskChatList } from "./AskChatList";
 import { AskAttachment } from "./AskAttachment";
@@ -197,7 +197,7 @@ export function AskPage({
       }}
     >
       {isSidebarHidden ? (
-        <aside className="border-base-300 bg-base-200 hidden w-12 shrink-0 flex-col items-center gap-1 border-r py-2 @4xl/content:flex">
+        <aside className="border-base-300 bg-base-100 hidden w-12 shrink-0 flex-col items-center gap-1 border-r py-2 @4xl/content:flex">
           <button
             type="button"
             className="btn btn-ghost btn-sm btn-square"
@@ -210,7 +210,7 @@ export function AskPage({
           <NewChatButton iconOnly disabled={isEmpty} />
         </aside>
       ) : (
-        <aside className="border-base-300 bg-base-200 hidden w-64 shrink-0 flex-col overflow-y-auto border-r p-2 @4xl/content:flex">
+        <aside className="border-base-300 bg-base-100 hidden w-64 shrink-0 flex-col overflow-y-auto border-r p-2 @4xl/content:flex">
           <ChatSidebar
             isEmpty={isEmpty}
             closeTitle={t`Hide chats`}
@@ -228,7 +228,7 @@ export function AskPage({
             onClick={() => setIsChatListOpen(false)}
           />
           <aside
-            className={`bg-base-200 border-base-300 absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col overflow-y-auto border-r p-2 transition-transform duration-200 ${isChatListOpen ? "translate-x-0" : "-translate-x-full"}`}
+            className={`bg-base-100 border-base-300 absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col overflow-y-auto border-r p-2 transition-transform duration-200 ${isChatListOpen ? "translate-x-0" : "-translate-x-full"}`}
             inert={!isChatListOpen}
           >
             <ChatSidebar
@@ -524,7 +524,7 @@ function NewChatButton({
     <button
       type="button"
       className={cn(
-        "btn btn-sm border-base-300 bg-base-100 h-10 rounded-full text-sm font-normal shadow-sm",
+        "btn btn-sm border-base-300 bg-base-200 h-10 rounded-full text-sm font-normal shadow-sm",
         className,
       )}
       disabled={disabled}
@@ -548,6 +548,9 @@ function ChatSidebar({
   onClose: () => void;
   onSelect?: () => void;
 }) {
+  const { t } = useLingui();
+  const [query, setQuery] = useState("");
+  const [debounced] = useDebounceValue(query, 300);
   return (
     <>
       <div className="flex items-center gap-1 pb-2">
@@ -562,7 +565,23 @@ function ChatSidebar({
           <span className="icon-[material-symbols--left-panel-close-outline] text-lg" />
         </button>
       </div>
-      <AskChatList onSelect={onSelect} />
+      <label className="input input-lg border-base-300 mb-3 w-full rounded-full text-base">
+        <span className="icon-[material-symbols--search-rounded] text-base-content/60 text-2xl" />
+        <input
+          type="search"
+          placeholder={t`Search chats`}
+          aria-label={t`Search chats`}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setQuery("");
+          }}
+        />
+      </label>
+      <AskChatList
+        onSelect={onSelect}
+        query={query.trim() ? debounced.trim() : ""}
+      />
     </>
   );
 }

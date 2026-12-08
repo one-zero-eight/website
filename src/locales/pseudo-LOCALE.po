@@ -2078,7 +2078,7 @@ msgstr ""
 msgid "Chat connected"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:188
+#: src/components/search/ask/AskChatList.tsx:233
 msgid "Chat name"
 msgstr ""
 
@@ -2839,7 +2839,7 @@ msgstr ""
 msgid "Could not delete reservation"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:152
+#: src/components/search/ask/AskChatList.tsx:197
 msgid "Could not delete the chat"
 msgstr ""
 
@@ -2907,7 +2907,7 @@ msgstr ""
 msgid "Could not open this archive document. It may be missing or changed."
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:131
+#: src/components/search/ask/AskChatList.tsx:171
 msgid "Could not rename the chat"
 msgstr ""
 
@@ -3311,7 +3311,7 @@ msgstr ""
 #: src/components/guard/FileDetails.tsx:81
 #: src/components/guard/FileDetails.tsx:196
 #: src/components/room-booking/timeline/BookingModal.tsx:777
-#: src/components/search/ask/AskChatList.tsx:243
+#: src/components/search/ask/AskChatList.tsx:288
 #: src/components/tabletennis/LiveTournament.tsx:395
 #: src/components/tabletennis/ValidationMatches.tsx:709
 #: src/components/toast/ToastProvider.test.ts:73
@@ -3419,7 +3419,7 @@ msgstr ""
 msgid "Delete slot"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:163
+#: src/components/search/ask/AskChatList.tsx:208
 msgid "Delete the chat \"{title}\"? Its questions and answers cannot be restored."
 msgstr ""
 
@@ -5582,7 +5582,7 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:83
+#: src/components/search/ask/AskChatList.tsx:109
 msgid "Last 30 days"
 msgstr ""
 
@@ -6541,7 +6541,11 @@ msgstr ""
 msgid "No changes to save."
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:72
+#: src/components/search/ask/AskChatList.tsx:98
+msgid "No chats found"
+msgstr ""
+
+#: src/components/search/ask/AskChatList.tsx:79
 msgid "No chats yet"
 msgstr ""
 
@@ -8322,7 +8326,7 @@ msgstr ""
 msgid "Remove from calendar"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:609
+#: src/components/search/ask/AskPage.tsx:628
 msgid "Remove from the queue"
 msgstr ""
 
@@ -8367,7 +8371,7 @@ msgstr ""
 msgid "Remove this participant from the meeting?"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:232
+#: src/components/search/ask/AskChatList.tsx:277
 msgid "Rename"
 msgstr ""
 
@@ -8570,7 +8574,7 @@ msgstr ""
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:790
 #: src/components/schedule/SchedulePage.tsx:124
 #: src/components/search/admin/AdminStates.tsx:27
-#: src/components/search/ask/AskChatList.tsx:55
+#: src/components/search/ask/AskChatList.tsx:68
 #: src/components/search/ask/AskPage.tsx:358
 #: src/components/search/ask/AskSources.tsx:43
 #: src/components/sport/fitness-test/FitnessResultsTable.tsx:336
@@ -8995,6 +8999,11 @@ msgstr ""
 
 #: src/components/guard/FilesSection.tsx:26
 msgid "Search by title, join link, or slug"
+msgstr ""
+
+#: src/components/search/ask/AskPage.tsx:572
+#: src/components/search/ask/AskPage.tsx:573
+msgid "Search chats"
 msgstr ""
 
 #: src/components/clubs/ClubsAdminPage.tsx:88

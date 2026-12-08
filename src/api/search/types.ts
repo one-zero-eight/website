@@ -3056,7 +3056,10 @@ export interface operations {
   };
   ask_list_chats: {
     parameters: {
-      query?: never;
+      query?: {
+        /** @description Words to find in the titles, questions and answers of the user's chats; every word must be in the chat. Empty: all chats. */
+        q?: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;

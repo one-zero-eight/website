@@ -2074,7 +2074,7 @@ msgstr "Чат"
 msgid "Chat connected"
 msgstr "Чат подключён"
 
-#: src/components/search/ask/AskChatList.tsx:188
+#: src/components/search/ask/AskChatList.tsx:233
 msgid "Chat name"
 msgstr "Название чата"
 
@@ -2835,7 +2835,7 @@ msgstr "Не удалось удалить игру"
 msgid "Could not delete reservation"
 msgstr "Не удалось удалить бронирование"
 
-#: src/components/search/ask/AskChatList.tsx:152
+#: src/components/search/ask/AskChatList.tsx:197
 msgid "Could not delete the chat"
 msgstr "Не удалось удалить чат"
 
@@ -2903,7 +2903,7 @@ msgstr "Не удалось открыть чат"
 msgid "Could not open this archive document. It may be missing or changed."
 msgstr "Не удалось открыть этот документ из архива. Возможно, он удалён или изменён."
 
-#: src/components/search/ask/AskChatList.tsx:131
+#: src/components/search/ask/AskChatList.tsx:171
 msgid "Could not rename the chat"
 msgstr "Не удалось переименовать чат"
 
@@ -3307,7 +3307,7 @@ msgstr "Задайте правила для своей комнаты"
 #: src/components/guard/FileDetails.tsx:81
 #: src/components/guard/FileDetails.tsx:196
 #: src/components/room-booking/timeline/BookingModal.tsx:777
-#: src/components/search/ask/AskChatList.tsx:243
+#: src/components/search/ask/AskChatList.tsx:288
 #: src/components/tabletennis/LiveTournament.tsx:395
 #: src/components/tabletennis/ValidationMatches.tsx:709
 #: src/components/toast/ToastProvider.test.ts:73
@@ -3415,7 +3415,7 @@ msgstr "Удалить таблицу"
 msgid "Delete slot"
 msgstr "Удалить слот"
 
-#: src/components/search/ask/AskChatList.tsx:163
+#: src/components/search/ask/AskChatList.tsx:208
 msgid "Delete the chat \"{title}\"? Its questions and answers cannot be restored."
 msgstr "Удалить чат «{title}»? Его вопросы и ответы нельзя будет вернуть."
 
@@ -5578,7 +5578,7 @@ msgstr "Подпись (необязательно)"
 msgid "Language"
 msgstr "Язык"
 
-#: src/components/search/ask/AskChatList.tsx:83
+#: src/components/search/ask/AskChatList.tsx:109
 msgid "Last 30 days"
 msgstr "Последние 30 дней"
 
@@ -6537,7 +6537,11 @@ msgstr "Нет изменений для проверки у этого клуб
 msgid "No changes to save."
 msgstr "Нет изменений для сохранения."
 
-#: src/components/search/ask/AskChatList.tsx:72
+#: src/components/search/ask/AskChatList.tsx:98
+msgid "No chats found"
+msgstr "Чаты не найдены"
+
+#: src/components/search/ask/AskChatList.tsx:79
 msgid "No chats yet"
 msgstr "Чатов пока нет"
 
@@ -8318,7 +8322,7 @@ msgstr "Удалить файл"
 msgid "Remove from calendar"
 msgstr "Удалить из календаря"
 
-#: src/components/search/ask/AskPage.tsx:609
+#: src/components/search/ask/AskPage.tsx:628
 msgid "Remove from the queue"
 msgstr "Убрать из очереди"
 
@@ -8363,7 +8367,7 @@ msgstr "Убрать это мероприятие из публичного к�
 msgid "Remove this participant from the meeting?"
 msgstr "Удалить этого участника из встречи?"
 
-#: src/components/search/ask/AskChatList.tsx:232
+#: src/components/search/ask/AskChatList.tsx:277
 msgid "Rename"
 msgstr "Переименовать"
 
@@ -8566,7 +8570,7 @@ msgstr "Пересдача"
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:790
 #: src/components/schedule/SchedulePage.tsx:124
 #: src/components/search/admin/AdminStates.tsx:27
-#: src/components/search/ask/AskChatList.tsx:55
+#: src/components/search/ask/AskChatList.tsx:68
 #: src/components/search/ask/AskPage.tsx:358
 #: src/components/search/ask/AskSources.tsx:43
 #: src/components/sport/fitness-test/FitnessResultsTable.tsx:336
@@ -8992,6 +8996,11 @@ msgstr "Поиск по названию или id"
 #: src/components/guard/FilesSection.tsx:26
 msgid "Search by title, join link, or slug"
 msgstr "Поиск по названию, ссылке или slug"
+
+#: src/components/search/ask/AskPage.tsx:572
+#: src/components/search/ask/AskPage.tsx:573
+msgid "Search chats"
+msgstr "Поиск чатов"
 
 #: src/components/clubs/ClubsAdminPage.tsx:88
 #: src/components/clubs/ClubsSidebar.tsx:43

@@ -17,7 +17,13 @@ import { useUnreadAnswers } from "./ask-unread";
 const TITLE_MAX_LENGTH = 200;
 
 // The user's chats with the assistant, the last answered first: one opens with its questions and answers to go on with it
-export function AskChatList({ onSelect }: { onSelect?: () => void }) {
+export function AskChatList({
+  onSelect,
+  query = "",
+}: {
+  onSelect?: () => void;
+  query?: string;
+}) {
   const { i18n } = useLingui();
   const { chatId } = useAskSession();
   const [retryError, setRetryError] = useState<unknown>(null);
@@ -33,6 +39,13 @@ export function AskChatList({ onSelect }: { onSelect?: () => void }) {
       query.state.data?.some((chat) => chat.answering) ? 5000 : false,
   });
   const unreadAnswers = useUnreadAnswers(chats, chatId);
+  // The search results; the full list above always feeds the unread counts
+  const found = $search.useQuery(
+    "get",
+    "/ask/chats",
+    { params: { query: { q: query } } },
+    { enabled: query !== "" },
+  );
 
   if (error || retryError) {
     return (
@@ -58,13 +71,7 @@ export function AskChatList({ onSelect }: { onSelect?: () => void }) {
     );
   }
   if (isPending) {
-    return (
-      <div className="flex flex-col gap-1">
-        <div className="skeleton h-7 w-full" />
-        <div className="skeleton h-7 w-full" />
-        <div className="skeleton h-7 w-full" />
-      </div>
-    );
+    return <ListSkeleton />;
   }
   if (chats.length === 0) {
     return (
@@ -74,9 +81,28 @@ export function AskChatList({ onSelect }: { onSelect?: () => void }) {
     );
   }
 
+  if (query && found.isPending) {
+    return <ListSkeleton />;
+  }
+  if (query && found.error) {
+    return (
+      <span className="text-error px-3 text-sm">
+        {formatApiErrorMessage(found.error)}
+      </span>
+    );
+  }
+  const shown = query ? found.data : chats;
+  if (!shown || shown.length === 0) {
+    return (
+      <span className="text-base-content/60 px-3 text-sm">
+        <Trans>No chats found</Trans>
+      </span>
+    );
+  }
+
   return (
     <div className="flex flex-col">
-      {groupChatsByDate(chats, new Date()).map((group) => (
+      {groupChatsByDate(shown, new Date()).map((group) => (
         <div key={group.key} className="flex flex-col gap-1">
           <h3 className="text-base-content/60 px-3 pt-3 pb-1 text-xs font-medium">
             {group.key === "recent" ? (
@@ -96,6 +122,16 @@ export function AskChatList({ onSelect }: { onSelect?: () => void }) {
           ))}
         </div>
       ))}
+    </div>
+  );
+}
+
+function ListSkeleton() {
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="skeleton h-7 w-full" />
+      <div className="skeleton h-7 w-full" />
+      <div className="skeleton h-7 w-full" />
     </div>
   );
 }
@@ -120,9 +156,13 @@ function AskChatItem({
 
   const rename = $search.useMutation("patch", "/ask/chats/{chat_id}", {
     onSuccess: (renamed) => {
-      queryClient.setQueryData(
-        $search.queryOptions("get", "/ask/chats").queryKey,
-        (chats) =>
+      queryClient.setQueriesData(
+        {
+          queryKey: $search
+            .queryOptions("get", "/ask/chats")
+            .queryKey.slice(0, 2),
+        },
+        (chats: searchTypes.SchemaAskChat[] | undefined) =>
           chats?.map((c) => (c.chat_id === renamed.chat_id ? renamed : c)),
       );
     },
@@ -137,9 +177,14 @@ function AskChatItem({
   const remove = $search.useMutation("delete", "/ask/chats/{chat_id}", {
     onSuccess: () => {
       forgetChat(chat.chat_id);
-      queryClient.setQueryData(
-        $search.queryOptions("get", "/ask/chats").queryKey,
-        (chats) => chats?.filter((c) => c.chat_id !== chat.chat_id),
+      queryClient.setQueriesData(
+        {
+          queryKey: $search
+            .queryOptions("get", "/ask/chats")
+            .queryKey.slice(0, 2),
+        },
+        (chats: searchTypes.SchemaAskChat[] | undefined) =>
+          chats?.filter((c) => c.chat_id !== chat.chat_id),
       );
       queryClient.removeQueries({
         queryKey: $search.queryOptions("get", "/ask/chats/{chat_id}", {
@@ -204,8 +249,8 @@ function AskChatItem({
   return (
     <div
       className={cn(
-        "group rounded-field hover:bg-base-300 flex items-center",
-        isOpen && "bg-base-300 font-medium",
+        "group rounded-field hover:bg-base-200 flex items-center",
+        isOpen && "bg-base-200 font-medium",
       )}
     >
       <button

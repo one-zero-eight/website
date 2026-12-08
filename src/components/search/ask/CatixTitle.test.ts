@@ -24,33 +24,23 @@ describe("CatixTitle", () => {
   });
 
   const title = () => container.firstElementChild as HTMLElement;
-  const point = (type: "pointerover" | "pointerout") =>
-    act(() => title().dispatchEvent(new PointerEvent(type, { bubbles: true })));
+  const cat = () =>
+    container.querySelector("img")!.parentElement as HTMLElement;
 
-  it("meows only after the pointer has stayed on the name", () => {
-    expect(container.querySelector("button")).toBeNull();
-    point("pointerover");
-    act(() => vi.advanceTimersByTime(1000));
+  it("meows for a moment after a click on the cat, not when the pointer only rests on the title", () => {
+    act(() =>
+      cat().dispatchEvent(new PointerEvent("pointerover", { bubbles: true })),
+    );
     expect(title().textContent).toContain("catix");
 
-    act(() => vi.advanceTimersByTime(600));
+    act(() => cat().click());
     expect(title().textContent).toContain("MEOW");
     expect(
       container.querySelector('img[src="/catix-cat-happy.svg"]'),
     ).not.toBeNull();
-  });
 
-  it("does not meow when the pointer leaves early, and goes back to the name after a meow", () => {
-    point("pointerover");
-    act(() => vi.advanceTimersByTime(1000));
-    point("pointerout");
     act(() => vi.advanceTimersByTime(2000));
     expect(title().textContent).toContain("catix");
-
-    point("pointerover");
-    act(() => vi.advanceTimersByTime(1500));
-    expect(title().textContent).toContain("MEOW");
-    point("pointerout");
-    expect(title().textContent).toContain("catix");
+    expect(container.querySelector('img[src="/catix-cat.svg"]')).not.toBeNull();
   });
 });

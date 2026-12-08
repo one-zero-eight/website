@@ -3,16 +3,7 @@ import { AskSourcesList } from "@/components/search/ask/AskSources";
 
 ## How catix works
 
-### What is catix
-
-catix is the InNoHassle assistant for Innopolis University students and staff; it lives on the «Chat» tab. It answers in the language of your question (Russian or English) and cites its sources as numbered links like [1].
-
-### Which model
-
-- The chat model is Qwen3.5 9B, an open model that runs on InNoHassle's own GPU server (vLLM).
-- Search uses bge-m3 embeddings together with word search (BM25); results are reranked by bge-reranker-v2-m3.
-- Scanned documents are read by LightOnOCR-2-1B, with Tesseract as a fallback.
-- Every message is first checked by the same model for prompt injection, abuse and spam. After repeated violations the assistant pauses answering for 15 minutes, and the pause doubles with each repeat, up to 24 hours.
+catix is the InNoHassle AI assistant for Innopolis University students and staff. It is on the «Chat» tab. It answers in the language of your question and gives its sources as numbered links like [1].
 
 ### Where answers come from
 
@@ -20,26 +11,25 @@ catix is the InNoHassle assistant for Innopolis University students and staff; i
 - **Telegram and MAX study chats:** the chats of your verified study group and the common chats.
 - **Your Moodle courses:** materials, deadlines, exams and grades, synced by the [InNoHassle browser extension](/extension).
 - **The academic calendar** (КУГ).
-- **InNoHassle services, read live:** schedule, free rooms, music room, sport, clubs, events, When2Meet and the AI calendar.
+- **InNoHassle services:** schedule, free rooms, music room, sport, clubs, events, When2Meet and the AI calendar.
 
 ### How an answer is built
 
 1. A question is up to 5000 characters, with up to 3 PDF, TXT or image files of up to 10 MB each.
-2. catix searches documents, chats and Moodle in parallel, reads the pages it found and calls the services.
-3. The answer cites each fact with a numbered source.
-4. When the assistant is unavailable, plain search answers instead; `/search` or `/поиск` at the start of a question forces plain search.
+2. catix searches documents, chats and Moodle, reads the pages it found and asks the services.
+3. When the AI assistant is unavailable, plain search answers instead. Start a question with `/search` or `/поиск` to get plain search.
 
 ### Actions need your confirmation
 
-Booking rooms and the music room, sport sign-up and check-in, the AI calendar, events, When2Meet and feedback all need your confirmation. catix shows the exact parameters, you can edit them, and nothing changes until you confirm.
+Booking rooms and the music room, sport sign-up and check-in, the AI calendar, events, When2Meet and feedback. catix shows the exact parameters first; you can edit them, and nothing is done until you confirm.
 
 ### Chat sources
 
-- **Saving messages:** messages are saved and indexed for search.
-- **Searching on request:** messages are not saved in catix's database; catix reads the chat when a question needs it.
-- **Disabled:** the chat is not used.
+- **Saving messages:** catix saves the messages and searches them.
+- **Searching on request:** catix does not save the messages. It reads the chat only when a question needs it.
+- **Disabled:** catix does not use the chat.
 
-Only the chats of your verified study groups plus the common chats are listed. To add a chat, ask catix to pass its link to the team (it leaves feedback after your confirmation) or use the feedback button. An admin confirms the chat and its group.
+The list has only the chats of your verified study groups and the common chats. To add a chat, ask catix to send its link to the team (it sends feedback after you confirm) or use the feedback button. An admin then confirms the chat and its group.
 
 <div className="not-prose">
   <RequireAuth>
@@ -50,9 +40,16 @@ Only the chats of your verified study groups plus the common chats are listed. T
 ### Privacy
 
 - Deleting a chat deletes its questions, answers and attachments.
-- The Moodle token stays in the browser extension; grades are never shared with others; turning sync off deletes the synced data.
-- 👍/👎 with an optional comment help improve answers.
+- The Moodle token stays in the browser extension. Your grades are not shown to anyone. If you turn sync off, the synced data is deleted.
+- 👍/👎 with an optional comment are saved with the answer.
+
+### Which model
+
+- The chat model is Qwen3.5 9B. It is an open model that runs on InNoHassle's own GPU server (vLLM).
+- Search uses the bge-m3 model and word search (BM25). The bge-reranker-v2-m3 model sorts the results.
+- Scanned documents are read by LightOnOCR-2-1B; Tesseract is the backup.
+- The same model first checks every message for prompt injection, abuse and spam. After repeated violations the AI assistant stops answering for 15 minutes. Each next time the pause is twice as long, up to 24 hours.
 
 ### Open source
 
-The code is open: [github.com/one-zero-eight/search](https://github.com/one-zero-eight/search). Issues and pull requests are welcome.
+The code is open: [github.com/one-zero-eight/search](https://github.com/one-zero-eight/search). Report bugs and ideas as issues, or send a pull request.

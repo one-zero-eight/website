@@ -1,37 +1,30 @@
 import { CatIcon } from "@/components/icons/CatIcon";
 import { useEffect, useRef, useState } from "react";
 
-// How long the pointer rests on the name before the cat says it
-const MEOW_DELAY_MS = 1500;
+// How long a click or tap on the cat keeps it meowing
+const MEOW_MS = 1500;
 
-// The assistant's name in the page title: plain selectable text; a pointer that stays on it makes the cat meow
+// The assistant's name in the page title: plain selectable text; the cat meows for a moment after a click or tap on it
 export function CatixTitle() {
   const [isMeowing, setIsMeowing] = useState(false);
-  const meowTimer = useRef<number>(undefined);
+  const timer = useRef<number>(undefined);
 
-  useEffect(() => () => window.clearTimeout(meowTimer.current), []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const handlePointerEnter = () => {
-    meowTimer.current = window.setTimeout(
-      () => setIsMeowing(true),
-      MEOW_DELAY_MS,
-    );
-  };
-
-  const handlePointerLeave = () => {
-    window.clearTimeout(meowTimer.current);
-    setIsMeowing(false);
+  const meow = () => {
+    window.clearTimeout(timer.current);
+    setIsMeowing(true);
+    timer.current = window.setTimeout(() => setIsMeowing(false), MEOW_MS);
   };
 
   return (
-    <span
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-    >
-      <CatIcon
-        mood={isMeowing ? "happy" : "idle"}
-        className="inline-block size-[1.25em] align-[-0.2em]"
-      />{" "}
+    <span>
+      <span className="cursor-pointer" onClick={meow}>
+        <CatIcon
+          mood={isMeowing ? "happy" : "idle"}
+          className="inline-block size-[1.25em] align-[-0.2em]"
+        />
+      </span>{" "}
       {isMeowing ? "MEOW" : "catix"}
     </span>
   );
