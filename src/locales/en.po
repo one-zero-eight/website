@@ -6486,7 +6486,7 @@ msgstr "No attendees yet."
 msgid "No audience to schedule"
 msgstr "No audience to schedule"
 
-#: src/components/search/ask/AskSources.tsx:174
+#: src/components/search/ask/AskSources.tsx:168
 msgid "No available sources."
 msgstr "No available sources."
 
@@ -7404,7 +7404,6 @@ msgid "Other"
 msgstr "Other"
 
 #: src/components/search/admin/TelegramChatPage.tsx:118
-#: src/components/search/ask/AskSources.tsx:141
 msgid "Other and new topics"
 msgstr "Other and new topics"
 
@@ -8824,8 +8823,8 @@ msgid "Saved"
 msgstr "Saved"
 
 #: src/components/search/ask/AskSources.tsx:164
-msgid "Saved message history remains searchable even when collection is disabled."
-msgstr "Saved message history remains searchable even when collection is disabled."
+#~ msgid "Saved message history remains searchable even when collection is disabled."
+#~ msgstr "Saved message history remains searchable even when collection is disabled."
 
 #: src/components/tabletennis/ValidationMatches.tsx:563
 msgid "Saved, other admins see these groups"
@@ -10621,8 +10620,8 @@ msgid "There is no file to be printed!"
 msgstr "There is no file to be printed!"
 
 #: src/components/search/ask/AskSources.tsx:179
-msgid "These are configured capabilities, not a guarantee that a source is currently online."
-msgstr "These are configured capabilities, not a guarantee that a source is currently online."
+#~ msgid "These are configured capabilities, not a guarantee that a source is currently online."
+#~ msgstr "These are configured capabilities, not a guarantee that a source is currently online."
 
 #: src/components/clubs/HowToCreateClubPage.tsx:205
 msgid "Think about your <0>aims and goals</0> to keep your club going purposefully. Consider writing mission and vision statements to clarify your club's purpose."
@@ -11813,7 +11812,7 @@ msgstr "Who we are"
 
 #: src/components/search/admin/ConnectProposalModal.tsx:251
 #: src/components/search/admin/TelegramChatPage.tsx:120
-#: src/components/search/ask/AskSources.tsx:143
+#: src/components/search/ask/AskSources.tsx:144
 msgid "Whole chat"
 msgstr "Whole chat"
 

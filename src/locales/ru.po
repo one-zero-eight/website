@@ -6486,7 +6486,7 @@ msgstr "Пока нет участников."
 msgid "No audience to schedule"
 msgstr "Нет аудитории для размещения"
 
-#: src/components/search/ask/AskSources.tsx:174
+#: src/components/search/ask/AskSources.tsx:168
 msgid "No available sources."
 msgstr "Нет доступных источников."
 
@@ -7404,7 +7404,6 @@ msgid "Other"
 msgstr "Другой"
 
 #: src/components/search/admin/TelegramChatPage.tsx:118
-#: src/components/search/ask/AskSources.tsx:141
 msgid "Other and new topics"
 msgstr "Остальные и новые темы"
 
@@ -8824,8 +8823,8 @@ msgid "Saved"
 msgstr "Сохранено"
 
 #: src/components/search/ask/AskSources.tsx:164
-msgid "Saved message history remains searchable even when collection is disabled."
-msgstr "Сохранённая история сообщений остаётся доступной для поиска, даже если сбор отключён."
+#~ msgid "Saved message history remains searchable even when collection is disabled."
+#~ msgstr "Сохранённая история сообщений остаётся доступной для поиска, даже если сбор отключён."
 
 #: src/components/tabletennis/ValidationMatches.tsx:563
 msgid "Saved, other admins see these groups"
@@ -10621,8 +10620,8 @@ msgid "There is no file to be printed!"
 msgstr "Нет файла для печати!"
 
 #: src/components/search/ask/AskSources.tsx:179
-msgid "These are configured capabilities, not a guarantee that a source is currently online."
-msgstr "Это настроенные возможности, а не гарантия, что источник сейчас в сети."
+#~ msgid "These are configured capabilities, not a guarantee that a source is currently online."
+#~ msgstr "Это настроенные возможности, а не гарантия, что источник сейчас в сети."
 
 #: src/components/clubs/HowToCreateClubPage.tsx:205
 msgid "Think about your <0>aims and goals</0> to keep your club going purposefully. Consider writing mission and vision statements to clarify your club's purpose."
@@ -11813,7 +11812,7 @@ msgstr "Кто мы"
 
 #: src/components/search/admin/ConnectProposalModal.tsx:251
 #: src/components/search/admin/TelegramChatPage.tsx:120
-#: src/components/search/ask/AskSources.tsx:143
+#: src/components/search/ask/AskSources.tsx:144
 msgid "Whole chat"
 msgstr "Весь чат"
 

@@ -85,7 +85,7 @@ describe("AskSources", () => {
     vi.unstubAllGlobals();
   });
 
-  it("loads and shows verified groups, source modes, forum topics, and stored-history notes", () => {
+  it("loads and shows verified groups, source modes, and forum topics", () => {
     query.mockReturnValue({
       data: sources,
       isPending: false,
@@ -124,9 +124,6 @@ describe("AskSources", () => {
         .find((heading) => heading.textContent === "Chat without a link")
         ?.querySelector("a"),
     ).toBeNull();
-    expect(document.body.textContent).toContain(
-      "Saved message history remains searchable",
-    );
     expect(query).toHaveBeenCalledWith(
       "get",
       "/sources",

@@ -241,7 +241,7 @@ export function AskPage({
           <div className="border-base-300 hidden items-center gap-2 border-b px-4 py-2 @4xl/content:flex">
             <button
               type="button"
-              className="btn btn-ghost btn-sm"
+              className="btn btn-ghost btn-sm text-sm"
               onClick={() => setIsSidebarHidden(false)}
             >
               <span className="icon-[material-symbols--left-panel-open-outline] text-lg" />
@@ -254,7 +254,7 @@ export function AskPage({
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
-              className="btn btn-ghost btn-sm self-start"
+              className="btn btn-ghost btn-sm self-start text-sm"
               onClick={() => setIsChatListOpen((open) => !open)}
             >
               <span className="icon-[material-symbols--chat-outline] text-lg" />
@@ -507,7 +507,7 @@ function NewChatButton({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      className={cn("btn btn-ghost btn-sm", className)}
+      className={cn("btn btn-ghost btn-sm text-sm", className)}
       onClick={() => {
         startNewChat();
       }}

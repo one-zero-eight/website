@@ -18,7 +18,7 @@ export function AskSources() {
     <>
       <button
         type="button"
-        className="btn btn-ghost btn-sm"
+        className="btn btn-ghost btn-sm text-sm"
         onClick={() => setOpen(true)}
       >
         <span className="icon-[material-symbols--chat-outline] text-lg" />
@@ -138,11 +138,13 @@ function AskSourcesContent() {
                   </div>
                   <p className="text-base-content/70 text-sm">
                     {source.forum ? (
-                      <Trans>Other and new topics</Trans>
+                      modeLabel(source.default_mode)
                     ) : (
-                      <Trans>Whole chat</Trans>
+                      <>
+                        <Trans>Whole chat</Trans>:{" "}
+                        {modeLabel(source.default_mode)}
+                      </>
                     )}
-                    : {modeLabel(source.default_mode)}
                   </p>
                   {source.forum && source.topics.length > 0 && (
                     <ul className="border-base-300 flex flex-col gap-1 border-t pt-2">
@@ -159,14 +161,6 @@ function AskSourcesContent() {
                       ))}
                     </ul>
                   )}
-                  {source.has_stored_messages && (
-                    <p className="text-base-content/70 text-sm">
-                      <Trans>
-                        Saved message history remains searchable even when
-                        collection is disabled.
-                      </Trans>
-                    </p>
-                  )}
                 </article>
               ))
             ) : (
@@ -175,12 +169,6 @@ function AskSourcesContent() {
               </p>
             )}
           </section>
-          <p className="text-base-content/60 text-sm">
-            <Trans>
-              These are configured capabilities, not a guarantee that a source
-              is currently online.
-            </Trans>
-          </p>
         </>
       ) : null}
     </div>

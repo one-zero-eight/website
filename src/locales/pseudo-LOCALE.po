@@ -6490,7 +6490,7 @@ msgstr ""
 msgid "No audience to schedule"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:174
+#: src/components/search/ask/AskSources.tsx:168
 msgid "No available sources."
 msgstr ""
 
@@ -7408,7 +7408,6 @@ msgid "Other"
 msgstr ""
 
 #: src/components/search/admin/TelegramChatPage.tsx:118
-#: src/components/search/ask/AskSources.tsx:141
 msgid "Other and new topics"
 msgstr ""
 
@@ -8828,8 +8827,8 @@ msgid "Saved"
 msgstr ""
 
 #: src/components/search/ask/AskSources.tsx:164
-msgid "Saved message history remains searchable even when collection is disabled."
-msgstr ""
+#~ msgid "Saved message history remains searchable even when collection is disabled."
+#~ msgstr ""
 
 #: src/components/tabletennis/ValidationMatches.tsx:563
 msgid "Saved, other admins see these groups"
@@ -10625,8 +10624,8 @@ msgid "There is no file to be printed!"
 msgstr ""
 
 #: src/components/search/ask/AskSources.tsx:179
-msgid "These are configured capabilities, not a guarantee that a source is currently online."
-msgstr ""
+#~ msgid "These are configured capabilities, not a guarantee that a source is currently online."
+#~ msgstr ""
 
 #: src/components/clubs/HowToCreateClubPage.tsx:205
 msgid "Think about your <0>aims and goals</0> to keep your club going purposefully. Consider writing mission and vision statements to clarify your club's purpose."
@@ -11817,7 +11816,7 @@ msgstr ""
 
 #: src/components/search/admin/ConnectProposalModal.tsx:251
 #: src/components/search/admin/TelegramChatPage.tsx:120
-#: src/components/search/ask/AskSources.tsx:143
+#: src/components/search/ask/AskSources.tsx:144
 msgid "Whole chat"
 msgstr ""
 
