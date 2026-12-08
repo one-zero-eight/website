@@ -37,6 +37,9 @@ export function disabledReasonLabel(reason: string | null | undefined) {
   if (reason === "no room") return "нет комнаты";
   if (reason === "online") return "онлайн";
   if (reason === "unknown room") return "неизвестная комната";
+  if (reason === "Outside the checked booking window") {
+    return "даты вне проверяемого периода";
+  }
   return reason ?? "";
 }
 
@@ -88,7 +91,11 @@ export function readySlotIdsInComponent(component: SchemaReviewComponent) {
 export type BookingSlotStatus =
   | "ready"
   | "booked"
+  | "update"
+  | "pending_approval"
+  | "declined"
   | "conflict"
+  | "unknown"
   | "disabled"
   | "online";
 
@@ -96,29 +103,33 @@ export function slotStatus(slot: SchemaReviewSlot): BookingSlotStatus {
   if (!slot.bookable) {
     return slot.disabled_reason === "online" ? "online" : "disabled";
   }
-  if (slot.review_kind === ReviewKind.conflict) return "conflict";
-  if (slot.review_kind === ReviewKind.declined) return "disabled";
-  if (
-    slot.review_kind === ReviewKind.booked ||
-    slot.review_kind === ReviewKind.pending_approval ||
-    slot.review_kind === ReviewKind.cancelling
-  ) {
-    return "booked";
+  switch (slot.review_kind) {
+    case ReviewKind.booked:
+      return "booked";
+    case ReviewKind.update:
+      return "update";
+    case ReviewKind.pending_approval:
+      return "pending_approval";
+    case ReviewKind.declined:
+      return "declined";
+    case ReviewKind.conflict:
+      return "conflict";
+    default:
+      return isReadySlot(slot) ? "ready" : "unknown";
   }
-  // Partial/unknown Outlook matches need attention; keep the old 5-status UI.
-  if (slot.review_kind === ReviewKind.unknown || slot.partially_booked) {
-    return "conflict";
-  }
-  return "ready";
 }
 
-export const BOOKING_STATUS_ORDER: BookingSlotStatus[] = [
+export const BOOKING_STATUS_ORDER = [
   "conflict",
+  "declined",
+  "unknown",
+  "update",
+  "pending_approval",
   "disabled",
   "ready",
   "booked",
   "online",
-];
+] as const satisfies readonly BookingSlotStatus[];
 
 export type BookingReviewItem = {
   componentLabel: string;
@@ -144,6 +155,10 @@ export function countSlotStatuses(slots: SchemaReviewSlot[]) {
   const counts = {
     ready: 0,
     booked: 0,
+    update: 0,
+    pending_approval: 0,
+    declined: 0,
+    unknown: 0,
     conflict: 0,
     disabled: 0,
     online: 0,
@@ -153,7 +168,9 @@ export function countSlotStatuses(slots: SchemaReviewSlot[]) {
 }
 
 export function extraIds(review: SchemaBookingReview) {
-  return review.extra_auto_bookings.map((item) => item.extra_id);
+  return review.extra_auto_bookings
+    .filter((item) => item.can_cancel)
+    .map((item) => item.extra_id);
 }
 
 export function findReviewSlotContext(

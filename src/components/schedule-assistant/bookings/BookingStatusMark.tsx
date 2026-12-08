@@ -17,31 +17,35 @@ import { cn } from "@/lib/ui/cn";
 const STATUS_DOT_CLASS: Record<BookingSlotStatus, string> = {
   ready: "bg-success",
   booked: "bg-info",
+  update: "bg-primary",
+  pending_approval: "border border-info bg-info/25",
+  declined: "bg-error",
   conflict: "bg-warning",
-  disabled: "bg-error",
+  unknown: "border border-warning bg-warning/25",
+  disabled: "bg-error/40",
   online: "bg-base-content/25",
 };
 
 const STATUS_TITLE: Record<BookingSlotStatus, string> = {
-  ready: "OK",
-  booked: "Забронировано",
+  ready: "Готово к брони",
+  booked: "Забронировано и подтверждено",
+  update: "Нужно изменить",
+  pending_approval: "Ждёт одобрения",
+  declined: "Отклонено",
   conflict: "Конфликт",
+  unknown: "Нужно проверить",
   disabled: "Нельзя бронировать",
-  online: "Онлайн",
-};
-
-const STATUS_LEGEND_LABEL: Record<BookingSlotStatus, string> = {
-  ready: "OK",
-  booked: "Забронировано",
-  conflict: "Конфликт",
-  disabled: "Нельзя",
   online: "Онлайн",
 };
 
 const LEGEND_STATUS_ORDER: BookingSlotStatus[] = [
   "ready",
   "booked",
+  "update",
+  "pending_approval",
+  "declined",
   "conflict",
+  "unknown",
   "disabled",
   "online",
 ];
@@ -107,6 +111,25 @@ function slotConflictLines(slot: SchemaReviewSlot) {
     ));
 }
 
+function statusDetail(status: BookingSlotStatus, slot: SchemaReviewSlot) {
+  switch (status) {
+    case "update":
+      return "Бронь можно перенести под текущее расписание";
+    case "pending_approval":
+      return "Бронь ждёт одобрения аудитории";
+    case "declined":
+      return "Аудитория отклонила бронь";
+    case "unknown":
+      return "Бронь покрывает не все даты или аудитория ещё не ответила";
+    case "disabled":
+      return disabledReasonLabel(slot.disabled_reason) || "недоступно";
+    case "online":
+      return "Занятие онлайн, аудитория не бронируется";
+    default:
+      return null;
+  }
+}
+
 function GroupItemLine({
   item,
   showComponent,
@@ -116,6 +139,7 @@ function GroupItemLine({
 }) {
   const { slot } = item;
   const status = slotStatus(slot);
+  const detail = statusDetail(status, slot);
   const remainingConflicts = slot.conflicts.length - MAX_TOOLTIP_ITEMS;
 
   return (
@@ -124,23 +148,7 @@ function GroupItemLine({
         <div className="font-medium">{item.componentLabel}</div>
       ) : null}
       <div>{formatReviewSlotLabel(slot)}</div>
-      {status === "disabled" ? (
-        <div className="text-base-content/80">
-          {disabledReasonLabel(slot.disabled_reason) || "недоступно"}
-        </div>
-      ) : null}
-      {status === "online" ? (
-        <div className="text-base-content/80">
-          занятие онлайн, аудитория не бронируется
-        </div>
-      ) : null}
-      {status === "booked" ? (
-        <div className="text-base-content/80">
-          {slot.room
-            ? `уже есть бронь · ${slot.room}`
-            : "уже есть бронь в Outlook"}
-        </div>
-      ) : null}
+      {detail ? <div className="text-base-content/80">{detail}</div> : null}
       {status === "conflict" ? (
         slot.conflicts.length > 0 ? (
           <>
@@ -165,60 +173,26 @@ function GroupItemLine({
 
 export function BookingSlotStatusMark({ slot }: { slot: SchemaReviewSlot }) {
   const status = slotStatus(slot);
+  const detail = statusDetail(status, slot);
   const remaining = slot.conflicts.length - MAX_TOOLTIP_ITEMS;
 
   return (
     <StatusDot
       status={status}
       content={
-        <div className="flex max-w-xs flex-col gap-2 py-0.5">
-          {status === "ready" ? (
-            <TooltipSection title={STATUS_TITLE.ready} />
+        <TooltipSection title={STATUS_TITLE[status]}>
+          {detail ? <div className="text-sm">{detail}</div> : null}
+          {status === "conflict" && slot.conflicts.length > 0 ? (
+            <ul className="flex flex-col gap-1 text-sm">
+              {slotConflictLines(slot)}
+            </ul>
           ) : null}
-          {status === "booked" ? (
-            <TooltipSection title={STATUS_TITLE.booked}>
-              <div className="text-sm">
-                {slot.room
-                  ? `уже есть бронь · ${slot.room}`
-                  : "уже есть бронь в Outlook"}
-              </div>
-            </TooltipSection>
+          {status === "conflict" && remaining > 0 ? (
+            <div className="text-base-content/60 text-sm">
+              и ещё {remaining}
+            </div>
           ) : null}
-          {status === "disabled" ? (
-            <TooltipSection title={STATUS_TITLE.disabled}>
-              <div className="text-sm">
-                {disabledReasonLabel(slot.disabled_reason) || "недоступно"}
-              </div>
-            </TooltipSection>
-          ) : null}
-          {status === "online" ? (
-            <TooltipSection title={STATUS_TITLE.online}>
-              <div className="text-sm">
-                занятие онлайн, аудитория не бронируется
-              </div>
-            </TooltipSection>
-          ) : null}
-          {status === "conflict" ? (
-            <TooltipSection title={STATUS_TITLE.conflict}>
-              {slot.conflicts.length > 0 ? (
-                <>
-                  <ul className="flex flex-col gap-1 text-sm">
-                    {slotConflictLines(slot)}
-                  </ul>
-                  {remaining > 0 ? (
-                    <div className="text-base-content/60 text-sm">
-                      и ещё {remaining}
-                    </div>
-                  ) : null}
-                </>
-              ) : (
-                <div className="text-sm">
-                  Пересечение с другим бронированием
-                </div>
-              )}
-            </TooltipSection>
-          ) : null}
-        </div>
+        </TooltipSection>
       }
     />
   );
@@ -248,8 +222,7 @@ export function BookingGroupStatusMarks({
         );
         const visible = matching.slice(0, MAX_TOOLTIP_ITEMS);
         const remaining = matching.length - visible.length;
-        const showList =
-          status === "conflict" || status === "disabled" || status === "booked";
+        const showList = status !== "ready" && status !== "online";
 
         return (
           <StatusDot
@@ -295,17 +268,19 @@ export function BookingStatusLegend({
 }) {
   return (
     <div className="text-base-content/70 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-      {LEGEND_STATUS_ORDER.map((status) => (
-        <span key={status} className="inline-flex items-center gap-1.5">
-          <span
-            className={cn(
-              "inline-block size-2.5 shrink-0 rounded-full",
-              STATUS_DOT_CLASS[status],
-            )}
-          />
-          {STATUS_LEGEND_LABEL[status]}: {stats[status]}
-        </span>
-      ))}
+      {LEGEND_STATUS_ORDER.filter((status) => stats[status] > 0).map(
+        (status) => (
+          <span key={status} className="inline-flex items-center gap-1.5">
+            <span
+              className={cn(
+                "inline-block size-2.5 shrink-0 rounded-full",
+                STATUS_DOT_CLASS[status],
+              )}
+            />
+            {STATUS_TITLE[status]}: {stats[status]}
+          </span>
+        ),
+      )}
       {extraCount > 0 ? <span>Лишние: {extraCount}</span> : null}
     </div>
   );

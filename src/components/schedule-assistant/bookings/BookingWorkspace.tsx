@@ -1,16 +1,17 @@
 import { $scheduleAssistant } from "@/api/schedule-assistant/index.ts";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import {
-  BookingTaskItemStatus,
-  BookingTaskKind,
-  BookingTaskStatus,
-  CancelExtraRequestScope,
+  JobKind,
+  JobStatus,
+  ReleaseState,
+  RoomAnswer,
+  type SchemaBookingJob,
   type SchemaBookingReview,
-  type SchemaBookingTask,
-  type SchemaBookingTaskItem,
 } from "@/api/schedule-assistant/types.ts";
 import { Modal } from "@/components/common/Modal.tsx";
 import { CopyableTextModal } from "@/components/schedule-assistant/CopyableTextModal.tsx";
+import { BookingJobPanel } from "./BookingJobPanel.tsx";
+import { BookingUpdates } from "./BookingUpdates.tsx";
 import { BookingTree } from "./BookingTree.tsx";
 import { BookingStatusLegend } from "./BookingStatusMark.tsx";
 import {
@@ -28,53 +29,20 @@ import {
   pruneSelectedIds,
 } from "./bookingModel.ts";
 import { useToast } from "@/components/toast";
-import { cn } from "@/lib/ui/cn";
 import { T } from "@/lib/utils/dates";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-const BOOKING_TASK_STORAGE_KEY = "schedule-assistant:booking-task";
-
 type ConfirmAction = "book" | "cancel-extra";
 
-type StoredBookingTask = {
-  id: string;
-  toasted: boolean;
-};
-
-function readStoredBookingTask(): StoredBookingTask | null {
-  const raw = sessionStorage.getItem(BOOKING_TASK_STORAGE_KEY);
-  if (!raw) return null;
-  const parsed: { id?: unknown; toasted?: unknown } = JSON.parse(raw);
-  if (typeof parsed.id !== "string" || parsed.id.length === 0) return null;
-  return { id: parsed.id, toasted: parsed.toasted === true };
-}
-
-function writeStoredBookingTask(stored: StoredBookingTask) {
-  sessionStorage.setItem(BOOKING_TASK_STORAGE_KEY, JSON.stringify(stored));
-}
-
-function clearStoredBookingTask() {
-  sessionStorage.removeItem(BOOKING_TASK_STORAGE_KEY);
-}
-
-function isTerminalStatus(status: BookingTaskStatus) {
-  return (
-    status === BookingTaskStatus.done || status === BookingTaskStatus.error
-  );
-}
-
-function isActiveStatus(status: BookingTaskStatus | undefined) {
-  return (
-    status === BookingTaskStatus.queued || status === BookingTaskStatus.running
-  );
-}
+const FOLLOW_UP_INTERVAL = 60 * T.Sec;
+const FIRST_FOLLOW_UP = 15 * T.Sec;
 
 export function BookingWorkspace() {
-  const { showError, showSuccess, showWarning } = useToast();
+  const { showError } = useToast();
   const queryClient = useQueryClient();
   const initializedExpandRef = useRef(false);
-  const prevItemStatusRef = useRef(new Map<string, BookingTaskItemStatus>());
+  const watchedJobIdsRef = useRef(new Set<string>());
 
   const { data, isPending, isError, error, refetch, isFetching } =
     $scheduleAssistant.useQuery("get", "/bookings/review", undefined, {
@@ -95,27 +63,24 @@ export function BookingWorkspace() {
     null,
   );
   const [conflictsTextOpen, setConflictsTextOpen] = useState(false);
-  const [taskId, setTaskId] = useState<string | null>(
-    () => readStoredBookingTask()?.id ?? null,
-  );
-  const [flashIds, setFlashIds] = useState<Set<string>>(() => new Set());
+  const [hiddenJobId, setHiddenJobId] = useState<string | null>(null);
+  const lastFollowUpRef = useRef(0);
+  const followedJobIdRef = useRef<string | null>(null);
 
-  const {
-    data: task,
-    isError: isTaskError,
-    error: taskError,
-  } = $scheduleAssistant.useQuery(
+  const currentJobQueryKey = $scheduleAssistant.queryOptions(
     "get",
-    "/bookings/tasks/{task_id}",
-    { params: { path: { task_id: taskId ?? "" } } },
-    {
-      enabled: !!taskId,
-      refetchInterval: (query) =>
-        isTerminalStatus(query.state.data?.status ?? BookingTaskStatus.queued)
-          ? false
-          : T.Sec,
-    },
-  );
+    "/bookings/jobs/current",
+  ).queryKey;
+  const {
+    data: job,
+    isPending: isJobPending,
+    isError: isJobError,
+    error: jobError,
+  } = $scheduleAssistant.useQuery("get", "/bookings/jobs/current", undefined, {
+    refetchInterval: (query) =>
+      query.state.data?.status === JobStatus.running ? 1.5 * T.Sec : 5 * T.Sec,
+  });
+  const jobRunning = job?.status === JobStatus.running;
 
   useEffect(() => {
     if (!data) return;
@@ -156,27 +121,6 @@ export function BookingWorkspace() {
     setExpandedIds(next);
   }, [data]);
 
-  useEffect(() => {
-    if (!task) return;
-    const prev = prevItemStatusRef.current;
-    const nextFlash = new Set<string>();
-    for (const item of task.items) {
-      const previous = prev.get(item.index);
-      if (
-        previous !== undefined &&
-        previous !== item.status &&
-        item.status !== BookingTaskItemStatus.pending
-      ) {
-        nextFlash.add(item.index);
-      }
-      prev.set(item.index, item.status);
-    }
-    if (nextFlash.size === 0) return;
-    setFlashIds(nextFlash);
-    const timer = window.setTimeout(() => setFlashIds(new Set()), 1.5 * T.Sec);
-    return () => window.clearTimeout(timer);
-  }, [task]);
-
   const stats = useMemo(() => (data ? countStats(data) : null), [data]);
   const readyIds = useMemo(
     () => (data ? collectReadySlotIds(data) : []),
@@ -186,82 +130,156 @@ export function BookingWorkspace() {
     () => (data ? formatConflictsText(data) : ""),
     [data],
   );
+  const hasActions =
+    readyIds.length > 0 ||
+    selectedSlotIds.size > 0 ||
+    selectedExtraIds.size > 0 ||
+    Boolean(stats?.conflict);
 
-  function handleTaskStarted(nextTask: SchemaBookingTask) {
-    writeStoredBookingTask({ id: nextTask.task_id, toasted: false });
-    prevItemStatusRef.current = new Map(
-      nextTask.items.map((item) => [item.index, item.status]),
-    );
-    setFlashIds(new Set());
-    setTaskId(nextTask.task_id);
-    queryClient.setQueryData(
-      $scheduleAssistant.queryOptions("get", "/bookings/tasks/{task_id}", {
-        params: { path: { task_id: nextTask.task_id } },
-      }).queryKey,
-      nextTask,
-    );
+  async function handleJobStarted(nextJob: SchemaBookingJob) {
+    await queryClient.cancelQueries({ queryKey: currentJobQueryKey });
+    setHiddenJobId(null);
+    queryClient.setQueryData(currentJobQueryKey, nextJob);
   }
 
   const { mutate: bookSlots, isPending: isBooking } =
-    $scheduleAssistant.useMutation("post", "/bookings/batch", {
-      onSuccess: handleTaskStarted,
+    $scheduleAssistant.useMutation("post", "/bookings/jobs/book", {
+      onSuccess: handleJobStarted,
       onError: (mutationError) => {
         showError("Ошибка бронирования", formatApiErrorMessage(mutationError));
       },
     });
 
   const { mutate: cancelExtras, isPending: isCancelling } =
-    $scheduleAssistant.useMutation("post", "/bookings/cancel-extra", {
-      onSuccess: handleTaskStarted,
+    $scheduleAssistant.useMutation("post", "/bookings/jobs/cancel", {
+      onSuccess: handleJobStarted,
       onError: (mutationError) => {
         showError("Ошибка отмены", formatApiErrorMessage(mutationError));
       },
     });
 
+  const { mutate: updateBookings, isPending: isUpdating } =
+    $scheduleAssistant.useMutation("post", "/bookings/jobs/update", {
+      onSuccess: handleJobStarted,
+      onError: (mutationError) => {
+        showError(
+          "Не удалось обновить брони",
+          formatApiErrorMessage(mutationError),
+        );
+      },
+    });
+
+  const { mutate: stopJob, isPending: isStopping } =
+    $scheduleAssistant.useMutation("post", "/bookings/jobs/{job_id}/stop", {
+      onSuccess: () =>
+        queryClient.invalidateQueries({ queryKey: currentJobQueryKey }),
+      onError: (mutationError) => {
+        showError(
+          "Не удалось остановить",
+          formatApiErrorMessage(mutationError),
+        );
+      },
+    });
+
+  const {
+    mutate: checkJob,
+    isPending: isCheckingJob,
+    error: followUpError,
+    reset: resetFollowUpError,
+  } = $scheduleAssistant.useMutation("post", "/bookings/jobs/{job_id}/check", {
+    onSuccess: (checkedJob) => {
+      resetFollowUpError();
+      queryClient.setQueryData(currentJobQueryKey, checkedJob);
+    },
+  });
+
+  function handleFollowUp(jobId: string) {
+    lastFollowUpRef.current = Date.now();
+    checkJob({ params: { path: { job_id: jobId } } });
+  }
+
+  // Rooms answer and free vacated times minutes after a job: follow them up in the job panel
+  // once a minute. Timed by this page's own clock, so a skewed clock can't cause a request loop.
+  const followingUp =
+    job !== undefined &&
+    job !== null &&
+    job.status !== JobStatus.running &&
+    job.items.some(
+      (item) =>
+        item.answer === RoomAnswer.waiting ||
+        item.release === ReleaseState.pending,
+    );
   useEffect(() => {
-    if (!task || !isTerminalStatus(task.status)) return;
-    const stored = readStoredBookingTask();
-    if (stored?.id === task.task_id && stored.toasted) return;
-    writeStoredBookingTask({ id: task.task_id, toasted: true });
+    if (!job || !followingUp || isCheckingJob) return;
+    const lastAttempt = lastFollowUpRef.current;
+    const wait =
+      lastAttempt === 0
+        ? FIRST_FOLLOW_UP
+        : Math.max(0, lastAttempt + FOLLOW_UP_INTERVAL - Date.now());
+    const timer = setTimeout(() => handleFollowUp(job.job_id), wait);
+    return () => clearTimeout(timer);
+    // handleFollowUp only reads refs and a stable mutate.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [job, followingUp, isCheckingJob]);
 
-    const failed = task.items.filter(
-      (item) => item.status === BookingTaskItemStatus.error,
-    ).length;
-    const okCount = task.items.filter(
-      (item) => item.status === BookingTaskItemStatus.ok,
-    ).length;
-    const isBook = task.kind === BookingTaskKind.book;
-
-    if (task.status === BookingTaskStatus.error) {
-      showError(
-        isBook ? "Ошибка бронирования" : "Ошибка отмены",
-        task.error ?? "Задача завершилась с ошибкой",
-      );
-    } else if (failed > 0) {
-      showWarning(
-        isBook
-          ? "Бронирование завершено с ошибками"
-          : "Отмена завершена с ошибками",
-        isBook
-          ? `Успешно: ${okCount}, ошибок: ${failed}`
-          : `Отменено: ${okCount}, ошибок: ${failed}`,
-      );
-    } else {
-      showSuccess(
-        isBook ? "Бронирование выполнено" : "Лишние бронирования отменены",
-        isBook ? `Забронировано слотов: ${okCount}` : `Отменено: ${okCount}`,
-      );
+  // Once the rooms have answered, the course list shows their answers too.
+  useEffect(() => {
+    if (!job) return;
+    if (followingUp) {
+      followedJobIdRef.current = job.job_id;
+      return;
     }
-
-    if (isBook) setSelectedSlotIds(new Set());
-    else setSelectedExtraIds(new Set());
+    if (followedJobIdRef.current !== job.job_id) return;
+    followedJobIdRef.current = null;
     void queryClient.invalidateQueries({
       queryKey: $scheduleAssistant.queryOptions("get", "/bookings/review")
         .queryKey,
     });
-  }, [queryClient, showError, showSuccess, showWarning, task]);
+  }, [queryClient, job, followingUp]);
 
-  const busy = isBooking || isCancelling;
+  // When a job this page saw running ends, refresh the review. The panel shows the outcome.
+  useEffect(() => {
+    if (!job) return;
+    const watched = watchedJobIdsRef.current;
+    if (job.status === JobStatus.running) {
+      watched.add(job.job_id);
+      return;
+    }
+    if (!watched.delete(job.job_id)) return;
+
+    if (job.kind === JobKind.book) setSelectedSlotIds(new Set());
+    if (job.kind === JobKind.cancel) setSelectedExtraIds(new Set());
+    void queryClient.invalidateQueries({
+      queryKey: $scheduleAssistant.queryOptions("get", "/bookings/review")
+        .queryKey,
+    });
+  }, [queryClient, job]);
+
+  const busy =
+    isBooking ||
+    isCancelling ||
+    isUpdating ||
+    jobRunning ||
+    isJobPending ||
+    isJobError;
+
+  const jobPanel =
+    job && job.job_id !== hiddenJobId ? (
+      <BookingJobPanel
+        job={job}
+        pollError={isJobError ? formatApiErrorMessage(jobError) : undefined}
+        stopping={isStopping}
+        followUpError={
+          followUpError ? formatApiErrorMessage(followUpError) : undefined
+        }
+        onStop={() => stopJob({ params: { path: { job_id: job.job_id } } })}
+        onHide={() => setHiddenJobId(job.job_id)}
+      />
+    ) : isJobError ? (
+      <p className="text-error text-sm wrap-break-word">
+        Не удалось загрузить задание: {formatApiErrorMessage(jobError)}
+      </p>
+    ) : null;
 
   function handleToggleExpanded(id: string) {
     setExpandedIds((prev) => {
@@ -304,7 +322,7 @@ export function BookingWorkspace() {
   }
 
   function handleConfirm() {
-    if (!data || confirmAction === null) return;
+    if (!data || busy || confirmAction === null) return;
     if (confirmAction === "book") {
       bookSlots({
         body: {
@@ -313,40 +331,16 @@ export function BookingWorkspace() {
         },
       });
     } else {
-      cancelExtras({
-        body: {
-          extra_ids: [...selectedExtraIds],
-          scope: CancelExtraRequestScope.series,
-        },
-      });
+      cancelExtras({ body: { extra_ids: [...selectedExtraIds] } });
     }
     setConfirmAction(null);
-  }
-
-  function handleDismissTask() {
-    if (taskId) {
-      queryClient.removeQueries({
-        queryKey: $scheduleAssistant.queryOptions(
-          "get",
-          "/bookings/tasks/{task_id}",
-          { params: { path: { task_id: taskId } } },
-        ).queryKey,
-      });
-    }
-    clearStoredBookingTask();
-    prevItemStatusRef.current = new Map();
-    setFlashIds(new Set());
-    setTaskId(null);
-    void queryClient.invalidateQueries({
-      queryKey: $scheduleAssistant.queryOptions("get", "/bookings/review")
-        .queryKey,
-    });
   }
 
   if (isPending) {
     return (
       <div className="flex w-full flex-col gap-3 p-4">
-        <div className="skeleton h-8 w-64" />
+        {jobPanel}
+        <h1 className="text-xl font-semibold">Бронирование</h1>
         <div className="skeleton h-10 w-full" />
         <div className="skeleton h-24 w-full" />
         <div className="skeleton h-24 w-full" />
@@ -357,12 +351,13 @@ export function BookingWorkspace() {
 
   if (isError) {
     return (
-      <div className="flex w-full flex-col items-start gap-3 p-4">
+      <div className="flex w-full flex-col gap-3 p-4">
+        {jobPanel}
         <h1 className="text-xl font-semibold">Бронирование</h1>
         <p className="text-error">{formatApiErrorMessage(error)}</p>
         <button
           type="button"
-          className="btn btn-ghost"
+          className="btn btn-ghost self-start"
           onClick={() => refetch()}
         >
           Повторить
@@ -373,13 +368,10 @@ export function BookingWorkspace() {
 
   return (
     <div className="flex w-full flex-col gap-4 p-4">
+      {jobPanel}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h1 className="text-xl font-semibold">Бронирование</h1>
-          <p className="text-base-content/70 text-sm">
-            Бронирование аудиторий по сохранённому конфигу семестра. Запрос в
-            Outlook может занять несколько минут.
-          </p>
           {stats ? (
             <BookingStatusLegend
               stats={stats}
@@ -388,82 +380,99 @@ export function BookingWorkspace() {
           ) : null}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {isFetching || busy ? (
+          {isFetching || isBooking || isCancelling ? (
             <span className="loading loading-spinner loading-sm" />
           ) : null}
           <button
             type="button"
             className="btn btn-ghost btn-sm"
-            disabled={busy || isFetching}
-            onClick={() => refetch()}
+            disabled={isFetching}
+            onClick={() => {
+              void queryClient.invalidateQueries({
+                queryKey: currentJobQueryKey,
+              });
+              void refetch();
+            }}
           >
+            <span className="icon-[material-symbols--refresh] text-lg" />
             Обновить
           </button>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          className="btn btn-sm"
-          disabled={busy || readyIds.length === 0}
-          onClick={() => handleToggleSlots(readyIds, true)}
-        >
-          Выбрать все
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          disabled={busy || selectedSlotIds.size === 0}
-          onClick={() => setSelectedSlotIds(new Set())}
-        >
-          Сбросить
-        </button>
-        <button
-          type="button"
-          className="btn btn-primary btn-sm"
-          disabled={busy || selectedSlotIds.size === 0}
-          onClick={() => setConfirmAction("book")}
-        >
-          {isBooking ? (
-            <span className="loading loading-spinner loading-sm" />
-          ) : (
-            <span className="icon-[material-symbols--event-available-outline] text-lg" />
-          )}
-          Забронировать ({selectedSlotIds.size})
-        </button>
-        <button
-          type="button"
-          className="btn btn-warning btn-sm"
-          disabled={busy || selectedExtraIds.size === 0}
-          onClick={() => setConfirmAction("cancel-extra")}
-        >
-          {isCancelling ? (
-            <span className="loading loading-spinner loading-sm" />
-          ) : (
-            <span className="icon-[material-symbols--event-busy-outline] text-lg" />
-          )}
-          Отменить лишние ({selectedExtraIds.size})
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          disabled={busy || isFetching || !stats?.conflict}
-          onClick={() => setConflictsTextOpen(true)}
-        >
-          <span className="icon-[material-symbols--notes] text-lg" />
-          Конфликты текстом
-        </button>
-      </div>
-
-      {task ? (
-        <TaskProgressPanel
-          task={task}
-          flashIds={flashIds}
-          pollError={isTaskError ? formatApiErrorMessage(taskError) : undefined}
-          onDismiss={handleDismissTask}
-        />
+      {hasActions ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {selectedSlotIds.size > 0 ? (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              disabled={busy}
+              onClick={() => setConfirmAction("book")}
+            >
+              {isBooking ? (
+                <span className="loading loading-spinner loading-sm" />
+              ) : null}
+              Забронировать ({selectedSlotIds.size})
+            </button>
+          ) : null}
+          {selectedExtraIds.size > 0 ? (
+            <button
+              type="button"
+              className="btn btn-warning btn-sm"
+              disabled={busy}
+              onClick={() => setConfirmAction("cancel-extra")}
+            >
+              {isCancelling ? (
+                <span className="loading loading-spinner loading-sm" />
+              ) : null}
+              Отменить лишние ({selectedExtraIds.size})
+            </button>
+          ) : null}
+          {readyIds.length > selectedSlotIds.size ? (
+            <button
+              type="button"
+              className="btn btn-sm"
+              disabled={busy}
+              onClick={() => handleToggleSlots(readyIds, true)}
+            >
+              Выбрать все готовые ({readyIds.length})
+            </button>
+          ) : null}
+          {selectedSlotIds.size > 0 || selectedExtraIds.size > 0 ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              disabled={busy}
+              onClick={() => {
+                setSelectedSlotIds(new Set());
+                setSelectedExtraIds(new Set());
+              }}
+            >
+              Сбросить выбор
+            </button>
+          ) : null}
+          {stats?.conflict ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm ml-auto"
+              disabled={isFetching}
+              onClick={() => setConflictsTextOpen(true)}
+            >
+              <span className="icon-[material-symbols--content-copy-outline] text-lg" />
+              Список конфликтов
+            </button>
+          ) : null}
+        </div>
       ) : null}
+
+      <BookingUpdates
+        updates={data.updates}
+        disabled={busy}
+        applying={isUpdating}
+        onApply={(updateIds) =>
+          updateBookings({ body: { update_ids: updateIds } })
+        }
+      />
 
       {data.programs.length === 0 && data.extra_auto_bookings.length === 0 ? (
         <div className="border-base-300 bg-base-100 rounded-box flex min-h-48 items-center justify-center border p-6 text-center">
@@ -489,7 +498,7 @@ export function BookingWorkspace() {
       <CopyableTextModal
         open={conflictsTextOpen}
         text={conflictsText}
-        title="Конфликты текстом"
+        title="Список конфликтов"
         copiedDescription="Текст конфликтов скопирован"
         onOpenChange={setConflictsTextOpen}
       />
@@ -497,6 +506,7 @@ export function BookingWorkspace() {
       <ConfirmModal
         open={confirmAction !== null}
         action={confirmAction}
+        disabled={busy}
         review={data}
         selectedSlotIds={selectedSlotIds}
         selectedExtraIds={selectedExtraIds}
@@ -512,6 +522,7 @@ export function BookingWorkspace() {
 function ConfirmModal({
   open,
   action,
+  disabled,
   review,
   selectedSlotIds,
   selectedExtraIds,
@@ -520,6 +531,7 @@ function ConfirmModal({
 }: {
   open: boolean;
   action: ConfirmAction | null;
+  disabled: boolean;
   review: SchemaBookingReview;
   selectedSlotIds: ReadonlySet<string>;
   selectedExtraIds: ReadonlySet<string>;
@@ -548,7 +560,7 @@ function ConfirmModal({
     >
       <p className="text-base-content/80 text-sm">
         {isBook
-          ? `Будет отправлено в BMP: ${selectedSlotIds.size}`
+          ? `Будет забронировано слотов: ${selectedSlotIds.size}`
           : `Будет отменено: ${selectedExtraIds.size}`}
       </p>
       {isBook ? (
@@ -604,130 +616,12 @@ function ConfirmModal({
         <button
           type="button"
           className={isBook ? "btn btn-primary" : "btn btn-warning"}
+          disabled={disabled}
           onClick={onConfirm}
         >
           {isBook ? "Забронировать" : "Отменить лишние"}
         </button>
       </div>
     </Modal>
-  );
-}
-
-function itemStatusLabel(
-  item: SchemaBookingTaskItem,
-  kind: BookingTaskKind,
-): string {
-  if (item.status === BookingTaskItemStatus.pending) return "Ожидание";
-  if (item.status === BookingTaskItemStatus.sent) return "Отправлено";
-  if (item.status === BookingTaskItemStatus.error) return "Ошибка";
-  return kind === BookingTaskKind.cancel ? "Отменено" : "Забронировано";
-}
-
-function itemBadgeClass(status: BookingTaskItemStatus): string {
-  if (status === BookingTaskItemStatus.ok) return "badge-success";
-  if (status === BookingTaskItemStatus.error) return "badge-error";
-  if (status === BookingTaskItemStatus.sent) return "badge-info";
-  return "badge-ghost";
-}
-
-function TaskProgressPanel({
-  task,
-  flashIds,
-  pollError,
-  onDismiss,
-}: {
-  task: SchemaBookingTask;
-  flashIds: ReadonlySet<string>;
-  pollError?: string;
-  onDismiss: () => void;
-}) {
-  const isBook = task.kind === BookingTaskKind.book;
-  const running = isActiveStatus(task.status);
-  const items = useMemo(() => {
-    const changed = task.items.filter((item) => flashIds.has(item.index));
-    const rest = task.items.filter((item) => !flashIds.has(item.index));
-    return [...changed, ...rest];
-  }, [flashIds, task.items]);
-  const title = running
-    ? isBook
-      ? "Бронирование"
-      : "Отмена лишних"
-    : isBook
-      ? "Результат бронирования"
-      : "Результат отмены";
-
-  return (
-    <div className="border-base-300 bg-base-100 rounded-box border p-3">
-      <div className="mb-2 flex items-center gap-2">
-        <h2 className="font-medium">{title}</h2>
-        {running ? (
-          <span className="loading loading-spinner loading-sm" />
-        ) : null}
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm ml-auto"
-          onClick={onDismiss}
-        >
-          Сбросить ожидание
-        </button>
-      </div>
-      {running ? (
-        <p className="text-base-content/60 mb-1 text-xs">
-          Сброс только закрывает этот экран. Отправка в Outlook продолжается.
-        </p>
-      ) : null}
-      <p className="text-base-content/70 mb-1 text-sm">
-        {task.done}/{task.total}
-        {task.current ? ` · ${task.current}` : ""}
-      </p>
-      {isBook ? (
-        <p className="text-base-content/70 mb-2 text-sm">
-          Отправлено: {task.sent}/{task.total}
-        </p>
-      ) : null}
-      <progress
-        className="progress progress-primary mb-3 w-full"
-        value={task.done}
-        max={Math.max(task.total, 1)}
-      />
-      {task.status === BookingTaskStatus.error && task.error ? (
-        <p className="text-error mb-2 text-sm wrap-break-word">{task.error}</p>
-      ) : null}
-      {pollError ? (
-        <p className="text-error mb-2 text-sm wrap-break-word">{pollError}</p>
-      ) : null}
-      <ul className="flex max-h-80 flex-col gap-1 overflow-auto">
-        {items.map((item) => (
-          <li
-            key={item.index}
-            className={cn(
-              "flex items-start gap-2 rounded-md px-1 py-0.5 text-sm wrap-break-word",
-              flashIds.has(item.index) &&
-                item.status === BookingTaskItemStatus.ok &&
-                "bg-success/15",
-              flashIds.has(item.index) &&
-                item.status === BookingTaskItemStatus.error &&
-                "bg-error/15",
-              flashIds.has(item.index) &&
-                item.status === BookingTaskItemStatus.sent &&
-                "bg-info/15",
-            )}
-          >
-            <span
-              className={cn(
-                "badge badge-sm shrink-0",
-                itemBadgeClass(item.status),
-              )}
-            >
-              {itemStatusLabel(item, task.kind)}
-            </span>
-            <span>
-              {item.title ?? `#${item.index}`}
-              {item.error ? `: ${item.error}` : ""}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

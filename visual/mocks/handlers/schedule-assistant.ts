@@ -2,7 +2,6 @@ import {
   CommonCourseClassTags,
   InstructorSlotPreferenceLevel,
   ReviewKind,
-  ReviewSlotRoom_presence,
   RoomAttributeDefType,
   SectionConfigDefault_layoutAnyOf0,
   Weekday,
@@ -329,9 +328,6 @@ function reviewSlot(
           ]
         : [],
     room_response: kind === ReviewKind.booked ? "Accept" : "",
-    room_presence: ReviewSlotRoom_presence.unknown,
-    checked_at: null,
-    message_body: null,
     booking_ids: [],
     recurrence_start: "2026-08-31",
     recurrence_end: "2026-12-20",
@@ -421,6 +417,9 @@ export function scheduleAssistantHandlers(persona: Persona) {
         ]),
       ),
     ),
+    api.scheduleAssistant.get("/bookings/jobs/current", ({ response }) =>
+      moderatorOnly(response(200).json(null)),
+    ),
     api.scheduleAssistant.get("/bookings/review", ({ response }) =>
       moderatorOnly(
         response(200).json({
@@ -458,6 +457,7 @@ export function scheduleAssistantHandlers(persona: Persona) {
             },
           ],
           extra_auto_bookings: [],
+          updates: [],
         }),
       ),
     ),

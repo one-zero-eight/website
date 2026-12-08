@@ -21,15 +21,78 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/bookings/tasks": {
+  "/bookings/jobs/book": {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    /** List Booking Tasks */
-    get: operations["bookings_list_booking_tasks"];
+    get?: never;
+    put?: never;
+    /**
+     * Start Book Job
+     * @description Book the selected slots in the background. Only one job runs at a time.
+     */
+    post: operations["bookings_start_book_job"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/bookings/jobs/cancel": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start Cancel Job
+     * @description Cancel extra Auto bookings (whole series) in the background. Only one job runs at a time.
+     */
+    post: operations["bookings_start_cancel_job"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/bookings/jobs/update": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start Update Job
+     * @description Apply reviewed changes to existing Outlook meetings; never cancel or recreate their organizer bookings.
+     */
+    post: operations["bookings_start_update_job"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/bookings/jobs/current": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Current Booking Job
+     * @description The latest job, running or finished; None before the first one.
+     */
+    get: operations["bookings_get_current_booking_job"];
     put?: never;
     post?: never;
     delete?: never;
@@ -38,49 +101,15 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/bookings/tasks/{task_id}/reconcile": {
+  "/bookings/jobs/{job_id}": {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    get?: never;
-    put?: never;
-    /** Reconcile Booking Task */
-    post: operations["bookings_reconcile_booking_task"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/bookings/cancel": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Cancel Bookings */
-    post: operations["bookings_cancel_bookings"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/bookings/tasks/{task_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get Booking Task */
-    get: operations["bookings_get_booking_task"];
+    /** Get Booking Job */
+    get: operations["bookings_get_booking_job"];
     put?: never;
     post?: never;
     delete?: never;
@@ -89,7 +118,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/bookings/batch": {
+  "/bookings/jobs/{job_id}/stop": {
     parameters: {
       query?: never;
       header?: never;
@@ -98,15 +127,18 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Batch Book Slots */
-    post: operations["bookings_batch_book_slots"];
+    /**
+     * Stop Booking Job
+     * @description Stop sending: queued bookings are skipped, the ones already booked stay.
+     */
+    post: operations["bookings_stop_booking_job"];
     delete?: never;
     options?: never;
     head?: never;
     patch?: never;
     trace?: never;
   };
-  "/bookings/cancel-extra": {
+  "/bookings/jobs/{job_id}/check": {
     parameters: {
       query?: never;
       header?: never;
@@ -115,8 +147,15 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Cancel Extra Bookings */
-    post: operations["bookings_cancel_extra_bookings"];
+    /**
+     * Check Booking Job
+     * @description Read what the rooms did after a finished job: their answers, and whether vacated times are free.
+     *
+     *     Rooms answer and apply moves or cancellations minutes after the job. Items wait (`answer: waiting`,
+     *     `release: pending`) until then; 20 minutes after the job ended they become `no_answer` or `held`.
+     *     Call it about once a minute while anything is waiting.
+     */
+    post: operations["bookings_check_booking_job"];
     delete?: never;
     options?: never;
     head?: never;
@@ -451,6 +490,27 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/integration/users/{email}/groups": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get User Groups
+     * @description Groups of `email` (case-insensitive), sorted by code: student groups of every section whose membership list contains
+     *     it, and groups the instructor with this email teaches. Membership lists are never returned.
+     */
+    get: operations["schedule_integration_get_user_groups"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/integration/event-groups/schedule.ics": {
     parameters: {
       query?: never;
@@ -771,92 +831,6 @@ export interface components {
       /** Aliases */
       aliases?: string[];
     };
-    /** BatchBookItemResult */
-    BatchBookItemResult: {
-      /** Operation Id */
-      operation_id: string | null;
-      /** Outlook Booking Id */
-      outlook_booking_id: string | null;
-      /** Uid */
-      uid: string | null;
-      /** Organizer Mailbox */
-      organizer_mailbox: string | null;
-      /** Room Id */
-      room_id: string | null;
-      /**
-       * Room Response
-       * @default Unknown
-       */
-      room_response: BatchBookItemResultRoom_responseAnyOf0 | null;
-      /**
-       * Room Presence
-       * @default unknown
-       * @enum {string}
-       */
-      room_presence: BatchBookItemResultRoom_presence;
-      /**
-       * Organizer Presence
-       * @default unknown
-       * @enum {string}
-       */
-      organizer_presence: BatchBookItemResultOrganizer_presence;
-      /** Checked At */
-      checked_at: string | null;
-      /** Message Body */
-      message_body: string | null;
-      /**
-       * Can Cancel
-       * @default false
-       */
-      can_cancel: boolean;
-      /** Evidence */
-      evidence: string[];
-      /** Cancellation Status */
-      cancellation_status: BatchBookItemResultCancellation_statusAnyOf0 | null;
-      /**
-       * Index
-       * @description Index in the submitted batch
-       */
-      index: string;
-      /** @default unknown */
-      outcome: components["schemas"]["BookingOutcome"];
-      status: components["schemas"]["BookingItemResultStatus"];
-      /**
-       * Title
-       * @description Booking title that was submitted
-       */
-      title: string | null;
-      /**
-       * Error
-       * @description Error message when status is error
-       */
-      error: string | null;
-    };
-    /** BatchBookRequest */
-    BatchBookRequest: {
-      /**
-       * Slot Ids
-       * @description Selected slot ids from the review tree
-       */
-      slot_ids: string[];
-      /**
-       * Conflict Modes
-       * @description Per-slot action for conflict rows: skip, book, or split
-       */
-      conflict_modes?: {
-        [key: string]: components["schemas"]["ConflictMode"];
-      };
-    };
-    /** BatchBookResponse */
-    BatchBookResponse: {
-      /**
-       * Submitted
-       * @description Number of payloads sent to BMP
-       */
-      submitted: number;
-      /** Results */
-      results: components["schemas"]["BatchBookItemResult"][];
-    };
     /**
      * BlockRef
      * @description Teaching window equal to the current dates of a term block.
@@ -934,54 +908,26 @@ export interface components {
        */
       file: string;
     };
+    /** BookJobRequest */
+    BookJobRequest: {
+      /**
+       * Slot Ids
+       * @description Selected slot ids from the review tree
+       */
+      slot_ids: string[];
+      /**
+       * Conflict Modes
+       * @description Per-slot action for conflict rows: skip, book, or split
+       */
+      conflict_modes?: {
+        [key: string]: components["schemas"]["ConflictMode"];
+      };
+    };
     /**
      * BookingDTO
-     * @description Booking description
+     * @description A booking in Outlook: from a room's calendar, or an Auto booking organized by BMP.
      */
     BookingDTO: {
-      /** Operation Id */
-      operation_id: string | null;
-      /**
-       * Outlook Booking Id
-       * @description ID of outlook booking in service account calendar. Only set if we can manage the booking.
-       */
-      outlook_booking_id: string | null;
-      /** Uid */
-      uid: string | null;
-      /** Organizer Mailbox */
-      organizer_mailbox: string | null;
-      /** Room Id */
-      room_id: string | null;
-      /**
-       * Room Response
-       * @default Unknown
-       */
-      room_response: BookingDTORoom_responseAnyOf0 | null;
-      /**
-       * Room Presence
-       * @default unknown
-       * @enum {string}
-       */
-      room_presence: BookingDTORoom_presence;
-      /**
-       * Organizer Presence
-       * @default unknown
-       * @enum {string}
-       */
-      organizer_presence: BookingDTOOrganizer_presence;
-      /** Checked At */
-      checked_at: string | null;
-      /** Message Body */
-      message_body: string | null;
-      /**
-       * Can Cancel
-       * @default false
-       */
-      can_cancel: boolean;
-      /** Evidence */
-      evidence: string[];
-      /** Cancellation Status */
-      cancellation_status: BookingDTOCancellation_statusAnyOf0 | null;
       /**
        * Event Id
        * @description ID of the event
@@ -1004,6 +950,8 @@ export interface components {
        * @description End time of booking
        */
       end_time: string;
+      /** Room Id */
+      room_id: string | null;
       /**
        * Categories
        * @description Outlook categories on the calendar item
@@ -1014,11 +962,24 @@ export interface components {
        * @description EWS recurrence XML for recurring masters
        */
       recurrence: string | null;
+      /** Operation Id */
+      operation_id: string | null;
+      /** Uid */
+      uid: string | null;
+      /** Organizer Mailbox */
+      organizer_mailbox: string | null;
+      /**
+       * Outlook Booking Id
+       * @description BMP booking id; only set when we can manage the booking
+       */
+      outlook_booking_id: string | null;
       /**
        * Outlook Entry Id
        * @description Hex Entry Id from Outlook free/busy. Set when we cannot manage the booking.
        */
       outlook_entry_id: string | null;
+      /** Room Response */
+      room_response: BookingDTORoom_responseAnyOf0 | null;
       /** Busy Type */
       busy_type: string | null;
       /**
@@ -1037,6 +998,15 @@ export interface components {
             [key: string]: unknown;
           }[]
         | null;
+      /**
+       * Can Cancel
+       * @default false
+       */
+      can_cancel: boolean;
+      /** Series Booking Id */
+      series_booking_id: string | null;
+      /** Occurrence Original Start */
+      occurrence_original_start: string | null;
       /** Recurrence Complete */
       recurrence_complete: boolean;
       /** Deleted Occurrences */
@@ -1046,202 +1016,138 @@ export interface components {
         [key: string]: unknown;
       }[];
     };
-    /**
-     * BookingItemResultStatus
-     * @enum {string}
-     */
-    BookingItemResultStatus: BookingItemResultStatus;
-    /**
-     * BookingOutcome
-     * @enum {string}
-     */
-    BookingOutcome: BookingOutcome;
+    /** BookingJob */
+    BookingJob: {
+      /** Job Id */
+      job_id: string;
+      kind: components["schemas"]["JobKind"];
+      status: components["schemas"]["JobStatus"];
+      /**
+       * Stop Requested
+       * @description Stop was pressed; the job ends after the request in progress
+       */
+      stop_requested: boolean;
+      /** Created By */
+      created_by: string | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Finished At */
+      finished_at: string | null;
+      /** Error */
+      error: string | null;
+      /**
+       * Paused Until
+       * @description Exchange asked to pause; sending resumes at this time
+       */
+      paused_until: string | null;
+      /** Items */
+      items: components["schemas"]["BookingJobItem"][];
+      /**
+       * Counts
+       * @description Number of items in each state; every state is present
+       */
+      readonly counts: {
+        [key: string]: number;
+      };
+      /** Total */
+      readonly total: number;
+    };
+    /** BookingJobItem */
+    BookingJobItem: {
+      /** Index */
+      index: number;
+      /**
+       * Title
+       * @description What is booked or cancelled, as the operator sees it
+       */
+      title: string;
+      /** Room Id */
+      room_id: string | null;
+      /** Start */
+      start: string | null;
+      /** End */
+      end: string | null;
+      /**
+       * Recurring
+       * @default false
+       */
+      recurring: boolean;
+      /** @default queued */
+      state: components["schemas"]["JobItemState"];
+      /**
+       * Booking Id
+       * @description BMP booking id once booked, or the booking being cancelled
+       */
+      booking_id: string | null;
+      /** Error */
+      error: string | null;
+      /** Sent At */
+      sent_at: string | null;
+      /** Updated At */
+      updated_at: string | null;
+      /**
+       * Request
+       * @description Book jobs: the create request sent to room-booking, with its operation id
+       */
+      request: {
+        [key: string]: unknown;
+      };
+      /** @description The room's answer to a created or updated booking; None when there is nothing to answer */
+      answer: components["schemas"]["RoomAnswer"] | null;
+      /** Answer Checked At */
+      answer_checked_at: string | null;
+      /**
+       * Vacated
+       * @description Future room times that this update or cancellation frees
+       */
+      vacated: components["schemas"]["RoomWindow"][];
+      /** @description Whether the rooms are free at the vacated times; None when nothing is vacated or it was not sent */
+      release: components["schemas"]["ReleaseState"] | null;
+      /**
+       * Held
+       * @description Vacated times still busy at the last check
+       */
+      held: components["schemas"]["RoomWindow"][];
+      /** Release Checked At */
+      release_checked_at: string | null;
+    };
     /** BookingReview */
     BookingReview: {
       /** Programs */
       programs: components["schemas"]["ReviewProgram"][];
       /** Extra Auto Bookings */
       extra_auto_bookings: components["schemas"]["ExtraAutoBooking"][];
+      /** Updates */
+      updates: components["schemas"]["BookingUpdate"][];
     };
-    /** BookingTask */
-    BookingTask: {
-      /** Task Id */
-      task_id: string;
-      kind: components["schemas"]["BookingTaskKind"];
-      status: components["schemas"]["BookingTaskStatus"];
-      /**
-       * Sent
-       * @description Invites sent; room outcome is tracked separately
-       * @default 0
-       */
-      sent: number;
-      /**
-       * Done
-       * @description Items that already finished (ok or error)
-       * @default 0
-       */
-      done: number;
-      /**
-       * Total
-       * @default 0
-       */
-      total: number;
-      /**
-       * Current
-       * @description Title of the last updated item
-       */
-      current: string | null;
-      /** Items */
-      items: components["schemas"]["BookingTaskItem"][];
-      /**
-       * Error
-       * @description Task-level failure
-       */
-      error: string | null;
-      book: components["schemas"]["BatchBookResponse"] | null;
-      cancel: components["schemas"]["CancelExtraResponse"] | null;
+    /** BookingUpdate */
+    BookingUpdate: {
+      /** Update Id */
+      update_id: string;
+      /** Slot Id */
+      slot_id: string;
+      /** Title */
+      title: string;
+      /** Before */
+      before: string;
+      /** After */
+      after: string;
     };
-    /** BookingTaskItem */
-    BookingTaskItem: {
-      /** Operation Id */
-      operation_id: string | null;
-      /** Outlook Booking Id */
-      outlook_booking_id: string | null;
-      /** Uid */
-      uid: string | null;
-      /** Organizer Mailbox */
-      organizer_mailbox: string | null;
-      /** Room Id */
-      room_id: string | null;
-      /**
-       * Room Response
-       * @default Unknown
-       */
-      room_response: BookingTaskItemRoom_responseAnyOf0 | null;
-      /**
-       * Room Presence
-       * @default unknown
-       * @enum {string}
-       */
-      room_presence: BookingTaskItemRoom_presence;
-      /**
-       * Organizer Presence
-       * @default unknown
-       * @enum {string}
-       */
-      organizer_presence: BookingTaskItemOrganizer_presence;
-      /** Checked At */
-      checked_at: string | null;
-      /** Message Body */
-      message_body: string | null;
-      /**
-       * Can Cancel
-       * @default false
-       */
-      can_cancel: boolean;
-      /** Evidence */
-      evidence: string[];
-      /** Cancellation Status */
-      cancellation_status: BookingTaskItemCancellation_statusAnyOf0 | null;
-      /**
-       * Index
-       * @description Index in the submitted batch, or extra_id for cancel
-       */
-      index: string;
-      /**
-       * Title
-       * @description Human-readable slot or extra label
-       */
-      title: string | null;
-      /** @description Transport progress only; room outcome is independent */
-      status: components["schemas"]["BookingTaskItemStatus"];
-      /** @default unknown */
-      outcome: components["schemas"]["BookingOutcome"];
-      /** Slot Ids */
-      slot_ids: string[];
-      /** Payload */
-      payload: {
-        [key: string]: unknown;
-      };
-      /** History */
-      history: {
-        [key: string]: unknown;
-      }[];
-      /** Cancellation Scope */
-      cancellation_scope: BookingTaskItemCancellation_scopeAnyOf0 | null;
-      /** Occurrence Date */
-      occurrence_date: string | null;
-      /** Source Operation Id */
-      source_operation_id: string | null;
-      /**
-       * Error
-       * @description Error message when status is error
-       */
-      error: string | null;
-    };
-    /**
-     * BookingTaskItemStatus
-     * @enum {string}
-     */
-    BookingTaskItemStatus: BookingTaskItemStatus;
-    /**
-     * BookingTaskKind
-     * @enum {string}
-     */
-    BookingTaskKind: BookingTaskKind;
-    /**
-     * BookingTaskStatus
-     * @enum {string}
-     */
-    BookingTaskStatus: BookingTaskStatus;
-    /** CancelBookingRequest */
-    CancelBookingRequest: {
-      /** Operation Ids */
-      operation_ids?: string[];
-      /** Booking Ids */
-      booking_ids?: string[];
-      /**
-       * Scope
-       * @enum {string}
-       */
-      scope: CancelBookingRequestScope;
-      /** Occurrence Date */
-      occurrence_date?: string | null;
-    };
-    /** CancelExtraRequest */
-    CancelExtraRequest: {
-      /**
-       * Scope
-       * @enum {string}
-       */
-      scope: CancelExtraRequestScope;
-      /** Occurrence Date */
-      occurrence_date?: string | null;
+    /** CancelJobRequest */
+    CancelJobRequest: {
       /**
        * Extra Ids
-       * @description Extra auto-booking ids from the review tree
+       * @description Extra Auto bookings to cancel, whole series
        */
       extra_ids: string[];
-    };
-    /** CancelExtraResponse */
-    CancelExtraResponse: {
-      /**
-       * Cancelled
-       * @description Successfully cancelled extra ids or outlook ids
-       */
-      cancelled: string[];
-      /**
-       * Failed
-       * @description Map of extra id → error
-       */
-      failed: {
-        [key: string]: string;
-      };
-      /**
-       * Cancel Requested
-       * @description Cancellation requests awaiting verified removal
-       */
-      cancel_requested: string[];
     };
     /**
      * CapacityIssue
@@ -1787,52 +1693,9 @@ export interface components {
     };
     /** ExtraAutoBooking */
     ExtraAutoBooking: {
-      /** Operation Id */
-      operation_id: string | null;
-      /**
-       * Outlook Booking Id
-       * @description BMP calendar item id when we can manage the booking
-       */
-      outlook_booking_id: string | null;
-      /** Uid */
-      uid: string | null;
-      /** Organizer Mailbox */
-      organizer_mailbox: string | null;
-      /** Room Id */
-      room_id: string | null;
-      /**
-       * Room Response
-       * @default Unknown
-       */
-      room_response: ExtraAutoBookingRoom_responseAnyOf0 | null;
-      /**
-       * Room Presence
-       * @default unknown
-       * @enum {string}
-       */
-      room_presence: ExtraAutoBookingRoom_presence;
-      /**
-       * Organizer Presence
-       * @default unknown
-       * @enum {string}
-       */
-      organizer_presence: ExtraAutoBookingOrganizer_presence;
-      /** Checked At */
-      checked_at: string | null;
-      /** Message Body */
-      message_body: string | null;
-      /**
-       * Can Cancel
-       * @default false
-       */
-      can_cancel: boolean;
-      /** Evidence */
-      evidence: string[];
-      /** Cancellation Status */
-      cancellation_status: ExtraAutoBookingCancellation_statusAnyOf0 | null;
       /**
        * Extra Id
-       * @description Stable id used to cancel this extra booking
+       * @description Stable id of this extra booking in the review
        */
       extra_id: string;
       /**
@@ -1840,6 +1703,8 @@ export interface components {
        * @description Human-readable extra booking line
        */
       label: string;
+      /** Room Id */
+      room_id: string;
       /**
        * Start
        * Format: date-time
@@ -1858,10 +1723,18 @@ export interface components {
        */
       title: string;
       /**
-       * Outlook Entry Id
-       * @description Room-calendar entry id fallback
+       * Outlook Booking Id
+       * @description BMP booking id when we can manage the booking
        */
-      outlook_entry_id: string | null;
+      outlook_booking_id: string | null;
+      /** Room Response */
+      room_response: string | null;
+      /**
+       * Can Cancel
+       * @description True only if the booking is fully known and has no matching teaching dates
+       * @default false
+       */
+      can_cancel: boolean;
     };
     /**
      * GroupIssue
@@ -2210,6 +2083,21 @@ export interface components {
        */
       NEST?: components["schemas"]["Item"][] | null;
     };
+    /**
+     * JobItemState
+     * @enum {string}
+     */
+    JobItemState: JobItemState;
+    /**
+     * JobKind
+     * @enum {string}
+     */
+    JobKind: JobKind;
+    /**
+     * JobStatus
+     * @enum {string}
+     */
+    JobStatus: JobStatus;
     /** ListVirtualEventGroupsResponse */
     ListVirtualEventGroupsResponse: {
       /** Event Groups */
@@ -2654,6 +2542,11 @@ export interface components {
       /** Instructor */
       instructor?: string | string[] | null;
     };
+    /**
+     * ReleaseState
+     * @enum {string}
+     */
+    ReleaseState: ReleaseState;
     /** ReviewComponent */
     ReviewComponent: {
       /**
@@ -2773,20 +2666,14 @@ export interface components {
       conflicts: components["schemas"]["ConflictHit"][];
       /**
        * Room Response
+       * @description The room's answer to the matching Auto bookings, when they agree
        * @default Unknown
        */
       room_response: string;
       /**
-       * Room Presence
-       * @default unknown
-       * @enum {string}
+       * Booking Ids
+       * @description BMP booking ids of the matching Auto bookings
        */
-      room_presence: ReviewSlotRoom_presence;
-      /** Checked At */
-      checked_at: string | null;
-      /** Message Body */
-      message_body: string | null;
-      /** Booking Ids */
       booking_ids: string[];
       /** Recurrence Start */
       recurrence_start: string | null;
@@ -2829,6 +2716,11 @@ export interface components {
         [key: string]: boolean | string | number | string[];
       };
     };
+    /**
+     * RoomAnswer
+     * @enum {string}
+     */
+    RoomAnswer: RoomAnswer;
     /** RoomAttributeDef */
     RoomAttributeDef: {
       /**
@@ -2872,6 +2764,21 @@ export interface components {
       room: string;
       /** Meetings */
       meetings: components["schemas"]["ScheduledMeeting"][];
+    };
+    /** RoomWindow */
+    RoomWindow: {
+      /** Room Id */
+      room_id: string;
+      /**
+       * Start
+       * Format: date-time
+       */
+      start: string;
+      /**
+       * End
+       * Format: date-time
+       */
+      end: string;
     };
     /** ScheduleConfig */
     ScheduleConfig: {
@@ -3351,6 +3258,40 @@ export interface components {
        */
       student_groups: string[];
     };
+    /** UpdateJobRequest */
+    UpdateJobRequest: {
+      /**
+       * Update Ids
+       * @description Changes selected from the current booking review
+       */
+      update_ids: string[];
+    };
+    /** UserGroup */
+    UserGroup: {
+      /**
+       * Code
+       * @description Student group code
+       */
+      code: string;
+      /**
+       * Name
+       * @description Optional display name
+       */
+      name: string | null;
+    };
+    /** UserGroupsResponse */
+    UserGroupsResponse: {
+      /**
+       * Student Groups
+       * @description Groups whose membership list contains the email
+       */
+      student_groups: components["schemas"]["UserGroup"][];
+      /**
+       * Taught Groups
+       * @description Groups in the audience of sessions taught by the instructor with the email
+       */
+      taught_groups: components["schemas"]["UserGroup"][];
+    };
     /** ValidationError */
     ValidationError: {
       /** Location */
@@ -3503,11 +3444,6 @@ export interface components {
 }
 export type SchemaBatchAliasesIcsRequest =
   components["schemas"]["BatchAliasesIcsRequest"];
-export type SchemaBatchBookItemResult =
-  components["schemas"]["BatchBookItemResult"];
-export type SchemaBatchBookRequest = components["schemas"]["BatchBookRequest"];
-export type SchemaBatchBookResponse =
-  components["schemas"]["BatchBookResponse"];
 export type SchemaBlockRef = components["schemas"]["BlockRef"];
 export type SchemaBodyDistributionsApplyDistribution =
   components["schemas"]["Body_distributions_apply_distribution"];
@@ -3515,16 +3451,13 @@ export type SchemaBodyDistributionsPreviewDistribution =
   components["schemas"]["Body_distributions_preview_distribution"];
 export type SchemaBodyScheduleConfigPutScheduleConfigYamlFile =
   components["schemas"]["Body_schedule_config_put_schedule_config_yaml_file"];
+export type SchemaBookJobRequest = components["schemas"]["BookJobRequest"];
 export type SchemaBookingDto = components["schemas"]["BookingDTO"];
+export type SchemaBookingJob = components["schemas"]["BookingJob"];
+export type SchemaBookingJobItem = components["schemas"]["BookingJobItem"];
 export type SchemaBookingReview = components["schemas"]["BookingReview"];
-export type SchemaBookingTask = components["schemas"]["BookingTask"];
-export type SchemaBookingTaskItem = components["schemas"]["BookingTaskItem"];
-export type SchemaCancelBookingRequest =
-  components["schemas"]["CancelBookingRequest"];
-export type SchemaCancelExtraRequest =
-  components["schemas"]["CancelExtraRequest"];
-export type SchemaCancelExtraResponse =
-  components["schemas"]["CancelExtraResponse"];
+export type SchemaBookingUpdate = components["schemas"]["BookingUpdate"];
+export type SchemaCancelJobRequest = components["schemas"]["CancelJobRequest"];
 export type SchemaCapacityIssue = components["schemas"]["CapacityIssue"];
 export type SchemaCheckParameters = components["schemas"]["CheckParameters"];
 export type SchemaCheckResults = components["schemas"]["CheckResults"];
@@ -3626,6 +3559,7 @@ export type SchemaReviewSlot = components["schemas"]["ReviewSlot"];
 export type SchemaRoom = components["schemas"]["Room"];
 export type SchemaRoomAttributeDef = components["schemas"]["RoomAttributeDef"];
 export type SchemaRoomIssue = components["schemas"]["RoomIssue"];
+export type SchemaRoomWindow = components["schemas"]["RoomWindow"];
 export type SchemaScheduleConfig = components["schemas"]["ScheduleConfig"];
 export type SchemaScheduleConfigUpdate =
   components["schemas"]["ScheduleConfigUpdate"];
@@ -3648,6 +3582,10 @@ export type SchemaTermPartialUpdate =
 export type SchemaTermTimeSlot = components["schemas"]["TermTimeSlot"];
 export type SchemaUnbookedIssue = components["schemas"]["UnbookedIssue"];
 export type SchemaUnplacedIssue = components["schemas"]["UnplacedIssue"];
+export type SchemaUpdateJobRequest = components["schemas"]["UpdateJobRequest"];
+export type SchemaUserGroup = components["schemas"]["UserGroup"];
+export type SchemaUserGroupsResponse =
+  components["schemas"]["UserGroupsResponse"];
 export type SchemaValidationError = components["schemas"]["ValidationError"];
 export type SchemaVirtualEventGroup =
   components["schemas"]["VirtualEventGroup"];
@@ -3681,17 +3619,18 @@ export interface operations {
       };
     };
   };
-  bookings_list_booking_tasks: {
+  bookings_start_book_job: {
     parameters: {
-      query?: {
-        limit?: number;
-        offset?: number;
-      };
+      query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    requestBody?: never;
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["BookJobRequest"];
+      };
+    };
     responses: {
       /** @description Successful Response */
       200: {
@@ -3699,7 +3638,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["BookingTask"][];
+          "application/json": components["schemas"]["BookingJob"];
         };
       };
       /** @description Validation Error */
@@ -3713,12 +3652,98 @@ export interface operations {
       };
     };
   };
-  bookings_reconcile_booking_task: {
+  bookings_start_cancel_job: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["CancelJobRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingJob"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  bookings_start_update_job: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["UpdateJobRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingJob"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  bookings_get_current_booking_job: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BookingJob"] | null;
+        };
+      };
+    };
+  };
+  bookings_get_booking_job: {
     parameters: {
       query?: never;
       header?: never;
       path: {
-        task_id: string;
+        job_id: string;
       };
       cookie?: never;
     };
@@ -3730,7 +3755,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["BookingTask"];
+          "application/json": components["schemas"]["BookingJob"];
         };
       };
       /** @description Validation Error */
@@ -3744,45 +3769,12 @@ export interface operations {
       };
     };
   };
-  bookings_cancel_bookings: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CancelBookingRequest"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["BookingTask"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  bookings_get_booking_task: {
+  bookings_stop_booking_job: {
     parameters: {
       query?: never;
       header?: never;
       path: {
-        task_id: string;
+        job_id: string;
       };
       cookie?: never;
     };
@@ -3794,7 +3786,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["BookingTask"];
+          "application/json": components["schemas"]["BookingJob"];
         };
       };
       /** @description Validation Error */
@@ -3808,18 +3800,16 @@ export interface operations {
       };
     };
   };
-  bookings_batch_book_slots: {
+  bookings_check_booking_job: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        job_id: string;
+      };
       cookie?: never;
     };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["BatchBookRequest"];
-      };
-    };
+    requestBody?: never;
     responses: {
       /** @description Successful Response */
       200: {
@@ -3827,40 +3817,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["BookingTask"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  bookings_cancel_extra_bookings: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CancelExtraRequest"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["BookingTask"];
+          "application/json": components["schemas"]["BookingJob"];
         };
       };
       /** @description Validation Error */
@@ -4481,6 +4438,37 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["PredefinedAliasesResponse"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  schedule_integration_get_user_groups: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        email: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["UserGroupsResponse"];
         };
       };
       /** @description Validation Error */
@@ -5394,117 +5382,18 @@ export interface operations {
     };
   };
 }
-export enum BatchBookItemResultRoom_responseAnyOf0 {
-  Accept = "Accept",
-  Tentative = "Tentative",
-  Decline = "Decline",
-  Unknown = "Unknown",
-  NoResponseReceived = "NoResponseReceived",
-}
-export enum BatchBookItemResultRoom_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
-}
-export enum BatchBookItemResultOrganizer_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
-}
-export enum BatchBookItemResultCancellation_statusAnyOf0 {
-  cancelling = "cancelling",
-  cancelled = "cancelled",
-  requires_review = "requires_review",
-}
 export enum BookingDTORoom_responseAnyOf0 {
   Accept = "Accept",
   Tentative = "Tentative",
   Decline = "Decline",
   Unknown = "Unknown",
   NoResponseReceived = "NoResponseReceived",
-}
-export enum BookingDTORoom_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
-}
-export enum BookingDTOOrganizer_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
-}
-export enum BookingDTOCancellation_statusAnyOf0 {
-  cancelling = "cancelling",
-  cancelled = "cancelled",
-  requires_review = "requires_review",
+  Organizer = "Organizer",
 }
 export enum BookingDTOSource {
   organizer = "organizer",
   room = "room",
   free_busy = "free_busy",
-}
-export enum BookingItemResultStatus {
-  ok = "ok",
-  error = "error",
-}
-export enum BookingOutcome {
-  submitted = "submitted",
-  pending_approval = "pending_approval",
-  accepted = "accepted",
-  declined = "declined",
-  unknown = "unknown",
-  cancel_requested = "cancel_requested",
-  cancelled = "cancelled",
-}
-export enum BookingTaskItemRoom_responseAnyOf0 {
-  Accept = "Accept",
-  Tentative = "Tentative",
-  Decline = "Decline",
-  Unknown = "Unknown",
-  NoResponseReceived = "NoResponseReceived",
-}
-export enum BookingTaskItemRoom_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
-}
-export enum BookingTaskItemOrganizer_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
-}
-export enum BookingTaskItemCancellation_statusAnyOf0 {
-  cancelling = "cancelling",
-  cancelled = "cancelled",
-  requires_review = "requires_review",
-}
-export enum BookingTaskItemCancellation_scopeAnyOf0 {
-  series = "series",
-  occurrence = "occurrence",
-}
-export enum BookingTaskItemStatus {
-  pending = "pending",
-  sent = "sent",
-  ok = "ok",
-  error = "error",
-}
-export enum BookingTaskKind {
-  book = "book",
-  cancel = "cancel",
-}
-export enum BookingTaskStatus {
-  queued = "queued",
-  running = "running",
-  done = "done",
-  error = "error",
-}
-export enum CancelBookingRequestScope {
-  series = "series",
-  occurrence = "occurrence",
-}
-export enum CancelExtraRequestScope {
-  series = "series",
-  occurrence = "occurrence",
 }
 export enum CapacityIssueIssue_type {
   capacity = "capacity",
@@ -5519,28 +5408,6 @@ export enum ConflictMode {
   skip = "skip",
   book = "book",
   split = "split",
-}
-export enum ExtraAutoBookingRoom_responseAnyOf0 {
-  Accept = "Accept",
-  Tentative = "Tentative",
-  Decline = "Decline",
-  Unknown = "Unknown",
-  NoResponseReceived = "NoResponseReceived",
-}
-export enum ExtraAutoBookingRoom_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
-}
-export enum ExtraAutoBookingOrganizer_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
-}
-export enum ExtraAutoBookingCancellation_statusAnyOf0 {
-  cancelling = "cancelling",
-  cancelled = "cancelled",
-  requires_review = "requires_review",
 }
 export enum GroupIssueIssue_type {
   group = "group",
@@ -5559,6 +5426,26 @@ export enum InstructorSlotPreferenceLevel {
   neutral = "neutral",
   discouraged = "discouraged",
   banned = "banned",
+}
+export enum JobItemState {
+  queued = "queued",
+  sending = "sending",
+  booked = "booked",
+  cancelled = "cancelled",
+  updated = "updated",
+  skipped = "skipped",
+  error = "error",
+}
+export enum JobKind {
+  book = "book",
+  cancel = "cancel",
+  update = "update",
+}
+export enum JobStatus {
+  running = "running",
+  done = "done",
+  stopped = "stopped",
+  failed = "failed",
 }
 export enum MissingInstructorIssueIssue_type {
   missing_instructor = "missing_instructor",
@@ -5580,19 +5467,26 @@ export enum PublicSectionDefault_layoutAnyOf0 {
   compact_groups = "compact_groups",
   calendar = "calendar",
 }
+export enum ReleaseState {
+  pending = "pending",
+  released = "released",
+  held = "held",
+}
 export enum ReviewKind {
   ready = "ready",
+  update = "update",
   booked = "booked",
   conflict = "conflict",
   pending_approval = "pending_approval",
   unknown = "unknown",
   declined = "declined",
-  cancelling = "cancelling",
 }
-export enum ReviewSlotRoom_presence {
-  present = "present",
-  absent = "absent",
-  unknown = "unknown",
+export enum RoomAnswer {
+  waiting = "waiting",
+  accepted = "accepted",
+  pending_approval = "pending_approval",
+  declined = "declined",
+  no_answer = "no_answer",
 }
 export enum RoomAttributeDefType {
   boolean = "boolean",

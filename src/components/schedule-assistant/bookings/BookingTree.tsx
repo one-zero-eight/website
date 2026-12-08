@@ -385,7 +385,9 @@ function ExtraBranch({
   onToggleExpanded: () => void;
   onToggleExtras: (ids: string[], selected: boolean) => void;
 }) {
-  const ids = extras.map((item) => item.extra_id);
+  const ids = extras
+    .filter((item) => item.can_cancel)
+    .map((item) => item.extra_id);
   const state = checkState(ids, selectedExtraIds);
 
   return (
@@ -396,7 +398,7 @@ function ExtraBranch({
         hasChildren={extras.length > 0}
         checkState={state}
         checkDisabled={disabled || ids.length === 0}
-        label={`Лишние авто-бронирования (${extras.length})`}
+        label={`Лишние брони (${extras.length})`}
         onToggleExpanded={onToggleExpanded}
         onToggleCheck={() => onToggleExtras(ids, state !== "all")}
       />
@@ -406,7 +408,7 @@ function ExtraBranch({
               key={item.extra_id}
               item={item}
               selected={selectedExtraIds.has(item.extra_id)}
-              disabled={disabled}
+              disabled={disabled || !item.can_cancel}
               onToggle={() =>
                 onToggleExtras(
                   [item.extra_id],
@@ -432,7 +434,7 @@ function ExtraRow({
   onToggle: () => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-1.5 py-1.5 pr-2 pl-2">
+    <label className="flex cursor-pointer items-start gap-1.5 py-1.5 pr-2 pl-2 has-disabled:cursor-default">
       <span className="invisible size-5 shrink-0" />
       <span className="invisible size-5 shrink-0" />
       <input
@@ -444,10 +446,11 @@ function ExtraRow({
       />
       <span className="flex min-w-0 flex-col text-sm wrap-break-word">
         {item.label}
-        <span className="text-base-content/60 text-xs">
-          {formatConflictWhen(item.start, item.end)}
-          {item.room_id ? ` · ${item.room_id}` : ""}
-        </span>
+        {item.can_cancel ? null : (
+          <span className="text-base-content/60 text-xs">
+            Отменить отсюда нельзя — проверьте вручную
+          </span>
+        )}
       </span>
     </label>
   );
