@@ -766,7 +766,7 @@ msgstr ""
 msgid "Access paused"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:467
+#: src/components/search/ask/AskPage.tsx:454
 msgid "Access to the assistant is paused"
 msgstr ""
 
@@ -1383,7 +1383,7 @@ msgstr ""
 msgid "available messages recovered"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:102
+#: src/components/search/ask/AskSources.tsx:71
 msgid "Available sources"
 msgstr ""
 
@@ -2013,6 +2013,10 @@ msgstr ""
 msgid "cAtIx is waiting for confirmation"
 msgstr ""
 
+#: src/app/routes/_with_menu/catix/mcp.tsx:18
+msgid "catix MCP"
+msgstr ""
+
 #: src/components/search/ask/AskNotifications.tsx:67
 msgid "cAtIx replied"
 msgstr ""
@@ -2066,6 +2070,7 @@ msgstr ""
 
 #: src/components/clubs/constants.ts:85
 #: src/components/search/ask/AskResult.tsx:391
+#: src/components/search/ask/CatixPageTabs.tsx:8
 msgid "Chat"
 msgstr ""
 
@@ -2073,7 +2078,7 @@ msgstr ""
 msgid "Chat connected"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:175
+#: src/components/search/ask/AskChatList.tsx:188
 msgid "Chat name"
 msgstr ""
 
@@ -2087,13 +2092,10 @@ msgstr ""
 
 #: src/components/search/ask/AskSources.tsx:25
 #: src/components/search/ask/AskSources.tsx:30
-msgid "Chat sources"
-msgstr ""
+#~ msgid "Chat sources"
+#~ msgstr ""
 
 #: src/components/search/admin/CatixAdminTabs.tsx:8
-#: src/components/search/ask/AskPage.tsx:248
-#: src/components/search/ask/AskPage.tsx:261
-#: src/components/search/ask/AskPage.tsx:279
 msgid "Chats"
 msgstr ""
 
@@ -2353,10 +2355,9 @@ msgstr ""
 #: src/components/schedule-assistant/timetable/EditClassModal.tsx:702
 #: src/components/search/ask/AskInput.tsx:205
 #: src/components/search/ask/AskInput.tsx:206
-#: src/components/search/ask/AskPage.tsx:231
-#: src/components/search/ask/AskPage.tsx:232
-#: src/components/search/ask/AskPage.tsx:283
-#: src/components/search/ask/AskPage.tsx:284
+#: src/components/search/ask/AskPage.tsx:236
+#: src/components/search/ask/AskPage.tsx:256
+#: src/components/search/ask/AskPage.tsx:257
 #: src/components/search/IframePreviewCard.tsx:111
 #: src/components/sport/SportOverviewSection.tsx:711
 #: src/components/sport/SportStudentTrainingModal.tsx:394
@@ -2549,7 +2550,7 @@ msgstr ""
 msgid "Comments"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:132
+#: src/components/search/ask/AskSources.tsx:101
 msgid "Common source"
 msgstr ""
 
@@ -2674,6 +2675,10 @@ msgstr ""
 
 #: src/components/layout/Offline.tsx:55
 msgid "Connect to WiFi or mobile internet."
+msgstr ""
+
+#: src/app/routes/_with_menu/catix/mcp.tsx:21
+msgid "Connect your own AI agent to catix and InNoHassle through MCP."
 msgstr ""
 
 #: src/components/account/ConnectTelegramPage.tsx:77
@@ -2813,7 +2818,7 @@ msgstr ""
 msgid "Could not check access"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:431
+#: src/components/search/ask/AskPage.tsx:417
 msgid "Could not complete the request."
 msgstr ""
 
@@ -2834,7 +2839,7 @@ msgstr ""
 msgid "Could not delete reservation"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:139
+#: src/components/search/ask/AskChatList.tsx:152
 msgid "Could not delete the chat"
 msgstr ""
 
@@ -2874,7 +2879,7 @@ msgstr ""
 msgid "Could not load reservations"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:67
+#: src/components/search/ask/AskSources.tsx:36
 msgid "Could not load sources."
 msgstr ""
 
@@ -2894,7 +2899,7 @@ msgstr ""
 msgid "Could not mark attendance"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:362
+#: src/components/search/ask/AskPage.tsx:348
 msgid "Could not open the chat"
 msgstr ""
 
@@ -2902,7 +2907,7 @@ msgstr ""
 msgid "Could not open this archive document. It may be missing or changed."
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:118
+#: src/components/search/ask/AskChatList.tsx:131
 msgid "Could not rename the chat"
 msgstr ""
 
@@ -3306,7 +3311,7 @@ msgstr ""
 #: src/components/guard/FileDetails.tsx:81
 #: src/components/guard/FileDetails.tsx:196
 #: src/components/room-booking/timeline/BookingModal.tsx:777
-#: src/components/search/ask/AskChatList.tsx:230
+#: src/components/search/ask/AskChatList.tsx:243
 #: src/components/tabletennis/LiveTournament.tsx:395
 #: src/components/tabletennis/ValidationMatches.tsx:709
 #: src/components/toast/ToastProvider.test.ts:73
@@ -3414,7 +3419,7 @@ msgstr ""
 msgid "Delete slot"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:150
+#: src/components/search/ask/AskChatList.tsx:163
 msgid "Delete the chat \"{title}\"? Its questions and answers cannot be restored."
 msgstr ""
 
@@ -3526,7 +3531,7 @@ msgstr ""
 msgid "Did you mean"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:12
+#: src/components/search/ask/AskSources.tsx:9
 msgid "Disabled"
 msgstr ""
 
@@ -5052,7 +5057,7 @@ msgstr ""
 msgid "Hide calendar events"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:206
+#: src/components/search/ask/AskPage.tsx:216
 msgid "Hide chats"
 msgstr ""
 
@@ -5129,8 +5134,16 @@ msgstr ""
 msgid "Hours have been saved."
 msgstr ""
 
+#: src/app/routes/_with_menu/catix/how-it-works.tsx:18
+msgid "How catix works"
+msgstr ""
+
 #: src/components/search/ask/ask-suggestions.ts:15
 msgid "How do I get to Innopolis University from Kazan?"
+msgstr ""
+
+#: src/components/search/ask/CatixPageTabs.tsx:12
+msgid "How it works?"
 msgstr ""
 
 #: src/components/music-room/MusicRoomPage.tsx:87
@@ -5149,7 +5162,7 @@ msgstr ""
 msgid "HTML and App build IDs match."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:307
+#: src/components/search/ask/AskPage.tsx:293
 msgid "I can help with your schedule, university rules, announcements and available rooms."
 msgstr ""
 
@@ -5569,6 +5582,10 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
+#: src/components/search/ask/AskChatList.tsx:83
+msgid "Last 30 days"
+msgstr ""
+
 #: src/components/debug/WorkerDiagnostics.tsx:97
 #: src/components/debug/WorkerDiagnostics.tsx:212
 msgid "Last CLIENT_HELLO recorded in shared storage"
@@ -5792,7 +5809,7 @@ msgstr ""
 #~ msgid "Loading search results..."
 #~ msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:59
+#: src/components/search/ask/AskSources.tsx:28
 msgid "Loading sources"
 msgstr ""
 
@@ -6359,13 +6376,19 @@ msgid "Neutral time"
 msgstr ""
 
 #: src/components/search/ask/AskPage.tsx:516
-msgid "New"
-msgstr ""
+#~ msgid "New"
+#~ msgstr ""
 
 #: src/components/room-booking/room-page/RoomCalendarViewer.tsx:420
 #: src/components/room-booking/room-page/RoomCalendarViewer.tsx:428
 #: src/components/room-booking/timeline/BookingModal.tsx:808
 msgid "New booking"
+msgstr ""
+
+#: src/components/search/ask/AskPage.tsx:514
+#: src/components/search/ask/AskPage.tsx:515
+#: src/components/search/ask/AskPage.tsx:534
+msgid "New chat"
 msgstr ""
 
 #: src/components/guard/SetupResult.tsx:35
@@ -6490,7 +6513,7 @@ msgstr ""
 msgid "No audience to schedule"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:168
+#: src/components/search/ask/AskSources.tsx:137
 msgid "No available sources."
 msgstr ""
 
@@ -6518,7 +6541,7 @@ msgstr ""
 msgid "No changes to save."
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:70
+#: src/components/search/ask/AskChatList.tsx:72
 msgid "No chats yet"
 msgstr ""
 
@@ -8083,7 +8106,7 @@ msgstr ""
 msgid "Receive a monthly stipend from IU alumni"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:411
+#: src/components/search/ask/AskPage.tsx:397
 msgid "Receiving answer"
 msgstr ""
 
@@ -8299,7 +8322,7 @@ msgstr ""
 msgid "Remove from calendar"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:560
+#: src/components/search/ask/AskPage.tsx:609
 msgid "Remove from the queue"
 msgstr ""
 
@@ -8344,7 +8367,7 @@ msgstr ""
 msgid "Remove this participant from the meeting?"
 msgstr ""
 
-#: src/components/search/ask/AskChatList.tsx:219
+#: src/components/search/ask/AskChatList.tsx:232
 msgid "Rename"
 msgstr ""
 
@@ -8547,9 +8570,9 @@ msgstr ""
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:790
 #: src/components/schedule/SchedulePage.tsx:124
 #: src/components/search/admin/AdminStates.tsx:27
-#: src/components/search/ask/AskChatList.tsx:53
-#: src/components/search/ask/AskPage.tsx:372
-#: src/components/search/ask/AskSources.tsx:74
+#: src/components/search/ask/AskChatList.tsx:55
+#: src/components/search/ask/AskPage.tsx:358
+#: src/components/search/ask/AskSources.tsx:43
 #: src/components/sport/fitness-test/FitnessResultsTable.tsx:336
 #: src/components/sport/fitness-test/FitnessTestFeedback.tsx:16
 #: src/components/sport/SportRequirementsList.tsx:55
@@ -8834,7 +8857,7 @@ msgstr ""
 msgid "Saved, other admins see these groups"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:10
+#: src/components/search/ask/AskSources.tsx:7
 msgid "Saving messages"
 msgstr ""
 
@@ -9043,7 +9066,7 @@ msgstr ""
 msgid "Searching"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:11
+#: src/components/search/ask/AskSources.tsx:8
 msgid "Searching on request"
 msgstr ""
 
@@ -9232,7 +9255,7 @@ msgstr ""
 msgid "Send your InNoHassle id to a cAtIx admin:"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:412
+#: src/components/search/ask/AskPage.tsx:398
 msgid "Sending request"
 msgstr ""
 
@@ -9405,6 +9428,13 @@ msgstr ""
 
 #: src/components/when2meet/AvailabilitySelector.tsx:1476
 msgid "Show calendar events"
+msgstr ""
+
+#: src/components/search/ask/AskPage.tsx:204
+#: src/components/search/ask/AskPage.tsx:205
+#: src/components/search/ask/AskPage.tsx:271
+#: src/components/search/ask/AskPage.tsx:272
+msgid "Show chats"
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:421
@@ -9998,7 +10028,7 @@ msgstr ""
 #~ msgid "Study group verification is not proof of chat membership."
 #~ msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:93
+#: src/components/search/ask/AskSources.tsx:62
 msgid "Study group verification is unavailable. Common sources are still available."
 msgstr ""
 
@@ -10360,15 +10390,15 @@ msgstr ""
 msgid "The access information could not be updated."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:447
+#: src/components/search/ask/AskPage.tsx:433
 msgid "The action result could not be confirmed. Check the service before trying again."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:344
+#: src/components/search/ask/AskPage.tsx:330
 msgid "The assistant asks for confirmation before changing data in services."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:224
+#: src/components/search/ask/AskPage.tsx:249
 msgid "The assistant is temporarily unavailable. Questions are answered by search: you can also start a message with /search or /поиск."
 msgstr ""
 
@@ -10915,7 +10945,7 @@ msgstr ""
 msgid "To raise student clubs' prestige and promote them within student contingent and in outer environment, as well as to address strategic importance of non-formal education at Innopolis University"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:338
+#: src/components/search/ask/AskPage.tsx:324
 msgid "To search without the assistant, start a message with /search or /поиск."
 msgstr ""
 
@@ -11417,7 +11447,7 @@ msgstr ""
 msgid "Validation"
 msgstr ""
 
-#: src/components/search/ask/AskSources.tsx:81
+#: src/components/search/ask/AskSources.tsx:50
 msgid "Verified study groups"
 msgstr ""
 
@@ -11786,6 +11816,10 @@ msgstr ""
 msgid "When the game should be back."
 msgstr ""
 
+#: src/app/routes/_with_menu/catix/how-it-works.tsx:21
+msgid "Which model catix runs on, where it takes answers from and how it acts."
+msgstr ""
+
 #: src/components/search/SourceRequests.tsx:162
 #~ msgid "While waiting for access, the chat administrator may need to approve the join request. If joining times out, the worker checks access without blindly repeating the join."
 #~ msgstr ""
@@ -11816,7 +11850,7 @@ msgstr ""
 
 #: src/components/search/admin/ConnectProposalModal.tsx:251
 #: src/components/search/admin/TelegramChatPage.tsx:120
-#: src/components/search/ask/AskSources.tsx:144
+#: src/components/search/ask/AskSources.tsx:113
 msgid "Whole chat"
 msgstr ""
 
@@ -11994,7 +12028,7 @@ msgstr ""
 msgid "You can attach up to 3 files."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:332
+#: src/components/search/ask/AskPage.tsx:318
 msgid "You can attach up to 3 PDF, TXT or image files, up to 10 MiB each."
 msgstr ""
 
@@ -12010,7 +12044,7 @@ msgstr ""
 msgid "You can view this draft. Accept the host invitation to edit and submit."
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:470
+#: src/components/search/ask/AskPage.tsx:457
 msgid "You can write again at {resumeTime}, in {countdown}"
 msgstr ""
 
@@ -12118,7 +12152,7 @@ msgstr ""
 msgid "Your document was sent to the printer"
 msgstr ""
 
-#: src/components/search/ask/AskPage.tsx:438
+#: src/components/search/ask/AskPage.tsx:424
 msgid "Your draft is below. You can edit it and send it again."
 msgstr ""
 

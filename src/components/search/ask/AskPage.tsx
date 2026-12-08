@@ -196,24 +196,49 @@ export function AskPage({
         else if (dx < 0 && isChatListOpen) setIsChatListOpen(false);
       }}
     >
-      {!isSidebarHidden && (
-        <aside className="border-base-300 hidden w-64 shrink-0 flex-col gap-1 overflow-y-auto border-r p-2 @4xl/content:flex">
-          <div className="flex items-center justify-end gap-1">
-            {!isEmpty && <NewChatButton className="grow justify-start" />}
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm btn-square"
-              title={t`Hide chats`}
-              onClick={() => setIsSidebarHidden(true)}
-            >
-              <span className="icon-[material-symbols--left-panel-close-outline] text-lg" />
-            </button>
-          </div>
-          <AskChatList />
+      {isSidebarHidden ? (
+        <aside className="border-base-300 bg-base-200 hidden w-12 shrink-0 flex-col items-center gap-1 border-r py-2 @4xl/content:flex">
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm btn-square"
+            title={t`Show chats`}
+            aria-label={t`Show chats`}
+            onClick={() => setIsSidebarHidden(false)}
+          >
+            <span className="icon-[material-symbols--left-panel-open-outline] text-lg" />
+          </button>
+          <NewChatButton iconOnly disabled={isEmpty} />
+        </aside>
+      ) : (
+        <aside className="border-base-300 bg-base-200 hidden w-64 shrink-0 flex-col overflow-y-auto border-r p-2 @4xl/content:flex">
+          <ChatSidebar
+            isEmpty={isEmpty}
+            closeTitle={t`Hide chats`}
+            onClose={() => setIsSidebarHidden(true)}
+          />
         </aside>
       )}
 
       <div className="flex min-h-0 min-w-0 grow flex-col">
+        <div
+          className={`fixed inset-0 z-50 @4xl/content:hidden ${isChatListOpen ? "" : "pointer-events-none"}`}
+        >
+          <div
+            className={`absolute inset-0 bg-black/50 transition-opacity duration-200 ${isChatListOpen ? "opacity-100" : "opacity-0"}`}
+            onClick={() => setIsChatListOpen(false)}
+          />
+          <aside
+            className={`bg-base-200 border-base-300 absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col overflow-y-auto border-r p-2 transition-transform duration-200 ${isChatListOpen ? "translate-x-0" : "-translate-x-full"}`}
+            inert={!isChatListOpen}
+          >
+            <ChatSidebar
+              isEmpty={isEmpty}
+              closeTitle={t`Close`}
+              onClose={() => setIsChatListOpen(false)}
+              onSelect={() => setIsChatListOpen(false)}
+            />
+          </aside>
+        </div>
         {assistantUnavailable && !isNoticeDismissed && (
           <div
             role="alert"
@@ -237,222 +262,184 @@ export function AskPage({
             </button>
           </div>
         )}
-        {isSidebarHidden && (
-          <div className="border-base-300 hidden items-center gap-2 border-b px-4 py-2 @4xl/content:flex">
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm text-sm"
-              onClick={() => setIsSidebarHidden(false)}
-            >
-              <span className="icon-[material-symbols--left-panel-open-outline] text-lg" />
-              <Trans>Chats</Trans>
-            </button>
-            {!isEmpty && <NewChatButton />}
-          </div>
-        )}
-        <div className="border-base-300 flex flex-col gap-2 border-b px-4 py-2 @4xl/content:hidden">
-          <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm self-start text-sm"
-              onClick={() => setIsChatListOpen((open) => !open)}
-            >
-              <span className="icon-[material-symbols--chat-outline] text-lg" />
-              <Trans>Chats</Trans>
-              <span className="icon-[material-symbols--chevron-right-rounded]" />
-            </button>
-            {!isEmpty && <NewChatButton />}
-          </div>
-          <div
-            className={`fixed inset-0 z-50 @4xl/content:hidden ${isChatListOpen ? "" : "pointer-events-none"}`}
-          >
-            <div
-              className={`absolute inset-0 bg-black/50 transition-opacity duration-200 ${isChatListOpen ? "opacity-100" : "opacity-0"}`}
-              onClick={() => setIsChatListOpen(false)}
-            />
-            <aside
-              className={`bg-base-100 border-base-300 absolute inset-y-0 left-0 flex w-72 max-w-[85%] flex-col gap-1 overflow-y-auto border-r p-2 transition-transform duration-200 ${isChatListOpen ? "translate-x-0" : "-translate-x-full"}`}
-              inert={!isChatListOpen}
-            >
-              <div className="flex items-center justify-between pb-1">
-                <span className="px-2 font-semibold">
-                  <Trans>Chats</Trans>
-                </span>
-                <button
-                  type="button"
-                  title={t`Close`}
-                  aria-label={t`Close`}
-                  className="btn btn-circle btn-ghost btn-sm"
-                  onClick={() => setIsChatListOpen(false)}
-                >
-                  ✕
-                </button>
-              </div>
-              <AskChatList onSelect={() => setIsChatListOpen(false)} />
-            </aside>
-          </div>
-        </div>
-
         <>
-          <div
-            ref={scrollRef}
-            onScroll={handleScroll}
-            className="flex min-h-0 grow flex-col overflow-y-auto"
-          >
-            <div className="mx-auto flex w-full max-w-4xl grow flex-col gap-4 p-4">
-              {isEmpty && (
-                <div className="flex grow flex-col items-center justify-center gap-2 text-center">
-                  <CatIcon title="cAtIx" className="size-12" />
-                  <span className="text-base-content/70">
-                    <Trans>
-                      I can help with your schedule, university rules,
-                      announcements and available rooms.
-                    </Trans>
-                  </span>
-                  {!draftQuery.trim() && draftAttachments.length === 0 && (
-                    <>
-                      <div className="mt-2 grid w-full max-w-2xl grid-cols-1 gap-2 @2xl/content:grid-cols-2">
-                        {exampleQuestions
-                          .map((m) => i18n._(m))
-                          .map((query) => (
-                            <button
-                              key={query}
-                              type="button"
-                              className="btn btn-outline h-auto justify-start py-3 text-left font-normal whitespace-normal"
-                              onClick={() => {
-                                setDraftQuery(query);
-                                inputRef.current?.focus();
-                              }}
-                            >
-                              {query}
-                            </button>
-                          ))}
+          <div className="relative flex min-h-0 grow flex-col">
+            <div className="absolute top-2 left-2 z-10 flex gap-1 @4xl/content:hidden">
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm btn-square bg-base-100/90 shadow-sm"
+                title={t`Show chats`}
+                aria-label={t`Show chats`}
+                onClick={() => setIsChatListOpen(true)}
+              >
+                <span className="icon-[material-symbols--left-panel-open-outline] text-lg" />
+              </button>
+              <NewChatButton
+                iconOnly
+                disabled={isEmpty}
+                className="bg-base-100/90 shadow-sm"
+              />
+            </div>
+            <div
+              ref={scrollRef}
+              onScroll={handleScroll}
+              className="flex min-h-0 grow flex-col overflow-y-auto"
+            >
+              <div className="mx-auto flex w-full max-w-4xl grow flex-col gap-4 p-4 pt-14 @4xl/content:pt-4">
+                {isEmpty && (
+                  <div className="flex grow flex-col items-center justify-center gap-2 text-center">
+                    <CatIcon title="cAtIx" className="size-12" />
+                    <span className="text-base-content/70">
+                      <Trans>
+                        I can help with your schedule, university rules,
+                        announcements and available rooms.
+                      </Trans>
+                    </span>
+                    {!draftQuery.trim() && draftAttachments.length === 0 && (
+                      <>
+                        <div className="mt-2 grid w-full max-w-2xl grid-cols-1 gap-2 @2xl/content:grid-cols-2">
+                          {exampleQuestions
+                            .map((m) => i18n._(m))
+                            .map((query) => (
+                              <button
+                                key={query}
+                                type="button"
+                                className="btn btn-outline h-auto justify-start py-3 text-left font-normal whitespace-normal"
+                                onClick={() => {
+                                  setDraftQuery(query);
+                                  inputRef.current?.focus();
+                                }}
+                              >
+                                {query}
+                              </button>
+                            ))}
+                        </div>
+                        <p className="text-base-content/60 mt-2 max-w-2xl text-sm">
+                          <Trans>
+                            You can attach up to 3 PDF, TXT or image files, up
+                            to 10 MiB each.
+                          </Trans>
+                        </p>
+                        <p className="text-base-content/60 max-w-2xl text-sm">
+                          <Trans>
+                            To search without the assistant, start a message
+                            with /search or /поиск.
+                          </Trans>
+                        </p>
+                        <p className="text-base-content/60 max-w-2xl text-sm">
+                          <Trans>
+                            The assistant asks for confirmation before changing
+                            data in services.
+                          </Trans>
+                        </p>
+                      </>
+                    )}
+                  </div>
+                )}
+
+                {isOpening && (
+                  <>
+                    <div className="skeleton h-10 w-1/2 self-end" />
+                    <div className="skeleton h-24 w-3/4" />
+                  </>
+                )}
+                {openingError !== null && (
+                  <div className="border-base-300 bg-base-200 text-base-content rounded-field flex flex-col gap-1 self-start border! px-4 py-2">
+                    <Trans>Could not open the chat</Trans>
+                    <span className="text-base-content/60 text-sm">
+                      {formatApiErrorMessage(openingError)}
+                    </span>
+                    {chatId && !isOpening && (
+                      <button
+                        type="button"
+                        className="btn btn-sm self-start"
+                        onClick={() => void openChat(chatId)}
+                      >
+                        <Trans>Retry</Trans>
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {messages.map((message, i) =>
+                  message.role === "user" ? (
+                    <UserMessage
+                      key={`${chatId}:${i}`}
+                      text={message.content}
+                      attachments={message.attachments}
+                    />
+                  ) : message.role === "search" ? (
+                    <SearchResults
+                      key={`${chatId}:${i}`}
+                      query={message.query}
+                      results={message.results}
+                    />
+                  ) : (
+                    <AskResult
+                      key={`${chatId}:${i}`}
+                      response={message.response}
+                      isLast={i === messages.length - 1}
+                      isPending={isPending}
+                    />
+                  ),
+                )}
+
+                {isPending && (
+                  <div className="flex max-w-full min-w-0 items-end gap-2 self-start">
+                    <CatIcon mood={moodOfStatus(status)} className="size-10" />
+                    <div className="border-base-300 bg-base-200 text-base-content rounded-field flex min-w-0 flex-col gap-2 border! px-4 py-2 wrap-anywhere">
+                      {answerText && <AskAnswerBody text={answerText} />}
+                      <div className="text-base-content/70 flex text-sm">
+                        <span>
+                          {status
+                            ? i18n._(ASK_STATUSES[status].label)
+                            : answerText
+                              ? t`Receiving answer`
+                              : t`Sending request`}
+                        </span>
+                        <AnimatedDots />
                       </div>
-                      <p className="text-base-content/60 mt-2 max-w-2xl text-sm">
-                        <Trans>
-                          You can attach up to 3 PDF, TXT or image files, up to
-                          10 MiB each.
-                        </Trans>
-                      </p>
-                      <p className="text-base-content/60 max-w-2xl text-sm">
-                        <Trans>
-                          To search without the assistant, start a message with
-                          /search or /поиск.
-                        </Trans>
-                      </p>
-                      <p className="text-base-content/60 max-w-2xl text-sm">
-                        <Trans>
-                          The assistant asks for confirmation before changing
-                          data in services.
-                        </Trans>
-                      </p>
-                    </>
-                  )}
-                </div>
-              )}
-
-              {isOpening && (
-                <>
-                  <div className="skeleton h-10 w-1/2 self-end" />
-                  <div className="skeleton h-24 w-3/4" />
-                </>
-              )}
-              {openingError !== null && (
-                <div className="border-base-300 bg-base-200 text-base-content rounded-field flex flex-col gap-1 self-start border! px-4 py-2">
-                  <Trans>Could not open the chat</Trans>
-                  <span className="text-base-content/60 text-sm">
-                    {formatApiErrorMessage(openingError)}
-                  </span>
-                  {chatId && !isOpening && (
-                    <button
-                      type="button"
-                      className="btn btn-sm self-start"
-                      onClick={() => void openChat(chatId)}
-                    >
-                      <Trans>Retry</Trans>
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {messages.map((message, i) =>
-                message.role === "user" ? (
-                  <UserMessage
-                    key={`${chatId}:${i}`}
-                    text={message.content}
-                    attachments={message.attachments}
-                  />
-                ) : message.role === "search" ? (
-                  <SearchResults
-                    key={`${chatId}:${i}`}
-                    query={message.query}
-                    results={message.results}
-                  />
-                ) : (
-                  <AskResult
-                    key={`${chatId}:${i}`}
-                    response={message.response}
-                    isLast={i === messages.length - 1}
-                    isPending={isPending}
-                  />
-                ),
-              )}
-
-              {isPending && (
-                <div className="flex max-w-full min-w-0 items-end gap-2 self-start">
-                  <CatIcon mood={moodOfStatus(status)} className="size-10" />
-                  <div className="border-base-300 bg-base-200 text-base-content rounded-field flex min-w-0 flex-col gap-2 border! px-4 py-2 wrap-anywhere">
-                    {answerText && <AskAnswerBody text={answerText} />}
-                    <div className="text-base-content/70 flex text-sm">
-                      <span>
-                        {status
-                          ? i18n._(ASK_STATUSES[status].label)
-                          : answerText
-                            ? t`Receiving answer`
-                            : t`Sending request`}
-                      </span>
-                      <AnimatedDots />
                     </div>
                   </div>
-                </div>
-              )}
-              {queue.map((question, i) => (
-                <UserMessage
-                  key={`${chatId}:queue:${i}`}
-                  text={question}
-                  onRemove={() => dequeueQuestion(i)}
-                />
-              ))}
-              {!isPending && error && (
-                <div className="flex max-w-full min-w-0 items-end gap-2 self-start">
-                  <CatIcon mood="error" />
-                  <div className="border-base-300 bg-base-200 text-base-content rounded-field flex min-w-0 flex-col gap-2 border! px-4 py-2">
-                    <span>
-                      <Trans>Could not complete the request.</Trans>
-                    </span>
-                    <span className="text-base-content/60 text-sm">
-                      {formatApiErrorMessage(error)}
-                    </span>
-                    {lastMessage?.role === "user" && draftQuery.trim() && (
-                      <span className="text-sm">
-                        <Trans>
-                          Your draft is below. You can edit it and send it
-                          again.
-                        </Trans>
+                )}
+                {queue.map((question, i) => (
+                  <UserMessage
+                    key={`${chatId}:queue:${i}`}
+                    text={question}
+                    onRemove={() => dequeueQuestion(i)}
+                  />
+                ))}
+                {!isPending && error && (
+                  <div className="flex max-w-full min-w-0 items-end gap-2 self-start">
+                    <CatIcon mood="error" />
+                    <div className="border-base-300 bg-base-200 text-base-content rounded-field flex min-w-0 flex-col gap-2 border! px-4 py-2">
+                      <span>
+                        <Trans>Could not complete the request.</Trans>
                       </span>
-                    )}
-                    {lastMessage?.role === "assistant" &&
-                      lastMessage.response.approval && (
+                      <span className="text-base-content/60 text-sm">
+                        {formatApiErrorMessage(error)}
+                      </span>
+                      {lastMessage?.role === "user" && draftQuery.trim() && (
                         <span className="text-sm">
                           <Trans>
-                            The action result could not be confirmed. Check the
-                            service before trying again.
+                            Your draft is below. You can edit it and send it
+                            again.
                           </Trans>
                         </span>
                       )}
+                      {lastMessage?.role === "assistant" &&
+                        lastMessage.response.approval && (
+                          <span className="text-sm">
+                            <Trans>
+                              The action result could not be confirmed. Check
+                              the service before trying again.
+                            </Trans>
+                          </span>
+                        )}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
 
@@ -503,18 +490,80 @@ export function AskPage({
 }
 
 // Starts a conversation in which the assistant does not see the earlier questions
-function NewChatButton({ className }: { className?: string }) {
+function NewChatButton({
+  className,
+  iconOnly,
+  disabled,
+  onClick,
+}: {
+  className?: string;
+  iconOnly?: boolean;
+  disabled?: boolean;
+  onClick?: () => void;
+}) {
+  const { t } = useLingui();
+  const handleClick = () => {
+    startNewChat();
+    onClick?.();
+  };
+  if (iconOnly) {
+    return (
+      <button
+        type="button"
+        className={cn("btn btn-ghost btn-sm btn-square", className)}
+        title={t`New chat`}
+        aria-label={t`New chat`}
+        disabled={disabled}
+        onClick={handleClick}
+      >
+        <span className="icon-[material-symbols--add-circle-outline-rounded] text-lg" />
+      </button>
+    );
+  }
   return (
     <button
       type="button"
-      className={cn("btn btn-ghost btn-sm text-sm", className)}
-      onClick={() => {
-        startNewChat();
-      }}
+      className={cn(
+        "btn btn-sm border-base-300 bg-base-100 h-10 rounded-full text-sm font-normal shadow-sm",
+        className,
+      )}
+      disabled={disabled}
+      onClick={handleClick}
     >
-      <span className="icon-[material-symbols--add-rounded] text-lg" />
-      <Trans>New</Trans>
+      <span className="icon-[material-symbols--add-circle-outline-rounded] text-lg" />
+      <Trans>New chat</Trans>
     </button>
+  );
+}
+
+// The chat list with a «New chat» pill and a collapse button above it
+function ChatSidebar({
+  isEmpty,
+  closeTitle,
+  onClose,
+  onSelect,
+}: {
+  isEmpty: boolean;
+  closeTitle: string;
+  onClose: () => void;
+  onSelect?: () => void;
+}) {
+  return (
+    <>
+      <div className="flex items-center gap-1 pb-2">
+        <NewChatButton className="grow" disabled={isEmpty} onClick={onSelect} />
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm btn-square"
+          title={closeTitle}
+          aria-label={closeTitle}
+          onClick={onClose}
+        >
+          <span className="icon-[material-symbols--left-panel-close-outline] text-lg" />
+        </button>
+      </div>
+      <AskChatList onSelect={onSelect} />
+    </>
   );
 }
 

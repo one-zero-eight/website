@@ -3,8 +3,6 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CatixTitle } from "./CatixTitle";
 
-vi.mock("./ask-session", () => ({ startNewChat: vi.fn() }));
-
 describe("CatixTitle", () => {
   let root: Root;
   let container: HTMLDivElement;
@@ -25,19 +23,18 @@ describe("CatixTitle", () => {
     vi.unstubAllGlobals();
   });
 
-  const button = () => container.querySelector("button")!;
+  const title = () => container.firstElementChild as HTMLElement;
   const point = (type: "pointerover" | "pointerout") =>
-    act(() =>
-      button().dispatchEvent(new PointerEvent(type, { bubbles: true })),
-    );
+    act(() => title().dispatchEvent(new PointerEvent(type, { bubbles: true })));
 
   it("meows only after the pointer has stayed on the name", () => {
+    expect(container.querySelector("button")).toBeNull();
     point("pointerover");
     act(() => vi.advanceTimersByTime(1000));
-    expect(button().textContent).toContain("catix");
+    expect(title().textContent).toContain("catix");
 
     act(() => vi.advanceTimersByTime(600));
-    expect(button().textContent).toContain("MEOW");
+    expect(title().textContent).toContain("MEOW");
     expect(
       container.querySelector('img[src="/catix-cat-happy.svg"]'),
     ).not.toBeNull();
@@ -48,12 +45,12 @@ describe("CatixTitle", () => {
     act(() => vi.advanceTimersByTime(1000));
     point("pointerout");
     act(() => vi.advanceTimersByTime(2000));
-    expect(button().textContent).toContain("catix");
+    expect(title().textContent).toContain("catix");
 
     point("pointerover");
     act(() => vi.advanceTimersByTime(1500));
-    expect(button().textContent).toContain("MEOW");
+    expect(title().textContent).toContain("MEOW");
     point("pointerout");
-    expect(button().textContent).toContain("catix");
+    expect(title().textContent).toContain("catix");
   });
 });

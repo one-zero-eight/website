@@ -24,9 +24,6 @@ const api = vi.hoisted(() => ({
 }));
 vi.mock("./AskChatList", () => ({ AskChatList: () => null }));
 vi.mock("./AskResult", () => ({ AskResult: () => null }));
-vi.mock("./AskSources", () => ({
-  AskSources: () => createElement("button", { type: "button" }, "Sources"),
-}));
 vi.mock("@/api/helpers/sport-access-token.ts", () => ({
   sportHeaders: async () => ({}),
 }));

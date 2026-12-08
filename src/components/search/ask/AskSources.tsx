@@ -1,8 +1,5 @@
 import { $search, type searchTypes } from "@/api/search";
-import { RequireAuth } from "@/components/common/AuthWall";
-import { Modal } from "@/components/common/Modal";
 import { Trans } from "@lingui/react/macro";
-import { useState } from "react";
 
 function modeLabel(
   mode: searchTypes.SourceTopicViewMode | searchTypes.SourceViewDefault_mode,
@@ -12,35 +9,7 @@ function modeLabel(
   return <Trans>Disabled</Trans>;
 }
 
-export function AskSources() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        className="btn btn-ghost btn-sm text-sm"
-        onClick={() => setOpen(true)}
-      >
-        <span className="icon-[material-symbols--chat-outline] text-lg" />
-        <Trans>Chat sources</Trans>
-      </button>
-      <Modal
-        open={open}
-        onOpenChange={setOpen}
-        title={<Trans>Chat sources</Trans>}
-        containerClassName="max-h-[85dvh] overflow-y-auto"
-      >
-        {open && (
-          <RequireAuth>
-            <AskSourcesContent />
-          </RequireAuth>
-        )}
-      </Modal>
-    </>
-  );
-}
-
-function AskSourcesContent() {
+export function AskSourcesList() {
   const query = $search.useQuery("get", "/sources", undefined, {
     enabled: true,
     retry: false,

@@ -1,15 +1,12 @@
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { act, createElement, type ReactNode } from "react";
+import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AskSources } from "./AskSources";
+import { AskSourcesList } from "./AskSources";
 
 const query = vi.hoisted(() => vi.fn());
 vi.mock("@/api/search", () => ({ $search: { useQuery: query } }));
-vi.mock("@/components/common/AuthWall", () => ({
-  RequireAuth: ({ children }: { children: ReactNode }) => children,
-}));
 
 const sources = {
   verified_groups: ["B24-DS-01", "M26-SE-02"],
@@ -60,13 +57,13 @@ function render() {
   const i18n = setupI18n({ locale: "en", messages: { en: {} } });
   act(() =>
     root.render(
-      createElement(I18nProvider, { i18n }, createElement(AskSources)),
+      createElement(I18nProvider, { i18n }, createElement(AskSourcesList)),
     ),
   );
   return { container, root };
 }
 
-describe("AskSources", () => {
+describe("AskSourcesList", () => {
   let rendered: ReturnType<typeof render>;
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
@@ -98,12 +95,9 @@ describe("AskSources", () => {
         createElement(
           I18nProvider,
           { i18n: setupI18n({ locale: "en", messages: { en: {} } }) },
-          createElement(AskSources),
+          createElement(AskSourcesList),
         ),
       ),
-    );
-    act(() =>
-      rendered.container.querySelector<HTMLButtonElement>("button")!.click(),
     );
     expect(document.body.textContent).toContain("B24-DS-01");
     expect(document.body.textContent).toContain("M26-SE-02");
@@ -149,12 +143,9 @@ describe("AskSources", () => {
         createElement(
           I18nProvider,
           { i18n: setupI18n({ locale: "en", messages: { en: {} } }) },
-          createElement(AskSources),
+          createElement(AskSourcesList),
         ),
       ),
-    );
-    act(() =>
-      rendered.container.querySelector<HTMLButtonElement>("button")!.click(),
     );
     expect(document.body.textContent).toContain(
       "Study group verification is unavailable",
@@ -178,12 +169,9 @@ describe("AskSources", () => {
         createElement(
           I18nProvider,
           { i18n: setupI18n({ locale: "en", messages: { en: {} } }) },
-          createElement(AskSources),
+          createElement(AskSourcesList),
         ),
       ),
-    );
-    act(() =>
-      rendered.container.querySelector<HTMLButtonElement>("button")!.click(),
     );
     expect(document.body.textContent).toContain("Could not load sources.");
     expect(document.body.textContent).not.toContain("Study forum");
@@ -208,12 +196,9 @@ describe("AskSources", () => {
         createElement(
           I18nProvider,
           { i18n: setupI18n({ locale: "en", messages: { en: {} } }) },
-          createElement(AskSources),
+          createElement(AskSourcesList),
         ),
       ),
-    );
-    act(() =>
-      rendered.container.querySelector<HTMLButtonElement>("button")!.click(),
     );
     expect(document.body.textContent).toContain("Loading sources");
     expect(document.body.textContent).not.toContain("Study forum");

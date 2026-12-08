@@ -10,6 +10,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { forgetChat, openChat, useAskSession } from "./ask-session";
+import { groupChatsByDate, monthLabel } from "./ask-chat-groups";
 import { useUnreadAnswers } from "./ask-unread";
 
 // The API takes at most this many characters in a chat's name
@@ -17,6 +18,7 @@ const TITLE_MAX_LENGTH = 200;
 
 // The user's chats with the assistant, the last answered first: one opens with its questions and answers to go on with it
 export function AskChatList({ onSelect }: { onSelect?: () => void }) {
+  const { i18n } = useLingui();
   const { chatId } = useAskSession();
   const [retryError, setRetryError] = useState<unknown>(null);
   const {
@@ -73,15 +75,26 @@ export function AskChatList({ onSelect }: { onSelect?: () => void }) {
   }
 
   return (
-    <div className="flex flex-col gap-1">
-      {chats.map((chat) => (
-        <AskChatItem
-          key={chat.chat_id}
-          chat={chat}
-          isOpen={chat.chat_id === chatId}
-          unread={unreadAnswers[chat.chat_id] ?? 0}
-          onSelect={onSelect}
-        />
+    <div className="flex flex-col">
+      {groupChatsByDate(chats, new Date()).map((group) => (
+        <div key={group.key} className="flex flex-col gap-1">
+          <h3 className="text-base-content/60 px-3 pt-3 pb-1 text-xs font-medium">
+            {group.key === "recent" ? (
+              <Trans>Last 30 days</Trans>
+            ) : (
+              monthLabel(group.key, i18n.locale)
+            )}
+          </h3>
+          {group.chats.map((chat) => (
+            <AskChatItem
+              key={chat.chat_id}
+              chat={chat}
+              isOpen={chat.chat_id === chatId}
+              unread={unreadAnswers[chat.chat_id] ?? 0}
+              onSelect={onSelect}
+            />
+          ))}
+        </div>
       ))}
     </div>
   );
@@ -191,8 +204,8 @@ function AskChatItem({
   return (
     <div
       className={cn(
-        "group rounded-field hover:bg-base-200 flex items-center",
-        isOpen && "bg-base-200 font-medium",
+        "group rounded-field hover:bg-base-300 flex items-center",
+        isOpen && "bg-base-300 font-medium",
       )}
     >
       <button

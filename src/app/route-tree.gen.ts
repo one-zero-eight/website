@@ -74,6 +74,8 @@ import { Route as With_menuGuardCopyRouteImport } from "./routes/_with_menu/guar
 import { Route as With_menuClubsNewRouteImport } from "./routes/_with_menu/clubs/new";
 import { Route as With_menuClubsLeagueRouteImport } from "./routes/_with_menu/clubs/league";
 import { Route as With_menuClubsAdminRouteImport } from "./routes/_with_menu/clubs/admin";
+import { Route as With_menuCatixMcpRouteImport } from "./routes/_with_menu/catix/mcp";
+import { Route as With_menuCatixHowItWorksRouteImport } from "./routes/_with_menu/catix/how-it-works";
 import { Route as With_menuCatixAskRouteImport } from "./routes/_with_menu/catix/ask";
 import { Route as With_menuBoardGamesAdminRouteImport } from "./routes/_with_menu/board-games/admin";
 import { Route as With_menuAdminRoomsRouteImport } from "./routes/_with_menu/admin/rooms";
@@ -506,6 +508,17 @@ const With_menuClubsAdminRoute = With_menuClubsAdminRouteImport.update({
   path: "/clubs/admin",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
+const With_menuCatixMcpRoute = With_menuCatixMcpRouteImport.update({
+  id: "/catix/mcp",
+  path: "/catix/mcp",
+  getParentRoute: () => With_menuRouteRoute,
+} as any);
+const With_menuCatixHowItWorksRoute =
+  With_menuCatixHowItWorksRouteImport.update({
+    id: "/catix/how-it-works",
+    path: "/catix/how-it-works",
+    getParentRoute: () => With_menuRouteRoute,
+  } as any);
 const With_menuCatixAskRoute = With_menuCatixAskRouteImport.update({
   id: "/catix/ask",
   path: "/catix/ask",
@@ -753,6 +766,8 @@ export interface FileRoutesByFullPath {
   "/admin/rooms": typeof With_menuAdminRoomsRoute;
   "/board-games/admin": typeof With_menuBoardGamesAdminRouteWithChildren;
   "/catix/ask": typeof With_menuCatixAskRoute;
+  "/catix/how-it-works": typeof With_menuCatixHowItWorksRoute;
+  "/catix/mcp": typeof With_menuCatixMcpRoute;
   "/clubs/admin": typeof With_menuClubsAdminRoute;
   "/clubs/league": typeof With_menuClubsLeagueRoute;
   "/clubs/new": typeof With_menuClubsNewRoute;
@@ -856,6 +871,8 @@ export interface FileRoutesByTo {
   "/admin/predefined": typeof With_menuAdminPredefinedRoute;
   "/admin/rooms": typeof With_menuAdminRoomsRoute;
   "/catix/ask": typeof With_menuCatixAskRoute;
+  "/catix/how-it-works": typeof With_menuCatixHowItWorksRoute;
+  "/catix/mcp": typeof With_menuCatixMcpRoute;
   "/clubs/admin": typeof With_menuClubsAdminRoute;
   "/clubs/league": typeof With_menuClubsLeagueRoute;
   "/clubs/new": typeof With_menuClubsNewRoute;
@@ -964,6 +981,8 @@ export interface FileRoutesById {
   "/_with_menu/admin/rooms": typeof With_menuAdminRoomsRoute;
   "/_with_menu/board-games/admin": typeof With_menuBoardGamesAdminRouteWithChildren;
   "/_with_menu/catix/ask": typeof With_menuCatixAskRoute;
+  "/_with_menu/catix/how-it-works": typeof With_menuCatixHowItWorksRoute;
+  "/_with_menu/catix/mcp": typeof With_menuCatixMcpRoute;
   "/_with_menu/clubs/admin": typeof With_menuClubsAdminRoute;
   "/_with_menu/clubs/league": typeof With_menuClubsLeagueRoute;
   "/_with_menu/clubs/new": typeof With_menuClubsNewRoute;
@@ -1072,6 +1091,8 @@ export interface FileRouteTypes {
     | "/admin/rooms"
     | "/board-games/admin"
     | "/catix/ask"
+    | "/catix/how-it-works"
+    | "/catix/mcp"
     | "/clubs/admin"
     | "/clubs/league"
     | "/clubs/new"
@@ -1175,6 +1196,8 @@ export interface FileRouteTypes {
     | "/admin/predefined"
     | "/admin/rooms"
     | "/catix/ask"
+    | "/catix/how-it-works"
+    | "/catix/mcp"
     | "/clubs/admin"
     | "/clubs/league"
     | "/clubs/new"
@@ -1282,6 +1305,8 @@ export interface FileRouteTypes {
     | "/_with_menu/admin/rooms"
     | "/_with_menu/board-games/admin"
     | "/_with_menu/catix/ask"
+    | "/_with_menu/catix/how-it-works"
+    | "/_with_menu/catix/mcp"
     | "/_with_menu/clubs/admin"
     | "/_with_menu/clubs/league"
     | "/_with_menu/clubs/new"
@@ -1846,6 +1871,20 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuClubsAdminRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
+    "/_with_menu/catix/mcp": {
+      id: "/_with_menu/catix/mcp";
+      path: "/catix/mcp";
+      fullPath: "/catix/mcp";
+      preLoaderRoute: typeof With_menuCatixMcpRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
+    "/_with_menu/catix/how-it-works": {
+      id: "/_with_menu/catix/how-it-works";
+      path: "/catix/how-it-works";
+      fullPath: "/catix/how-it-works";
+      preLoaderRoute: typeof With_menuCatixHowItWorksRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
     "/_with_menu/catix/ask": {
       id: "/_with_menu/catix/ask";
       path: "/catix/ask";
@@ -2146,6 +2185,8 @@ interface With_menuRouteRouteChildren {
   With_menuAdminRoomsRoute: typeof With_menuAdminRoomsRoute;
   With_menuBoardGamesAdminRoute: typeof With_menuBoardGamesAdminRouteWithChildren;
   With_menuCatixAskRoute: typeof With_menuCatixAskRoute;
+  With_menuCatixHowItWorksRoute: typeof With_menuCatixHowItWorksRoute;
+  With_menuCatixMcpRoute: typeof With_menuCatixMcpRoute;
   With_menuClubsAdminRoute: typeof With_menuClubsAdminRoute;
   With_menuClubsLeagueRoute: typeof With_menuClubsLeagueRoute;
   With_menuClubsNewRoute: typeof With_menuClubsNewRoute;
@@ -2235,6 +2276,8 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuAdminRoomsRoute: With_menuAdminRoomsRoute,
   With_menuBoardGamesAdminRoute: With_menuBoardGamesAdminRouteWithChildren,
   With_menuCatixAskRoute: With_menuCatixAskRoute,
+  With_menuCatixHowItWorksRoute: With_menuCatixHowItWorksRoute,
+  With_menuCatixMcpRoute: With_menuCatixMcpRoute,
   With_menuClubsAdminRoute: With_menuClubsAdminRoute,
   With_menuClubsLeagueRoute: With_menuClubsLeagueRoute,
   With_menuClubsNewRoute: With_menuClubsNewRoute,

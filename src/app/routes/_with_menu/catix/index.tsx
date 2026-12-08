@@ -3,7 +3,7 @@ import { useAskSession } from "@/components/search/ask/ask-session";
 import { useLingui } from "@lingui/react/macro";
 import { RequireAuth } from "@/components/common/AuthWall.tsx";
 import { AskPage } from "@/components/search/ask/AskPage";
-import { AskSources } from "@/components/search/ask/AskSources";
+import { CatixPageTabs } from "@/components/search/ask/CatixPageTabs";
 import { CatixTitle } from "@/components/search/ask/CatixTitle";
 import { Topbar } from "@/components/layout/Topbar";
 import { createFileRoute } from "@tanstack/react-router";
@@ -46,7 +46,8 @@ function RouteComponent() {
         />
       </Helmet>
 
-      <Topbar title={<CatixTitle />} titleAction={<AskSources />} />
+      <Topbar title={<CatixTitle />} />
+      <CatixPageTabs />
       <RequireAuth>
         <AskPage
           askQuery={q ?? ""}

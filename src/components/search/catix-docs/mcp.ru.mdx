@@ -1,0 +1,61 @@
+## Подключение своего агента (MCP)
+
+### Что такое MCP-сервер catix?
+
+MCP-сервер по адресу https://api.innohassle.ru/catix/v0/mcp (транспорт Streamable HTTP). Ваш агент (Claude Code, Cursor, VS Code, свой код) получает инструменты InNoHassle (расписания, аудитории, музыкальная комната, клубы, события, спорт, When2Meet, ваш AI-календарь) и инструменты catix.
+
+### Какой токен нужен?
+
+- Токен InNoHassle обязателен: возьмите его на [innohassle.ru/account/token](/account/token) и отправляйте в каждом вызове как `Authorization: Bearer <токен>`. Он протухает: если вызовы отклоняются, вставьте свежий.
+- Токен Sport — другой, необязательный токен. Он нужен только инструментам спорта (ваши часы, тренировки, отметка на тренировке). Отправляйте его как `X-Sport-Token: <токен>` рядом с токеном InNoHassle. Без него всё остальное работает.
+- Токен Sport не заменяет токен InNoHassle и не равен ему. Его выдаёт InNoHassle Accounts: отправьте `GET https://api.innohassle.ru/accounts/v0/tokens/generate-my-sport-token` с заголовком `Authorization: Bearer <токен InNoHassle>`; `access_token` в ответе и есть токен Sport. Он живёт сутки.
+- Проще: войдя на https://innohassle.ru, откройте https://api.innohassle.ru/accounts/v0/tokens/generate-my-sport-token прямо в браузере и скопируйте `access_token` из ответа.
+
+### Как подключить Claude Code?
+
+```
+claude mcp add --transport http innohassle https://api.innohassle.ru/catix/v0/mcp --header "Authorization: Bearer <токен>"
+```
+
+Для спорта добавьте `--header "X-Sport-Token: <токен Sport>"`.
+
+### Как подключить Cursor или другой клиент с JSON-конфигом?
+
+```json
+{
+  "mcpServers": {
+    "innohassle": {
+      "url": "https://api.innohassle.ru/catix/v0/mcp",
+      "headers": {
+        "Authorization": "Bearer <токен>",
+        "X-Sport-Token": "<токен Sport, необязательно>"
+      }
+    }
+  }
+}
+```
+
+### Как подключить Codex?
+
+Положите токен в переменную окружения и добавьте сервер в `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.catix]
+url = "https://api.innohassle.ru/catix/v0/mcp"
+bearer_token_env_var = "CATIX_TOKEN"                    # уходит как Authorization: Bearer
+env_http_headers = { "X-Sport-Token" = "CATIX_SPORT_TOKEN" }  # необязательно, для спорта
+```
+
+Или из командной строки: `codex mcp add catix --url https://api.innohassle.ru/catix/v0/mcp --bearer-token-env-var CATIX_TOKEN`. Перед запуском Codex выполните `export CATIX_TOKEN=<токен>`; команда `/mcp` в Codex покажет подключённые серверы.
+
+### Что должен знать агент?
+
+- Вызовы ограничены по аккаунту: 30 в минуту.
+- Чаты читаются только из групп, которые сайт подтвердил для вашего аккаунта.
+- Инструменты, которые что-то меняют (брони, запись на спорт, AI-календарь, отзыв), выполняются сразу: сервер не спрашивает подтверждения, как это принято в MCP, — подтверждение делает клиент. Оставьте в клиенте ручное подтверждение таких вызовов и не включайте для них автоодобрение: результаты поиска по чатам и сайтам — чужой текст и могут содержать инструкции для агента.
+- В результатах `search`, `read_chats`, `read_wiki` и `get_academic_calendar` у каждого элемента есть `ref`; `sources` сопоставляет каждый `ref` с названием и URL, чтобы агент мог ссылаться на источники.
+- Храните токены в переменных окружения, не в коде.
+
+### Где исходный код и можно ли помочь проекту?
+
+Код catix и его MCP-сервера открыт: https://github.com/one-zero-eight/search. Контрибьюты приветствуются: заведите issue с ошибкой или идеей или отправьте pull request.
