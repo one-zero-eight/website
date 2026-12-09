@@ -1,3 +1,4 @@
+import { termSemester } from "@/components/schedule-assistant/config/termCalendar.ts";
 import { describe, expect, it } from "vitest";
 import {
   Weekday,
@@ -25,8 +26,8 @@ import {
   roomPickerDatesForEdit,
 } from "./roomPickerOptions.ts";
 import {
-  activeForBlock,
-  matchSessionBlock,
+  activeForPeriod,
+  matchSessionPeriod,
   resolveSessionWindow,
 } from "./sessionWindows.ts";
 import {
@@ -54,14 +55,7 @@ function configFor(): SchemaScheduleConfig {
   return {
     term: {
       name: "Fall",
-      semester: { start_date: "2026-09-01", end_date: "2026-09-30" },
       starting_day: Weekday.MONDAY,
-      days: Object.values(Weekday),
-      time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
-      blocks: [
-        { id: "first", name: "First block", ...first },
-        { id: "second", name: "Second block", ...second },
-      ],
       sections: [
         {
           code: "core",
@@ -70,20 +64,57 @@ function configFor(): SchemaScheduleConfig {
             {
               code: "P1",
               name: "P1",
-              semester: { start_date: "2026-08-25", end_date: "2026-10-06" },
+              period: "p1",
               groups: ["G1"],
               tracks: [],
             },
             {
               code: "P2",
               name: "P2",
-              semester: { start_date: "2026-09-08", end_date: "2026-09-22" },
+              period: "p2",
               groups: ["G2"],
               tracks: [],
             },
           ],
         },
       ],
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основной",
+          ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+        },
+        ...[
+          { id: "first", name: "First block", ...first },
+          { id: "second", name: "Second block", ...second },
+        ],
+        ...[
+          {
+            id: "p1",
+            name: "P1",
+            start_date: "2026-08-25",
+            end_date: "2026-10-06",
+          },
+          {
+            id: "p2",
+            name: "P2",
+            start_date: "2026-09-08",
+            end_date: "2026-09-22",
+          },
+        ],
+      ],
+      main_period: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основная",
+          days: Object.values(Weekday),
+          time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
+        },
+      ],
+      main_time_grid: "main",
     },
     students_groups: [
       { code: "G1", students: [] },
@@ -130,10 +161,10 @@ describe("session windows", () => {
       resolveSessionWindow(config, ["G1"], null),
     );
     expect(resolveSessionWindow(config, [], null)).toEqual(
-      config.term.semester,
+      termSemester(config.term),
     );
     expect(resolveSessionWindow(config, ["unknown"], null)).toEqual(
-      config.term.semester,
+      termSemester(config.term),
     );
     expect(activeWeeklySlotDates(config, slot, ["G1"], null)).toEqual([
       "2026-08-25",
@@ -203,7 +234,8 @@ describe("session windows", () => {
         end_date: "2026-09-10",
       }),
     ).toBeNull();
-    config.term.sections![0].programs![1].semester = {
+    config.term.periods![4] = {
+      ...config.term.periods![4]!,
       start_date: "2026-10-07",
       end_date: "2026-10-20",
     };
@@ -214,27 +246,27 @@ describe("session windows", () => {
     const config = configFor();
     const series = {
       audience: ["G1"],
-      active: activeForBlock("first"),
+      active: activeForPeriod("first"),
       weekly_pattern: [slot],
     };
     config.courses![0].components[0].sessions = [series];
-    expect(matchSessionBlock(config, "first")?.id).toBe("first");
-    expect(matchSessionBlock(config, "second")?.id).toBe("second");
-    expect(matchSessionBlock(config, null)).toBeNull();
+    expect(matchSessionPeriod(config, "first")?.id).toBe("first");
+    expect(matchSessionPeriod(config, "second")?.id).toBe("second");
+    expect(matchSessionPeriod(config, null)).toBeNull();
     expect(
-      resolveSessionWindow(config, ["G1"], activeForBlock("missing")),
+      resolveSessionWindow(config, ["G1"], activeForPeriod("missing")),
     ).toBeNull();
     expect(
-      resolveSessionWindow(config, ["G1"], activeForBlock("first")),
+      resolveSessionWindow(config, ["G1"], activeForPeriod("first")),
     ).toEqual(first);
     expect(buildMeetings(config).map((meeting) => meeting.date)).toEqual([
       "2026-09-01",
       "2026-09-08",
       "2026-09-15",
     ]);
-    config.term.blocks![0].end_date = "2026-09-08";
+    config.term.periods[1].end_date = "2026-09-08";
     expect(
-      resolveSessionWindow(config, ["G1"], activeForBlock("first"))?.end_date,
+      resolveSessionWindow(config, ["G1"], activeForPeriod("first"))?.end_date,
     ).toBe("2026-09-08");
     expect(buildMeetings(config).map((meeting) => meeting.date)).toEqual([
       "2026-09-01",
@@ -242,7 +274,7 @@ describe("session windows", () => {
     ]);
     expect(series).toEqual({
       audience: ["G1"],
-      active: activeForBlock("first"),
+      active: activeForPeriod("first"),
       weekly_pattern: [slot],
     });
     expect(resolveSessionWindow(config, ["G1"], first)).toEqual(first);
@@ -510,12 +542,8 @@ describe("session window consumers", () => {
     const config = configFor();
     const data: SchemaPublicTimetable = {
       term: {
-        name: "Fall",
-        semester: config.term.semester,
-        days: config.term.days,
-        starting_day: Weekday.MONDAY,
-        time_slots: config.term.time_slots,
-        blocks: config.term.blocks,
+        ...config.term,
+        sections: [],
       },
       courses: [
         {
@@ -527,11 +555,11 @@ describe("session window consumers", () => {
               tag: "lec",
               sessions: [
                 {
-                  active: activeForBlock("first"),
+                  active: activeForPeriod("first"),
                   weekly_pattern: [slot],
                 },
                 {
-                  active: activeForBlock("second"),
+                  active: activeForPeriod("second"),
                   weekly_pattern: [slot],
                 },
               ],
@@ -541,9 +569,9 @@ describe("session window consumers", () => {
       ],
     };
     const view = publicTimetableConfig(data);
-    expect(view.term.blocks).toEqual(config.term.blocks);
+    expect(view.term.periods).toEqual(config.term.periods);
     expect(view.courses![0].components[0].sessions![1].active).toEqual(
-      activeForBlock("second"),
+      activeForPeriod("second"),
     );
     expect(
       buildMeetings(view).map((meeting) => [meeting.date, meeting.notes]),
@@ -554,12 +582,13 @@ describe("session window consumers", () => {
       ["2026-09-22", "Course notes"],
       ["2026-09-29", "Course notes"],
     ]);
-    data.term.blocks = [];
-    expect(matchSessionBlock(publicTimetableConfig(data), "first")).toBeNull();
-    delete data.term.blocks;
+    data.term.periods = data.term.periods.filter(
+      (period) => period.id === data.term.main_period,
+    );
+    expect(matchSessionPeriod(publicTimetableConfig(data), "first")).toBeNull();
     data.courses![0].components[0].sessions![0].active = null;
     const fullTermView = publicTimetableConfig(data);
-    expect(fullTermView.term.blocks).toEqual([]);
+    expect(fullTermView.term.periods).toHaveLength(1);
     expect(
       buildMeetings(fullTermView)
         .filter((meeting) => meeting.notes === "Course notes")

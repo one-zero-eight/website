@@ -1,9 +1,12 @@
+import { setupI18n } from "@lingui/core";
+const i18n = setupI18n({ locale: "en", messages: {} });
+import { I18nProvider } from "@lingui/react";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-import { TimetableWeekBlockLabel } from "./TimetableBlockNavigation.tsx";
+import { TimetableWeekPeriodLabel } from "./TimetableBlockNavigation.tsx";
 import { renderToStaticMarkup } from "react-dom/server";
 
-const blocks = [
+const periods = [
   {
     id: "first",
     name: "Первый блок",
@@ -23,7 +26,7 @@ const weeks = [
   { key: "2026-09-14", start: "2026-09-14", end: "2026-09-20" },
 ];
 
-describe("TimetableWeekBlockLabel", () => {
+describe("TimetableWeekPeriodLabel", () => {
   it.each([
     [weeks[0], "Первый блок"],
     [weeks[1], "Первый блок"],
@@ -36,7 +39,10 @@ describe("TimetableWeekBlockLabel", () => {
     "labels the selected week instead of individual events (%j)",
     (week, label) => {
       const html = renderToStaticMarkup(
-        createElement(TimetableWeekBlockLabel, { blocks, week }),
+        createElement(I18nProvider, {
+          i18n,
+          children: createElement(TimetableWeekPeriodLabel, { periods, week }),
+        }),
       );
       expect(html).toContain(label);
       expect(html).not.toContain("button");
@@ -45,15 +51,20 @@ describe("TimetableWeekBlockLabel", () => {
 
   it("does not show a label outside blocks, without weeks, or without blocks", () => {
     for (const props of [
-      { blocks, week: undefined },
-      { blocks: [], week: weeks[0] },
+      { periods, week: undefined },
+      { periods: [], week: weeks[0] },
       {
-        blocks,
+        periods,
         week: { key: "2026-10-05", start: "2026-10-05", end: "2026-10-11" },
       },
     ]) {
       expect(
-        renderToStaticMarkup(createElement(TimetableWeekBlockLabel, props)),
+        renderToStaticMarkup(
+          createElement(I18nProvider, {
+            i18n,
+            children: createElement(TimetableWeekPeriodLabel, props),
+          }),
+        ),
       ).toBe("");
     }
   });

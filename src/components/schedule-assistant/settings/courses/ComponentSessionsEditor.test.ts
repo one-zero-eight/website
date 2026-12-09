@@ -6,7 +6,7 @@ import {
   type SchemaComponentSessionSeries,
   type SchemaScheduleConfig,
 } from "@/api/schedule-assistant/types.ts";
-import { activeForBlock } from "@/components/schedule-assistant/timetable/sessionWindows.ts";
+import { activeForPeriod } from "@/components/schedule-assistant/timetable/sessionWindows.ts";
 import { ComponentSessionsEditor } from "./ComponentSessionsEditor.tsx";
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
@@ -55,22 +55,38 @@ const first = { start_date: "2026-09-01", end_date: "2026-09-15" };
 const second = { start_date: "2026-09-16", end_date: "2026-09-30" };
 const config = {
   term: {
-    semester: { start_date: first.start_date, end_date: second.end_date },
     starting_day: Weekday.MONDAY,
-    blocks: [
-      { id: "first", name: "Первый", ...first },
-      { id: "second", name: "Второй", ...second },
-    ],
     sections: [],
-    days: Object.values(Weekday),
-    time_slots: [],
+    periods: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основной",
+        ...{ start_date: first.start_date, end_date: second.end_date },
+      },
+      ...[
+        { id: "first", name: "Первый", ...first },
+        { id: "second", name: "Второй", ...second },
+      ],
+    ],
+    main_period: "main",
+    time_grids: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основная",
+        days: Object.values(Weekday),
+        time_slots: [],
+      },
+    ],
+    main_time_grid: "main",
   },
   students_groups: [],
   courses: [],
 } as unknown as SchemaScheduleConfig;
 const weekly: SchemaComponentSessionSeries = {
   audience: ["G"],
-  active: activeForBlock("first"),
+  active: activeForPeriod("first"),
   weekly_pattern: [
     {
       weekday: Weekday.TUESDAY,

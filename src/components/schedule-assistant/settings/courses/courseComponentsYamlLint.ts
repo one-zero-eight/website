@@ -9,7 +9,7 @@ import type { EditorView } from "@codemirror/view";
 import Ajv, { type ErrorObject } from "ajv";
 import { parseDocument } from "yaml";
 import type { Node } from "yaml";
-import { dateToDay } from "@/components/schedule-assistant/settings/semester/semesterBlocks.ts";
+import { dateToDay } from "@/components/schedule-assistant/config/termCalendar.ts";
 
 /**
  * JSON Schema for `courses[].components[]` (schedule-assistant CourseConfig.Component).
@@ -101,11 +101,11 @@ const courseComponentsRootSchema = {
         end_date: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
       },
     },
-    blockRef: {
+    periodRef: {
       type: "object",
       additionalProperties: false,
-      required: ["block"],
-      properties: { block: { type: "string", minLength: 1 } },
+      required: ["period"],
+      properties: { period: { type: "string", minLength: 1 } },
     },
     componentSessionSeries: {
       type: "object",
@@ -115,7 +115,7 @@ const courseComponentsRootSchema = {
           anyOf: [
             { type: "null" },
             { $ref: "#/$defs/dateRange" },
-            { $ref: "#/$defs/blockRef" },
+            { $ref: "#/$defs/periodRef" },
           ],
         },
         audience: {

@@ -1,4 +1,5 @@
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { $scheduleAssistant } from "@/api/schedule-assistant";
 import { SelectDropdown } from "@/components/common/SelectDropdown.tsx";
 import {
@@ -127,6 +128,7 @@ function InstructorListSection({
 }
 
 export function InstructorsTabContent() {
+  const termId = useTermId();
   const {
     data: instructors,
     isPending,
@@ -140,8 +142,8 @@ export function InstructorsTabContent() {
     error: meetingsCountsError,
   } = $scheduleAssistant.useQuery(
     "get",
-    "/schedule-config/instructors/meetings-counts",
-    {},
+    "/terms/{term_id}/schedule-config/instructors/meetings-counts",
+    { params: { path: { term_id: termId } } },
     { enabled: (instructors?.length ?? 0) > 0 },
   );
   const { data: termData } = useTermQuery();
@@ -195,6 +197,7 @@ export function InstructorsTabContent() {
     if (!id) return;
     createInstructor(
       {
+        params: { path: { term_id: termId } },
         body: {
           id,
           alias: newAlias.trim() || null,

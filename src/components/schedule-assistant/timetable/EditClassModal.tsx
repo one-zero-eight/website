@@ -1,3 +1,4 @@
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import type {
   SchemaScheduleConfig,
   SchemaSessionActiveWindow,
@@ -91,6 +92,7 @@ export function EditClassModal({
   meetings: Meeting[];
   meetingPickerIndex: MeetingPickerIndex;
 }) {
+  const termId = useTermId();
   const { t } = useLingui();
   const { data: courses } = useCoursesQuery();
   const { mutate, isPending } = useUpdateCourseMutation();
@@ -502,7 +504,7 @@ export function EditClassModal({
 
     mutate(
       {
-        params: { path: { course_name: course.name } },
+        params: { path: { term_id: termId, course_name: course.name } },
         body: updatedCourse,
       },
       { onSuccess: closeAfterSave },

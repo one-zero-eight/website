@@ -1,3 +1,4 @@
+import { termMainGrid } from "@/components/schedule-assistant/config/termCalendar.ts";
 import type {
   SchemaInstructorSlotPreferenceEntry,
   SchemaTermConfig,
@@ -108,8 +109,8 @@ export function InstructorPreferenceGrid({
   onChange: (preferences: SchemaInstructorSlotPreferenceEntry[]) => void;
   locale?: PreferencesLocale;
 }) {
-  const weekdays = normalizeTermWeekdays(term?.days);
-  const slots = term?.time_slots ?? [];
+  const weekdays = normalizeTermWeekdays(term ? termMainGrid(term).days : []);
+  const slots = term ? termMainGrid(term).time_slots : [];
   const copy = PREFERENCES_COPY[locale];
   const weekdayLabels =
     locale === "en" ? TERM_WEEKDAY_LABEL_EN : TERM_WEEKDAY_LABEL_RU;

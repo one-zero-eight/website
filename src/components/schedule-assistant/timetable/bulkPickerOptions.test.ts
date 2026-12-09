@@ -24,9 +24,25 @@ const secondDate = "2026-09-18";
 const config = {
   term: {
     name: "Fall",
-    semester: { start_date: "2026-09-01", end_date: "2026-09-30" },
-    days: [Weekday.MONDAY, Weekday.FRIDAY],
-    time_slots: [{ start_time: "16:00:00", end_time: "17:30:00" }],
+    periods: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основной",
+        ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+      },
+    ],
+    main_period: "main",
+    time_grids: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основная",
+        days: [Weekday.MONDAY, Weekday.FRIDAY],
+        time_slots: [{ start_time: "16:00:00", end_time: "17:30:00" }],
+      },
+    ],
+    main_time_grid: "main",
   },
   students_groups: [
     { code: "small", name: "Small", estimated_size: 20 },

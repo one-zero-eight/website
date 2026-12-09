@@ -35,7 +35,7 @@ import {
 } from "@/components/schedule-assistant/timetable/timetableViewerModel.ts";
 import { cn } from "@/lib/ui/cn";
 import { resolveSessionWindow } from "@/components/schedule-assistant/timetable/sessionWindows.ts";
-import { dateToDay } from "@/components/schedule-assistant/settings/semester/semesterBlocks.ts";
+import { dateToDay } from "@/components/schedule-assistant/config/termCalendar.ts";
 import {
   expandWeeklySlotsToEvents,
   expandOccurrencesToEvents,

@@ -1,3 +1,4 @@
+import { termMainGrid } from "@/components/schedule-assistant/config/termCalendar.ts";
 import type {
   SchemaInstructorSlotPreferenceEntry,
   SchemaTermConfig,
@@ -36,8 +37,10 @@ export const InstructorPreferenceThumbnail = memo(
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     const grid = useMemo(() => {
-      const weekdays = normalizeTermWeekdays(term?.days);
-      const slots = term?.time_slots ?? [];
+      const weekdays = normalizeTermWeekdays(
+        term ? termMainGrid(term).days : [],
+      );
+      const slots = term ? termMainGrid(term).time_slots : [];
       if (!weekdays.length || !slots.length) return null;
 
       const levelByKey = new Map<string, string>();
@@ -66,7 +69,7 @@ export const InstructorPreferenceThumbnail = memo(
         width: cols * CELL_PX + (cols - 1) * GAP_PX,
         height: rows * CELL_PX + (rows - 1) * GAP_PX,
       };
-    }, [preferences, term?.days, term?.time_slots]);
+    }, [preferences, term]);
 
     useEffect(() => {
       const canvas = canvasRef.current;

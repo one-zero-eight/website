@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-  "/bookings/review": {
+  "/terms/{term_id}/bookings/review": {
     parameters: {
       query?: never;
       header?: never;
@@ -21,7 +21,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/bookings/jobs/book": {
+  "/terms/{term_id}/bookings/jobs/book": {
     parameters: {
       query?: never;
       header?: never;
@@ -41,7 +41,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/bookings/jobs/cancel": {
+  "/terms/{term_id}/bookings/jobs/cancel": {
     parameters: {
       query?: never;
       header?: never;
@@ -61,7 +61,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/bookings/jobs/update": {
+  "/terms/{term_id}/bookings/jobs/update": {
     parameters: {
       query?: never;
       header?: never;
@@ -162,7 +162,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/distributions/uploads": {
+  "/terms/{term_id}/distributions/uploads": {
     parameters: {
       query?: never;
       header?: never;
@@ -179,7 +179,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/distributions/uploads/{upload_id}": {
+  "/terms/{term_id}/distributions/uploads/{upload_id}": {
     parameters: {
       query?: never;
       header?: never;
@@ -196,7 +196,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/distributions/uploads/{upload_id}/file": {
+  "/terms/{term_id}/distributions/uploads/{upload_id}/file": {
     parameters: {
       query?: never;
       header?: never;
@@ -213,7 +213,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/distributions/preview": {
+  "/terms/{term_id}/distributions/preview": {
     parameters: {
       query?: never;
       header?: never;
@@ -230,7 +230,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/distributions/apply": {
+  "/terms/{term_id}/distributions/apply": {
     parameters: {
       query?: never;
       header?: never;
@@ -247,14 +247,17 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/instructor-preferences/me": {
+  "/terms/{term_id}/instructor-preferences/me": {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    /** Get My Preferences */
+    /**
+     * Get My Preferences
+     * @description Preference form of the caller's own instructor profile, also in hidden terms where preferences are gathered.
+     */
     get: operations["instructor_preferences_get_my_preferences"];
     /** Update My Preferences */
     put: operations["instructor_preferences_update_my_preferences"];
@@ -265,7 +268,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/instructor-preferences/{instructor_id}/share-link": {
+  "/terms/{term_id}/instructor-preferences/{instructor_id}/share-link": {
     parameters: {
       query?: never;
       header?: never;
@@ -289,7 +292,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get Preferences By Token */
+    /**
+     * Get Preferences By Token
+     * @description Preference form of the invite's term, even while the term is hidden.
+     */
     get: operations["instructor_preferences_get_preferences_by_token"];
     /** Update Preferences By Token */
     put: operations["instructor_preferences_update_preferences_by_token"];
@@ -300,7 +306,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/issues/check": {
+  "/terms/{term_id}/issues/check": {
     parameters: {
       query?: never;
       header?: never;
@@ -368,7 +374,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/timetable": {
+  "/terms/{term_id}/timetable": {
     parameters: {
       query?: never;
       header?: never;
@@ -377,7 +383,7 @@ export interface paths {
     };
     /**
      * Get Timetable
-     * @description Read the timetable anonymously, without membership or scheduler-private data.
+     * @description Read the timetable of a visible term anonymously, without membership or scheduler-private data.
      */
     get: operations["public_timetable_get_timetable"];
     put?: never;
@@ -388,7 +394,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule/my-groups": {
+  "/terms/{term_id}/schedule/my-groups": {
     parameters: {
       query?: never;
       header?: never;
@@ -405,7 +411,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule/groups/{group_code}": {
+  "/terms/{term_id}/schedule/groups/{group_code}": {
     parameters: {
       query?: never;
       header?: never;
@@ -422,7 +428,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule/instructors/{instructor_id}": {
+  "/terms/{term_id}/schedule/instructors/{instructor_id}": {
     parameters: {
       query?: never;
       header?: never;
@@ -439,7 +445,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule/export.xlsx": {
+  "/terms/{term_id}/schedule/export.xlsx": {
     parameters: {
       query?: never;
       header?: never;
@@ -463,7 +469,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List Event Groups */
+    /**
+     * List Event Groups
+     * @description Event groups of every visible term (preliminary or published), one per alias.
+     */
     get: operations["schedule_integration_list_event_groups"];
     put?: never;
     post?: never;
@@ -480,7 +489,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get Predefined Aliases */
+    /**
+     * Get Predefined Aliases
+     * @description Aliases of `email` in visible terms that have not ended yet (running or upcoming).
+     */
     get: operations["schedule_integration_get_predefined_aliases"];
     put?: never;
     post?: never;
@@ -499,8 +511,9 @@ export interface paths {
     };
     /**
      * Get User Groups
-     * @description Groups of `email` (case-insensitive), sorted by code: student groups of every section whose membership list contains
-     *     it, and groups the instructor with this email teaches. Membership lists are never returned.
+     * @description Groups of `email` (case-insensitive) in visible terms that have not ended yet, sorted by code: student groups of
+     *     every section whose membership list contains it, and groups the instructor with this email teaches. Membership
+     *     lists are never returned.
      */
     get: operations["schedule_integration_get_user_groups"];
     put?: never;
@@ -520,7 +533,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Get Event Groups Ics */
+    /**
+     * Get Event Groups Ics
+     * @description Meetings of the requested aliases from every visible term.
+     */
     post: operations["schedule_integration_get_event_groups_ics"];
     delete?: never;
     options?: never;
@@ -535,7 +551,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get Event Group Ics */
+    /**
+     * Get Event Group Ics
+     * @description Meetings of the alias from every visible term.
+     */
     get: operations["schedule_integration_get_event_group_ics"];
     put?: never;
     post?: never;
@@ -545,7 +564,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/": {
+  "/terms/{term_id}/schedule-config/": {
     parameters: {
       query?: never;
       header?: never;
@@ -563,7 +582,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/yaml": {
+  "/terms/{term_id}/schedule-config/yaml": {
     parameters: {
       query?: never;
       header?: never;
@@ -580,7 +599,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/yaml-file": {
+  "/terms/{term_id}/schedule-config/yaml-file": {
     parameters: {
       query?: never;
       header?: never;
@@ -597,7 +616,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/term": {
+  "/terms/{term_id}/schedule-config/term": {
     parameters: {
       query?: never;
       header?: never;
@@ -615,7 +634,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/courses": {
+  "/terms/{term_id}/schedule-config/courses": {
     parameters: {
       query?: never;
       header?: never;
@@ -633,7 +652,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/courses/{course_name}": {
+  "/terms/{term_id}/schedule-config/courses/{course_name}": {
     parameters: {
       query?: never;
       header?: never;
@@ -652,7 +671,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/instructors": {
+  "/terms/{term_id}/schedule-config/instructors": {
     parameters: {
       query?: never;
       header?: never;
@@ -670,7 +689,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/instructors/meetings-counts": {
+  "/terms/{term_id}/schedule-config/instructors/meetings-counts": {
     parameters: {
       query?: never;
       header?: never;
@@ -692,7 +711,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/instructors/{instructor_id}": {
+  "/terms/{term_id}/schedule-config/instructors/{instructor_id}": {
     parameters: {
       query?: never;
       header?: never;
@@ -711,7 +730,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/student-groups": {
+  "/terms/{term_id}/schedule-config/student-groups": {
     parameters: {
       query?: never;
       header?: never;
@@ -729,7 +748,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/student-groups/{code}": {
+  "/terms/{term_id}/schedule-config/student-groups/{code}": {
     parameters: {
       query?: never;
       header?: never;
@@ -748,7 +767,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/rooms": {
+  "/terms/{term_id}/schedule-config/rooms": {
     parameters: {
       query?: never;
       header?: never;
@@ -766,7 +785,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/schedule-config/rooms/{room_id}": {
+  "/terms/{term_id}/schedule-config/rooms/{room_id}": {
     parameters: {
       query?: never;
       header?: never;
@@ -785,7 +804,56 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/me/student-groups": {
+  "/terms/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Terms
+     * @description Terms ordered by start date. Anonymous users and non-moderators get only visible terms.
+     */
+    get: operations["terms_list_terms"];
+    put?: never;
+    /**
+     * Create Term
+     * @description Create a term, empty or copied from another term (see `copy_from`).
+     */
+    post: operations["terms_create_term"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/terms/{term_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Term Summary */
+    get: operations["terms_get_term_summary"];
+    put?: never;
+    post?: never;
+    /**
+     * Delete Term
+     * @description Delete the term with every resource, distribution upload and preference link in it.
+     */
+    delete: operations["terms_delete_term"];
+    options?: never;
+    head?: never;
+    /**
+     * Update Term Status
+     * @description Change who sees the term. The name and dates are edited with the term config.
+     */
+    patch: operations["terms_update_term_status"];
+    trace?: never;
+  };
+  "/terms/{term_id}/me/student-groups": {
     parameters: {
       query?: never;
       header?: never;
@@ -830,17 +898,6 @@ export interface components {
     BatchAliasesIcsRequest: {
       /** Aliases */
       aliases?: string[];
-    };
-    /**
-     * BlockRef
-     * @description Teaching window equal to the current dates of a term block.
-     */
-    BlockRef: {
-      /**
-       * Block
-       * @description Term block id
-       */
-      block: string;
     };
     /** Body_distributions_apply_distribution */
     Body_distributions_apply_distribution: {
@@ -1349,7 +1406,7 @@ export interface components {
        * @default []
        */
       audience: string[];
-      /** @description Explicit inclusive dates or a term block; null uses the audience semester */
+      /** @description Explicit inclusive dates or a term period; null uses the periods of the audience programs */
       active?: components["schemas"]["SessionActiveWindow"] | null;
       /**
        * Weekly Pattern
@@ -1854,6 +1911,11 @@ export interface components {
     };
     /** InstructorPreferenceForm */
     InstructorPreferenceForm: {
+      /**
+       * Term Id
+       * @description Term whose instructor profile and time slots the form edits
+       */
+      term_id: string;
       /** Instructor Id */
       instructor_id: string;
       /** Instructor Name */
@@ -2220,6 +2282,17 @@ export interface components {
       /** Actual Per Week */
       actual_per_week: number;
     };
+    /**
+     * PeriodRef
+     * @description Teaching window equal to the current dates of a term period.
+     */
+    PeriodRef: {
+      /**
+       * Period
+       * @description Term period id
+       */
+      period: string;
+    };
     /** PredefinedAliasesResponse */
     PredefinedAliasesResponse: {
       /** Event Groups */
@@ -2254,11 +2327,6 @@ export interface components {
        */
       groups: string[];
     };
-    /** PublicBlockRef */
-    PublicBlockRef: {
-      /** Block */
-      block: string;
-    };
     /** PublicComponent */
     PublicComponent: {
       /** Tag */
@@ -2274,11 +2342,11 @@ export interface components {
       audience?: string[];
       /**
        * Active
-       * @description Explicit dates or a term block; null uses the audience semester.
+       * @description Explicit dates or a term period; null uses the periods of the audience programs.
        */
       active?:
         | components["schemas"]["PublicDateRange"]
-        | components["schemas"]["PublicBlockRef"]
+        | components["schemas"]["PublicPeriodRef"]
         | null;
       /** Weekly Pattern */
       weekly_pattern?:
@@ -2296,10 +2364,10 @@ export interface components {
       /** Section Code */
       section_code: string;
       /**
-       * Blocks
-       * @description Distinct block ids referenced by session active windows; null if none.
+       * Periods
+       * @description Distinct period ids referenced by session active windows; null if none.
        */
-      blocks?: string[] | null;
+      periods?: string[] | null;
       /** Short Name */
       short_name?: string | null;
       /** Name Ru */
@@ -2357,6 +2425,11 @@ export interface components {
       /** Position */
       position?: string | null;
     };
+    /** PublicPeriodRef */
+    PublicPeriodRef: {
+      /** Period */
+      period: string;
+    };
     /** PublicProgram */
     PublicProgram: {
       /** Code */
@@ -2367,9 +2440,16 @@ export interface components {
       tracks?: components["schemas"]["PublicTrack"][];
       /** Groups */
       groups?: string[];
-      /** Time Slots */
-      time_slots?: components["schemas"]["PublicTimeSlot"][] | null;
-      semester?: components["schemas"]["PublicDateRange"] | null;
+      /**
+       * Period
+       * @description Id of term.periods; null uses term.main_period
+       */
+      period?: string | null;
+      /**
+       * Time Grid
+       * @description Id of term.time_grids; null uses term.main_time_grid
+       */
+      time_grid?: string | null;
     };
     /** PublicRoom */
     PublicRoom: {
@@ -2426,19 +2506,20 @@ export interface components {
     PublicTerm: {
       /** Name */
       name: string;
-      semester: components["schemas"]["PublicDateRange"];
-      /** Blocks */
-      blocks?: components["schemas"]["PublicTermBlock"][];
-      /** Days */
-      days: components["schemas"]["Weekday"][];
+      /** Periods */
+      periods: components["schemas"]["PublicTermPeriod"][];
+      /** Main Period */
+      main_period: string;
+      /** Time Grids */
+      time_grids: components["schemas"]["PublicTermTimeGrid"][];
+      /** Main Time Grid */
+      main_time_grid: string;
       starting_day: components["schemas"]["Weekday"];
-      /** Time Slots */
-      time_slots: components["schemas"]["PublicTimeSlot"][];
       /** Sections */
       sections?: components["schemas"]["PublicSection"][];
     };
-    /** PublicTermBlock */
-    PublicTermBlock: {
+    /** PublicTermPeriod */
+    PublicTermPeriod: {
       /**
        * Start Date
        * Format: date
@@ -2455,6 +2536,19 @@ export interface components {
       name: string;
       /** Name Ru */
       name_ru?: string | null;
+    };
+    /** PublicTermTimeGrid */
+    PublicTermTimeGrid: {
+      /** Id */
+      id: string;
+      /** Name */
+      name: string;
+      /** Name Ru */
+      name_ru?: string | null;
+      /** Days */
+      days: components["schemas"]["Weekday"][];
+      /** Time Slots */
+      time_slots: components["schemas"]["PublicTimeSlot"][];
     };
     /** PublicTimeSlot */
     PublicTimeSlot: {
@@ -2922,16 +3016,19 @@ export interface components {
        */
       groups: string[];
       /**
-       * Time Slots
-       * @description Optional custom teaching slots for this program; when set, replaces term.time_slots for this program
+       * Period
+       * @description Id of term.periods with this program's teaching dates; null uses term.main_period
        */
-      time_slots?: components["schemas"]["TermTimeSlot"][] | null;
-      /** @description Optional teaching window for this program; when set, replaces term.semester for this program */
-      semester?: components["schemas"]["DateRange"] | null;
+      period?: string | null;
+      /**
+       * Time Grid
+       * @description Id of term.time_grids with this program's teaching days and slots; null uses term.main_time_grid
+       */
+      time_grid?: string | null;
     };
     SessionActiveWindow:
       | components["schemas"]["DateRange"]
-      | components["schemas"]["BlockRef"];
+      | components["schemas"]["PeriodRef"];
     /**
      * SessionOccurrence
      * @description One concrete placed meeting (date, time, room, instructor).
@@ -3055,36 +3152,6 @@ export interface components {
       /** Studying Meetings */
       studying_meetings: components["schemas"]["ScheduledMeeting"][];
     };
-    /** TermBlock */
-    TermBlock: {
-      /**
-       * Id
-       * @description Stable block identifier referenced by session series
-       */
-      id: string;
-      /**
-       * Name
-       * @description English teaching block display name
-       */
-      name: string;
-      /**
-       * Name Ru
-       * @description Russian teaching block display name
-       */
-      name_ru?: string | null;
-      /**
-       * Start Date
-       * Format: date
-       * @description Inclusive block start date
-       */
-      start_date: string;
-      /**
-       * End Date
-       * Format: date
-       * @description Inclusive block end date
-       */
-      end_date: string;
-    };
     /** TermConfig */
     TermConfig: {
       /**
@@ -3092,66 +3159,31 @@ export interface components {
        * @description Academic term name (for example, Fall 2025)
        */
       name: string;
-      /** @description Single teaching period (start and end dates inclusive) */
-      semester: components["schemas"]["DateRange"];
       /**
-       * Blocks
-       * @description Named inclusive teaching windows; session active may reference one as {block: <id>}
+       * Periods
+       * @description Named teaching windows; programs reference them as program.period, session series as active: {period: <id>}
        */
-      blocks?: components["schemas"]["TermBlock"][];
+      periods: components["schemas"]["TermPeriod"][];
       /**
-       * Days
-       * @description Working days used by the scheduler (for example, MONDAY..SATURDAY)
-       * @default [
-       *       "MONDAY",
-       *       "TUESDAY",
-       *       "WEDNESDAY",
-       *       "THURSDAY",
-       *       "FRIDAY",
-       *       "SATURDAY"
-       *     ]
+       * Main Period
+       * @description Id of the period with the main dates of the term; programs without their own period study in it
        */
-      days: components["schemas"]["Weekday"][];
+      main_period: string;
       /**
-       * @description Starting day of the week (for example, MONDAY)
+       * Time Grids
+       * @description Named teaching days and slots; programs reference them as program.time_grid
+       */
+      time_grids: components["schemas"]["TermTimeGrid"][];
+      /**
+       * Main Time Grid
+       * @description Id of the time grid of programs without their own grid; instructor preferences use it
+       */
+      main_time_grid: string;
+      /**
+       * @description First day of the week: week numbering and every-two-weeks alternation start from it
        * @default MONDAY
        */
       starting_day: components["schemas"]["Weekday"];
-      /**
-       * Time Slots
-       * @description Teaching slots for the term
-       * @default [
-       *       {
-       *         "start_time": "09:00:00",
-       *         "end_time": "10:30:00"
-       *       },
-       *       {
-       *         "start_time": "10:40:00",
-       *         "end_time": "12:10:00"
-       *       },
-       *       {
-       *         "start_time": "12:40:00",
-       *         "end_time": "14:10:00"
-       *       },
-       *       {
-       *         "start_time": "14:20:00",
-       *         "end_time": "15:50:00"
-       *       },
-       *       {
-       *         "start_time": "16:00:00",
-       *         "end_time": "17:30:00"
-       *       },
-       *       {
-       *         "start_time": "17:40:00",
-       *         "end_time": "19:10:00"
-       *       },
-       *       {
-       *         "start_time": "19:20:00",
-       *         "end_time": "20:50:00"
-       *       }
-       *     ]
-       */
-      time_slots: components["schemas"]["TermTimeSlot"][];
       /**
        * Sections
        * @description Section-based hierarchy from dtsn.yaml
@@ -3178,18 +3210,47 @@ export interface components {
        */
       room_attributes?: components["schemas"]["RoomAttributeDef"][];
     };
+    /** TermCreate */
+    TermCreate: {
+      /**
+       * Id
+       * @description Stable term identifier used in URLs: lowercase letters, digits and single hyphens (for example, fall-2026)
+       */
+      id: string;
+      /**
+       * Name
+       * @description Academic term name (for example, Fall 2026)
+       */
+      name: string;
+      /** @description Dates of the main period */
+      semester: components["schemas"]["DateRange"];
+      /**
+       * @description Initial status
+       * @default hidden
+       */
+      status: components["schemas"]["TermStatus"];
+      /**
+       * Copy From
+       * @description Term id to copy settings, time grids, rooms, instructors and student groups from.
+       *
+       *     Periods are not copied because their dates belong to the source term: the copy gets one main period with
+       *     `semester` dates, and its programs study in it until they get their own period. Courses are not copied.
+       */
+      copy_from?: string | null;
+    };
     /** TermPartialUpdate */
     TermPartialUpdate: {
       /** Name */
       name?: string | null;
-      semester?: components["schemas"]["DateRange"] | null;
-      /** Blocks */
-      blocks?: components["schemas"]["TermBlock"][] | null;
-      /** Days */
-      days?: components["schemas"]["Weekday"][] | null;
+      /** Periods */
+      periods?: components["schemas"]["TermPeriod"][] | null;
+      /** Main Period */
+      main_period?: string | null;
+      /** Time Grids */
+      time_grids?: components["schemas"]["TermTimeGrid"][] | null;
+      /** Main Time Grid */
+      main_time_grid?: string | null;
       starting_day?: components["schemas"]["Weekday"] | null;
-      /** Time Slots */
-      time_slots?: components["schemas"]["TermTimeSlot"][] | null;
       /** Sections */
       sections?: components["schemas"]["SectionConfig"][] | null;
       /** Instructor Positions */
@@ -3200,6 +3261,99 @@ export interface components {
       course_component_tags?: string[] | null;
       /** Room Attributes */
       room_attributes?: components["schemas"]["RoomAttributeDef"][] | null;
+    };
+    /**
+     * TermPeriod
+     * @description Named teaching window: the main dates of the term, a block, or the dates of a program (for example, MFAI).
+     */
+    TermPeriod: {
+      /**
+       * Id
+       * @description Stable period identifier referenced by the term, section programs and session series
+       */
+      id: string;
+      /**
+       * Name
+       * @description English period display name
+       */
+      name: string;
+      /**
+       * Name Ru
+       * @description Russian period display name
+       */
+      name_ru?: string | null;
+      /**
+       * Start Date
+       * Format: date
+       * @description Inclusive period start date
+       */
+      start_date: string;
+      /**
+       * End Date
+       * Format: date
+       * @description Inclusive period end date
+       */
+      end_date: string;
+    };
+    /**
+     * TermStatus
+     * @enum {string}
+     */
+    TermStatus: TermStatus;
+    /** TermStatusUpdate */
+    TermStatusUpdate: {
+      /** @description New status */
+      status: components["schemas"]["TermStatus"];
+    };
+    /** TermSummary */
+    TermSummary: {
+      /**
+       * Id
+       * @description Stable term identifier used in URLs (for example, fall-2026)
+       */
+      id: string;
+      /**
+       * Name
+       * @description Academic term name (for example, Fall 2026)
+       */
+      name: string;
+      /** @description Who sees the term and whether its timetable is final */
+      status: components["schemas"]["TermStatus"];
+      /** @description Dates of the main period */
+      semester: components["schemas"]["DateRange"];
+      /** @description Bounding window of all term periods; a term is running while today is inside it */
+      teaching_window: components["schemas"]["DateRange"];
+    };
+    /**
+     * TermTimeGrid
+     * @description Named teaching days and slots: the main grid of the term or the grid of a program (for example, MFAI).
+     */
+    TermTimeGrid: {
+      /**
+       * Id
+       * @description Stable time grid identifier referenced by the term and section programs
+       */
+      id: string;
+      /**
+       * Name
+       * @description English time grid display name
+       */
+      name: string;
+      /**
+       * Name Ru
+       * @description Russian time grid display name
+       */
+      name_ru?: string | null;
+      /**
+       * Days
+       * @description Teaching weekdays of this grid
+       */
+      days: components["schemas"]["Weekday"][];
+      /**
+       * Time Slots
+       * @description Teaching slots of this grid
+       */
+      time_slots: components["schemas"]["TermTimeSlot"][];
     };
     /** TermTimeSlot */
     TermTimeSlot: {
@@ -3444,7 +3598,6 @@ export interface components {
 }
 export type SchemaBatchAliasesIcsRequest =
   components["schemas"]["BatchAliasesIcsRequest"];
-export type SchemaBlockRef = components["schemas"]["BlockRef"];
 export type SchemaBodyDistributionsApplyDistribution =
   components["schemas"]["Body_distributions_apply_distribution"];
 export type SchemaBodyDistributionsPreviewDistribution =
@@ -3520,12 +3673,12 @@ export type SchemaOutlookIssue = components["schemas"]["OutlookIssue"];
 export type SchemaParseLocationStringResponse =
   components["schemas"]["ParseLocationStringResponse"];
 export type SchemaPerWeekIssue = components["schemas"]["PerWeekIssue"];
+export type SchemaPeriodRef = components["schemas"]["PeriodRef"];
 export type SchemaPredefinedAliasesResponse =
   components["schemas"]["PredefinedAliasesResponse"];
 export type SchemaPreferenceShareLinkResponse =
   components["schemas"]["PreferenceShareLinkResponse"];
 export type SchemaProgramTrack = components["schemas"]["ProgramTrack"];
-export type SchemaPublicBlockRef = components["schemas"]["PublicBlockRef"];
 export type SchemaPublicComponent = components["schemas"]["PublicComponent"];
 export type SchemaPublicComponentSessionSeries =
   components["schemas"]["PublicComponentSessionSeries"];
@@ -3534,6 +3687,7 @@ export type SchemaPublicCourseInstructor =
   components["schemas"]["PublicCourseInstructor"];
 export type SchemaPublicDateRange = components["schemas"]["PublicDateRange"];
 export type SchemaPublicInstructor = components["schemas"]["PublicInstructor"];
+export type SchemaPublicPeriodRef = components["schemas"]["PublicPeriodRef"];
 export type SchemaPublicProgram = components["schemas"]["PublicProgram"];
 export type SchemaPublicRoom = components["schemas"]["PublicRoom"];
 export type SchemaPublicSection = components["schemas"]["PublicSection"];
@@ -3542,7 +3696,9 @@ export type SchemaPublicSessionOccurrence =
 export type SchemaPublicStudentGroup =
   components["schemas"]["PublicStudentGroup"];
 export type SchemaPublicTerm = components["schemas"]["PublicTerm"];
-export type SchemaPublicTermBlock = components["schemas"]["PublicTermBlock"];
+export type SchemaPublicTermPeriod = components["schemas"]["PublicTermPeriod"];
+export type SchemaPublicTermTimeGrid =
+  components["schemas"]["PublicTermTimeGrid"];
 export type SchemaPublicTimeSlot = components["schemas"]["PublicTimeSlot"];
 export type SchemaPublicTimetable = components["schemas"]["PublicTimetable"];
 export type SchemaPublicTrack = components["schemas"]["PublicTrack"];
@@ -3575,10 +3731,14 @@ export type SchemaStudentEmailIssue =
 export type SchemaStudentIssue = components["schemas"]["StudentIssue"];
 export type SchemaStudentsGroups = components["schemas"]["StudentsGroups"];
 export type SchemaTeacherIssue = components["schemas"]["TeacherIssue"];
-export type SchemaTermBlock = components["schemas"]["TermBlock"];
 export type SchemaTermConfig = components["schemas"]["TermConfig"];
+export type SchemaTermCreate = components["schemas"]["TermCreate"];
 export type SchemaTermPartialUpdate =
   components["schemas"]["TermPartialUpdate"];
+export type SchemaTermPeriod = components["schemas"]["TermPeriod"];
+export type SchemaTermStatusUpdate = components["schemas"]["TermStatusUpdate"];
+export type SchemaTermSummary = components["schemas"]["TermSummary"];
+export type SchemaTermTimeGrid = components["schemas"]["TermTimeGrid"];
 export type SchemaTermTimeSlot = components["schemas"]["TermTimeSlot"];
 export type SchemaUnbookedIssue = components["schemas"]["UnbookedIssue"];
 export type SchemaUnplacedIssue = components["schemas"]["UnplacedIssue"];
@@ -3603,7 +3763,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -3617,13 +3779,24 @@ export interface operations {
           "application/json": components["schemas"]["BookingReview"];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   bookings_start_book_job: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -3656,7 +3829,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -3689,7 +3864,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -3838,7 +4015,9 @@ export interface operations {
         limit?: number;
       };
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -3869,6 +4048,7 @@ export interface operations {
       header?: never;
       path: {
         upload_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -3900,6 +4080,7 @@ export interface operations {
       header?: never;
       path: {
         upload_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -3929,7 +4110,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -3962,7 +4145,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -3995,7 +4180,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4009,13 +4196,24 @@ export interface operations {
           "application/json": components["schemas"]["InstructorPreferenceForm"];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   instructor_preferences_update_my_preferences: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -4050,6 +4248,7 @@ export interface operations {
       header?: never;
       path: {
         instructor_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -4145,7 +4344,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -4282,7 +4483,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4296,13 +4499,24 @@ export interface operations {
           "application/json": components["schemas"]["PublicTimetable"];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   schedule_get_my_groups: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4316,6 +4530,15 @@ export interface operations {
           "application/json": components["schemas"]["StudentsGroups"][];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   schedule_get_group_schedule: {
@@ -4324,6 +4547,7 @@ export interface operations {
       header?: never;
       path: {
         group_code: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -4355,6 +4579,7 @@ export interface operations {
       header?: never;
       path: {
         instructor_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -4384,7 +4609,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4396,6 +4623,15 @@ export interface operations {
         };
         content: {
           "application/json": unknown;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };
@@ -4550,7 +4786,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4564,13 +4802,24 @@ export interface operations {
           "application/json": components["schemas"]["ScheduleConfig"];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   schedule_config_put_schedule_config: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -4603,7 +4852,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -4636,7 +4887,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -4669,7 +4922,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4680,7 +4935,16 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["TermConfig"] | null;
+          "application/json": components["schemas"]["TermConfig"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };
@@ -4689,7 +4953,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -4722,7 +4988,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4736,13 +5004,24 @@ export interface operations {
           "application/json": components["schemas"]["CourseConfig"][];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   schedule_config_create_course: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -4777,6 +5056,7 @@ export interface operations {
       header?: never;
       path: {
         course_name: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -4808,6 +5088,7 @@ export interface operations {
       header?: never;
       path: {
         course_name: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -4843,6 +5124,7 @@ export interface operations {
       header?: never;
       path: {
         course_name: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -4870,7 +5152,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4884,13 +5168,24 @@ export interface operations {
           "application/json": components["schemas"]["Instructor"][];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   schedule_config_create_instructor: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -4925,7 +5220,9 @@ export interface operations {
         instructor_id?: string[] | null;
       };
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -4956,6 +5253,7 @@ export interface operations {
       header?: never;
       path: {
         instructor_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -4987,6 +5285,7 @@ export interface operations {
       header?: never;
       path: {
         instructor_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -5022,6 +5321,7 @@ export interface operations {
       header?: never;
       path: {
         instructor_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -5049,7 +5349,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -5063,13 +5365,24 @@ export interface operations {
           "application/json": components["schemas"]["StudentsGroups"][];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   schedule_config_create_student_group: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -5104,6 +5417,7 @@ export interface operations {
       header?: never;
       path: {
         code: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -5135,6 +5449,7 @@ export interface operations {
       header?: never;
       path: {
         code: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -5170,6 +5485,7 @@ export interface operations {
       header?: never;
       path: {
         code: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -5197,7 +5513,9 @@ export interface operations {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
@@ -5211,13 +5529,24 @@ export interface operations {
           "application/json": components["schemas"]["Room"][];
         };
       };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
     };
   };
   schedule_config_create_room: {
     parameters: {
       query?: never;
       header?: never;
-      path?: never;
+      path: {
+        term_id: string;
+      };
       cookie?: never;
     };
     requestBody: {
@@ -5252,6 +5581,7 @@ export interface operations {
       header?: never;
       path: {
         room_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -5283,6 +5613,7 @@ export interface operations {
       header?: never;
       path: {
         room_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -5318,6 +5649,7 @@ export interface operations {
       header?: never;
       path: {
         room_id: string;
+        term_id: string;
       };
       cookie?: never;
     };
@@ -5341,7 +5673,7 @@ export interface operations {
       };
     };
   };
-  users_get_my_student_groups: {
+  terms_list_terms: {
     parameters: {
       query?: never;
       header?: never;
@@ -5356,7 +5688,166 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
+          "application/json": components["schemas"]["TermSummary"][];
+        };
+      };
+    };
+  };
+  terms_create_term: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TermCreate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TermSummary"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  terms_get_term_summary: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        term_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TermSummary"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  terms_delete_term: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        term_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  terms_update_term_status: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        term_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TermStatusUpdate"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TermSummary"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  users_get_my_student_groups: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        term_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
           "application/json": string[];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };
@@ -5511,6 +6002,11 @@ export enum StudentIssueIssue_type {
 }
 export enum TeacherIssueIssue_type {
   teacher = "teacher",
+}
+export enum TermStatus {
+  hidden = "hidden",
+  preliminary = "preliminary",
+  published = "published",
 }
 export enum UnbookedIssueIssue_type {
   unbooked = "unbooked",

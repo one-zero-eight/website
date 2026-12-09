@@ -31,16 +31,7 @@ import type { Meeting } from "./timetableViewerModel.ts";
 const config = {
   term: {
     name: "Fall",
-    semester: { start_date: "2026-09-01", end_date: "2026-09-30" },
-    days: [
-      Weekday.MONDAY,
-      Weekday.TUESDAY,
-      Weekday.WEDNESDAY,
-      Weekday.THURSDAY,
-      Weekday.FRIDAY,
-    ],
     starting_day: Weekday.MONDAY,
-    time_slots: [{ start_time: "16:00:00", end_time: "17:30:00" }],
     sections: [
       {
         code: "core",
@@ -49,12 +40,45 @@ const config = {
           {
             code: "B25",
             name: "B25",
-            semester: { start_date: "2026-09-07", end_date: "2026-09-30" },
+            period: "period-B25",
             tracks: [{ code: "CSE", name: "CSE", groups: ["B25-CSE-04"] }],
           },
         ],
       },
     ],
+    periods: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основной",
+        ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+      },
+      ...[
+        {
+          id: "period-B25",
+          name: "B25",
+          start_date: "2026-09-07",
+          end_date: "2026-09-30",
+        },
+      ],
+    ],
+    main_period: "main",
+    time_grids: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основная",
+        days: [
+          Weekday.MONDAY,
+          Weekday.TUESDAY,
+          Weekday.WEDNESDAY,
+          Weekday.THURSDAY,
+          Weekday.FRIDAY,
+        ],
+        time_slots: [{ start_time: "16:00:00", end_time: "17:30:00" }],
+      },
+    ],
+    main_time_grid: "main",
   },
   students_groups: [
     { code: "B25-CSE-04", name: "B25-CSE-04", estimated_size: 20 },

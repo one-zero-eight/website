@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { CourseBlocksEditor } from "./CourseBlocksEditor.tsx";
 import { buildCoursesTabSections } from "./coursesTabSections.ts";
 import type { SchemaScheduleConfig } from "@/api/schedule-assistant/types.ts";
-import { activeForBlock } from "@/components/schedule-assistant/timetable/sessionWindows.ts";
+import { activeForPeriod } from "@/components/schedule-assistant/timetable/sessionWindows.ts";
 
 const blocks = [
   {
@@ -23,7 +23,11 @@ const blocks = [
   },
 ];
 const config = {
-  term: { blocks, sections: [{ code: "main", name: "Main", programs: [] }] },
+  term: {
+    periods: blocks,
+    main_period: "main",
+    sections: [{ code: "main", name: "Main", programs: [] }],
+  },
   courses: [
     {
       name: "Only second",
@@ -33,7 +37,7 @@ const config = {
           tag: "lec",
           sessions: [
             {
-              active: activeForBlock("b"),
+              active: activeForPeriod("b"),
             },
           ],
         },
@@ -51,10 +55,10 @@ const config = {
         tag,
         sessions: [
           {
-            active: activeForBlock("a"),
+            active: activeForPeriod("a"),
           },
           {
-            active: activeForBlock("b"),
+            active: activeForPeriod("b"),
           },
         ],
       })),

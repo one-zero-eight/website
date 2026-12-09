@@ -1,3 +1,8 @@
+import type { Weekday } from "@/api/schedule-assistant/types.ts";
+import {
+  termMainGrid,
+  termSemester,
+} from "@/components/schedule-assistant/config/termCalendar.ts";
 import type { TimetableViewConfig as SchemaScheduleConfig } from "./timetableViewTypes.ts";
 import type {
   SchemaSectionProgram,
@@ -53,7 +58,7 @@ export function termResolvedTimeSlots(
 ): ResolvedTimeSlot[] {
   const out: ResolvedTimeSlot[] = [];
   const seen = new Set<string>();
-  for (const slot of config?.term?.time_slots || []) {
+  for (const slot of config ? termMainGrid(config.term).time_slots : []) {
     const resolved = slotFromTermLike(slot);
     if (!resolved || seen.has(resolved.start)) continue;
     seen.add(resolved.start);
@@ -62,11 +67,16 @@ export function termResolvedTimeSlots(
   return out;
 }
 
+/** Slots of the program's term time grid; programs without one use `fallback` (the term slots). */
 export function programResolvedTimeSlots(
+  config: SchemaScheduleConfig | null | undefined,
   program: SchemaSectionProgram | null | undefined,
   fallback: ResolvedTimeSlot[],
 ): ResolvedTimeSlot[] {
-  const custom = program?.time_slots;
+  const timeGrid = program?.time_grid
+    ? config?.term?.time_grids?.find((grid) => grid.id === program.time_grid)
+    : undefined;
+  const custom = timeGrid?.time_slots;
   if (!custom?.length) return fallback;
   const out: ResolvedTimeSlot[] = [];
   const seen = new Set<string>();
@@ -100,19 +110,27 @@ export function buildGroupToProgramMap(
 export function termSemesterRange(
   config: SchemaScheduleConfig | null | undefined,
 ): ResolvedDateRange | null {
-  const semester = config?.term?.semester;
-  const start = String(semester?.start_date ?? "").slice(0, 10);
-  const end = String(semester?.end_date ?? "").slice(0, 10);
-  if (!start || !end) return null;
-  return { start_date: start, end_date: end };
+  if (!config) return null;
+  const semester = termSemester(config.term);
+  return {
+    start_date: semester.start_date.slice(0, 10),
+    end_date: semester.end_date.slice(0, 10),
+  };
 }
 
+/** Dates of the program's term period; programs without one use `fallback` (the term semester). */
 export function programSemesterRange(
+  config: SchemaScheduleConfig | null | undefined,
   program: SchemaSectionProgram | null | undefined,
   fallback: ResolvedDateRange | null,
 ): ResolvedDateRange | null {
-  const start = String(program?.semester?.start_date ?? "").slice(0, 10);
-  const end = String(program?.semester?.end_date ?? "").slice(0, 10);
+  const period = program?.period
+    ? config?.term?.periods?.find(
+        (candidate) => candidate.id === program.period,
+      )
+    : undefined;
+  const start = String(period?.start_date ?? "").slice(0, 10);
+  const end = String(period?.end_date ?? "").slice(0, 10);
   if (start && end) return { start_date: start, end_date: end };
   return fallback;
 }
@@ -135,22 +153,49 @@ export function resolveAudienceSemester(
   const groups = expandStudentGroupSelectors(config ?? null, audienceTokens);
   if (!groups.length) return termRange;
 
-  let start = termRange.start_date;
-  let end = termRange.end_date;
-  let sawProgram = false;
+  // Program periods replace, rather than intersect, the term default, so they may extend beyond it.
+  let start = "";
+  let end = "";
   for (const groupId of groups) {
-    const window = programSemesterRange(
-      groupToProgram.get(String(groupId)) ?? null,
-      termRange,
-    );
-    if (!window) continue;
-    sawProgram = true;
-    if (window.start_date > start) start = window.start_date;
-    if (window.end_date < end) end = window.end_date;
+    const window =
+      programSemesterRange(
+        config,
+        groupToProgram.get(String(groupId)) ?? null,
+        termRange,
+      ) ?? termRange;
+    if (!start || window.start_date > start) start = window.start_date;
+    if (!end || window.end_date < end) end = window.end_date;
   }
-  if (!sawProgram) return termRange;
   if (start > end) return null;
   return { start_date: start, end_date: end };
+}
+
+/** Weekdays shared by the audience programs' grids. An unassigned audience uses the main grid. */
+export function audienceTeachingDays(
+  config: SchemaScheduleConfig,
+  audienceTokens: string[],
+): Set<Weekday> {
+  const mainGrid = termMainGrid(config.term);
+  const groupPrograms = buildGroupToProgramMap(config);
+  const groups = expandStudentGroupSelectors(config, audienceTokens);
+  const daysByAudience: Weekday[][] = [];
+  for (const token of groups.length ? groups : audienceTokens) {
+    const program = token.startsWith("@")
+      ? findProgramByNameOrCode(config, token.slice(1).split("/")[0])
+      : groupPrograms.get(token);
+    const grid = program?.time_grid
+      ? config.term.time_grids.find(
+          (candidate) => candidate.id === program.time_grid,
+        )
+      : mainGrid;
+    if (!grid) throw new Error(`Unknown time grid for audience ${token}`);
+    daysByAudience.push(grid.days);
+  }
+  return new Set(
+    (daysByAudience[0] ?? mainGrid.days).filter((day) =>
+      daysByAudience.every((days) => days.includes(day)),
+    ),
+  );
 }
 
 export function findProgramByNameOrCode(

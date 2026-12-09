@@ -19,6 +19,7 @@ import {
   renameStudentGroupInTerm,
 } from "@/components/schedule-assistant/config/scheduleConfigUtils.ts";
 import { getNormalizedTrack } from "@/components/schedule-assistant/settings/groups/normalizeTrackFromSectionProgram.ts";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { useToast } from "@/components/toast";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
@@ -56,20 +57,26 @@ function useScheduleConfigInvalidation() {
   }, [queryClient]);
 }
 
-const coursesQueryKey = $scheduleAssistant.queryOptions(
-  "get",
-  "/schedule-config/courses",
-).queryKey;
+function coursesQueryKey(termId: string) {
+  return $scheduleAssistant.queryOptions(
+    "get",
+    "/terms/{term_id}/schedule-config/courses",
+    {
+      params: { path: { term_id: termId } },
+    },
+  ).queryKey;
+}
 
 function useCoursesCacheWrite() {
   const queryClient = useQueryClient();
+  const termId = useTermId();
   return useCallback(
     (
       updater: (prev: SchemaCourseConfig[] | undefined) => SchemaCourseConfig[],
     ) => {
-      queryClient.setQueryData(coursesQueryKey, updater);
+      queryClient.setQueryData(coursesQueryKey(termId), updater);
     },
-    [queryClient],
+    [queryClient, termId],
   );
 }
 
@@ -97,23 +104,58 @@ function useScheduleConfigMutationToast() {
 }
 
 export function useTermQuery() {
-  return $scheduleAssistant.useQuery("get", "/schedule-config/term");
+  const termId = useTermId();
+  return $scheduleAssistant.useQuery(
+    "get",
+    "/terms/{term_id}/schedule-config/term",
+    {
+      params: { path: { term_id: termId } },
+    },
+  );
 }
 
 export function useCoursesQuery() {
-  return $scheduleAssistant.useQuery("get", "/schedule-config/courses");
+  const termId = useTermId();
+  return $scheduleAssistant.useQuery(
+    "get",
+    "/terms/{term_id}/schedule-config/courses",
+    {
+      params: { path: { term_id: termId } },
+    },
+  );
 }
 
 export function useRoomsQuery() {
-  return $scheduleAssistant.useQuery("get", "/schedule-config/rooms");
+  const termId = useTermId();
+  return $scheduleAssistant.useQuery(
+    "get",
+    "/terms/{term_id}/schedule-config/rooms",
+    {
+      params: { path: { term_id: termId } },
+    },
+  );
 }
 
 export function useInstructorsQuery() {
-  return $scheduleAssistant.useQuery("get", "/schedule-config/instructors");
+  const termId = useTermId();
+  return $scheduleAssistant.useQuery(
+    "get",
+    "/terms/{term_id}/schedule-config/instructors",
+    {
+      params: { path: { term_id: termId } },
+    },
+  );
 }
 
 export function useStudentGroupsQuery() {
-  return $scheduleAssistant.useQuery("get", "/schedule-config/student-groups");
+  const termId = useTermId();
+  return $scheduleAssistant.useQuery(
+    "get",
+    "/terms/{term_id}/schedule-config/student-groups",
+    {
+      params: { path: { term_id: termId } },
+    },
+  );
 }
 
 export function useConfig() {
@@ -181,10 +223,11 @@ export function useScheduleConfig() {
 }
 
 export function useRoom(roomId: string) {
+  const termId = useTermId();
   const query = $scheduleAssistant.useQuery(
     "get",
-    "/schedule-config/rooms",
-    {},
+    "/terms/{term_id}/schedule-config/rooms",
+    { params: { path: { term_id: termId } } },
     {
       select: (rooms) => {
         const roomIndex = rooms.findIndex((room) => room.id === roomId);
@@ -206,10 +249,11 @@ export function useRoom(roomId: string) {
 }
 
 export function useCourse(courseIndex: number) {
+  const termId = useTermId();
   const query = $scheduleAssistant.useQuery(
     "get",
-    "/schedule-config/courses",
-    undefined,
+    "/terms/{term_id}/schedule-config/courses",
+    { params: { path: { term_id: termId } } },
     {
       select: (courses) => ({
         course: courses[courseIndex],
@@ -274,10 +318,11 @@ export function useTrack(
 }
 
 export function useStudentGroup(groupCode: string) {
+  const termId = useTermId();
   const query = $scheduleAssistant.useQuery(
     "get",
-    "/schedule-config/student-groups",
-    {},
+    "/terms/{term_id}/schedule-config/student-groups",
+    { params: { path: { term_id: termId } } },
     {
       select: (groups) =>
         groups.find((group) => group.code === groupCode) ?? null,
@@ -294,10 +339,11 @@ export function useStudentGroup(groupCode: string) {
 }
 
 export function useInstructor(instructorIndex: number) {
+  const termId = useTermId();
   const query = $scheduleAssistant.useQuery(
     "get",
-    "/schedule-config/instructors",
-    {},
+    "/terms/{term_id}/schedule-config/instructors",
+    { params: { path: { term_id: termId } } },
     {
       select: (instructors) => ({
         instructor: instructors[instructorIndex],
@@ -330,28 +376,40 @@ export function useSemesterSettings() {
 export function useUpdateTermMutation() {
   const invalidate = useScheduleConfigInvalidation();
   const onError = useScheduleConfigMutationToast();
-  return $scheduleAssistant.useMutation("put", "/schedule-config/term", {
-    onSuccess: invalidate,
-    onError,
-  });
+  return $scheduleAssistant.useMutation(
+    "put",
+    "/terms/{term_id}/schedule-config/term",
+    {
+      onSuccess: invalidate,
+      onError,
+    },
+  );
 }
 
 export function useUploadScheduleConfigYamlMutation() {
   const invalidate = useScheduleConfigInvalidation();
   const onError = useScheduleConfigMutationToast();
-  return $scheduleAssistant.useMutation("put", "/schedule-config/yaml", {
-    onSuccess: invalidate,
-    onError,
-  });
+  return $scheduleAssistant.useMutation(
+    "put",
+    "/terms/{term_id}/schedule-config/yaml",
+    {
+      onSuccess: invalidate,
+      onError,
+    },
+  );
 }
 
 export function useCreateRoomMutation() {
   const invalidate = useScheduleConfigInvalidation();
   const onError = useScheduleConfigMutationToast();
-  return $scheduleAssistant.useMutation("post", "/schedule-config/rooms", {
-    onSuccess: invalidate,
-    onError,
-  });
+  return $scheduleAssistant.useMutation(
+    "post",
+    "/terms/{term_id}/schedule-config/rooms",
+    {
+      onSuccess: invalidate,
+      onError,
+    },
+  );
 }
 
 export function useUpdateRoomMutation() {
@@ -359,7 +417,7 @@ export function useUpdateRoomMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "put",
-    "/schedule-config/rooms/{room_id}",
+    "/terms/{term_id}/schedule-config/rooms/{room_id}",
     {
       onSuccess: invalidate,
       onError,
@@ -372,7 +430,7 @@ export function useDeleteRoomMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "delete",
-    "/schedule-config/rooms/{room_id}",
+    "/terms/{term_id}/schedule-config/rooms/{room_id}",
     {
       onSuccess: invalidate,
       onError,
@@ -385,7 +443,7 @@ export function useCreateInstructorMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "post",
-    "/schedule-config/instructors",
+    "/terms/{term_id}/schedule-config/instructors",
     {
       onSuccess: invalidate,
       onError,
@@ -398,7 +456,7 @@ export function useUpdateInstructorMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "put",
-    "/schedule-config/instructors/{instructor_id}",
+    "/terms/{term_id}/schedule-config/instructors/{instructor_id}",
     {
       onSuccess: invalidate,
       onError,
@@ -411,7 +469,7 @@ export function useDeleteInstructorMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "delete",
-    "/schedule-config/instructors/{instructor_id}",
+    "/terms/{term_id}/schedule-config/instructors/{instructor_id}",
     {
       onSuccess: invalidate,
       onError,
@@ -422,36 +480,42 @@ export function useDeleteInstructorMutation() {
 export function useCreateCourseMutation() {
   const writeCourses = useCoursesCacheWrite();
   const onError = useScheduleConfigMutationToast();
-  return $scheduleAssistant.useMutation("post", "/schedule-config/courses", {
-    onSuccess: (saved) => {
-      writeCourses((prev) => (prev ? [...prev, saved] : [saved]));
+  return $scheduleAssistant.useMutation(
+    "post",
+    "/terms/{term_id}/schedule-config/courses",
+    {
+      onSuccess: (saved) => {
+        writeCourses((prev) => (prev ? [...prev, saved] : [saved]));
+      },
+      onError,
     },
-    onError,
-  });
+  );
 }
 
 export function useUpdateCourseMutation() {
   const queryClient = useQueryClient();
+  const termId = useTermId();
   const writeCourses = useCoursesCacheWrite();
   const onErrorToast = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "put",
-    "/schedule-config/courses/{course_name}",
+    "/terms/{term_id}/schedule-config/courses/{course_name}",
     {
       onMutate: async (variables) => {
         const pathName = variables.params.path.course_name;
         const body = variables.body;
-        const previous =
-          queryClient.getQueryData<SchemaCourseConfig[]>(coursesQueryKey);
+        const previous = queryClient.getQueryData<SchemaCourseConfig[]>(
+          coursesQueryKey(termId),
+        );
         // Apply optimistic data before cancelQueries yields, so a closing modal
         // cannot remount before the timetable sees the new course.
         writeCourses((prev) => replaceCourseInList(prev, pathName, body));
-        await queryClient.cancelQueries({ queryKey: coursesQueryKey });
+        await queryClient.cancelQueries({ queryKey: coursesQueryKey(termId) });
         return { previous };
       },
       onError: (error, _variables, context) => {
         if (context?.previous) {
-          queryClient.setQueryData(coursesQueryKey, context.previous);
+          queryClient.setQueryData(coursesQueryKey(termId), context.previous);
         }
         onErrorToast(error);
       },
@@ -470,7 +534,7 @@ export function useDeleteCourseMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "delete",
-    "/schedule-config/courses/{course_name}",
+    "/terms/{term_id}/schedule-config/courses/{course_name}",
     {
       onSuccess: (_data, variables) => {
         const pathName = variables.params.path.course_name;
@@ -488,7 +552,7 @@ export function useCreateStudentGroupMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "post",
-    "/schedule-config/student-groups",
+    "/terms/{term_id}/schedule-config/student-groups",
     {
       onSuccess: invalidate,
       onError,
@@ -501,7 +565,7 @@ export function useUpdateStudentGroupMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "put",
-    "/schedule-config/student-groups/{code}",
+    "/terms/{term_id}/schedule-config/student-groups/{code}",
     {
       onSuccess: invalidate,
       onError,
@@ -514,7 +578,7 @@ export function useDeleteStudentGroupMutation() {
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
     "delete",
-    "/schedule-config/student-groups/{code}",
+    "/terms/{term_id}/schedule-config/student-groups/{code}",
     {
       onSuccess: invalidate,
       onError,
@@ -526,6 +590,7 @@ export function useUpdateProgramMutation(
   sectionCode: string,
   programIndex: number,
 ) {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const {
     mutate: updateTerm,
@@ -545,6 +610,7 @@ export function useUpdateProgramMutation(
       if (!term) return;
       updateTerm(
         {
+          params: { path: { term_id: termId } },
           body: mutateProgramInTerm(term, sectionCode, programIndex, mutator),
         },
         {
@@ -553,13 +619,14 @@ export function useUpdateProgramMutation(
         },
       );
     },
-    [programIndex, sectionCode, term, updateTerm],
+    [programIndex, sectionCode, term, updateTerm, termId],
   );
 
   return { updateProgram, isPending, isError, error };
 }
 
 export function usePatchTermMutation() {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const {
     mutate: updateTerm,
@@ -571,15 +638,16 @@ export function usePatchTermMutation() {
   const patchTerm = useCallback(
     (patch: (current: SchemaTermConfig) => SchemaTermConfig) => {
       if (!term) return;
-      updateTerm({ body: patch(term) });
+      updateTerm({ params: { path: { term_id: termId } }, body: patch(term) });
     },
-    [term, updateTerm],
+    [term, updateTerm, termId],
   );
 
   return { patchTerm, isPending, isError, error };
 }
 
 export function usePatchRoomMutation(roomId: string) {
+  const termId = useTermId();
   const { room } = useRoom(roomId);
   const { mutate, isPending, isError, error } = useUpdateRoomMutation();
 
@@ -587,22 +655,23 @@ export function usePatchRoomMutation(roomId: string) {
     (patch: Partial<SchemaRoom>) => {
       if (!room) return;
       mutate({
-        params: { path: { room_id: roomId } },
+        params: { path: { term_id: termId, room_id: roomId } },
         body: { ...room, ...patch },
       });
     },
-    [mutate, room, roomId],
+    [mutate, room, roomId, termId],
   );
 
   return { patchRoom, isPending, isError, error };
 }
 
 export function usePatchInstructorMutation(instructorId: string | undefined) {
+  const termId = useTermId();
   const { mutate, isPending, isError, error } = useUpdateInstructorMutation();
   const query = $scheduleAssistant.useQuery(
     "get",
-    "/schedule-config/instructors",
-    {},
+    "/terms/{term_id}/schedule-config/instructors",
+    { params: { path: { term_id: termId } } },
     {
       enabled: !!instructorId,
       select: (instructors) =>
@@ -614,25 +683,26 @@ export function usePatchInstructorMutation(instructorId: string | undefined) {
     (patch: Partial<SchemaInstructor>) => {
       if (!instructorId || !query.data) return;
       mutate({
-        params: { path: { instructor_id: instructorId } },
+        params: { path: { term_id: termId, instructor_id: instructorId } },
         body: {
           ...query.data,
           ...patch,
         },
       });
     },
-    [instructorId, mutate, query.data],
+    [instructorId, mutate, query.data, termId],
   );
 
   return { patchInstructor, isPending, isError, error };
 }
 
 export function usePatchCourseMutation(courseName: string | undefined) {
+  const termId = useTermId();
   const { mutate, isPending, isError, error } = useUpdateCourseMutation();
   const query = $scheduleAssistant.useQuery(
     "get",
-    "/schedule-config/courses",
-    undefined,
+    "/terms/{term_id}/schedule-config/courses",
+    { params: { path: { term_id: termId } } },
     {
       enabled: !!courseName,
       select: (courses) => courses.find((course) => course.name === courseName),
@@ -643,17 +713,18 @@ export function usePatchCourseMutation(courseName: string | undefined) {
     (patch: Partial<SchemaCourseConfig>) => {
       if (!courseName || !query.data) return;
       mutate({
-        params: { path: { course_name: courseName } },
+        params: { path: { term_id: termId, course_name: courseName } },
         body: { ...query.data, ...patch },
       });
     },
-    [courseName, mutate, query.data],
+    [courseName, mutate, query.data, termId],
   );
 
   return { patchCourse, isPending, isError, error };
 }
 
 export function usePatchStudentGroupMutation(groupCode: string) {
+  const termId = useTermId();
   const { studentGroup } = useStudentGroup(groupCode);
   const { mutate, isPending, isError, error } = useUpdateStudentGroupMutation();
 
@@ -661,11 +732,11 @@ export function usePatchStudentGroupMutation(groupCode: string) {
     (patch: Partial<SchemaStudentsGroups>) => {
       if (!studentGroup) return;
       mutate({
-        params: { path: { code: groupCode } },
+        params: { path: { term_id: termId, code: groupCode } },
         body: { ...studentGroup, ...patch },
       });
     },
-    [groupCode, mutate, studentGroup],
+    [groupCode, mutate, studentGroup, termId],
   );
 
   return { patchStudentGroup, isPending, isError, error };
@@ -685,6 +756,7 @@ function courseReferencesStudentGroup(
 }
 
 export function useAddProgramToSection() {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const {
     mutate: updateTerm,
@@ -707,17 +779,18 @@ export function useAddProgramToSection() {
       if (!section) return;
       section.programs.push(program);
       updateTerm(
-        { body: nextTerm },
+        { params: { path: { term_id: termId } }, body: nextTerm },
         { onSuccess: () => options?.onSuccess?.() },
       );
     },
-    [term, updateTerm],
+    [term, updateTerm, termId],
   );
 
   return { addProgram, isPending, isError, error };
 }
 
 export function useAddSection() {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const {
     mutate: updateTerm,
@@ -744,7 +817,7 @@ export function useAddSection() {
         { code, name, name_ru: nameRu || null, programs: [] },
       ];
       updateTerm(
-        { body: nextTerm },
+        { params: { path: { term_id: termId } }, body: nextTerm },
         {
           onSuccess: () => {
             onSuccess?.();
@@ -752,13 +825,14 @@ export function useAddSection() {
         },
       );
     },
-    [term, updateTerm],
+    [term, updateTerm, termId],
   );
 
   return { addSection, isPending, isError, error };
 }
 
 export function useDeleteSection() {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const {
     mutate: updateTerm,
@@ -782,7 +856,7 @@ export function useDeleteSection() {
         (candidate) => candidate.code !== code,
       );
       updateTerm(
-        { body: nextTerm },
+        { params: { path: { term_id: termId } }, body: nextTerm },
         {
           onSuccess: () => {
             onSuccess?.();
@@ -790,7 +864,7 @@ export function useDeleteSection() {
         },
       );
     },
-    [term, updateTerm],
+    [term, updateTerm, termId],
   );
 
   return { deleteSection, isPending, isError, error };
@@ -800,6 +874,7 @@ export function useDeleteProgramFromSection(
   sectionCode: string,
   programIndex: number,
 ) {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const {
     mutate: updateTerm,
@@ -816,13 +891,14 @@ export function useDeleteProgramFromSection(
     );
     if (!section?.programs?.[programIndex]) return;
     section.programs.splice(programIndex, 1);
-    updateTerm({ body: nextTerm });
-  }, [programIndex, sectionCode, term, updateTerm]);
+    updateTerm({ params: { path: { term_id: termId } }, body: nextTerm });
+  }, [programIndex, sectionCode, term, updateTerm, termId]);
 
   return { deleteProgram, isPending, isError, error };
 }
 
 export function useMoveProgramInSection(sectionCode: string) {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const {
     mutate: updateTerm,
@@ -848,15 +924,16 @@ export function useMoveProgramInSection(sectionCode: string) {
         return;
       const [moved] = section.programs.splice(fromIndex, 1);
       section.programs.splice(toIndex, 0, moved);
-      updateTerm({ body: nextTerm });
+      updateTerm({ params: { path: { term_id: termId } }, body: nextTerm });
     },
-    [sectionCode, term, updateTerm],
+    [sectionCode, term, updateTerm, termId],
   );
 
   return { moveProgram, isPending, isError, error };
 }
 
 export function useRenameStudentGroup() {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const { data: courses } = useCoursesQuery();
   const { data: studentGroups } = useStudentGroupsQuery();
@@ -879,7 +956,7 @@ export function useRenameStudentGroup() {
       if (!group) return;
 
       await updateStudentGroup({
-        params: { path: { code: oldCode } },
+        params: { path: { term_id: termId, code: oldCode } },
         body: { ...group, code: newCode },
       });
 
@@ -891,12 +968,13 @@ export function useRenameStudentGroup() {
           newCode,
         );
         await updateCourse({
-          params: { path: { course_name: course.name } },
+          params: { path: { term_id: termId, course_name: course.name } },
           body: updatedCourse,
         });
       }
 
       await updateTerm({
+        params: { path: { term_id: termId } },
         body: renameStudentGroupInTerm(term, oldCode, newCode),
       });
     },
@@ -907,6 +985,7 @@ export function useRenameStudentGroup() {
       updateCourse,
       updateStudentGroup,
       updateTerm,
+      termId,
     ],
   );
 
@@ -914,6 +993,7 @@ export function useRenameStudentGroup() {
 }
 
 export function useDeleteStudentGroupCascade() {
+  const termId = useTermId();
   const { data: term } = useTermQuery();
   const { data: courses } = useCoursesQuery();
   const {
@@ -930,6 +1010,7 @@ export function useDeleteStudentGroupCascade() {
       if (!term || !courses) return;
 
       await updateTerm({
+        params: { path: { term_id: termId } },
         body: deleteStudentGroupFromTerm(term, groupCode),
       });
 
@@ -940,16 +1021,16 @@ export function useDeleteStudentGroupCascade() {
           groupCode,
         );
         await updateCourse({
-          params: { path: { course_name: course.name } },
+          params: { path: { term_id: termId, course_name: course.name } },
           body: updatedCourse,
         });
       }
 
       await deleteStudentGroup({
-        params: { path: { code: groupCode } },
+        params: { path: { term_id: termId, code: groupCode } },
       });
     },
-    [courses, deleteStudentGroup, term, updateCourse, updateTerm],
+    [courses, deleteStudentGroup, term, termId, updateCourse, updateTerm],
   );
 
   return { deleteStudentGroupCascade, isPending, isError, error };

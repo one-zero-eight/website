@@ -1,4 +1,5 @@
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import type { ConfigLoadResult } from "@/components/schedule-assistant/settings/ConfigLoadModal.tsx";
 import {
   useConfig,
@@ -6,10 +7,12 @@ import {
 } from "@/components/schedule-assistant/config/useConfig.tsx";
 import { ConfigLoadModal } from "@/components/schedule-assistant/settings/ConfigLoadModal.tsx";
 import { SemesterDetails } from "@/components/schedule-assistant/settings/SettingsSidebarDetails.tsx";
+import { TermsManager } from "@/components/schedule-assistant/terms/TermsManager.tsx";
 import { useState } from "react";
 import { stringify } from "yaml";
 
 export function SemesterTabContent() {
+  const termId = useTermId();
   const { config } = useConfig();
   const { mutateAsync: uploadConfigYaml, isPending: isUploading } =
     useUploadScheduleConfigYamlMutation();
@@ -22,7 +25,10 @@ export function SemesterTabContent() {
       if (!configFile) {
         return { ok: false, message: "Выберите файл config.yaml." };
       }
-      await uploadConfigYaml({ body: await configFile.text() });
+      await uploadConfigYaml({
+        params: { path: { term_id: termId } },
+        body: await configFile.text(),
+      });
       return { ok: true };
     } catch (e: unknown) {
       return {
@@ -47,9 +53,12 @@ export function SemesterTabContent() {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-auto px-1 pt-0.5 pb-2">
       <section className="flex flex-col gap-4">
-        <h3 className="text-base-content text-base font-semibold">
-          Семестр и общие параметры
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-base-content text-base font-semibold">
+            Семестр и общие параметры
+          </h3>
+          <TermsManager />
+        </div>
         <div className="border-base-300 bg-base-100 rounded-box border p-3">
           <div className="flex flex-wrap items-center gap-2">
             <button

@@ -125,11 +125,26 @@ describe("timetable group columns", () => {
 describe("compact group rows", () => {
   const config = {
     term: {
-      days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
-      time_slots: [
-        { start_time: "09:00", end_time: "10:30" },
-        { start_time: "10:40", end_time: "12:10" },
-        { start_time: "12:40", end_time: "14:10" },
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+        },
+      ],
+      main_period: "main",
+      main_time_grid: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          days: ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+          time_slots: [
+            { start_time: "09:00", end_time: "10:30" },
+            { start_time: "10:40", end_time: "12:10" },
+            { start_time: "12:40", end_time: "14:10" },
+          ],
+        },
       ],
     },
   } as unknown as SchemaScheduleConfig;
@@ -198,12 +213,6 @@ describe("off-grid meeting placement", () => {
   it("anchors a meeting to the containing term row", () => {
     const config = {
       term: {
-        days: ["Mon"],
-        time_slots: [
-          { start_time: "09:00", end_time: "10:30" },
-          { start_time: "10:40", end_time: "12:10" },
-          { start_time: "12:40", end_time: "14:10" },
-        ],
         sections: [
           {
             code: "core",
@@ -214,6 +223,27 @@ describe("off-grid meeting placement", () => {
                 name: "BS - Year 3 (RU)",
                 groups: ["G1"],
               },
+            ],
+          },
+        ],
+        periods: [
+          {
+            id: "main",
+            name: "Main",
+            ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+          },
+        ],
+        main_period: "main",
+        main_time_grid: "main",
+        time_grids: [
+          {
+            id: "main",
+            name: "Main",
+            days: ["MONDAY"],
+            time_slots: [
+              { start_time: "09:00", end_time: "10:30" },
+              { start_time: "10:40", end_time: "12:10" },
+              { start_time: "12:40", end_time: "14:10" },
             ],
           },
         ],

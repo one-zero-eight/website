@@ -45,9 +45,14 @@ export type TimetableViewInstructor = Omit<
 export type TimetableViewConfig = {
   term: Pick<
     SchemaScheduleConfig["term"],
-    "name" | "semester" | "days" | "starting_day" | "time_slots" | "sections"
-  > &
-    Partial<Pick<SchemaScheduleConfig["term"], "blocks">>;
+    | "name"
+    | "periods"
+    | "main_period"
+    | "time_grids"
+    | "main_time_grid"
+    | "starting_day"
+    | "sections"
+  >;
   courses?: TimetableViewCourse[];
   instructors?: TimetableViewInstructor[];
   rooms?: Pick<SchemaRoom, "id" | "name" | "capacity">[];

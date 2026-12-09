@@ -25,10 +25,27 @@ beforeEach(() => mocks.buildOptions.mockClear());
 it("checks instructors only on source dates inside the selected session window", async () => {
   const config = {
     term: {
-      semester: { start_date: "2026-09-01", end_date: "2026-09-30" },
       starting_day: Weekday.MONDAY,
-      days: [Weekday.TUESDAY],
       sections: [],
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основной",
+          ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+        },
+      ],
+      main_period: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основная",
+          days: [Weekday.TUESDAY],
+          time_slots: [],
+        },
+      ],
+      main_time_grid: "main",
     },
     students_groups: [],
   } as unknown as SchemaScheduleConfig;

@@ -25,6 +25,7 @@ import {
 import type { SchemaScheduleConfig } from "@/api/schedule-assistant/types.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMediaQuery } from "usehooks-ts";
+import { cn } from "@/lib/ui/cn";
 import {
   findInstructorIndex,
   scrollInstructorIntoCenter,
@@ -220,8 +221,14 @@ function SettingsWorkspaceInner({
 
   return (
     <SettingsSaveStatusProvider>
-      <div className="flex w-full flex-col gap-3 p-4">
-        <div className="grid h-full min-h-0 w-full flex-1 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_minmax(0,1fr)]">
+      <div className="@container/content flex w-full flex-col gap-3 p-4">
+        <div
+          className={cn(
+            "grid h-full min-h-0 w-full flex-1 grid-cols-1 gap-3 lg:grid-rows-[auto_minmax(0,1fr)]",
+            settingsSubTab !== "semester" &&
+              "lg:grid-cols-[minmax(0,1fr)_360px]",
+          )}
+        >
           <div className="flex flex-col gap-2 lg:col-start-1 lg:row-start-1">
             {returnFromChecks ? <ReturnToChecksLink /> : null}
             <SettingsTopTabs />
@@ -248,13 +255,15 @@ function SettingsWorkspaceInner({
             </div>
           </div>
 
-          <aside className="border-base-300 bg-base-100 rounded-box sticky top-4 hidden max-h-[calc(100vh-2rem)] min-h-0 w-full flex-col self-start overflow-hidden border p-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:h-[calc(100vh-2rem)]">
-            {isLgUp ? (
-              <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
-                <SettingsSidebar />
-              </div>
-            ) : null}
-          </aside>
+          {settingsSubTab !== "semester" ? (
+            <aside className="border-base-300 bg-base-100 rounded-box sticky top-4 hidden max-h-[calc(100vh-2rem)] min-h-0 w-full flex-col self-start overflow-hidden border p-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:h-[calc(100vh-2rem)]">
+              {isLgUp ? (
+                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
+                  <SettingsSidebar />
+                </div>
+              ) : null}
+            </aside>
+          ) : null}
         </div>
       </div>
       {!isLgUp ? (

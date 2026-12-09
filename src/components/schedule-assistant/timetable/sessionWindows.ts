@@ -1,7 +1,7 @@
 import type {
   SchemaDateRange,
   SchemaSessionActiveWindow,
-  SchemaTermBlock,
+  SchemaTermPeriod,
 } from "@/api/schedule-assistant/types.ts";
 import { expandStudentGroupSelectors } from "@/components/schedule-assistant/config/studentGroupSelectors.ts";
 import {
@@ -11,23 +11,23 @@ import {
 } from "./programTimeSlots.ts";
 import type { TimetableViewConfig } from "./timetableViewTypes.ts";
 
-export function activeForBlock(blockId: string): SchemaSessionActiveWindow {
-  return { block: blockId };
+export function activeForPeriod(periodId: string): SchemaSessionActiveWindow {
+  return { period: periodId };
 }
 
-export function blockIdFromActive(
+export function periodIdFromActive(
   active?: SchemaSessionActiveWindow | null,
 ): string | null {
-  return active && "block" in active ? active.block : null;
+  return active && "period" in active ? active.period : null;
 }
 
-/** Resolve a stored block reference by id. */
-export function matchSessionBlock(
+/** Resolve a stored period reference by id. */
+export function matchSessionPeriod(
   config: TimetableViewConfig,
-  blockId?: string | null,
-): SchemaTermBlock | null {
-  if (blockId == null) return null;
-  return config.term.blocks?.find((block) => block.id === blockId) ?? null;
+  periodId?: string | null,
+): SchemaTermPeriod | null {
+  if (periodId == null) return null;
+  return config.term.periods.find((period) => period.id === periodId) ?? null;
 }
 
 /** The explicit series bounds before intersecting audience teaching windows. */
@@ -37,7 +37,7 @@ export function sessionWindowRange(
 ): SchemaDateRange | null {
   if (!active) return null;
   const range =
-    "block" in active ? matchSessionBlock(config, active.block) : active;
+    "period" in active ? matchSessionPeriod(config, active.period) : active;
   if (!range || range.start_date > range.end_date) return null;
   return { start_date: range.start_date, end_date: range.end_date };
 }
@@ -55,7 +55,7 @@ export function resolveSessionWindow(
   const groups = expandStudentGroupSelectors(config, audience);
   const windows = groups.length
     ? groups.map((group) =>
-        programSemesterRange(groupToProgram.get(group), termRange),
+        programSemesterRange(config, groupToProgram.get(group), termRange),
       )
     : [termRange];
   const window = sessionWindowRange(config, active);

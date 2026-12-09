@@ -1,3 +1,4 @@
+import { timetablePeriods } from "./timetableBlocks.ts";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import {
   localizedSectionName,
@@ -5,6 +6,7 @@ import {
   meetingCourseTitle,
 } from "./localizedNames.ts";
 import { scheduleAssistantFetch } from "@/api/schedule-assistant";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import {
   SchemaScheduleConfig as EditableScheduleConfig,
   Weekday,
@@ -43,7 +45,7 @@ import { useMediaQuery } from "usehooks-ts";
 import { CalendarCourseLegendPanel } from "./CalendarCourseLegendPanel.tsx";
 import { buildCalendarCourseLegend } from "./calendarCourseLegend.ts";
 import { CreateClassModal } from "./CreateClassModal.tsx";
-import { TimetableWeekBlockLabel } from "./TimetableBlockNavigation.tsx";
+import { TimetableWeekPeriodLabel } from "./TimetableBlockNavigation.tsx";
 import { buildTeachingWeeks } from "./timetableBlocks.ts";
 import {
   createSelectionStore,
@@ -333,9 +335,11 @@ type TimetableViewerProps = {
   userEmail?: string | null;
   sidebarAction?: "composer" | "student";
   showDashboardBack?: boolean;
+  /** Term picker and status shown at the start of the toolbar. */
+  termControl?: React.ReactNode;
 } & (
   | { mode: "view"; config: SchemaScheduleConfig }
-  | { mode: "edit"; config: EditableScheduleConfig | null }
+  | { mode: "edit"; config: EditableScheduleConfig | null; termId: string }
 );
 
 const EMPTY_PERSONAL_GROUPS: string[] = [];
@@ -354,8 +358,10 @@ export function TimetableViewer(props: TimetableViewerProps) {
     userEmail,
     sidebarAction,
     showDashboardBack = false,
+    termControl,
   } = props;
   const editConfig = props.mode === "edit" ? props.config : null;
+  const editTermId = props.mode === "edit" ? props.termId : null;
   const storageKey =
     props.mode === "edit"
       ? ACTIVE_TAB_STORAGE_KEY
@@ -367,7 +373,6 @@ export function TimetableViewer(props: TimetableViewerProps) {
   >(null);
   const [weeks, setWeeks] = useState<WeekRange[]>([]);
   const [weekIndex, setWeekIndex] = useState(0);
-  const teachingBlocks = config?.term.blocks ?? [];
   const [columns, setColumns] = useState<Column[]>([]);
   const [allMeetings, setAllMeetings] = useState<Meeting[]>([]);
   const deferredMeetings = useDeferredValue(allMeetings);
@@ -480,6 +485,17 @@ export function TimetableViewer(props: TimetableViewerProps) {
   }, [config?.term?.sections]);
 
   const isUtilizationTab = activeTab === "instructor" || activeTab === "room";
+  const teachingPeriods = useMemo(
+    () =>
+      config
+        ? timetablePeriods(
+            config,
+            activeTab,
+            layoutMode === "calendar" ? activeProgramCode : null,
+          )
+        : [],
+    [config, activeTab, activeProgramCode, layoutMode],
+  );
   const activeSectionPrograms = useMemo(
     () =>
       getScheduleSections(config).find((section) => section.code === activeTab)
@@ -497,16 +513,20 @@ export function TimetableViewer(props: TimetableViewerProps) {
   }, [activeSectionPrograms]);
 
   const handleExportXlsx = useCallback(async () => {
-    if (isUtilizationTab || exportPending) return;
+    if (!editTermId || isUtilizationTab || exportPending) return;
     setExportPending(true);
     try {
       const {
         data,
         error: downloadError,
         response,
-      } = await scheduleAssistantFetch.GET("/schedule/export.xlsx", {
-        parseAs: "blob",
-      });
+      } = await scheduleAssistantFetch.GET(
+        "/terms/{term_id}/schedule/export.xlsx",
+        {
+          params: { path: { term_id: editTermId } },
+          parseAs: "blob",
+        },
+      );
       if (downloadError || !data) {
         throw downloadError ?? new Error(t`Failed to export the timetable`);
       }
@@ -530,7 +550,7 @@ export function TimetableViewer(props: TimetableViewerProps) {
     } finally {
       setExportPending(false);
     }
-  }, [config, exportPending, isUtilizationTab, showError, t]);
+  }, [config, exportPending, isUtilizationTab, showError, t, editTermId]);
 
   useEffect(() => {
     if (isUtilizationTab && layoutMode === "calendar") {
@@ -600,7 +620,7 @@ export function TimetableViewer(props: TimetableViewerProps) {
             : buildMeetings(config);
         }
 
-        if (!meetings.length && !config.term.blocks?.length) {
+        if (!meetings.length && config.term.periods.length <= 1) {
           setAllMeetings([]);
           setWeeks([]);
           setColumns([]);
@@ -1618,6 +1638,7 @@ export function TimetableViewer(props: TimetableViewerProps) {
                         />
                       </Link>
                     ) : null}
+                    {termControl}
                     {returnFromChecks ? <ReturnToChecksLink /> : null}
                     {layoutMode === "calendar" &&
                     activeSectionPrograms.length > 1 ? (
@@ -1681,8 +1702,8 @@ export function TimetableViewer(props: TimetableViewerProps) {
                         ) : null}
                       </div>
                     ) : null}
-                    <TimetableWeekBlockLabel
-                      blocks={teachingBlocks}
+                    <TimetableWeekPeriodLabel
+                      periods={teachingPeriods}
                       week={weeks[weekIndex]}
                     />
                     <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -1968,10 +1989,12 @@ export function TimetableWorkspace({
   returnFromChecks?: boolean;
 } = {}) {
   const { config } = useConfig();
+  const termId = useTermId();
   return (
     <TimetableViewer
       mode="edit"
       config={config}
+      termId={termId}
       focusMeetingId={focusMeetingId}
       onFocusMeetingHandled={onFocusMeetingHandled}
       returnFromChecks={returnFromChecks}
@@ -3076,6 +3099,7 @@ function CoreGroupsTable({
       ranges.set(
         column.yearLabel,
         programSemesterRange(
+          config,
           findProgramByNameOrCode(
             config,
             column.programCode || column.yearLabel,

@@ -5,10 +5,12 @@ import { CheckOptionsPanel } from "@/components/schedule-assistant/checks/CheckO
 import { formatIssuesText } from "@/components/schedule-assistant/checks/checksModel.ts";
 import { useChecksSession } from "@/components/schedule-assistant/checks/checksSession.tsx";
 import { IssuesResults } from "@/components/schedule-assistant/checks/IssuesResults.tsx";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { useToast } from "@/components/toast";
 import { useMemo, useState } from "react";
 
 export function ChecksWorkspace() {
+  const termId = useTermId();
   const { showError } = useToast();
   const {
     checkParameters,
@@ -22,7 +24,7 @@ export function ChecksWorkspace() {
 
   const { mutate, isPending } = $scheduleAssistant.useMutation(
     "post",
-    "/issues/check",
+    "/terms/{term_id}/issues/check",
     {
       onSuccess: (data) => {
         saveCheckResults(data.issues);
@@ -65,7 +67,12 @@ export function ChecksWorkspace() {
             type="button"
             className="btn btn-primary"
             disabled={isPending}
-            onClick={() => mutate({ body: checkParameters })}
+            onClick={() =>
+              mutate({
+                params: { path: { term_id: termId } },
+                body: checkParameters,
+              })
+            }
           >
             {isPending ? (
               <span className="loading loading-spinner loading-sm" />

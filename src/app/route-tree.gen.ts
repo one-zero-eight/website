@@ -12,6 +12,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Route as rootRouteImport } from "./routes/__root";
 import { Route as TimetableRouteImport } from "./routes/timetable";
+import { Route as ScheduleAssistantRouteRouteImport } from "./routes/schedule-assistant/route";
 import { Route as With_menuRouteRouteImport } from "./routes/_with_menu/route";
 import { Route as IndexRouteImport } from "./routes/index";
 import { Route as ScheduleAssistantIndexRouteImport } from "./routes/schedule-assistant/index";
@@ -115,9 +116,6 @@ import { Route as With_menuCatixAdminTelegramChatIdRouteImport } from "./routes/
 import { Route as With_menuCatixAdminMaxChatIdRouteImport } from "./routes/_with_menu/catix/admin/max.$chatId";
 
 const TvLazyRouteImport = createFileRoute("/tv")();
-const ScheduleAssistantRouteLazyRouteImport = createFileRoute(
-  "/schedule-assistant",
-)();
 const ScheduleAssistantChecksLazyRouteImport = createFileRoute(
   "/schedule-assistant/checks",
 )();
@@ -133,19 +131,18 @@ const TvLazyRoute = TvLazyRouteImport.update({
   path: "/tv",
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import("./routes/tv.lazy").then((d) => d.Route));
-const ScheduleAssistantRouteLazyRoute =
-  ScheduleAssistantRouteLazyRouteImport.update({
-    id: "/schedule-assistant",
-    path: "/schedule-assistant",
-    getParentRoute: () => rootRouteImport,
-  } as any).lazy(() =>
-    import("./routes/schedule-assistant/route.lazy").then((d) => d.Route),
-  );
 const TimetableRoute = TimetableRouteImport.update({
   id: "/timetable",
   path: "/timetable",
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import("./routes/timetable.lazy").then((d) => d.Route));
+const ScheduleAssistantRouteRoute = ScheduleAssistantRouteRouteImport.update({
+  id: "/schedule-assistant",
+  path: "/schedule-assistant",
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import("./routes/schedule-assistant/route.lazy").then((d) => d.Route),
+);
 const With_menuRouteRoute = With_menuRouteRouteImport.update({
   id: "/_with_menu",
   getParentRoute: () => rootRouteImport,
@@ -158,13 +155,13 @@ const IndexRoute = IndexRouteImport.update({
 const ScheduleAssistantIndexRoute = ScheduleAssistantIndexRouteImport.update({
   id: "/",
   path: "/",
-  getParentRoute: () => ScheduleAssistantRouteLazyRoute,
+  getParentRoute: () => ScheduleAssistantRouteRoute,
 } as any);
 const ScheduleAssistantChecksLazyRoute =
   ScheduleAssistantChecksLazyRouteImport.update({
     id: "/checks",
     path: "/checks",
-    getParentRoute: () => ScheduleAssistantRouteLazyRoute,
+    getParentRoute: () => ScheduleAssistantRouteRoute,
   } as any).lazy(() =>
     import("./routes/schedule-assistant/checks.lazy").then((d) => d.Route),
   );
@@ -172,7 +169,7 @@ const ScheduleAssistantBookingsLazyRoute =
   ScheduleAssistantBookingsLazyRouteImport.update({
     id: "/bookings",
     path: "/bookings",
-    getParentRoute: () => ScheduleAssistantRouteLazyRoute,
+    getParentRoute: () => ScheduleAssistantRouteRoute,
   } as any).lazy(() =>
     import("./routes/schedule-assistant/bookings.lazy").then((d) => d.Route),
   );
@@ -180,7 +177,7 @@ const ScheduleAssistantForInstructorsRouteLazyRoute =
   ScheduleAssistantForInstructorsRouteLazyRouteImport.update({
     id: "/for-instructors",
     path: "/for-instructors",
-    getParentRoute: () => ScheduleAssistantRouteLazyRoute,
+    getParentRoute: () => ScheduleAssistantRouteRoute,
   } as any).lazy(() =>
     import("./routes/schedule-assistant/for-instructors/route.lazy").then(
       (d) => d.Route,
@@ -195,7 +192,7 @@ const ScheduleAssistantTimetableRoute =
   ScheduleAssistantTimetableRouteImport.update({
     id: "/timetable",
     path: "/timetable",
-    getParentRoute: () => ScheduleAssistantRouteLazyRoute,
+    getParentRoute: () => ScheduleAssistantRouteRoute,
   } as any).lazy(() =>
     import("./routes/schedule-assistant/timetable.lazy").then((d) => d.Route),
   );
@@ -278,7 +275,7 @@ const ScheduleAssistantSettingsIndexRoute =
   ScheduleAssistantSettingsIndexRouteImport.update({
     id: "/settings/",
     path: "/settings/",
-    getParentRoute: () => ScheduleAssistantRouteLazyRoute,
+    getParentRoute: () => ScheduleAssistantRouteRoute,
   } as any);
 const ScheduleAssistantForInstructorsIndexRoute =
   ScheduleAssistantForInstructorsIndexRouteImport.update({
@@ -378,7 +375,7 @@ const ScheduleAssistantSettingsSettingsTabRoute =
   ScheduleAssistantSettingsSettingsTabRouteImport.update({
     id: "/settings/$settingsTab",
     path: "/settings/$settingsTab",
-    getParentRoute: () => ScheduleAssistantRouteLazyRoute,
+    getParentRoute: () => ScheduleAssistantRouteRoute,
   } as any).lazy(() =>
     import("./routes/schedule-assistant/settings/$settingsTab.lazy").then(
       (d) => d.Route,
@@ -735,8 +732,8 @@ const With_menuCatixAdminMaxChatIdRoute =
 
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
+  "/schedule-assistant": typeof ScheduleAssistantRouteRouteWithChildren;
   "/timetable": typeof TimetableRoute;
-  "/schedule-assistant": typeof ScheduleAssistantRouteLazyRouteWithChildren;
   "/tv": typeof TvLazyRoute;
   "/42": typeof With_menu42Route;
   "/about": typeof With_menuAboutRoute;
@@ -950,8 +947,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   "/": typeof IndexRoute;
   "/_with_menu": typeof With_menuRouteRouteWithChildren;
+  "/schedule-assistant": typeof ScheduleAssistantRouteRouteWithChildren;
   "/timetable": typeof TimetableRoute;
-  "/schedule-assistant": typeof ScheduleAssistantRouteLazyRouteWithChildren;
   "/tv": typeof TvLazyRoute;
   "/_with_menu/42": typeof With_menu42Route;
   "/_with_menu/about": typeof With_menuAboutRoute;
@@ -1060,8 +1057,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | "/"
-    | "/timetable"
     | "/schedule-assistant"
+    | "/timetable"
     | "/tv"
     | "/42"
     | "/about"
@@ -1274,8 +1271,8 @@ export interface FileRouteTypes {
     | "__root__"
     | "/"
     | "/_with_menu"
-    | "/timetable"
     | "/schedule-assistant"
+    | "/timetable"
     | "/tv"
     | "/_with_menu/42"
     | "/_with_menu/about"
@@ -1384,8 +1381,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   With_menuRouteRoute: typeof With_menuRouteRouteWithChildren;
+  ScheduleAssistantRouteRoute: typeof ScheduleAssistantRouteRouteWithChildren;
   TimetableRoute: typeof TimetableRoute;
-  ScheduleAssistantRouteLazyRoute: typeof ScheduleAssistantRouteLazyRouteWithChildren;
   TvLazyRoute: typeof TvLazyRoute;
   FormsSubmitRoute: typeof FormsSubmitRoute;
   RoomsRoomRoute: typeof RoomsRoomRoute;
@@ -1402,18 +1399,18 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof TvLazyRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    "/schedule-assistant": {
-      id: "/schedule-assistant";
-      path: "/schedule-assistant";
-      fullPath: "/schedule-assistant";
-      preLoaderRoute: typeof ScheduleAssistantRouteLazyRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
     "/timetable": {
       id: "/timetable";
       path: "/timetable";
       fullPath: "/timetable";
       preLoaderRoute: typeof TimetableRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/schedule-assistant": {
+      id: "/schedule-assistant";
+      path: "/schedule-assistant";
+      fullPath: "/schedule-assistant";
+      preLoaderRoute: typeof ScheduleAssistantRouteRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/_with_menu": {
@@ -1435,28 +1432,28 @@ declare module "@tanstack/react-router" {
       path: "/";
       fullPath: "/schedule-assistant/";
       preLoaderRoute: typeof ScheduleAssistantIndexRouteImport;
-      parentRoute: typeof ScheduleAssistantRouteLazyRoute;
+      parentRoute: typeof ScheduleAssistantRouteRoute;
     };
     "/schedule-assistant/checks": {
       id: "/schedule-assistant/checks";
       path: "/checks";
       fullPath: "/schedule-assistant/checks";
       preLoaderRoute: typeof ScheduleAssistantChecksLazyRouteImport;
-      parentRoute: typeof ScheduleAssistantRouteLazyRoute;
+      parentRoute: typeof ScheduleAssistantRouteRoute;
     };
     "/schedule-assistant/bookings": {
       id: "/schedule-assistant/bookings";
       path: "/bookings";
       fullPath: "/schedule-assistant/bookings";
       preLoaderRoute: typeof ScheduleAssistantBookingsLazyRouteImport;
-      parentRoute: typeof ScheduleAssistantRouteLazyRoute;
+      parentRoute: typeof ScheduleAssistantRouteRoute;
     };
     "/schedule-assistant/for-instructors": {
       id: "/schedule-assistant/for-instructors";
       path: "/for-instructors";
       fullPath: "/schedule-assistant/for-instructors";
       preLoaderRoute: typeof ScheduleAssistantForInstructorsRouteLazyRouteImport;
-      parentRoute: typeof ScheduleAssistantRouteLazyRoute;
+      parentRoute: typeof ScheduleAssistantRouteRoute;
     };
     "/search/$": {
       id: "/search/$";
@@ -1470,7 +1467,7 @@ declare module "@tanstack/react-router" {
       path: "/timetable";
       fullPath: "/schedule-assistant/timetable";
       preLoaderRoute: typeof ScheduleAssistantTimetableRouteImport;
-      parentRoute: typeof ScheduleAssistantRouteLazyRoute;
+      parentRoute: typeof ScheduleAssistantRouteRoute;
     };
     "/rooms/$room": {
       id: "/rooms/$room";
@@ -1582,7 +1579,7 @@ declare module "@tanstack/react-router" {
       path: "/settings";
       fullPath: "/schedule-assistant/settings/";
       preLoaderRoute: typeof ScheduleAssistantSettingsIndexRouteImport;
-      parentRoute: typeof ScheduleAssistantRouteLazyRoute;
+      parentRoute: typeof ScheduleAssistantRouteRoute;
     };
     "/schedule-assistant/for-instructors/": {
       id: "/schedule-assistant/for-instructors/";
@@ -1708,7 +1705,7 @@ declare module "@tanstack/react-router" {
       path: "/settings/$settingsTab";
       fullPath: "/schedule-assistant/settings/$settingsTab";
       preLoaderRoute: typeof ScheduleAssistantSettingsSettingsTabRouteImport;
-      parentRoute: typeof ScheduleAssistantRouteLazyRoute;
+      parentRoute: typeof ScheduleAssistantRouteRoute;
     };
     "/_with_menu/when2meet/new": {
       id: "/_with_menu/when2meet/new";
@@ -2368,7 +2365,7 @@ const ScheduleAssistantForInstructorsRouteLazyRouteWithChildren =
     ScheduleAssistantForInstructorsRouteLazyRouteChildren,
   );
 
-interface ScheduleAssistantRouteLazyRouteChildren {
+interface ScheduleAssistantRouteRouteChildren {
   ScheduleAssistantTimetableRoute: typeof ScheduleAssistantTimetableRoute;
   ScheduleAssistantForInstructorsRouteLazyRoute: typeof ScheduleAssistantForInstructorsRouteLazyRouteWithChildren;
   ScheduleAssistantBookingsLazyRoute: typeof ScheduleAssistantBookingsLazyRoute;
@@ -2378,7 +2375,7 @@ interface ScheduleAssistantRouteLazyRouteChildren {
   ScheduleAssistantSettingsIndexRoute: typeof ScheduleAssistantSettingsIndexRoute;
 }
 
-const ScheduleAssistantRouteLazyRouteChildren: ScheduleAssistantRouteLazyRouteChildren =
+const ScheduleAssistantRouteRouteChildren: ScheduleAssistantRouteRouteChildren =
   {
     ScheduleAssistantTimetableRoute: ScheduleAssistantTimetableRoute,
     ScheduleAssistantForInstructorsRouteLazyRoute:
@@ -2391,16 +2388,16 @@ const ScheduleAssistantRouteLazyRouteChildren: ScheduleAssistantRouteLazyRouteCh
     ScheduleAssistantSettingsIndexRoute: ScheduleAssistantSettingsIndexRoute,
   };
 
-const ScheduleAssistantRouteLazyRouteWithChildren =
-  ScheduleAssistantRouteLazyRoute._addFileChildren(
-    ScheduleAssistantRouteLazyRouteChildren,
+const ScheduleAssistantRouteRouteWithChildren =
+  ScheduleAssistantRouteRoute._addFileChildren(
+    ScheduleAssistantRouteRouteChildren,
   );
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   With_menuRouteRoute: With_menuRouteRouteWithChildren,
+  ScheduleAssistantRouteRoute: ScheduleAssistantRouteRouteWithChildren,
   TimetableRoute: TimetableRoute,
-  ScheduleAssistantRouteLazyRoute: ScheduleAssistantRouteLazyRouteWithChildren,
   TvLazyRoute: TvLazyRoute,
   FormsSubmitRoute: FormsSubmitRoute,
   RoomsRoomRoute: RoomsRoomRoute,

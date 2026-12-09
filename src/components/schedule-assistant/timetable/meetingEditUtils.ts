@@ -1,3 +1,4 @@
+import { termMainGrid } from "@/components/schedule-assistant/config/termCalendar.ts";
 import type {
   SchemaCourseConfig,
   SchemaScheduleConfig,
@@ -22,7 +23,7 @@ import {
   buildAudienceSelectorTree,
   minimizeAudienceTokens,
 } from "./audienceSelectorTree.ts";
-import { blockIdFromActive } from "./sessionWindows.ts";
+import { periodIdFromActive } from "./sessionWindows.ts";
 import {
   add90m,
   dayKey,
@@ -137,8 +138,8 @@ export function sessionActiveEqual(
   right: SchemaSessionActiveWindow | null | undefined,
 ) {
   if (left == null || right == null) return left == right;
-  if ("block" in left || "block" in right)
-    return blockIdFromActive(left) === blockIdFromActive(right);
+  if ("period" in left || "period" in right)
+    return periodIdFromActive(left) === periodIdFromActive(right);
   return (
     left.start_date === right.start_date && left.end_date === right.end_date
   );
@@ -426,7 +427,7 @@ export function resolveEndTimeForStart(
     const ids = expanded.length ? expanded : groupIds.map(String);
     for (const gid of ids) {
       const program = groupToProgram.get(String(gid));
-      for (const slot of programResolvedTimeSlots(program, termSlots)) {
+      for (const slot of programResolvedTimeSlots(config, program, termSlots)) {
         if (seen.has(slot.start)) continue;
         seen.add(slot.start);
         candidates.push({ start: slot.start, end: slot.end });
@@ -439,7 +440,7 @@ export function resolveEndTimeForStart(
       if (!code) continue;
       const program = findProgramByNameOrCode(config, code);
       if (!program) continue;
-      for (const slot of programResolvedTimeSlots(program, termSlots)) {
+      for (const slot of programResolvedTimeSlots(config, program, termSlots)) {
         if (seen.has(slot.start)) continue;
         seen.add(slot.start);
         candidates.push({ start: slot.start, end: slot.end });
@@ -447,7 +448,7 @@ export function resolveEndTimeForStart(
     }
   }
   if (!candidates.length) {
-    for (const slot of config.term.time_slots || []) {
+    for (const slot of termMainGrid(config.term).time_slots) {
       const slotStart =
         typeof slot === "string"
           ? String(slot).trim().slice(0, 5)
@@ -1042,7 +1043,11 @@ export function timeOptionsForConfig(
     const expanded = expandStudentGroupSelectors(config, groupIds);
     const ids = expanded.length ? expanded : groupIds.map(String);
     const lists = ids.map((gid) =>
-      programResolvedTimeSlots(groupToProgram.get(String(gid)), termSlots),
+      programResolvedTimeSlots(
+        config,
+        groupToProgram.get(String(gid)),
+        termSlots,
+      ),
     );
     // Also resolve @PROGRAM tokens directly when expansion yields nothing useful.
     for (const token of groupIds) {
@@ -1051,7 +1056,8 @@ export function timeOptionsForConfig(
       const code = raw.slice(1).split("/")[0]?.trim();
       if (!code) continue;
       const program = findProgramByNameOrCode(config, code);
-      if (program) lists.push(programResolvedTimeSlots(program, termSlots));
+      if (program)
+        lists.push(programResolvedTimeSlots(config, program, termSlots));
     }
     const union = unionResolvedTimeSlots(lists);
     if (union.length) slots = union;

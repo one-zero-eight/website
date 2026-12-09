@@ -5,11 +5,13 @@ import { getScheduleSections } from "@/components/schedule-assistant/config/sche
 import { normalizeTracksFromSectionProgram } from "@/components/schedule-assistant/settings/groups/normalizeTrackFromSectionProgram.ts";
 
 import {
+  audienceTeachingDays,
   buildGroupToProgramMap,
   isMeetingOnSlot,
   nearestSlotStart,
   normalizeHhmm,
   programResolvedTimeSlots,
+  programSemesterRange,
   termResolvedTimeSlots,
   toMinutes,
   unionResolvedTimeSlots,
@@ -22,6 +24,7 @@ import {
   normalizedTermDays,
   todayIsoDate,
   weekRelativeToToday,
+  weeklyPatternDayKey,
   type Meeting,
   type WeekRange,
   type WeekRelativePosition,
@@ -127,20 +130,34 @@ export function buildCalendarGrid(
 ): BuiltCalendarGrid | null {
   if (!weeks.length) return null;
 
-  const allowedDays = normalizedTermDays(config);
+  const selectedProgram = getScheduleSections(config)
+    .find((section) => section.code === tabMode)
+    ?.programs?.find((program) => program.code === programCode);
+  const programDays = selectedProgram
+    ? new Set(
+        [...audienceTeachingDays(config, [`@${selectedProgram.code}`])].map(
+          (day) => weeklyPatternDayKey(day),
+        ),
+      )
+    : null;
+  const allowedDays = normalizedTermDays(config).filter(
+    (day) => !programDays || programDays.has(day),
+  );
   const today = todayIsoDate();
 
   const termSlots = termResolvedTimeSlots(config);
   const groupToProgram = buildGroupToProgramMap(config);
-  const slotsResolved = termSlots.length
-    ? termSlots
-    : unionResolvedTimeSlots(
-        getScheduleSections(config).flatMap((section) =>
-          (section.programs || []).map((program) =>
-            programResolvedTimeSlots(program, termSlots),
+  const slotsResolved = selectedProgram
+    ? programResolvedTimeSlots(config, selectedProgram, termSlots)
+    : termSlots.length
+      ? termSlots
+      : unionResolvedTimeSlots(
+          getScheduleSections(config).flatMap((section) =>
+            (section.programs || []).map((program) =>
+              programResolvedTimeSlots(config, program, termSlots),
+            ),
           ),
-        ),
-      );
+        );
   const slots: CalendarSlot[] = slotsResolved.map((slot) => ({
     start: slot.start,
     end: slot.end,
@@ -148,9 +165,6 @@ export function buildCalendarGrid(
   }));
   const slotByStart = new Map(slotsResolved.map((slot) => [slot.start, slot]));
 
-  const selectedProgram = getScheduleSections(config)
-    .find((section) => section.code === tabMode)
-    ?.programs?.find((program) => program.code === programCode);
   const selectedProgramGroups = selectedProgram
     ? new Set(
         normalizeTracksFromSectionProgram(selectedProgram).flatMap(
@@ -158,10 +172,13 @@ export function buildCalendarGrid(
         ),
       )
     : null;
-  const programSemester = selectedProgram?.semester
+  const selectedProgramRange = selectedProgram
+    ? programSemesterRange(config, selectedProgram, null)
+    : null;
+  const programSemester = selectedProgramRange
     ? {
-        start: String(selectedProgram.semester.start_date).slice(0, 10),
-        end: String(selectedProgram.semester.end_date).slice(0, 10),
+        start: selectedProgramRange.start_date,
+        end: selectedProgramRange.end_date,
       }
     : null;
   const tabMeetings = filterMeetingsByTab(allMeetings, tabMode).filter(
@@ -178,7 +195,7 @@ export function buildCalendarGrid(
     const program = (meeting.groups || [])
       .map((gid) => groupToProgram.get(gid))
       .find(Boolean);
-    const programSlots = programResolvedTimeSlots(program, termSlots);
+    const programSlots = programResolvedTimeSlots(config, program, termSlots);
     const exact = programSlots.find((slot) => slot.start === start);
     const onProgramSlot = exact ? isMeetingOnSlot(start, end, exact) : false;
     const onTermRow = slotByStart.has(start);

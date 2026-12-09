@@ -59,11 +59,27 @@ describe("window-aware new occurrences", () => {
             createElement(EditableSessionEventsEditor, {
               config: {
                 term: {
-                  semester: {
-                    start_date: "2026-09-01",
-                    end_date: "2026-09-30",
-                  },
                   sections: [],
+                  periods: [
+                    {
+                      id: "main",
+                      name: "Main",
+                      ...{
+                        start_date: "2026-09-01",
+                        end_date: "2026-09-30",
+                      },
+                    },
+                  ],
+                  main_period: "main",
+                  main_time_grid: "main",
+                  time_grids: [
+                    {
+                      id: "main",
+                      name: "Main",
+                      days: ["MONDAY", "FRIDAY"],
+                      time_slots: [],
+                    },
+                  ],
                 },
                 students_groups: [],
               } as unknown as SchemaScheduleConfig,
@@ -137,7 +153,25 @@ describe("bulk resource picker selection", () => {
             { i18n },
             createElement(EditableSessionEventsEditor, {
               config: {
-                term: { days: ["friday"] },
+                term: {
+                  periods: [
+                    {
+                      id: "main",
+                      name: "Main",
+                      ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+                    },
+                  ],
+                  main_period: "main",
+                  main_time_grid: "main",
+                  time_grids: [
+                    {
+                      id: "main",
+                      name: "Main",
+                      days: ["friday"],
+                      time_slots: [],
+                    },
+                  ],
+                },
               } as unknown as SchemaScheduleConfig,
               meetings,
               meetingIndex: buildMeetingPickerIndex(meetings),

@@ -28,6 +28,7 @@ import {
   programNodeId,
   pruneSelectedIds,
 } from "./bookingModel.ts";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { useToast } from "@/components/toast";
 import { T } from "@/lib/utils/dates";
 import { useQueryClient } from "@tanstack/react-query";
@@ -39,15 +40,25 @@ const FOLLOW_UP_INTERVAL = 60 * T.Sec;
 const FIRST_FOLLOW_UP = 15 * T.Sec;
 
 export function BookingWorkspace() {
+  const termId = useTermId();
+  const termPath = useMemo(
+    () => ({ params: { path: { term_id: termId } } }),
+    [termId],
+  );
   const { showError } = useToast();
   const queryClient = useQueryClient();
   const initializedExpandRef = useRef(false);
   const watchedJobIdsRef = useRef(new Set<string>());
 
   const { data, isPending, isError, error, refetch, isFetching } =
-    $scheduleAssistant.useQuery("get", "/bookings/review", undefined, {
-      refetchOnWindowFocus: false,
-    });
+    $scheduleAssistant.useQuery(
+      "get",
+      "/terms/{term_id}/bookings/review",
+      termPath,
+      {
+        refetchOnWindowFocus: false,
+      },
+    );
 
   const [selectedSlotIds, setSelectedSlotIds] = useState<Set<string>>(
     () => new Set(),
@@ -143,31 +154,46 @@ export function BookingWorkspace() {
   }
 
   const { mutate: bookSlots, isPending: isBooking } =
-    $scheduleAssistant.useMutation("post", "/bookings/jobs/book", {
-      onSuccess: handleJobStarted,
-      onError: (mutationError) => {
-        showError("Ошибка бронирования", formatApiErrorMessage(mutationError));
+    $scheduleAssistant.useMutation(
+      "post",
+      "/terms/{term_id}/bookings/jobs/book",
+      {
+        onSuccess: handleJobStarted,
+        onError: (mutationError) => {
+          showError(
+            "Ошибка бронирования",
+            formatApiErrorMessage(mutationError),
+          );
+        },
       },
-    });
+    );
 
   const { mutate: cancelExtras, isPending: isCancelling } =
-    $scheduleAssistant.useMutation("post", "/bookings/jobs/cancel", {
-      onSuccess: handleJobStarted,
-      onError: (mutationError) => {
-        showError("Ошибка отмены", formatApiErrorMessage(mutationError));
+    $scheduleAssistant.useMutation(
+      "post",
+      "/terms/{term_id}/bookings/jobs/cancel",
+      {
+        onSuccess: handleJobStarted,
+        onError: (mutationError) => {
+          showError("Ошибка отмены", formatApiErrorMessage(mutationError));
+        },
       },
-    });
+    );
 
   const { mutate: updateBookings, isPending: isUpdating } =
-    $scheduleAssistant.useMutation("post", "/bookings/jobs/update", {
-      onSuccess: handleJobStarted,
-      onError: (mutationError) => {
-        showError(
-          "Не удалось обновить брони",
-          formatApiErrorMessage(mutationError),
-        );
+    $scheduleAssistant.useMutation(
+      "post",
+      "/terms/{term_id}/bookings/jobs/update",
+      {
+        onSuccess: handleJobStarted,
+        onError: (mutationError) => {
+          showError(
+            "Не удалось обновить брони",
+            formatApiErrorMessage(mutationError),
+          );
+        },
       },
-    });
+    );
 
   const { mutate: stopJob, isPending: isStopping } =
     $scheduleAssistant.useMutation("post", "/bookings/jobs/{job_id}/stop", {
@@ -232,10 +258,13 @@ export function BookingWorkspace() {
     if (followedJobIdRef.current !== job.job_id) return;
     followedJobIdRef.current = null;
     void queryClient.invalidateQueries({
-      queryKey: $scheduleAssistant.queryOptions("get", "/bookings/review")
-        .queryKey,
+      queryKey: $scheduleAssistant.queryOptions(
+        "get",
+        "/terms/{term_id}/bookings/review",
+        termPath,
+      ).queryKey,
     });
-  }, [queryClient, job, followingUp]);
+  }, [queryClient, job, followingUp, termPath]);
 
   // When a job this page saw running ends, refresh the review. The panel shows the outcome.
   useEffect(() => {
@@ -250,10 +279,13 @@ export function BookingWorkspace() {
     if (job.kind === JobKind.book) setSelectedSlotIds(new Set());
     if (job.kind === JobKind.cancel) setSelectedExtraIds(new Set());
     void queryClient.invalidateQueries({
-      queryKey: $scheduleAssistant.queryOptions("get", "/bookings/review")
-        .queryKey,
+      queryKey: $scheduleAssistant.queryOptions(
+        "get",
+        "/terms/{term_id}/bookings/review",
+        termPath,
+      ).queryKey,
     });
-  }, [queryClient, job]);
+  }, [queryClient, job, termPath]);
 
   const busy =
     isBooking ||
@@ -325,13 +357,14 @@ export function BookingWorkspace() {
     if (!data || busy || confirmAction === null) return;
     if (confirmAction === "book") {
       bookSlots({
+        ...termPath,
         body: {
           slot_ids: [...selectedSlotIds],
           conflict_modes: buildConflictModes(data, selectedSlotIds),
         },
       });
     } else {
-      cancelExtras({ body: { extra_ids: [...selectedExtraIds] } });
+      cancelExtras({ ...termPath, body: { extra_ids: [...selectedExtraIds] } });
     }
     setConfirmAction(null);
   }
@@ -470,7 +503,7 @@ export function BookingWorkspace() {
         disabled={busy}
         applying={isUpdating}
         onApply={(updateIds) =>
-          updateBookings({ body: { update_ids: updateIds } })
+          updateBookings({ ...termPath, body: { update_ids: updateIds } })
         }
       />
 

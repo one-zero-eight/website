@@ -40,10 +40,27 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 it("keeps locked sibling row picker context separate from current-window draft conflicts", async () => {
   const config = {
     term: {
-      semester: { start_date: first.start_date, end_date: second.end_date },
       starting_day: Weekday.MONDAY,
-      days: Object.values(Weekday),
       sections: [],
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основной",
+          ...{ start_date: first.start_date, end_date: second.end_date },
+        },
+      ],
+      main_period: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основная",
+          days: Object.values(Weekday),
+          time_slots: [],
+        },
+      ],
+      main_time_grid: "main",
     },
     students_groups: [],
   } as unknown as SchemaScheduleConfig;

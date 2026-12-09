@@ -1,3 +1,8 @@
+import { audienceTeachingDays } from "./programTimeSlots.ts";
+import {
+  termSemester,
+  termTeachingDays,
+} from "@/components/schedule-assistant/config/termCalendar.ts";
 /** Port of schedule-assistant-viewer.html script (same behavior). */
 import { t } from "@lingui/core/macro";
 import { resolveSessionWindow } from "./sessionWindows.ts";
@@ -208,7 +213,7 @@ export type BuiltGrid = {
     string,
     { start: string; end: string; label: string }[]
   >;
-  /** True when program slots differ from term.time_slots (needs sticky time subcolumn). */
+  /** True when program slots differ from the main time grid slots (needs sticky time subcolumn). */
   showProgramTimeColumn: Record<string, boolean>;
   map: Map<string, Meeting[]>;
   weekMeetings: Meeting[];
@@ -286,7 +291,7 @@ export function weeklyPatternDayKey(day: string) {
 
 function normalizedTermDaySet(config: SchemaScheduleConfig) {
   const allowed = new Set<(typeof DAY_NAMES)[number]>();
-  for (const day of config.term.days || []) {
+  for (const day of termTeachingDays(config.term)) {
     const key = weeklyPatternDayKey(String(day));
     if (key) allowed.add(key);
   }
@@ -464,10 +469,7 @@ export function semesterDatesForWeekday(
   weekday: (typeof DAY_NAMES)[number],
   range: ResolvedDateRange | null = null,
 ) {
-  const semester = range ?? {
-    start_date: String(config.term.semester?.start_date ?? "").slice(0, 10),
-    end_date: String(config.term.semester?.end_date ?? "").slice(0, 10),
-  };
+  const semester = range ?? termSemester(config.term);
   if (!semester.start_date || !semester.end_date) return [];
   if (semester.start_date > semester.end_date) return [];
   const allowed = normalizedTermDaySet(config);
@@ -507,7 +509,12 @@ export function activeWeeklySlotDates(
 ): string[] {
   const weekday = weeklyPatternDayKey(String(slot.weekday));
   const range = resolveSessionWindow(config, audienceTokens, active);
-  if (!weekday || !range) return [];
+  if (
+    !weekday ||
+    !range ||
+    !audienceTeachingDays(config, audienceTokens).has(slot.weekday)
+  )
+    return [];
   return semesterDatesForWeekday(config, weekday, range).filter((date) =>
     isWeeklySlotActiveOnDate(
       slot,
@@ -1128,7 +1135,7 @@ export function buildGrid(
     : [...programLabels];
   for (const label of orderedLabels) {
     const program = findProgramByNameOrCode(config, label);
-    const slots = programResolvedTimeSlots(program, termSlots);
+    const slots = programResolvedTimeSlots(config, program, termSlots);
     slotsByProgramLabel[label] = slots;
     slotLists.push(slots);
   }
@@ -1141,7 +1148,7 @@ export function buildGrid(
   );
   if (!slotLists.length) slotLists.push(termSlots);
 
-  // Shared row axis is always term.time_slots. Custom program times (e.g. 09:10)
+  // Shared row axis is always the main time grid slots. Custom program times (e.g. 09:10)
   // attach to the nearest term row as off-grid instead of inventing extra rows.
   const slots = termSlots.length
     ? termSlots
@@ -1161,7 +1168,7 @@ export function buildGrid(
       const programLabel = String(program?.name || program?.code || "").trim();
       const programSlots =
         (programLabel && slotsByProgramLabel[programLabel]) ||
-        programResolvedTimeSlots(program, termSlots);
+        programResolvedTimeSlots(config, program, termSlots);
       const programSlotByStart = new Map(
         programSlots.map((slot) => [slot.start, slot]),
       );
@@ -1285,6 +1292,7 @@ export function compactGroupRows(
     for (const groupId of meeting.groups) {
       if (columnGroups.size && !columnGroups.has(groupId)) continue;
       const programSlot = programResolvedTimeSlots(
+        config,
         groupToProgram.get(groupId),
         termSlots,
       ).find((slot) => slot.start === start);

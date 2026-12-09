@@ -1,3 +1,4 @@
+import { termSemester } from "@/components/schedule-assistant/config/termCalendar.ts";
 import type {
   SchemaCourseConfig,
   SchemaScheduleConfig,
@@ -43,11 +44,11 @@ import { i18n } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Weekday } from "@/api/schedule-assistant/types.ts";
-import { localizedBlockName } from "@/components/schedule-assistant/timetable/localizedNames.ts";
+import { localizedPeriodName } from "@/components/schedule-assistant/timetable/localizedNames.ts";
 import {
-  activeForBlock,
-  blockIdFromActive,
-  matchSessionBlock,
+  activeForPeriod,
+  periodIdFromActive,
+  matchSessionPeriod,
   resolveSessionWindow,
   sessionWindowRange,
 } from "./sessionWindows.ts";
@@ -91,10 +92,10 @@ export function sessionWindowSummaryLabel(
   config: SchemaScheduleConfig,
   active?: SchemaSessionActiveWindow | null,
 ): string {
-  const blockId = blockIdFromActive(active);
+  const blockId = periodIdFromActive(active);
   if (blockId) {
-    const block = matchSessionBlock(config, blockId);
-    return block ? localizedBlockName(block) : blockId;
+    const block = matchSessionPeriod(config, blockId);
+    return block ? localizedPeriodName(block) : blockId;
   }
   const resolved = sessionWindowRange(config, active);
   if (resolved?.start_date && resolved?.end_date) {
@@ -463,10 +464,10 @@ export function WeeklyAlternationFields({
   const frequencyLabel = slot.alternation ? t`Every other week` : t`Every week`;
   const windowLabel = sessionWindowSummaryLabel(config, active);
   const triggerLabel = `${frequencyLabel}, ${windowLabel}`;
-  const blocks = config.term.blocks ?? [];
-  const boundBlockId = blockIdFromActive(active);
-  const windowKey = boundBlockId
-    ? `block:${boundBlockId}`
+  const periods = config.term.periods;
+  const boundPeriodId = periodIdFromActive(active);
+  const windowKey = boundPeriodId
+    ? `period:${boundPeriodId}`
     : active
       ? "custom"
       : "semester";
@@ -514,7 +515,7 @@ export function WeeklyAlternationFields({
         next === "alternate"
           ? {
               anchor_week: weekStartForDate(
-                window?.start_date || config.term.semester.start_date,
+                window?.start_date || termSemester(config.term).start_date,
                 startingDay,
               ),
             }
@@ -528,9 +529,9 @@ export function WeeklyAlternationFields({
       onSessionWindowChange({ active: null });
       return;
     }
-    if (nextKey.startsWith("block:")) {
+    if (nextKey.startsWith("period:")) {
       onSessionWindowChange({
-        active: activeForBlock(nextKey.slice("block:".length)),
+        active: activeForPeriod(nextKey.slice("period:".length)),
       });
     }
   }
@@ -562,10 +563,10 @@ export function WeeklyAlternationFields({
                   <div className="flex flex-col gap-0.5">
                     {(
                       [
-                        { key: "semester", label: t`Whole semester` },
-                        ...blocks.map((block) => ({
-                          key: `block:${block.id}`,
-                          label: localizedBlockName(block),
+                        { key: "semester", label: t`Program study period` },
+                        ...periods.map((period) => ({
+                          key: `period:${period.id}`,
+                          label: localizedPeriodName(period),
                         })),
                         ...(windowKey === "custom"
                           ? [

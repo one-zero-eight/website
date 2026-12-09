@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { useCallback, useMemo, useState } from "react";
 
 import type { SchemaRoom } from "@/api/schedule-assistant/types.ts";
@@ -41,6 +42,7 @@ function roomCapacityToLabel(value: unknown): string {
 }
 
 export function RoomsTabContent() {
+  const termId = useTermId();
   const { data: rooms, isPending, isError, error } = useRoomsQuery();
   const { term } = useSemesterSettings();
   const { mutate: createRoom, isPending: isCreating } = useCreateRoomMutation();
@@ -125,6 +127,7 @@ export function RoomsTabContent() {
     const parsed = capacityRaw === "" ? null : Number(capacityRaw);
     createRoom(
       {
+        params: { path: { term_id: termId } },
         body: {
           id,
           name: newName.trim(),

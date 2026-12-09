@@ -18,11 +18,27 @@ import type { TimetableViewConfig } from "./timetableViewTypes.ts";
 const config: TimetableViewConfig = {
   term: {
     name: "Fall",
-    semester: { start_date: "2026-09-01", end_date: "2026-12-31" },
-    days: [Weekday.MONDAY],
     starting_day: Weekday.MONDAY,
-    time_slots: [],
     sections: [],
+    periods: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основной",
+        ...{ start_date: "2026-09-01", end_date: "2026-12-31" },
+      },
+    ],
+    main_period: "main",
+    time_grids: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основная",
+        days: [Weekday.MONDAY],
+        time_slots: [],
+      },
+    ],
+    main_time_grid: "main",
   },
   courses: [],
   instructors: [],

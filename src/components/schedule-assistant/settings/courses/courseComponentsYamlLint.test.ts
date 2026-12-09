@@ -14,7 +14,7 @@ describe("course component series periods in YAML", () => {
       ).ok,
     ).toBe(true);
     expect(
-      validateCourseComponentsYaml(yamlForActive({ block: "first" })).ok,
+      validateCourseComponentsYaml(yamlForActive({ period: "first" })).ok,
     ).toBe(true);
   });
 
@@ -23,9 +23,9 @@ describe("course component series periods in YAML", () => {
     { start_date: "2026-09-15", end_date: "2026-09-01" },
     { start_date: "", end_date: "2026-09-01" },
     { start_date: "2026-09-01" },
-    { start_date: { block: "first" }, end_date: "2026-09-01" },
-    { block: "first", start_date: "2026-09-01", end_date: "2026-09-01" },
-    { block: "" },
+    { start_date: { period: "first" }, end_date: "2026-09-01" },
+    { period: "first", start_date: "2026-09-01", end_date: "2026-09-01" },
+    { period: "" },
   ])("rejects malformed or reversed dates: %s", (active) => {
     expect(validateCourseComponentsYaml(yamlForActive(active)).ok).toBe(false);
   });

@@ -3,6 +3,15 @@ import { navigateToSignIn } from "@/api/accounts/sign-in.tsx";
 import { useMyAccessToken } from "@/api/helpers/access-token.ts";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client.ts";
 import { $scheduleAssistant } from "@/api/schedule-assistant";
+import {
+  TermStatus,
+  type TermStatus as TermStatusType,
+} from "@/api/schedule-assistant/types.ts";
+import {
+  TermGate,
+  useTerm,
+} from "@/components/schedule-assistant/terms/TermContext.tsx";
+import { TermSelect } from "@/components/schedule-assistant/terms/TermSelect.tsx";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
@@ -15,11 +24,66 @@ const NO_GROUPS: string[] = [];
 
 export function PublicTimetablePage({
   focusMeetingId,
+  urlTermId,
+  onSelectTerm,
 }: {
   focusMeetingId?: string;
+  urlTermId: string | undefined;
+  onSelectTerm: (termId: string) => void;
 }) {
   const { t } = useLingui();
-  const timetable = $scheduleAssistant.useQuery("get", "/timetable");
+  return (
+    <TermGate
+      urlTermId={urlTermId}
+      onSelectTerm={onSelectTerm}
+      emptyState={
+        <p className="text-base-content/70 m-auto p-8 text-center">
+          <Trans>The timetable is not published yet.</Trans>
+        </p>
+      }
+      notFoundMessage={t`The term from the link was not found.`}
+      selectDefaultLabel={t`Open the current term`}
+    >
+      <PublicTermTimetable focusMeetingId={focusMeetingId} />
+    </TermGate>
+  );
+}
+
+function PublicTermControl() {
+  const { t } = useLingui();
+  const term = useTerm();
+  const statusLabels: Record<TermStatusType, string> = {
+    [TermStatus.hidden]: t`hidden`,
+    [TermStatus.preliminary]: t`preliminary`,
+    [TermStatus.published]: t`published`,
+  };
+  return (
+    <div className="flex shrink-0 items-center gap-2">
+      <TermSelect
+        statusLabel={(status) => statusLabels[status]}
+        className="w-40"
+      />
+      {term.status === TermStatus.preliminary ? (
+        <span
+          className="badge badge-warning badge-sm"
+          title={t`The timetable is preliminary and may change`}
+        >
+          <Trans>Preliminary</Trans>
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+function PublicTermTimetable({ focusMeetingId }: { focusMeetingId?: string }) {
+  const { t } = useLingui();
+  const term = useTerm();
+  const termPath = { params: { path: { term_id: term.id } } };
+  const timetable = $scheduleAssistant.useQuery(
+    "get",
+    "/terms/{term_id}/timetable",
+    termPath,
+  );
   const { data: me } = $accounts.useQuery("get", "/users/me");
   const [token] = useMyAccessToken();
   const scheduleAssistantMeQuery = $scheduleAssistant.useQuery(
@@ -31,11 +95,12 @@ export function PublicTimetablePage({
   const scheduleAssistantMe = scheduleAssistantMeQuery.data;
   const groupsOptions = $scheduleAssistant.queryOptions(
     "get",
-    "/me/student-groups",
+    "/terms/{term_id}/me/student-groups",
+    termPath,
   );
   const personalGroups = useQuery({
     // Identity is part of the cache key, so changing users never reuses old groups.
-    queryKey: ["public-timetable-groups", me?.id ?? null],
+    queryKey: ["public-timetable-groups", term.id, me?.id ?? null],
     queryFn: (context) =>
       groupsOptions.queryFn({ ...context, queryKey: groupsOptions.queryKey }),
     enabled: !!me && !!token,
@@ -127,6 +192,7 @@ export function PublicTimetablePage({
       userEmail={userEmail}
       sidebarAction={showComposerLink ? "composer" : undefined}
       showDashboardBack
+      termControl={<PublicTermControl />}
       focusMeetingId={focusMeetingId}
     />
   );

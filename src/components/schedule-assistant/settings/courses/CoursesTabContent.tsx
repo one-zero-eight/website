@@ -1,4 +1,5 @@
 import { cn } from "@/lib/ui/cn";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { AudienceTreeInfoIcon } from "./audienceTreeTooltip.tsx";
@@ -99,6 +100,7 @@ function CourseRowButton({
 }
 
 export function CoursesTabContent() {
+  const termId = useTermId();
   const { config, isPending, isError, error } = useConfig();
   const { mutate: createCourse, isPending: isCreating } =
     useCreateCourseMutation();
@@ -161,6 +163,7 @@ export function CoursesTabContent() {
     if (!name || !sectionCode) return;
     createCourse(
       {
+        params: { path: { term_id: termId } },
         body: {
           name,
           section_code: sectionCode,

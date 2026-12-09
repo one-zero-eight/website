@@ -22,17 +22,33 @@ function testConfig(): SchemaScheduleConfig {
   return {
     term: {
       name: "Fall 2026",
-      semester: { start_date: "2026-09-01", end_date: "2026-09-28" },
-      days: [
-        Weekday.MONDAY,
-        Weekday.TUESDAY,
-        Weekday.WEDNESDAY,
-        Weekday.THURSDAY,
-        Weekday.FRIDAY,
-      ],
       starting_day: Weekday.MONDAY,
-      time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
       sections: [],
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основной",
+          ...{ start_date: "2026-09-01", end_date: "2026-09-28" },
+        },
+      ],
+      main_period: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основная",
+          days: [
+            Weekday.MONDAY,
+            Weekday.TUESDAY,
+            Weekday.WEDNESDAY,
+            Weekday.THURSDAY,
+            Weekday.FRIDAY,
+          ],
+          time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
+        },
+      ],
+      main_time_grid: "main",
     },
     rooms: [],
     instructors: [],

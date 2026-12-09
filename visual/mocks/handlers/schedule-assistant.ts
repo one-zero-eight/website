@@ -10,6 +10,8 @@ import {
   type SchemaPublicTimetable,
   type SchemaReviewSlot,
   type SchemaTermConfig,
+  type SchemaTermSummary,
+  TermStatus,
 } from "../../../src/api/schedule-assistant/types.ts";
 import type { Persona } from "../../personas.ts";
 import { api } from "../http.ts";
@@ -33,32 +35,7 @@ const timeSlots = [
 
 const term: SchemaTermConfig = {
   name: "Fall 2026",
-  semester: { start_date: "2026-08-31", end_date: "2026-12-20" },
-  blocks: [
-    {
-      id: "block-1",
-      name: "Block 1",
-      name_ru: "Блок 1",
-      start_date: "2026-08-31",
-      end_date: "2026-10-25",
-    },
-    {
-      id: "block-2",
-      name: "Block 2",
-      name_ru: "Блок 2",
-      start_date: "2026-10-26",
-      end_date: "2026-12-20",
-    },
-  ],
-  days: [
-    Weekday.MONDAY,
-    Weekday.TUESDAY,
-    Weekday.WEDNESDAY,
-    Weekday.THURSDAY,
-    Weekday.FRIDAY,
-  ],
   starting_day: Weekday.MONDAY,
-  time_slots: timeSlots,
   sections: [
     {
       code: "BS2",
@@ -96,6 +73,47 @@ const term: SchemaTermConfig = {
       enum_values: [],
     },
   ],
+  periods: [
+    {
+      id: "main",
+      name: "Main",
+      name_ru: "Основной",
+      ...{ start_date: "2026-08-31", end_date: "2026-12-20" },
+    },
+    ...[
+      {
+        id: "block-1",
+        name: "Block 1",
+        name_ru: "Блок 1",
+        start_date: "2026-08-31",
+        end_date: "2026-10-25",
+      },
+      {
+        id: "block-2",
+        name: "Block 2",
+        name_ru: "Блок 2",
+        start_date: "2026-10-26",
+        end_date: "2026-12-20",
+      },
+    ],
+  ],
+  main_period: "main",
+  time_grids: [
+    {
+      id: "main",
+      name: "Main",
+      name_ru: "Основная",
+      days: [
+        Weekday.MONDAY,
+        Weekday.TUESDAY,
+        Weekday.WEDNESDAY,
+        Weekday.THURSDAY,
+        Weekday.FRIDAY,
+      ],
+      time_slots: timeSlots,
+    },
+  ],
+  main_time_grid: "main",
 };
 
 const instructors: SchemaInstructor[] = [
@@ -268,11 +286,7 @@ const studentGroups = allGroups.map((code, groupIndex) => ({
 const timetable: SchemaPublicTimetable = {
   term: {
     name: term.name,
-    semester: term.semester,
-    blocks: term.blocks,
-    days: term.days,
     starting_day: term.starting_day,
-    time_slots: term.time_slots,
     sections: term.sections?.map((section) => ({
       code: section.code,
       name: section.name,
@@ -280,6 +294,10 @@ const timetable: SchemaPublicTimetable = {
       default_layout: null,
       programs: section.programs,
     })),
+    periods: term.periods,
+    main_period: term.main_period,
+    time_grids: term.time_grids,
+    main_time_grid: term.main_time_grid,
   },
   rooms: rooms.map(({ id, name, capacity }) => ({ id, name, capacity })),
   instructors: instructors.map(
@@ -338,6 +356,16 @@ function reviewSlot(
   };
 }
 
+const TERM_ID = "fall-2026";
+
+const termSummary: SchemaTermSummary = {
+  id: TERM_ID,
+  name: "Fall 2026",
+  status: TermStatus.published,
+  semester: { start_date: "2026-08-31", end_date: "2026-12-20" },
+  teaching_window: { start_date: "2026-08-31", end_date: "2026-12-20" },
+};
+
 export function scheduleAssistantHandlers(persona: Persona) {
   const account = persona.account;
   const moderator = persona.scheduleAssistant.moderator;
@@ -350,23 +378,31 @@ export function scheduleAssistantHandlers(persona: Persona) {
         ? response(200).json({ email: account.email, is_moderator: moderator })
         : notAuthenticated(),
     ),
-    api.scheduleAssistant.get("/me/student-groups", ({ response }) =>
-      account ? response(200).json([groups.cse1]) : notAuthenticated(),
-    ),
-    api.scheduleAssistant.get("/timetable", ({ response }) =>
-      response(200).json(timetable),
-    ),
-    api.scheduleAssistant.get("/schedule-config/term", ({ response }) =>
-      moderatorOnly(response(200).json(term)),
-    ),
-    api.scheduleAssistant.get("/schedule-config/courses", ({ response }) =>
-      moderatorOnly(response(200).json(courses)),
-    ),
-    api.scheduleAssistant.get("/schedule-config/instructors", ({ response }) =>
-      moderatorOnly(response(200).json(instructors)),
+    api.scheduleAssistant.get("/terms/", ({ response }) =>
+      response(200).json([termSummary]),
     ),
     api.scheduleAssistant.get(
-      "/schedule-config/instructors/meetings-counts",
+      "/terms/{term_id}/me/student-groups",
+      ({ response }) =>
+        account ? response(200).json([groups.cse1]) : notAuthenticated(),
+    ),
+    api.scheduleAssistant.get("/terms/{term_id}/timetable", ({ response }) =>
+      response(200).json(timetable),
+    ),
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/schedule-config/term",
+      ({ response }) => moderatorOnly(response(200).json(term)),
+    ),
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/schedule-config/courses",
+      ({ response }) => moderatorOnly(response(200).json(courses)),
+    ),
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/schedule-config/instructors",
+      ({ response }) => moderatorOnly(response(200).json(instructors)),
+    ),
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/schedule-config/instructors/meetings-counts",
       ({ response }) =>
         moderatorOnly(
           response(200).json({
@@ -380,118 +416,126 @@ export function scheduleAssistantHandlers(persona: Persona) {
           }),
         ),
     ),
-    api.scheduleAssistant.get("/schedule-config/rooms", ({ response }) =>
-      moderatorOnly(response(200).json(rooms)),
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/schedule-config/rooms",
+      ({ response }) => moderatorOnly(response(200).json(rooms)),
     ),
     api.scheduleAssistant.get(
-      "/schedule-config/student-groups",
+      "/terms/{term_id}/schedule-config/student-groups",
       ({ response }) => moderatorOnly(response(200).json(studentGroups)),
     ),
-    api.scheduleAssistant.get("/distributions/uploads", ({ response }) =>
-      moderatorOnly(
-        response(200).json([
-          {
-            id: "upload-1",
-            section_code: "BS2",
-            filename: "BS2 distribution F26.xlsx",
-            content_type:
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            uploaded_by: "a.admin@innopolis.university",
-            uploaded_at: "2026-08-25T12:00:00Z",
-            sheet_name: "Groups",
-            email_column: "Email",
-            membership_columns: ["Group"],
-            stats: {
-              row_count: 84,
-              email_count: 84,
-              label_count: 3,
-              mapped_label_count: 3,
-              skipped_label_count: 0,
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/distributions/uploads",
+      ({ response }) =>
+        moderatorOnly(
+          response(200).json([
+            {
+              id: "upload-1",
+              section_code: "BS2",
+              filename: "BS2 distribution F26.xlsx",
+              content_type:
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              uploaded_by: "a.admin@innopolis.university",
+              uploaded_at: "2026-08-25T12:00:00Z",
+              sheet_name: "Groups",
+              email_column: "Email",
+              membership_columns: ["Group"],
+              stats: {
+                row_count: 84,
+                email_count: 84,
+                label_count: 3,
+                mapped_label_count: 3,
+                skipped_label_count: 0,
+                updated_group_count: 3,
+              },
               updated_group_count: 3,
+              skipped_label_count: 0,
+              revision: 2,
+              file_size: 24576,
             },
-            updated_group_count: 3,
-            skipped_label_count: 0,
-            revision: 2,
-            file_size: 24576,
-          },
-        ]),
-      ),
+          ]),
+        ),
     ),
     api.scheduleAssistant.get("/bookings/jobs/current", ({ response }) =>
       moderatorOnly(response(200).json(null)),
     ),
-    api.scheduleAssistant.get("/bookings/review", ({ response }) =>
-      moderatorOnly(
-        response(200).json({
-          programs: [
-            {
-              program_id: "BS2-CSE",
-              name: "BS2 Computer Science and Engineering",
-              courses: courses.map((item, courseIndex) => ({
-                course_id: `course-${courseIndex}`,
-                name: item.name,
-                components: [
-                  {
-                    component_id: `course-${courseIndex}-lec`,
-                    label: `${item.short_name} lecture`,
-                    slots: [
-                      reviewSlot(
-                        `slot-${courseIndex}`,
-                        `${item.short_name} lecture`,
-                        "2026-10-19",
-                        0,
-                        String(
-                          item.components[0].sessions?.[0].weekly_pattern?.[0]
-                            .room,
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/bookings/review",
+      ({ response }) =>
+        moderatorOnly(
+          response(200).json({
+            programs: [
+              {
+                program_id: "BS2-CSE",
+                name: "BS2 Computer Science and Engineering",
+                courses: courses.map((item, courseIndex) => ({
+                  course_id: `course-${courseIndex}`,
+                  name: item.name,
+                  components: [
+                    {
+                      component_id: `course-${courseIndex}-lec`,
+                      label: `${item.short_name} lecture`,
+                      slots: [
+                        reviewSlot(
+                          `slot-${courseIndex}`,
+                          `${item.short_name} lecture`,
+                          "2026-10-19",
+                          0,
+                          String(
+                            item.components[0].sessions?.[0].weekly_pattern?.[0]
+                              .room,
+                          ),
+                          [
+                            ReviewKind.booked,
+                            ReviewKind.ready,
+                            ReviewKind.conflict,
+                          ][courseIndex],
                         ),
-                        [
-                          ReviewKind.booked,
-                          ReviewKind.ready,
-                          ReviewKind.conflict,
-                        ][courseIndex],
-                      ),
-                    ],
-                  },
-                ],
-              })),
-            },
-          ],
-          extra_auto_bookings: [],
-          updates: [],
-        }),
-      ),
-    ),
-    api.scheduleAssistant.get("/instructor-preferences/me", ({ response }) =>
-      account
-        ? response(200).json({
-            instructor_id: "ins-sidorova",
-            instructor_name: "Anna Sidorova",
-            email: account.email,
-            term,
-            slot_preferences: [
-              {
-                weekday: Weekday.MONDAY,
-                start_time: "09:00",
-                level: InstructorSlotPreferenceLevel.banned,
-              },
-              {
-                weekday: Weekday.TUESDAY,
-                start_time: "09:00",
-                level: InstructorSlotPreferenceLevel.preferred,
-              },
-              {
-                weekday: Weekday.TUESDAY,
-                start_time: "10:40",
-                level: InstructorSlotPreferenceLevel.preferred,
-              },
-              {
-                weekday: Weekday.FRIDAY,
-                start_time: "17:40",
-                level: InstructorSlotPreferenceLevel.discouraged,
+                      ],
+                    },
+                  ],
+                })),
               },
             ],
-          })
-        : notAuthenticated(),
+            extra_auto_bookings: [],
+            updates: [],
+          }),
+        ),
+    ),
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/instructor-preferences/me",
+      ({ response }) =>
+        account
+          ? response(200).json({
+              term_id: TERM_ID,
+              instructor_id: "ins-sidorova",
+              instructor_name: "Anna Sidorova",
+              email: account.email,
+              term,
+              slot_preferences: [
+                {
+                  weekday: Weekday.MONDAY,
+                  start_time: "09:00",
+                  level: InstructorSlotPreferenceLevel.banned,
+                },
+                {
+                  weekday: Weekday.TUESDAY,
+                  start_time: "09:00",
+                  level: InstructorSlotPreferenceLevel.preferred,
+                },
+                {
+                  weekday: Weekday.TUESDAY,
+                  start_time: "10:40",
+                  level: InstructorSlotPreferenceLevel.preferred,
+                },
+                {
+                  weekday: Weekday.FRIDAY,
+                  start_time: "17:40",
+                  level: InstructorSlotPreferenceLevel.discouraged,
+                },
+              ],
+            })
+          : notAuthenticated(),
     ),
   ];
 }

@@ -12,7 +12,7 @@ import {
   WeeklyAlternationFields,
   type SessionWindowValue,
 } from "./sessionSeriesRows.tsx";
-import { activeForBlock } from "./sessionWindows.ts";
+import { activeForPeriod } from "./sessionWindows.ts";
 
 const i18n = setupI18n({ locale: "en", messages: {} });
 
@@ -40,24 +40,41 @@ vi.mock("@/components/schedule-assistant/DateInput.tsx", () => ({
 
 const config = {
   term: {
-    semester: { start_date: "2026-09-01", end_date: "2026-09-30" },
     starting_day: Weekday.MONDAY,
-    days: [Weekday.TUESDAY],
     sections: [],
-    blocks: [
+    periods: [
       {
-        id: "first",
-        name: "Блок 1",
-        start_date: "2026-09-01",
-        end_date: "2026-09-15",
+        id: "main",
+        name: "Main",
+        name_ru: "Основной",
+        ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
       },
+      ...[
+        {
+          id: "first",
+          name: "Блок 1",
+          start_date: "2026-09-01",
+          end_date: "2026-09-15",
+        },
+        {
+          id: "second",
+          name: "Блок 2",
+          start_date: "2026-09-16",
+          end_date: "2026-09-30",
+        },
+      ],
+    ],
+    main_period: "main",
+    time_grids: [
       {
-        id: "second",
-        name: "Блок 2",
-        start_date: "2026-09-16",
-        end_date: "2026-09-30",
+        id: "main",
+        name: "Main",
+        name_ru: "Основная",
+        days: [Weekday.TUESDAY],
+        time_slots: [],
       },
     ],
+    main_time_grid: "main",
   },
   students_groups: [],
   courses: [],
@@ -136,7 +153,7 @@ describe("weekly alternation editor", () => {
       expect(document.body.textContent).toContain("22.09");
       expect(saved.edits).toEqual(original.edits);
       await clickLabel("Блок 1");
-      expect(windowValue).toEqual({ active: activeForBlock("first") });
+      expect(windowValue).toEqual({ active: activeForPeriod("first") });
       await act(async () =>
         root.render(
           createElement(

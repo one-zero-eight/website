@@ -4,14 +4,14 @@ import {
   type SchemaComponent,
   type SchemaDateRange,
   type SchemaScheduleConfig,
-  type SchemaTermBlock,
+  type SchemaTermPeriod,
   type SchemaWeeklyPatternSlot,
 } from "@/api/schedule-assistant/types.ts";
-import { activeForBlock } from "./sessionWindows.ts";
+import { activeForPeriod } from "./sessionWindows.ts";
 import {
-  blockForWeekBoundary,
+  periodForWeekBoundary,
   buildTeachingWeeks,
-  courseMatchesBlock,
+  courseMatchesPeriod,
   rangesEqual,
 } from "./timetableBlocks.ts";
 import { buildMeetings, buildWeeks } from "./timetableViewerModel.ts";
@@ -29,7 +29,7 @@ const second: SchemaDateRange = {
   start_date: "2026-09-16",
   end_date: "2026-09-30",
 };
-const blocks: SchemaTermBlock[] = [
+const blocks: SchemaTermPeriod[] = [
   { id: "first", name: "First block", ...first },
   { id: "second", name: "Second block", ...second },
 ];
@@ -45,11 +45,7 @@ function configFor(): SchemaScheduleConfig {
   return {
     term: {
       name: "Fall",
-      semester: { start_date: "2026-09-01", end_date: "2026-09-30" },
       starting_day: Weekday.MONDAY,
-      days: Object.values(Weekday),
-      time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
-      blocks,
       sections: [
         {
           code: "core",
@@ -58,18 +54,51 @@ function configFor(): SchemaScheduleConfig {
             {
               code: "P1",
               name: "Program 1",
-              semester: { start_date: "2026-08-25", end_date: "2026-10-06" },
+              period: "period-P1",
               groups: ["G1"],
             },
             {
               code: "P2",
               name: "Program 2",
-              semester: { start_date: "2026-09-08", end_date: "2026-09-22" },
+              period: "period-P2",
               groups: ["G2"],
             },
           ],
         },
       ],
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основной",
+          ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+        },
+        ...[
+          {
+            id: "period-P1",
+            name: "P1",
+            start_date: "2026-08-25",
+            end_date: "2026-10-06",
+          },
+          {
+            id: "period-P2",
+            name: "P2",
+            start_date: "2026-09-08",
+            end_date: "2026-09-22",
+          },
+        ],
+      ],
+      main_period: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основная",
+          days: Object.values(Weekday),
+          time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
+        },
+      ],
+      main_time_grid: "main",
     },
     students_groups: [
       { code: "G1", name: "Group 1", estimated_size: 10 },
@@ -182,7 +211,9 @@ describe("timetable block helpers", () => {
 
   it("keeps meeting-derived weeks when blocks are absent", () => {
     const config = configFor();
-    config.term.blocks = [];
+    config.term.periods = config.term.periods.filter(
+      (period) => period.id === config.term.main_period,
+    );
     const meetings = buildMeetings(config);
     expect(buildTeachingWeeks(config, meetings)).toEqual(buildWeeks(meetings));
     expect(buildTeachingWeeks(config, [])).toEqual([]);
@@ -196,12 +227,12 @@ describe("timetable block helpers", () => {
     };
     const monday = { ...blocks[0], start_date: week.start };
     const sunday = { ...blocks[1], start_date: week.end };
-    expect(blockForWeekBoundary(blocks, week)).toEqual([blocks[1]]);
-    expect(blockForWeekBoundary([monday, sunday], week)).toEqual([
+    expect(periodForWeekBoundary(blocks, week)).toEqual([blocks[1]]);
+    expect(periodForWeekBoundary([monday, sunday], week)).toEqual([
       monday,
       sunday,
     ]);
-    expect(blockForWeekBoundary([], week)).toEqual([]);
+    expect(periodForWeekBoundary([], week)).toEqual([]);
   });
 
   it("matches unrestricted courses and explicit block memberships", () => {
@@ -209,22 +240,22 @@ describe("timetable block helpers", () => {
       { components: [] },
       { components: [{ sessions: [{ active: null }] }] },
     ]) {
-      expect(courseMatchesBlock(course, "first")).toBe(true);
+      expect(courseMatchesPeriod(course, "first")).toBe(true);
     }
     const course = {
       components: [
         {
           sessions: [
             {
-              active: activeForBlock("first"),
+              active: activeForPeriod("first"),
             },
           ],
         },
       ],
     };
-    expect(courseMatchesBlock(course, "first")).toBe(true);
-    expect(courseMatchesBlock(course, "second")).toBe(false);
-    expect(courseMatchesBlock(course, "all")).toBe(true);
+    expect(courseMatchesPeriod(course, "first")).toBe(true);
+    expect(courseMatchesPeriod(course, "second")).toBe(false);
+    expect(courseMatchesPeriod(course, "all")).toBe(true);
   });
 
   it("compares range dates rather than references and treats null as unset", () => {

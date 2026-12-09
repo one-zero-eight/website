@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Weekday } from "@/api/schedule-assistant/types.ts";
 
-/** Ключи дней недели в конфиге (`config.term.days`), как в Python-модели. */
+/** Ключи дней недели в сетке пар (`time_grid.days`), как в Python-модели. */
 export const TERM_WEEKDAY_KEYS = [
   "Mon",
   "Tue",

@@ -11,13 +11,16 @@ import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 const i18n = setupI18n({ locale: "en", messages: {} });
 import { buildMeetingPickerIndex } from "./meetingPickerIndex.ts";
-import { activeForBlock } from "./sessionWindows.ts";
+import { activeForPeriod } from "./sessionWindows.ts";
 import { buildMeetings } from "./timetableViewerModel.ts";
 
 const mocks = vi.hoisted(() => ({
   courses: [] as SchemaCourseConfig[],
   mutate: vi.fn(),
   showError: vi.fn(),
+}));
+vi.mock("@/components/schedule-assistant/terms/TermContext.tsx", () => ({
+  useTermId: () => "fall-2026",
 }));
 vi.mock("@/components/schedule-assistant/config/useConfig.tsx", () => ({
   useCoursesQuery: () => ({ data: mocks.courses }),
@@ -59,15 +62,31 @@ const second = { start_date: "2026-09-16", end_date: "2026-09-30" };
 function configFor(): SchemaScheduleConfig {
   return {
     term: {
-      semester: { start_date: first.start_date, end_date: second.end_date },
       starting_day: Weekday.MONDAY,
-      days: Object.values(Weekday),
       sections: [],
-      time_slots: [],
-      blocks: [
-        { id: "first", name: "First", ...first },
-        { id: "second", name: "Second", ...second },
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основной",
+          ...{ start_date: first.start_date, end_date: second.end_date },
+        },
+        ...[
+          { id: "first", name: "First", ...first },
+          { id: "second", name: "Second", ...second },
+        ],
       ],
+      main_period: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основная",
+          days: Object.values(Weekday),
+          time_slots: [],
+        },
+      ],
+      main_time_grid: "main",
     },
     students_groups: [{ code: "G" }],
     rooms: [],
@@ -84,7 +103,7 @@ function configFor(): SchemaScheduleConfig {
             instructor_pool: [],
             sessions: [first, second].map((_, index) => ({
               audience: ["G"],
-              active: activeForBlock(index === 0 ? "first" : "second"),
+              active: activeForPeriod(index === 0 ? "first" : "second"),
               weekly_pattern: [
                 {
                   weekday: Weekday.TUESDAY,
@@ -140,7 +159,7 @@ it("creates inside the default block without leaking same-audience sibling rows"
     );
     const editor = container.querySelector("[data-active]")!;
     expect(editor.getAttribute("data-active")).toBe(
-      JSON.stringify(activeForBlock("second")),
+      JSON.stringify(activeForPeriod("second")),
     );
     expect(editor.getAttribute("data-row-count")).toBe("3");
     expect(editor.getAttribute("data-locked-count")).toBe("1");
@@ -157,7 +176,7 @@ it("creates inside the default block without leaking same-audience sibling rows"
       original.components[0].sessions![0],
     );
     expect(updated.components[0].sessions![1]).toMatchObject({
-      active: activeForBlock("second"),
+      active: activeForPeriod("second"),
     });
     expect(updated.components[0].sessions![1].weekly_pattern).toHaveLength(2);
     expect(

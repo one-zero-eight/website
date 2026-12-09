@@ -13,12 +13,17 @@ import { Helmet } from "@dr.pogodin/react-helmet";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 
+/** In "me" mode the editor reads the instructor profile of `termId`; a "token" link carries its own term. */
 export function InstructorPreferencesEditor({
   mode,
   token,
+  termId,
+  termControl,
 }: {
   mode: "me" | "token";
   token?: string;
+  termId?: string;
+  termControl?: React.ReactNode;
 }) {
   const queryClient = useQueryClient();
   const [locale, setLocale] = useState<PreferencesLocale>(() =>
@@ -26,11 +31,12 @@ export function InstructorPreferencesEditor({
   );
   const copy = PREFERENCES_COPY[locale];
 
+  const mePath = { params: { path: { term_id: termId ?? "" } } };
   const meQuery = $scheduleAssistant.useQuery(
     "get",
-    "/instructor-preferences/me",
-    {},
-    { enabled: mode === "me" },
+    "/terms/{term_id}/instructor-preferences/me",
+    mePath,
+    { enabled: mode === "me" && !!termId },
   );
   const tokenQuery = $scheduleAssistant.useQuery(
     "get",
@@ -41,7 +47,10 @@ export function InstructorPreferencesEditor({
 
   const query = mode === "me" ? meQuery : tokenQuery;
   const { mutate: saveMe, isPending: savingMe } =
-    $scheduleAssistant.useMutation("put", "/instructor-preferences/me");
+    $scheduleAssistant.useMutation(
+      "put",
+      "/terms/{term_id}/instructor-preferences/me",
+    );
   const { mutate: saveToken, isPending: savingToken } =
     $scheduleAssistant.useMutation(
       "put",
@@ -75,13 +84,14 @@ export function InstructorPreferencesEditor({
 
     if (mode === "me") {
       saveMe(
-        { body },
+        { ...mePath, body },
         {
           onSuccess: (data) => {
             queryClient.setQueryData(
               $scheduleAssistant.queryOptions(
                 "get",
-                "/instructor-preferences/me",
+                "/terms/{term_id}/instructor-preferences/me",
+                mePath,
               ).queryKey,
               data,
             );
@@ -171,7 +181,9 @@ export function InstructorPreferencesEditor({
           <p className="text-base-content/70 mt-1 text-sm">
             {query.data.instructor_name}
             {query.data.email ? ` · ${query.data.email}` : ""}
+            {termControl ? "" : ` · ${query.data.term.name}`}
           </p>
+          {termControl}
           <p className="text-base-content/60 mt-2 text-sm">
             {copy.instruction}
           </p>

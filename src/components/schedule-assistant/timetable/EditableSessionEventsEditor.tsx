@@ -1,3 +1,4 @@
+import { termTeachingDays } from "@/components/schedule-assistant/config/termCalendar.ts";
 import type {
   SchemaCourseConfig,
   SchemaDateRange,
@@ -47,7 +48,7 @@ import {
 function eventWeekdayKey(date: string, config: SchemaScheduleConfig) {
   if (date) return weekdayToKey(dayKey(date));
   return weekdayToKey(
-    String(config.term.days?.[0] || "monday").toLowerCase() || "monday",
+    String(termTeachingDays(config.term)[0] || "monday").toLowerCase(),
   );
 }
 

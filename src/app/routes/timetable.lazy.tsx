@@ -1,4 +1,5 @@
 import { BottomNavigation } from "@/components/layout/BottomNavigation.tsx";
+import { useSelectTermInUrl } from "@/components/schedule-assistant/terms/useSelectTermInUrl.ts";
 import { PublicTimetablePage } from "@/components/schedule-assistant/timetable/PublicTimetablePage.tsx";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import { useLingui } from "@lingui/react/macro";
@@ -9,7 +10,8 @@ export const Route = createLazyFileRoute("/timetable")({
 });
 
 function RouteComponent() {
-  const { meeting } = Route.useSearch();
+  const { meeting, term } = Route.useSearch();
+  const selectTermInUrl = useSelectTermInUrl();
   const { t } = useLingui();
 
   return (
@@ -24,7 +26,11 @@ function RouteComponent() {
             />
           </Helmet>
 
-          <PublicTimetablePage focusMeetingId={meeting} />
+          <PublicTimetablePage
+            focusMeetingId={meeting}
+            urlTermId={term}
+            onSelectTerm={selectTermInUrl}
+          />
         </div>
       </div>
 

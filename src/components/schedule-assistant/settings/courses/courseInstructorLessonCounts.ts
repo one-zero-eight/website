@@ -45,11 +45,7 @@ export function countCourseLessonsByInstructor(
   config: SchemaScheduleConfig | null | undefined,
 ): Map<string, InstructorLessonBreakdown> {
   const counts = new Map<string, InstructorLessonBreakdown>();
-  const term = config?.term;
-  if (!course || !term?.semester?.start_date || !term.semester.end_date) {
-    return counts;
-  }
-  if (!config) return counts;
+  if (!course || !config) return counts;
 
   for (const component of course.components ?? []) {
     const tag = String(component.tag ?? "").trim() || "class";

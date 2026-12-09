@@ -52,15 +52,15 @@ export function localizedSectionName(section: {
     : firstFilled(section.name, section.code);
 }
 
-/** Teaching block name in the active locale; the English name and the id are fallbacks. */
-export function localizedBlockName(block: {
+/** Term period name in the active locale; the English name and the id are fallbacks. */
+export function localizedPeriodName(period: {
   id: string;
   name: string;
   name_ru?: string | null;
 }): string {
   return prefersRussian()
-    ? firstFilled(block.name_ru, block.name, block.id)
-    : firstFilled(block.name, block.id);
+    ? firstFilled(period.name_ru, period.name, period.id)
+    : firstFilled(period.name, period.id);
 }
 
 /** Instructor name in the active locale, then the other locale, alias, email and id. */

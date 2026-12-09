@@ -228,6 +228,28 @@ export const routes: Record<RoutePath, RouteEntry> = {
       name: "semester",
       url: "/schedule-assistant/settings/semester",
       personas: ["admin"],
+      states: {
+        createTerm: async (page) => {
+          await page
+            .getByTitle("Выбрать или создать семестр")
+            .selectOption("__create_term__");
+          await expect(page.getByRole("dialog")).toBeVisible();
+        },
+        calendarDraft: async (page) => {
+          await page
+            .getByRole("button", { name: "Добавить период", exact: true })
+            .click();
+          await page
+            .getByRole("button", { name: "Добавить сетку", exact: true })
+            .click();
+          await expect(
+            page.getByRole("button", {
+              name: "Сохранить периоды",
+              exact: true,
+            }),
+          ).toBeVisible();
+        },
+      },
     },
   ],
   "/schedule-assistant/for-instructors": {

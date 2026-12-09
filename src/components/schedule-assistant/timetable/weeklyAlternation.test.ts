@@ -19,7 +19,7 @@ import {
   expandWeeklySlotsToEvents,
   serializeWeeklyEventsToSlots,
 } from "./editableSessionEvents.ts";
-import { activeForBlock } from "./sessionWindows.ts";
+import { activeForPeriod } from "./sessionWindows.ts";
 import {
   applyMeetingEditsToCourse,
   applySeriesScheduleToCourse,
@@ -48,10 +48,7 @@ function configFor(
   return {
     term: {
       name: "Fall",
-      semester: { start_date: "2026-09-01", end_date: "2026-09-30" },
       starting_day: Weekday.MONDAY,
-      days: Object.values(Weekday),
-      time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
       sections: [
         {
           code: "core",
@@ -60,18 +57,51 @@ function configFor(
             {
               code: "P1",
               name: "P1",
-              semester: { start_date: "2026-09-07", end_date: "2026-09-28" },
+              period: "period-P1",
               tracks: [{ code: "T1", name: "T1", groups: ["G1"] }],
             },
             {
               code: "P2",
               name: "P2",
-              semester: { start_date: "2026-09-14", end_date: "2026-09-30" },
+              period: "period-P2",
               tracks: [{ code: "T2", name: "T2", groups: ["G2"] }],
             },
           ],
         },
       ],
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основной",
+          ...{ start_date: "2026-09-01", end_date: "2026-09-30" },
+        },
+        ...[
+          {
+            id: "period-P1",
+            name: "P1",
+            start_date: "2026-09-07",
+            end_date: "2026-09-28",
+          },
+          {
+            id: "period-P2",
+            name: "P2",
+            start_date: "2026-09-14",
+            end_date: "2026-09-30",
+          },
+        ],
+      ],
+      main_period: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основная",
+          days: Object.values(Weekday),
+          time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
+        },
+      ],
+      main_time_grid: "main",
     },
     students_groups: [
       { code: "G1", name: "G1", estimated_size: 10 },
@@ -137,7 +167,11 @@ describe("weekly alternation", () => {
     };
     const config = configFor(slot);
     config.term.starting_day = Weekday.WEDNESDAY;
-    config.term.semester = { start_date: "2026-12-29", end_date: "2027-01-26" };
+    config.term.periods[0] = {
+      ...config.term.periods[0],
+      start_date: "2026-12-29",
+      end_date: "2027-01-26",
+    };
     expect(activeWeeklySlotDates(config, slot, [])).toEqual([
       "2026-12-29",
       "2027-01-12",
@@ -323,7 +357,8 @@ describe("weekly alternation", () => {
       ...configFor(),
       term: {
         ...configFor().term,
-        blocks: [
+        periods: [
+          ...configFor().term.periods,
           {
             id: "first",
             name: "Блок 1",
@@ -340,15 +375,15 @@ describe("weekly alternation", () => {
       },
     };
     let restoredWindow: SessionWindowValue = {
-      active: activeForBlock("second"),
+      active: activeForPeriod("second"),
     };
     const marks = weeklyRowMarks({
       current: slot,
       original: slot,
       weekdayLabel: "Вт",
       config,
-      window: { active: activeForBlock("second") },
-      originalWindow: { active: activeForBlock("first") },
+      window: { active: activeForPeriod("second") },
+      originalWindow: { active: activeForPeriod("first") },
       onRestore: () => undefined,
       onRestoreWindow: (window) => {
         restoredWindow = window;
@@ -357,7 +392,7 @@ describe("weekly alternation", () => {
     expect(marks.alternation?.mark).toBe("changed");
     expect(marks.alternation?.originalLabel).toContain("Блок 1");
     marks.alternation?.onRestore?.();
-    expect(restoredWindow).toEqual({ active: activeForBlock("first") });
+    expect(restoredWindow).toEqual({ active: activeForPeriod("first") });
   });
 
   it("materializes only active dates and detects lossy reverse conversion", () => {

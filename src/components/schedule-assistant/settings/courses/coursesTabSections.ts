@@ -9,9 +9,8 @@ import type {
   SchemaScheduleConfig,
 } from "@/api/schedule-assistant/types.ts";
 import { getScheduleSections } from "@/components/schedule-assistant/config/scheduleConfigUtils.ts";
-import { sortSemesterBlocks } from "@/components/schedule-assistant/settings/semester/semesterBlocks.ts";
-import { localizedBlockName } from "@/components/schedule-assistant/timetable/localizedNames.ts";
-import { courseBlockIds } from "@/components/schedule-assistant/timetable/timetableBlocks.ts";
+import { localizedPeriodName } from "@/components/schedule-assistant/timetable/localizedNames.ts";
+import { coursePeriodIds } from "@/components/schedule-assistant/timetable/timetableBlocks.ts";
 import type { SettingsListRow } from "@/components/schedule-assistant/settings/useSelection.tsx";
 
 /** Курс в сводке по секциям на вкладке «Курсы» (id = `course-${courseIndex}`). */
@@ -75,13 +74,16 @@ function dedupeCourses(courses: CourseUsageRow[]): CourseUsageRow[] {
 function buildCourseUsageRows(
   config: SchemaScheduleConfig | null,
 ): CourseUsageRow[] {
-  const sortedBlocks = sortSemesterBlocks(config?.term.blocks ?? []);
+  const referenced = new Set((config?.courses ?? []).flatMap(coursePeriodIds));
+  const sortedBlocks = (config?.term.periods ?? [])
+    .filter((period) => referenced.has(period.id))
+    .toSorted((a, b) => a.start_date.localeCompare(b.start_date));
   return (config?.courses || []).map(
     (course: SchemaCourseConfig, index: number) => {
       const components = (course?.components || [])
         .map((comp) => comp?.tag)
         .filter(Boolean);
-      const blockIds = courseBlockIds(course);
+      const blockIds = coursePeriodIds(course);
       return {
         id: `course-${index}`,
         title:
@@ -99,7 +101,7 @@ function buildCourseUsageRows(
         blockSlots: !blockIds.length
           ? null
           : sortedBlocks.map((block) => ({
-              name: localizedBlockName(block),
+              name: localizedPeriodName(block),
               present: blockIds.includes(block.id),
             })),
       };

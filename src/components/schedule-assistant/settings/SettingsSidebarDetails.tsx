@@ -1,4 +1,6 @@
+import { termSemester } from "@/components/schedule-assistant/config/termCalendar.ts";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { $scheduleAssistant } from "@/api/schedule-assistant";
 import {
   SchemaInstructor,
@@ -8,10 +10,9 @@ import {
   SectionConfigDefault_layoutAnyOf0,
 } from "@/api/schedule-assistant/types.ts";
 import { CompactColorPicker } from "@/components/common/CompactColorPicker.tsx";
-import { DateInput } from "@/components/schedule-assistant/DateInput.tsx";
 import { CourseBlocksEditor } from "@/components/schedule-assistant/settings/courses/CourseBlocksEditor.tsx";
-import { SemesterBlocksEditor } from "@/components/schedule-assistant/settings/semester/SemesterBlocksEditor.tsx";
-import { validateSemesterBlocks } from "@/components/schedule-assistant/settings/semester/semesterBlocks.ts";
+import { TermPeriodsEditor } from "@/components/schedule-assistant/settings/semester/TermPeriodsEditor.tsx";
+import { TermTimeGridsEditor } from "@/components/schedule-assistant/settings/semester/TermTimeGridsEditor.tsx";
 import { Modal } from "@/components/common/Modal.tsx";
 import { colorForSubject } from "@/components/schedule-assistant/timetable/timetableViewerModel.ts";
 import { SelectDropdown } from "@/components/common/SelectDropdown.tsx";
@@ -22,8 +23,6 @@ import {
   programCodeForGroupIdentifiers,
 } from "@/components/schedule-assistant/config/groupIdentifiers.ts";
 import {
-  formatTermTimeSlots,
-  parseTermTimeSlotsText,
   useConfig,
   useCourse,
   useCreateStudentGroupMutation,
@@ -45,7 +44,6 @@ import {
   useStudentGroup,
   useTrack,
   useUpdateProgramMutation,
-  useUpdateTermMutation,
   useInstructorsQuery,
 } from "@/components/schedule-assistant/config/useConfig.tsx";
 import {
@@ -76,16 +74,12 @@ import {
   searchInstructors,
 } from "@/components/schedule-assistant/settings/instructors/instructorsSearchUtils.ts";
 import { useBlurSaveField } from "@/components/schedule-assistant/settings/useBlurSaveField.ts";
-import { useSettingsSaveStatusContext } from "@/components/schedule-assistant/settings/settingsSaveStatus.tsx";
 import { useSelection } from "@/components/schedule-assistant/settings/useSelection.tsx";
 import {
   normalizeTermWeekdays,
   TERM_WEEKDAY_KEYS,
   TERM_WEEKDAY_LABEL_RU,
-  type TermWeekdayKey,
-  termWeekdayKeysToWeekdays,
   termWeekdayKeyToWeekday,
-  toggleTermWeekday,
 } from "@/components/schedule-assistant/settings/weekdays.ts";
 import clsx from "clsx";
 import {
@@ -95,8 +89,6 @@ import {
   useCallback,
   useDeferredValue,
   useEffect,
-  useLayoutEffect,
-  useId,
   useMemo,
   useRef,
   useState,
@@ -294,17 +286,6 @@ function SettingsDetailSelectableRowButton({
   );
 }
 
-function useAutosizeTextareaRef(value: string) {
-  const ref = useRef<HTMLTextAreaElement>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${el.scrollHeight}px`;
-  }, [value]);
-  return ref;
-}
-
 function DetailQueryState({
   isPending,
   isError,
@@ -337,12 +318,6 @@ function handleEscapeBlur(
   event.preventDefault();
   event.stopPropagation();
   event.currentTarget.blur();
-}
-function toDateInputValue(raw: unknown): string {
-  if (raw == null || raw === "") return "";
-  const s = String(raw).trim();
-  const iso = s.match(/^(\d{4}-\d{2}-\d{2})/);
-  return iso ? iso[1] : "";
 }
 
 export function GroupNotFoundNotice() {
@@ -407,6 +382,7 @@ export function SettingsSidebarDetailFrame({
 }
 
 export function RoomDetails({ roomId }: { roomId: string }) {
+  const termId = useTermId();
   const { room, isPending, isError, error } = useRoom(roomId);
   const { term } = useSemesterSettings();
   const { patchRoom } = usePatchRoomMutation(roomId);
@@ -474,7 +450,9 @@ export function RoomDetails({ roomId }: { roomId: string }) {
               confirmTitle="Удалить локацию?"
               confirmMessage={`Локация «${roomId}» будет удалена. Это действие нельзя отменить.`}
               onClick={() => {
-                deleteRoom({ params: { path: { room_id: roomId } } });
+                deleteRoom({
+                  params: { path: { term_id: termId, room_id: roomId } },
+                });
                 deselectItem();
               }}
             />
@@ -708,6 +686,7 @@ function RoomFeaturesEditor({
 }
 
 export function CourseDetails({ courseIndex }: { courseIndex: number }) {
+  const termId = useTermId();
   const { config } = useConfig();
   const { term } = useSemesterSettings();
   const { data: instructors = [] } = useInstructorsQuery();
@@ -746,6 +725,7 @@ export function CourseDetails({ courseIndex }: { courseIndex: number }) {
       );
       if (exists) return;
       createStudentGroup({
+        params: { path: { term_id: termId } },
         body: {
           code: normalized,
           name: normalized,
@@ -754,7 +734,7 @@ export function CourseDetails({ courseIndex }: { courseIndex: number }) {
         },
       });
     },
-    [config?.students_groups, createStudentGroup],
+    [config?.students_groups, createStudentGroup, termId],
   );
 
   const nameField = useBlurSaveField(name, (value) =>
@@ -884,7 +864,7 @@ export function CourseDetails({ courseIndex }: { courseIndex: number }) {
           </div>
 
           {course ? (
-            <CourseBlocksEditor blocks={term?.blocks ?? []} course={course} />
+            <CourseBlocksEditor blocks={term?.periods ?? []} course={course} />
           ) : null}
           {isSavingCourse ? (
             <span className="loading loading-spinner loading-sm" />
@@ -927,7 +907,9 @@ export function CourseDetails({ courseIndex }: { courseIndex: number }) {
             confirmMessage={`Курс «${courseName}» будет удалён. Это действие нельзя отменить.`}
             onClick={() => {
               if (!courseName) return;
-              deleteCourse({ params: { path: { course_name: courseName } } });
+              deleteCourse({
+                params: { path: { term_id: termId, course_name: courseName } },
+              });
               deselectItem();
             }}
           />
@@ -1368,6 +1350,11 @@ export function GroupDetails({
   );
 }
 
+function formatPeriodDate(isoDate: string) {
+  const [year, month, day] = isoDate.slice(0, 10).split("-");
+  return `${day}.${month}.${year}`;
+}
+
 export function ProgramDetails({
   sectionCode,
   programIndex,
@@ -1411,14 +1398,7 @@ export function ProgramDetails({
       target.code = value;
     }),
   );
-  const timeSlots = formatTermTimeSlots(program?.time_slots ?? undefined);
-  const timeSlotsField = useBlurSaveField(timeSlots, (value) =>
-    updateProgram((target) => {
-      const parsed = parseTermTimeSlotsText(value);
-      target.time_slots = parsed.length ? parsed : null;
-    }),
-  );
-  const timeSlotsTextareaRef = useAutosizeTextareaRef(timeSlotsField.value);
+  const { term } = useSemesterSettings();
 
   function handleOpenCreateTrack() {
     setNewTrackCode("");
@@ -1473,14 +1453,57 @@ export function ProgramDetails({
             <input className={detailInputClass} {...codeField} />
           </label>
           <label className={`${detailControlClass} shrink-0`}>
-            <span className={detailLabelUpperClass}>Таймслоты программы</span>
-            <textarea
-              ref={timeSlotsTextareaRef}
-              className={detailTimeSlotsTextareaClass}
-              {...timeSlotsField}
-              onKeyDown={handleEscapeBlur}
-              placeholder="Пусто = слоты семестра. Пример: 09:10-10:40, 10:50-12:20"
-            />
+            <span className={detailLabelUpperClass}>Период обучения</span>
+            <select
+              className="select select-sm w-full"
+              value={program?.period ?? ""}
+              onChange={(event) =>
+                updateProgram((target) => {
+                  target.period = event.target.value || null;
+                })
+              }
+            >
+              <option value="">
+                Основной период
+                {term
+                  ? ` (${formatPeriodDate(termSemester(term).start_date)} – ${formatPeriodDate(termSemester(term).end_date)})`
+                  : ""}
+              </option>
+              {(term?.periods ?? [])
+                .filter((period) => period.id !== term?.main_period)
+                .map((period) => (
+                  <option key={period.id} value={period.id}>
+                    {period.name_ru || period.name} (
+                    {formatPeriodDate(period.start_date)} –{" "}
+                    {formatPeriodDate(period.end_date)})
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className={`${detailControlClass} shrink-0`}>
+            <span className={detailLabelUpperClass}>Сетка занятий</span>
+            <select
+              className="select select-sm w-full"
+              value={program?.time_grid ?? ""}
+              onChange={(event) =>
+                updateProgram((target) => {
+                  target.time_grid = event.target.value || null;
+                })
+              }
+            >
+              <option value="">Основная сетка</option>
+              {(term?.time_grids ?? [])
+                .filter((timeGrid) => timeGrid.id !== term?.main_time_grid)
+                .map((timeGrid) => (
+                  <option key={timeGrid.id} value={timeGrid.id}>
+                    {timeGrid.name_ru || timeGrid.name}
+                  </option>
+                ))}
+            </select>
+            <span className="text-base-content/60 text-xs">
+              Периоды и сетки занятий задаются во вкладке «Семестр и общие
+              параметры».
+            </span>
           </label>
 
           <SettingsDetailNestedList
@@ -1584,6 +1607,7 @@ export function TrackDetails({
   trackIndex: number;
   titleFallback?: string;
 }) {
+  const termId = useTermId();
   const { config } = useConfig();
   const { track, program, isPending, isError, error } = useTrack(
     sectionCode,
@@ -1734,6 +1758,7 @@ export function TrackDetails({
     };
     createStudentGroup(
       {
+        params: { path: { term_id: termId } },
         body: {
           code: groupCode,
           name: groupName,
@@ -1872,10 +1897,11 @@ function SharePreferenceLinks({
 }: {
   instructorId: string | undefined;
 }) {
+  const termId = useTermId();
   const { showError } = useToast();
   const { mutate, isPending } = $scheduleAssistant.useMutation(
     "post",
-    "/instructor-preferences/{instructor_id}/share-link",
+    "/terms/{term_id}/instructor-preferences/{instructor_id}/share-link",
   );
   const [copiedKind, setCopiedKind] = useState<"sso" | "personal" | null>(null);
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1893,7 +1919,7 @@ function SharePreferenceLinks({
   }
 
   async function handleCopySsoLink() {
-    const url = `${window.location.origin}/schedule-assistant/for-instructors`;
+    const url = `${window.location.origin}/schedule-assistant/for-instructors?term=${encodeURIComponent(termId)}`;
     await navigator.clipboard.writeText(url);
     markCopied("sso");
   }
@@ -1901,7 +1927,7 @@ function SharePreferenceLinks({
   function handleCopyPersonalLink() {
     if (!instructorId) return;
     mutate(
-      { params: { path: { instructor_id: instructorId } } },
+      { params: { path: { term_id: termId, instructor_id: instructorId } } },
       {
         onSuccess: async (data) => {
           const url = `${window.location.origin}/schedule-assistant/for-instructors?key=${encodeURIComponent(data.token)}`;
@@ -1958,6 +1984,7 @@ export function InstructorDetails({
 }: {
   instructorIndex: number;
 }) {
+  const termId = useTermId();
   const { instructor, instructorId, isPending, isError, error } =
     useInstructor(instructorIndex);
   const { patchInstructor } = usePatchInstructorMutation(instructorId);
@@ -2069,7 +2096,9 @@ export function InstructorDetails({
             onClick={() => {
               if (!instructorId) return;
               deleteInstructor({
-                params: { path: { instructor_id: instructorId } },
+                params: {
+                  path: { term_id: termId, instructor_id: instructorId },
+                },
               });
               deselectItem();
             }}
@@ -2127,61 +2156,13 @@ export function SemesterDetails() {
     isError: isSaveError,
     error: saveError,
   } = usePatchTermMutation();
-  const {
-    mutate: updateSemesterDates,
-    isPending: isSavingDates,
-    isError: isDatesSaveError,
-    error: datesSaveError,
-    reset: resetDatesMutation,
-  } = useUpdateTermMutation();
-  const [dateDraft, setDateDraft] = useState<{
-    start_date: string;
-    end_date: string;
-  } | null>(null);
-  const semesterDates = dateDraft ?? term?.semester;
-  const dateError = semesterDates
-    ? validateSemesterBlocks(semesterDates, term?.blocks ?? [])
-    : null;
-  const datesDirty =
-    dateDraft !== null &&
-    (dateDraft.start_date !== term?.semester.start_date ||
-      dateDraft.end_date !== term?.semester.end_date);
-  const dateFieldId = useId();
-  const { setFieldDirty } = useSettingsSaveStatusContext();
-  useEffect(() => {
-    setFieldDirty(dateFieldId, datesDirty);
-    return () => setFieldDirty(dateFieldId, false);
-  }, [dateFieldId, datesDirty, setFieldDirty]);
   const termName = String(term?.name ?? "");
-  const startDate = toDateInputValue(semesterDates?.start_date);
-  const endDate = toDateInputValue(semesterDates?.end_date);
-  const days = normalizeTermWeekdays(term?.days);
   const startingDay =
     normalizeTermWeekdays(term?.starting_day ? [term.starting_day] : [])[0] ??
     "";
-  const timeSlots = formatTermTimeSlots(term?.time_slots);
   const termNameField = useBlurSaveField(termName, (value) =>
     patchTerm((current) => ({ ...current, name: value })),
   );
-  function handleDateChange(field: "start_date" | "end_date", value: string) {
-    if (!semesterDates) return;
-    setDateDraft({ ...semesterDates, [field]: value });
-  }
-  const timeSlotsField = useBlurSaveField(timeSlots, (value) =>
-    patchTerm((current) => ({
-      ...current,
-      time_slots: parseTermTimeSlotsText(value),
-    })),
-  );
-
-  function handleToggleDay(key: TermWeekdayKey) {
-    patchTerm((current) => ({
-      ...current,
-      days: termWeekdayKeysToWeekdays(toggleTermWeekday(days, key)),
-    }));
-  }
-
-  const timeSlotsTextareaRef = useAutosizeTextareaRef(timeSlotsField.value);
 
   if (isPending) {
     return <div className="skeleton h-40 w-full" />;
@@ -2205,102 +2186,18 @@ export function SemesterDetails() {
           onKeyDown={handleEscapeBlur}
         />
       </label>
-      <label className={`${detailControlClass} shrink-0`}>
-        <span className={detailLabelUpperClass}>Начало периода</span>
-        <DateInput
-          value={startDate}
-          disabled={isSavingDates}
-          onChange={(value) => handleDateChange("start_date", value)}
-        />
-      </label>
-      <label className={`${detailControlClass} shrink-0`}>
-        <span className={detailLabelUpperClass}>Окончание периода</span>
-        <DateInput
-          value={endDate}
-          disabled={isSavingDates}
-          onChange={(value) => handleDateChange("end_date", value)}
-        />
-      </label>
-      {dateDraft ? (
-        <div className="flex flex-wrap gap-2 px-1">
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            disabled={!datesDirty || !!dateError || isSavingDates}
-            onClick={() => {
-              if (!term || !datesDirty || dateError) return;
-              updateSemesterDates(
-                {
-                  body: {
-                    ...term,
-                    semester: { ...term.semester, ...dateDraft },
-                  },
-                },
-                { onSuccess: () => setDateDraft(null) },
-              );
-            }}
-          >
-            {isSavingDates ? (
-              <span className="loading loading-spinner loading-sm" />
-            ) : null}
-            Сохранить даты семестра
-          </button>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            disabled={isSavingDates}
-            onClick={() => {
-              setDateDraft(null);
-              resetDatesMutation();
-            }}
-          >
-            Отменить
-          </button>
-        </div>
-      ) : null}
-      {dateError ? (
-        <p className="text-error text-sm">Даты не сохранены: {dateError}</p>
-      ) : null}
-      {isDatesSaveError ? (
-        <div className="alert alert-error alert-soft text-sm">
-          Даты семестра не сохранены: {formatApiErrorMessage(datesSaveError)}
-        </div>
-      ) : null}
       {isSaveError ? (
         <div className="alert alert-error alert-soft text-sm">
           {formatApiErrorMessage(saveError)}
         </div>
       ) : null}
-      <p className="text-warning px-1 text-xs">
-        Изменение дат семестра не изменяет даты блоков и периоды серий
-        существующих занятий. Проверьте их отдельно.
-      </p>
-      <SemesterBlocksEditor />
-      <div className={`${detailControlClass} shrink-0`}>
-        <span className={detailLabelUpperClass}>Учебные дни</span>
-        <div className="flex flex-wrap gap-2">
-          {TERM_WEEKDAY_KEYS.map((key) => {
-            const active = days.includes(key);
-            return (
-              <button
-                key={key}
-                type="button"
-                className={clsx(
-                  "btn btn-sm border-base-300 min-w-[2.75rem] font-medium transition-colors",
-                  active
-                    ? "btn-secondary text-secondary-content"
-                    : "btn-outline bg-base-100 text-base-content/55 hover:border-base-content/30",
-                )}
-                onClick={() => handleToggleDay(key)}
-              >
-                {TERM_WEEKDAY_LABEL_RU[key]}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-      <div className={`${detailControlClass} shrink-0`}>
+      <TermPeriodsEditor />
+      <TermTimeGridsEditor />
+      <div className="flex shrink-0 flex-col gap-2 px-1 py-0.5">
         <span className={detailLabelUpperClass}>Начальный день недели</span>
+        <span className="text-base-content/60 text-xs">
+          С него начинаются недели в таблице и чередование «через неделю».
+        </span>
         <div className="flex flex-wrap gap-2">
           {TERM_WEEKDAY_KEYS.map((key) => {
             const active = startingDay == key;
@@ -2327,15 +2224,6 @@ export function SemesterDetails() {
           })}
         </div>
       </div>
-      <label className={`${detailControlClass} shrink-0`}>
-        <span className={detailLabelUpperClass}>Таймслоты</span>
-        <textarea
-          ref={timeSlotsTextareaRef}
-          className={detailTimeSlotsTextareaClass}
-          {...timeSlotsField}
-          onKeyDown={handleEscapeBlur}
-        />
-      </label>
       <div className={`${detailControlClass} shrink-0`}>
         <span className={detailLabelUpperClass}>Названия секций</span>
         <div className="grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2">
@@ -2456,7 +2344,7 @@ function StringListEditor({
               </span>
               <button
                 type="button"
-                className="btn btn-ghost btn-xs justify-self-start"
+                className="btn btn-ghost btn-xs text-error justify-self-start"
                 onClick={() =>
                   onChange(
                     values.filter((_, valueIndex) => valueIndex !== index),

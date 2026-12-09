@@ -250,7 +250,7 @@ msgstr ""
 msgid "{classCount, plural, one {# class} other {# classes}}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4059
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4083
 msgid "{col} (cap. {capacity})"
 msgstr ""
 
@@ -692,7 +692,7 @@ msgstr ""
 msgid "A history page could not be fetched."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1018
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1020
 msgid "a new series will be created"
 msgstr ""
 
@@ -825,7 +825,7 @@ msgstr ""
 msgid "Activity link"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1263
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1265
 #: src/components/search/admin/GroupCodesInput.tsx:80
 #: src/components/sport/fitness-test/FitnessStudentAddField.tsx:141
 #: src/components/sport/SportTrainerTrainingModal.tsx:601
@@ -861,7 +861,7 @@ msgstr ""
 msgid "Add board game"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1696
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1717
 msgid "Add class"
 msgstr ""
 
@@ -877,7 +877,7 @@ msgstr ""
 msgid "Add column right"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:691
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:692
 msgid "Add date"
 msgstr ""
 
@@ -1139,7 +1139,7 @@ msgstr ""
 msgid "Analytics"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:627
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:628
 msgid "Anchor active week"
 msgstr ""
 
@@ -1685,11 +1685,11 @@ msgstr ""
 msgid "By groups (compact)"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2191
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2214
 msgid "By instructors"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2192
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2215
 msgid "By locations"
 msgstr ""
 
@@ -1783,7 +1783,7 @@ msgstr ""
 #: src/components/room-booking/timeline/BookingModal.tsx:701
 #: src/components/room-booking/timeline/BookingModal.tsx:735
 #: src/components/room-booking/timeline/BookingTimeline.tsx:738
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1253
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1255
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:236
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:296
 #: src/components/schedule-assistant/timetable/UnarrangedLessonsPanel.tsx:73
@@ -1821,7 +1821,7 @@ msgstr ""
 msgid "Cancel booking"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:283
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:284
 msgid "Cancel class"
 msgstr ""
 
@@ -1896,7 +1896,7 @@ msgstr ""
 #~ msgid "Cancellation"
 #~ msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:363
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:364
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:87
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:170
 msgid "Cancelled"
@@ -2283,15 +2283,15 @@ msgid "Clarify end time with the assistant"
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:387
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2405
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2428
 msgid "Class"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2405
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2428
 msgid "Class · {course}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:649
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:650
 msgid "Class dates: {previewDates}."
 msgstr ""
 
@@ -2340,11 +2340,11 @@ msgid "Clear messages"
 msgstr ""
 
 #: src/components/clubs/EditClubPage.tsx:758
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:81
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:82
 msgid "Clear selection"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2637
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2660
 msgid "Click a cell or a header in the timetable to see details here."
 msgstr ""
 
@@ -2352,7 +2352,7 @@ msgstr ""
 msgid "Click to upload or paste an image"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:702
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:704
 #: src/components/search/ask/AskInput.tsx:205
 #: src/components/search/ask/AskInput.tsx:206
 #: src/components/search/ask/AskPage.tsx:236
@@ -2601,7 +2601,7 @@ msgstr ""
 msgid "Config & Export"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:613
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:633
 msgid "config.yaml does not look like a schedule config (no term)."
 msgstr ""
 
@@ -2970,7 +2970,7 @@ msgstr ""
 msgid "Course"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1001
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1003
 msgid "Course · component"
 msgstr ""
 
@@ -2982,7 +2982,7 @@ msgstr ""
 msgid "Course name"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:418
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:420
 msgid "Course not found in the configuration."
 msgstr ""
 
@@ -2997,7 +2997,7 @@ msgstr ""
 
 #: src/components/clubs/AddClubDialog.tsx:178
 #: src/components/events/drafts/CreateDraftModal.tsx:197
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1265
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1267
 #: src/components/tabletennis/CreateTournamentForm.tsx:130
 #: src/components/tabletennis/TabletennisTournaments.tsx:225
 #: src/components/when2meet/CreationPage.tsx:463
@@ -3032,7 +3032,7 @@ msgstr ""
 msgid "Create an event draft (not submitted for moderation, not published)"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:982
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:984
 msgid "Create class"
 msgstr ""
 
@@ -3177,7 +3177,7 @@ msgstr ""
 msgid "Current Trainings"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:1064
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:1071
 msgid "Current week"
 msgstr ""
 
@@ -3237,13 +3237,13 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1016
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3170
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3595
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1017
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3194
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3619
 msgid "Day"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4040
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4064
 msgid "Day / time"
 msgstr ""
 
@@ -3359,8 +3359,8 @@ msgstr ""
 msgid "Delete column"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:284
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1203
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:285
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1204
 msgid "Delete date"
 msgstr ""
 
@@ -3415,7 +3415,7 @@ msgstr ""
 msgid "Delete sheet"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1038
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1039
 msgid "Delete slot"
 msgstr ""
 
@@ -3455,9 +3455,9 @@ msgstr ""
 msgid "Delete your reservation for {gameTitle}? This action cannot be undone."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:365
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1120
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1275
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:366
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1121
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1276
 msgid "Deleted"
 msgstr ""
 
@@ -3506,11 +3506,11 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2628
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2651
 msgid "Details for this selection will appear later."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2634
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2657
 msgid "Details panel is empty"
 msgstr ""
 
@@ -3591,7 +3591,7 @@ msgstr ""
 msgid "Dorms"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1023
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1025
 msgid "Dot: not scheduled / partially / fully scheduled."
 msgstr ""
 
@@ -3857,7 +3857,7 @@ msgstr ""
 msgid "end time not specified"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:423
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:424
 msgid "End: {endError}"
 msgstr ""
 
@@ -3922,8 +3922,8 @@ msgstr ""
 msgid "Enter a form URL to generate a link with the respondent's email pre-filled"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:266
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:271
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:267
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:272
 msgid "Enter a time"
 msgstr ""
 
@@ -4023,19 +4023,19 @@ msgstr ""
 #: src/components/events/submissions/SubmissionPage.tsx:105
 #: src/components/events/submissions/SubmissionPage.tsx:119
 #: src/components/forms/FormsPage.tsx:37
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:846
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:850
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:855
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:869
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:905
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:941
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:848
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:852
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:857
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:871
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:907
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:943
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:171
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:303
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:418
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:424
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:443
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:455
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:499
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:420
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:426
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:445
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:457
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:501
 #: src/components/search/admin/AbusePage.tsx:88
 #: src/components/search/admin/CatixAdminsPage.tsx:35
 #: src/components/search/admin/CatixAdminsPage.tsx:48
@@ -4167,11 +4167,11 @@ msgstr ""
 msgid "Every criterion requires proof"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:101
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:106
 msgid "every Friday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:77
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:82
 msgid "Every Friday"
 msgstr ""
 
@@ -4179,16 +4179,16 @@ msgstr ""
 msgid "Every group needs at least 2 players."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:93
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:98
 msgid "every Monday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:69
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:74
 msgid "Every Monday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:463
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:606
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:464
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:607
 msgid "Every other week"
 msgstr ""
 
@@ -4200,53 +4200,53 @@ msgstr ""
 msgid "Every other week · {weekday}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:103
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:108
 msgid "every Saturday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:79
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:84
 msgid "Every Saturday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:105
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:110
 msgid "every Sunday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:81
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:86
 msgid "Every Sunday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:99
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:104
 msgid "every Thursday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:75
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:80
 msgid "Every Thursday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:95
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:100
 msgid "every Tuesday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:71
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:76
 msgid "Every Tuesday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:97
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:102
 msgid "every Wednesday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:73
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:78
 msgid "Every Wednesday"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:90
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:95
 msgid "every week"
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/sessionRowMarks.ts:39
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:463
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:605
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:464
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:606
 msgid "Every week"
 msgstr ""
 
@@ -4300,11 +4300,11 @@ msgstr ""
 msgid "Export AI Calendar"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1716
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1737
 msgid "Export all sections to XLSX"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:529
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:549
 msgid "Export error"
 msgstr ""
 
@@ -4313,7 +4313,7 @@ msgstr ""
 msgid "Export failed"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1715
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1736
 msgid "Export is not available on the instructor and location tabs"
 msgstr ""
 
@@ -4342,7 +4342,7 @@ msgstr ""
 msgid "Export to your calendar"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1730
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1751
 msgid "Export XLSX"
 msgstr ""
 
@@ -4386,15 +4386,15 @@ msgstr ""
 msgid "Fail"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:499
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:501
 msgid "Failed to apply the change to the class."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:617
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:637
 msgid "Failed to build group columns from the config."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:941
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:943
 msgid "Failed to create the class."
 msgstr ""
 
@@ -4402,7 +4402,7 @@ msgstr ""
 msgid "Failed to download image"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:511
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:531
 msgid "Failed to export the timetable"
 msgstr ""
 
@@ -4422,7 +4422,7 @@ msgstr ""
 msgid "Failed to load submission."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:109
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:174
 msgid "Failed to load the timetable: {errorMessage}"
 msgstr ""
 
@@ -4490,7 +4490,7 @@ msgstr ""
 msgid "File is too large!"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4226
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4250
 msgid "fill {fillPercent}"
 msgstr ""
 
@@ -4662,7 +4662,7 @@ msgstr ""
 #~ msgid "Founder"
 #~ msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:600
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:601
 msgid "Frequency"
 msgstr ""
 
@@ -4674,7 +4674,7 @@ msgstr ""
 msgid "Fri"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:55
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:60
 msgid "Friday"
 msgstr ""
 
@@ -4716,7 +4716,7 @@ msgstr ""
 msgid "Future"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:1068
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:1075
 msgid "Future week"
 msgstr ""
 
@@ -4916,7 +4916,7 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2410
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2433
 msgid "Group · {value}"
 msgstr ""
 
@@ -5031,6 +5031,7 @@ msgstr ""
 #~ msgid "Hi! I'm AI Assistant."
 #~ msgstr ""
 
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:56
 #: src/components/tabletennis/TabletennisPlayersTop.tsx:408
 msgid "hidden"
 msgstr ""
@@ -5421,13 +5422,13 @@ msgstr ""
 msgid "Instructor"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2412
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2435
 msgid "Instructor · {value}"
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:480
 #: src/components/schedule-assistant/timetable/MeetingInstanceMetadata.tsx:138
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4020
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4044
 msgid "Instructors"
 msgstr ""
 
@@ -5475,8 +5476,8 @@ msgstr ""
 msgid "Invalid link"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:269
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:274
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:270
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:275
 msgid "Invalid time"
 msgstr ""
 
@@ -5813,7 +5814,7 @@ msgstr ""
 msgid "Loading sources"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2094
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2117
 msgid "Loading table…"
 msgstr ""
 
@@ -5835,13 +5836,13 @@ msgstr ""
 
 #: src/components/events/shared/LocationField.tsx:73
 #: src/components/schedule-assistant/timetable/MeetingInstanceMetadata.tsx:128
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:938
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:939
 #: src/components/search/ask/AskApproval.tsx:292
 #: src/components/sport/SportStudentTrainingModal.tsx:271
 msgid "Location"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2414
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2437
 msgid "Location · {value}"
 msgstr ""
 
@@ -5853,7 +5854,7 @@ msgstr ""
 msgid "Location unavailable"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4025
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4049
 #: src/components/web-print/WebPrintLandingPage.tsx:63
 msgid "Locations"
 msgstr ""
@@ -6148,9 +6149,9 @@ msgstr ""
 #: src/app/routes/_with_menu/menu.tsx:15
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:937
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:953
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1706
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1902
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2575
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1727
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1923
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2598
 msgid "Menu"
 msgstr ""
 
@@ -6215,7 +6216,7 @@ msgstr ""
 msgid "Mon"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:47
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:52
 msgid "Monday"
 msgstr ""
 
@@ -6296,11 +6297,11 @@ msgstr ""
 msgid "My dashboard"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2740
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2763
 msgid "My group"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1593
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1613
 msgid "My groups"
 msgstr ""
 
@@ -6448,7 +6449,7 @@ msgid "Next reservations"
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:858
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1658
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1679
 msgid "Next week"
 msgstr ""
 
@@ -6537,7 +6538,7 @@ msgstr ""
 msgid "No changes to review for this club."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:455
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:457
 msgid "No changes to save."
 msgstr ""
 
@@ -6564,7 +6565,7 @@ msgstr ""
 msgid "No class dates"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1581
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1601
 msgid "No classes found in config.yaml."
 msgstr ""
 
@@ -6994,7 +6995,7 @@ msgstr ""
 #~ msgid "No verified study groups are available. Choose all cAtIx users or refresh after verification is available."
 #~ msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1550
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1570
 msgid "No weeks"
 msgstr ""
 
@@ -7007,7 +7008,7 @@ msgstr ""
 msgid "none (clears all)"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:476
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:477
 msgid "none in the study period"
 msgstr ""
 
@@ -7108,8 +7109,8 @@ msgstr ""
 
 #: src/components/editor/extensions/Callout.ts:21
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:457
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3787
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4272
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3811
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4296
 msgid "Note"
 msgstr ""
 
@@ -7131,7 +7132,7 @@ msgstr ""
 msgid "Nothing found: {query}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2422
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2445
 msgid "Nothing selected"
 msgstr ""
 
@@ -7275,7 +7276,7 @@ msgstr ""
 msgid "one of {trimmed}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:660
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:661
 msgid "One-off changes for inactive weeks ({ignoredCount}) are saved but not applied: {ignoredDates}."
 msgstr ""
 
@@ -7392,6 +7393,10 @@ msgstr ""
 msgid "Open the chat to read the reply."
 msgstr ""
 
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:45
+msgid "Open the current term"
+msgstr ""
+
 #: src/components/debug/WorkerDiagnostics.tsx:91
 msgid "Open the manifest used by this tab"
 msgstr ""
@@ -7430,7 +7435,7 @@ msgid "Organizer"
 msgstr ""
 
 #: src/components/common/CompactColorPicker.tsx:179
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:836
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:843
 msgid "Other"
 msgstr ""
 
@@ -7454,15 +7459,15 @@ msgstr ""
 msgid "Other participants"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/meetingEditUtils.ts:1031
+#: src/components/schedule-assistant/timetable/meetingEditUtils.ts:1032
 msgid "Other time"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/meetingEditUtils.ts:1030
+#: src/components/schedule-assistant/timetable/meetingEditUtils.ts:1031
 msgid "Other time ({start}-...)"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/meetingEditUtils.ts:1029
+#: src/components/schedule-assistant/timetable/meetingEditUtils.ts:1030
 msgid "Other time ({start}–{end})"
 msgstr ""
 
@@ -7497,7 +7502,7 @@ msgstr ""
 
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:111
 #: src/components/schedule-assistant/timetable/EditClassAudienceMultiSelect.tsx:278
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:172
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:173
 msgid "overridden in template"
 msgstr ""
 
@@ -7592,7 +7597,7 @@ msgstr ""
 msgid "Past Trainings"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:1066
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:1073
 msgid "Past week"
 msgstr ""
 
@@ -7656,7 +7661,7 @@ msgstr ""
 msgid "per day"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:560
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:561
 msgid "Period"
 msgstr ""
 
@@ -7812,6 +7817,14 @@ msgstr ""
 msgid "Preferred time"
 msgstr ""
 
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:57
+msgid "preliminary"
+msgstr ""
+
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:71
+msgid "Preliminary"
+msgstr ""
+
 #: src/components/search/ask/ask-mood.ts:22
 msgid "Preparing the action"
 msgstr ""
@@ -7849,7 +7862,7 @@ msgstr ""
 msgid "Previous reservations"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1641
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1662
 msgid "Previous week"
 msgstr ""
 
@@ -7936,8 +7949,12 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2408
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2431
 msgid "Program · {value}"
+msgstr ""
+
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:566
+msgid "Program study period"
 msgstr ""
 
 #: src/components/clubs/HowToCreateClubPage.tsx:124
@@ -7984,12 +8001,16 @@ msgstr ""
 msgid "Public"
 msgstr ""
 
-#: src/app/routes/timetable.lazy.tsx:23
+#: src/app/routes/timetable.lazy.tsx:25
 msgid "Public class timetable of Innopolis University: groups, instructors and rooms."
 msgstr ""
 
 #: src/components/events/submissions/SubmissionPage.tsx:188
 msgid "Publish this event? This cannot be undone from here."
+msgstr ""
+
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:58
+msgid "published"
 msgstr ""
 
 #: src/components/events/shared/EventSummaryCard.tsx:62
@@ -8495,8 +8516,8 @@ msgstr ""
 msgid "Reserved {createdAt}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1244
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:693
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1246
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:695
 msgid "Reset changes"
 msgstr ""
 
@@ -8527,11 +8548,11 @@ msgstr ""
 
 #: src/components/events/drafts/DraftPage.tsx:332
 #: src/components/events/drafts/DraftPage.tsx:671
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:281
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:282
 msgid "Restore"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1203
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1204
 msgid "Restore date"
 msgstr ""
 
@@ -8540,7 +8561,7 @@ msgstr ""
 msgid "Restore draft"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1038
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1039
 msgid "Restore slot"
 msgstr ""
 
@@ -8570,7 +8591,7 @@ msgstr ""
 #: src/components/events/event/EventPage.tsx:157
 #: src/components/events/submissions/SubmissionPage.tsx:154
 #: src/components/events/submissions/SubmissionsPage.tsx:83
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:115
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:180
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:790
 #: src/components/schedule/SchedulePage.tsx:124
 #: src/components/search/admin/AdminStates.tsx:27
@@ -8800,7 +8821,7 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:57
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:62
 msgid "Saturday"
 msgstr ""
 
@@ -8810,7 +8831,7 @@ msgstr ""
 #: src/components/events/drafts/EditDraftInfoModal.tsx:179
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:243
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:310
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:711
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:713
 #: src/components/search/admin/ConnectProposalModal.tsx:267
 #: src/components/search/admin/MaxSourcePage.tsx:241
 #: src/components/search/admin/TelegramChatPage.tsx:199
@@ -8939,7 +8960,7 @@ msgstr ""
 msgid "Schedule of classes and events at Innopolis University. Find your group and see the calendar with all classes."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1013
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1015
 msgid "schedule: {statusLabel}"
 msgstr ""
 
@@ -9112,12 +9133,12 @@ msgstr ""
 msgid "seed {0}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1005
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1007
 msgid "Select a course and component"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:846
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:850
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:848
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:852
 msgid "Select a course and component."
 msgstr ""
 
@@ -9130,9 +9151,9 @@ msgstr ""
 msgid "Select a group"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:856
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:858
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:303
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:425
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:427
 msgid "Select a group."
 msgstr ""
 
@@ -9156,7 +9177,7 @@ msgstr ""
 #~ msgid "Select a verified study group"
 #~ msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:83
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:84
 #: src/components/search/ask/AskQuoteMenu.tsx:102
 msgid "Select all"
 msgstr ""
@@ -9169,7 +9190,7 @@ msgstr ""
 msgid "Select the timeslots that participants can choose, then click Save timeslots."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:92
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:93
 msgid "Select this and all following"
 msgstr ""
 
@@ -9207,7 +9228,7 @@ msgstr ""
 msgid "Selected: {pendingMeetingTimeLabel}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:98
+#: src/components/schedule-assistant/timetable/EditableSessionEventsEditor.tsx:99
 msgid "Selected: {selectedCount}"
 msgstr ""
 
@@ -9281,7 +9302,7 @@ msgstr ""
 #~ msgid "Series blocks"
 #~ msgstr ""
 
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:582
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:584
 msgid "Series template"
 msgstr ""
 
@@ -9463,7 +9484,7 @@ msgstr ""
 msgid "Show final meeting time"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:119
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:124
 msgid "Show group in the details panel"
 msgstr ""
 
@@ -9471,19 +9492,19 @@ msgstr ""
 msgid "Show hidden"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:123
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:128
 msgid "Show in the details panel"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:128
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:133
 msgid "Show instructor “{name}” in the details panel"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:117
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:122
 msgid "Show instructor in the details panel"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:115
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:120
 msgid "Show location in the details panel"
 msgstr ""
 
@@ -9512,7 +9533,7 @@ msgstr ""
 msgid "Show preview"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:121
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:126
 msgid "Show program in the details panel"
 msgstr ""
 
@@ -9680,9 +9701,9 @@ msgstr ""
 msgid "Specific pages"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:856
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:858
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:171
-#: src/components/schedule-assistant/timetable/EditClassModal.tsx:425
+#: src/components/schedule-assistant/timetable/EditClassModal.tsx:427
 msgid "Specify at least one group."
 msgstr ""
 
@@ -9862,7 +9883,7 @@ msgstr ""
 msgid "Start Timer"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:422
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:423
 msgid "Start: {startError}"
 msgstr ""
 
@@ -10166,7 +10187,7 @@ msgstr ""
 msgid "Sun"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:59
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:64
 msgid "Sunday"
 msgstr ""
 
@@ -10202,7 +10223,7 @@ msgstr ""
 msgid "Table"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2200
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2223
 msgid "Table mode"
 msgstr ""
 
@@ -10542,7 +10563,7 @@ msgstr ""
 msgid "The person has to register in table tennis first."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:642
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:643
 msgid "The phase covers the whole study period: every 14 days before and after the anchor week, not starting from this date."
 msgstr ""
 
@@ -10613,6 +10634,10 @@ msgstr ""
 #~ msgid "The Telegram bot notifies you when events are added to AI Calendar. To receive notifications, open the bot in Telegram and press Start."
 #~ msgstr ""
 
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:44
+msgid "The term from the link was not found."
+msgstr ""
+
 #: src/components/search/admin/max-labels.ts:50
 msgid "The time boundary does not allow to continue the history; only a part is loaded."
 msgstr ""
@@ -10634,6 +10659,14 @@ msgstr ""
 msgid "The timer stopped"
 msgstr ""
 
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:41
+msgid "The timetable is not published yet."
+msgstr ""
+
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:69
+msgid "The timetable is preliminary and may change"
+msgstr ""
+
 #: src/components/about/AboutPage.tsx:66
 msgid "The website is an ecosystem that brings together all <0/> team services and useful Innopolis resources for students in one place."
 msgstr ""
@@ -10646,7 +10679,7 @@ msgstr ""
 msgid "There are no active reservations."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1580
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1600
 msgid "There are no classes in the timetable yet."
 msgstr ""
 
@@ -10759,8 +10792,8 @@ msgstr ""
 msgid "This room booking no longer exists."
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:720
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:768
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:721
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:769
 msgid "this same class"
 msgstr ""
 
@@ -10813,7 +10846,7 @@ msgstr ""
 msgid "Thu"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:53
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:58
 msgid "Thursday"
 msgstr ""
 
@@ -10822,7 +10855,7 @@ msgid "time"
 msgstr ""
 
 #: src/components/room-booking/tv/RoomTvPage.tsx:200
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:369
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:370
 msgid "Time"
 msgstr ""
 
@@ -10882,7 +10915,7 @@ msgstr ""
 msgid "Timeslots saved"
 msgstr ""
 
-#: src/app/routes/timetable.lazy.tsx:20
+#: src/app/routes/timetable.lazy.tsx:22
 msgid "Timetable"
 msgstr ""
 
@@ -11093,7 +11126,7 @@ msgstr ""
 msgid "Tue"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:49
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:54
 msgid "Tuesday"
 msgstr ""
 
@@ -11331,7 +11364,7 @@ msgstr ""
 msgid "Upload a file, pick a printer, send the job"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1539
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1559
 msgid "Upload config.yaml in the “Settings” tab."
 msgstr ""
 
@@ -11618,7 +11651,7 @@ msgstr ""
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:97
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:203
 #: src/components/schedule-assistant/timetable/EditClassAudienceMultiSelect.tsx:264
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:161
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:162
 msgid "Was:"
 msgstr ""
 
@@ -11695,7 +11728,7 @@ msgstr ""
 msgid "Wed"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:51
+#: src/components/schedule-assistant/timetable/timetableViewerModel.ts:56
 msgid "Wednesday"
 msgstr ""
 
@@ -11710,11 +11743,11 @@ msgstr ""
 msgid "Week {week}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/timetableCalendarModel.ts:235
+#: src/components/schedule-assistant/timetable/timetableCalendarModel.ts:252
 msgid "Week {weekNumber}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1551
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1571
 msgid "Week {weekNumber}/{weekCount}: {weekRange}"
 msgstr ""
 
@@ -11863,13 +11896,13 @@ msgstr ""
 msgid "Whole chat"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:103
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:104
 msgid "whole semester"
 msgstr ""
 
 #: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:565
-msgid "Whole semester"
-msgstr ""
+#~ msgid "Whole semester"
+#~ msgstr ""
 
 #: src/components/schedule-assistant/timetable/SessionWindowFields.tsx:139
 #~ msgid "Whole semester (groups' teaching period)"
@@ -11879,7 +11912,7 @@ msgstr ""
 msgid "Why Create a Club?"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1016
+#: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1018
 msgid "will be added to the existing series"
 msgstr ""
 

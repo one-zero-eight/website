@@ -1,9 +1,11 @@
+import { expandStudentGroupSelectors } from "@/components/schedule-assistant/config/studentGroupSelectors.ts";
+import { termTeachingWindow } from "@/components/schedule-assistant/config/termCalendar.ts";
 import type {
   SchemaDateRange,
   SchemaSessionActiveWindow,
-  SchemaTermBlock,
+  SchemaTermPeriod,
 } from "@/api/schedule-assistant/types.ts";
-import { blockIdFromActive } from "./sessionWindows.ts";
+import { periodIdFromActive } from "./sessionWindows.ts";
 import type { TimetableViewConfig } from "./timetableViewTypes.ts";
 import {
   buildWeeks,
@@ -11,24 +13,62 @@ import {
   type WeekRange,
 } from "./timetableViewerModel.ts";
 
-/** Include empty teaching weeks so a not-yet-placed block remains reachable. */
+/** Named windows relevant to the selected programs and their series; the main period needs no extra badge. */
+export function timetablePeriods(
+  config: TimetableViewConfig,
+  sectionCode: string,
+  programCode?: string | null,
+): SchemaTermPeriod[] {
+  const programs = (config.term.sections ?? [])
+    .filter((section) => section.code === sectionCode)
+    .flatMap((section) => section.programs)
+    .filter((program) => !programCode || program.code === programCode);
+  const groups = new Set(
+    programs.flatMap((program) => [
+      ...program.groups,
+      ...program.tracks.flatMap((track) => track.groups),
+    ]),
+  );
+  const periodIds = new Set(
+    programs.flatMap((program) => (program.period ? [program.period] : [])),
+  );
+  for (const course of config.courses ?? []) {
+    if (programs.length && course.section_code !== sectionCode) continue;
+    for (const component of course.components) {
+      for (const series of component.sessions ?? []) {
+        const periodId = periodIdFromActive(series.active);
+        if (!periodId) continue;
+        const audience = series.audience?.length
+          ? series.audience
+          : component.audience;
+        if (
+          programs.length &&
+          audience?.length &&
+          !expandStudentGroupSelectors(config, audience).some((group) =>
+            groups.has(group),
+          )
+        )
+          continue;
+        periodIds.add(periodId);
+      }
+    }
+  }
+  return config.term.periods
+    .filter(
+      (period) =>
+        period.id !== config.term.main_period && periodIds.has(period.id),
+    )
+    .sort((a, b) => a.start_date.localeCompare(b.start_date));
+}
+
+/** Include empty teaching weeks so a not-yet-placed period remains reachable. */
 export function buildTeachingWeeks(
   config: TimetableViewConfig,
   meetings: Meeting[],
 ): WeekRange[] {
-  const blocks = config.term.blocks ?? [];
-  if (!blocks.length) return buildWeeks(meetings);
+  if (config.term.periods.length <= 1) return buildWeeks(meetings);
 
-  let start = config.term.semester.start_date;
-  let end = config.term.semester.end_date;
-  for (const section of config.term.sections ?? []) {
-    for (const program of section.programs ?? []) {
-      if (!program.semester) continue;
-      if (program.semester.start_date < start)
-        start = program.semester.start_date;
-      if (program.semester.end_date > end) end = program.semester.end_date;
-    }
-  }
+  const { start_date: start, end_date: end } = termTeachingWindow(config.term);
   const weeks = new Map(buildWeeks(meetings).map((week) => [week.key, week]));
   const current = new Date(`${start}T00:00:00Z`);
   current.setUTCDate(current.getUTCDate() - ((current.getUTCDay() + 6) % 7));
@@ -46,8 +86,8 @@ export function buildTeachingWeeks(
   return [...weeks.values()].sort((a, b) => a.start.localeCompare(b.start));
 }
 
-export function blockForWeekBoundary(
-  blocks: SchemaTermBlock[],
+export function periodForWeekBoundary(
+  blocks: SchemaTermPeriod[],
   week: WeekRange,
 ) {
   return blocks.filter(
@@ -61,12 +101,12 @@ type CourseWithSeriesBlocks = {
   }[];
 };
 
-export function courseBlockIds(course: CourseWithSeriesBlocks): string[] {
+export function coursePeriodIds(course: CourseWithSeriesBlocks): string[] {
   return [
     ...new Set(
       course.components.flatMap((component) =>
         (component.sessions ?? []).flatMap((series) => {
-          const blockId = blockIdFromActive(series.active);
+          const blockId = periodIdFromActive(series.active);
           return blockId ? [blockId] : [];
         }),
       ),
@@ -74,7 +114,7 @@ export function courseBlockIds(course: CourseWithSeriesBlocks): string[] {
   ];
 }
 
-export function courseMatchesBlock(
+export function courseMatchesPeriod(
   course: CourseWithSeriesBlocks,
   blockId: string,
 ) {
@@ -85,7 +125,7 @@ export function courseMatchesBlock(
   return (
     !sessions.length ||
     sessions.some((series) => {
-      const seriesBlockId = blockIdFromActive(series.active);
+      const seriesBlockId = periodIdFromActive(series.active);
       return seriesBlockId == null || seriesBlockId === blockId;
     })
   );

@@ -1,3 +1,5 @@
+import { TermStatus } from "@/api/schedule-assistant/types.ts";
+
 export type PreferencesLocale = "ru" | "en";
 
 export const PREFERENCES_LOCALE_STORAGE_KEY =
@@ -23,6 +25,10 @@ type PreferencesCopy = {
   banned: string;
   hintTouch: string;
   hintDesktop: string;
+  termNotFound: string;
+  openCurrentTerm: string;
+  noTerms: string;
+  termStatus: Record<TermStatus, string>;
 };
 
 export const PREFERENCES_COPY: Record<PreferencesLocale, PreferencesCopy> = {
@@ -36,6 +42,14 @@ export const PREFERENCES_COPY: Record<PreferencesLocale, PreferencesCopy> = {
     hintTouch:
       "Удерживайте и ведите пальцем, чтобы закрасить. Повторное нажатие тем же уровнем — сбросить.",
     hintDesktop: "ЛКМ — закрасить выбранным значением. ПКМ — сбросить ячейку.",
+    termNotFound: "Семестр из ссылки не найден.",
+    openCurrentTerm: "Открыть текущий семестр",
+    noTerms: "Пока нет опубликованных семестров.",
+    termStatus: {
+      [TermStatus.hidden]: "скрыт",
+      [TermStatus.preliminary]: "предварительный",
+      [TermStatus.published]: "опубликован",
+    },
   },
   en: {
     title: "Time preferences",
@@ -47,5 +61,13 @@ export const PREFERENCES_COPY: Record<PreferencesLocale, PreferencesCopy> = {
     hintTouch:
       "Hold and drag to paint. Tap again with the same level to clear.",
     hintDesktop: "LMB — paint with the selected level. RMB — clear the cell.",
+    termNotFound: "The term from the link was not found.",
+    openCurrentTerm: "Open the current term",
+    noTerms: "No published terms yet.",
+    termStatus: {
+      [TermStatus.hidden]: "hidden",
+      [TermStatus.preliminary]: "preliminary",
+      [TermStatus.published]: "published",
+    },
   },
 };

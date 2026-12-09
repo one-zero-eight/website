@@ -10,6 +10,7 @@ import type {
 import { getScheduleSections } from "@/components/schedule-assistant/config/scheduleConfigUtils.ts";
 import { Modal } from "@/components/common/Modal.tsx";
 import { SectionTabsBar } from "@/components/schedule-assistant/settings/SectionTabsBar.tsx";
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { useToast } from "@/components/toast";
 import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, useEffect, useMemo, useState } from "react";
@@ -100,6 +101,7 @@ export function ImportDistributionsModal({
   config: SchemaScheduleConfig | null | undefined;
   initialSectionCode: string;
 }) {
+  const termId = useTermId();
   const { showSuccess, showError } = useToast();
   const queryClient = useQueryClient();
   const sections = useMemo(() => getScheduleSections(config), [config]);
@@ -134,9 +136,15 @@ export function ImportDistributionsModal({
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
   const { mutateAsync: previewMutation, isPending: isPreviewPending } =
-    $scheduleAssistant.useMutation("post", "/distributions/preview");
+    $scheduleAssistant.useMutation(
+      "post",
+      "/terms/{term_id}/distributions/preview",
+    );
   const { mutateAsync: applyMutation, isPending: isApplyPending } =
-    $scheduleAssistant.useMutation("post", "/distributions/apply");
+    $scheduleAssistant.useMutation(
+      "post",
+      "/terms/{term_id}/distributions/apply",
+    );
 
   const {
     data: uploads,
@@ -146,9 +154,10 @@ export function ImportDistributionsModal({
     refetch: refetchHistory,
   } = $scheduleAssistant.useQuery(
     "get",
-    "/distributions/uploads",
+    "/terms/{term_id}/distributions/uploads",
     {
       params: {
+        path: { term_id: termId },
         query: {
           section_code: sectionCode || undefined,
           limit: 20,
@@ -200,6 +209,7 @@ export function ImportDistributionsModal({
     setError("");
     try {
       const response = await previewMutation({
+        params: { path: { term_id: termId } },
         // @ts-expect-error FormData for multipart upload
         body: buildPreviewFormData({
           file: nextFile,
@@ -320,9 +330,9 @@ export function ImportDistributionsModal({
     setDownloadingId(uploadId);
     try {
       const { data, error: downloadError } = await scheduleAssistantFetch.GET(
-        "/distributions/uploads/{upload_id}/file",
+        "/terms/{term_id}/distributions/uploads/{upload_id}/file",
         {
-          params: { path: { upload_id: uploadId } },
+          params: { path: { term_id: termId, upload_id: uploadId } },
           parseAs: "blob",
         },
       );
@@ -361,6 +371,7 @@ export function ImportDistributionsModal({
       formData.append("mapping", JSON.stringify(mapping));
       formData.append("emails_by_label", JSON.stringify(emailsByLabel));
       const result = await applyMutation({
+        params: { path: { term_id: termId } },
         // @ts-expect-error FormData for multipart upload
         body: formData,
       });

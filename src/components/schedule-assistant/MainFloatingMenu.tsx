@@ -40,10 +40,21 @@ export function MainFloatingMenu() {
           >
             <Link
               to={to}
-              className={cn("tab", isCollapsed ? "w-10 px-0" : "px-2 sm:px-4")}
+              title={label}
+              className={cn(
+                "tab",
+                isCollapsed ? "w-10 px-0" : "w-9 px-0 sm:w-auto sm:px-4",
+              )}
               activeProps={{ className: "tab-active" }}
             >
-              {isCollapsed ? <span className={cn(icon, "text-xl")} /> : label}
+              {isCollapsed ? (
+                <span className={cn(icon, "text-xl")} />
+              ) : (
+                <>
+                  <span className={cn(icon, "text-xl sm:hidden")} />
+                  <span className="hidden sm:inline">{label}</span>
+                </>
+              )}
             </Link>
           </Tooltip>
         ))}

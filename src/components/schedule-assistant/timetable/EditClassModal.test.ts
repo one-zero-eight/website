@@ -11,13 +11,16 @@ import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 const i18n = setupI18n({ locale: "en", messages: {} });
 import { buildMeetingPickerIndex } from "./meetingPickerIndex.ts";
-import { activeForBlock } from "./sessionWindows.ts";
+import { activeForPeriod } from "./sessionWindows.ts";
 import { buildMeetings } from "./timetableViewerModel.ts";
 
 const mocks = vi.hoisted(() => ({
   courses: [] as SchemaCourseConfig[],
   mutate: vi.fn(),
   showError: vi.fn(),
+}));
+vi.mock("@/components/schedule-assistant/terms/TermContext.tsx", () => ({
+  useTermId: () => "fall-2026",
 }));
 vi.mock("@/components/schedule-assistant/config/useConfig.tsx", () => ({
   useCoursesQuery: () => ({ data: mocks.courses }),
@@ -83,15 +86,31 @@ const second = { start_date: "2026-09-16", end_date: "2026-09-30" };
 function configFor(): SchemaScheduleConfig {
   return {
     term: {
-      semester: { start_date: first.start_date, end_date: second.end_date },
       starting_day: Weekday.MONDAY,
-      days: Object.values(Weekday),
       sections: [],
-      time_slots: [],
-      blocks: [
-        { id: "first", name: "First", ...first },
-        { id: "second", name: "Second", ...second },
+      periods: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основной",
+          ...{ start_date: first.start_date, end_date: second.end_date },
+        },
+        ...[
+          { id: "first", name: "First", ...first },
+          { id: "second", name: "Second", ...second },
+        ],
       ],
+      main_period: "main",
+      time_grids: [
+        {
+          id: "main",
+          name: "Main",
+          name_ru: "Основная",
+          days: Object.values(Weekday),
+          time_slots: [],
+        },
+      ],
+      main_time_grid: "main",
     },
     students_groups: [{ code: "G" }],
     courses: [
@@ -106,7 +125,7 @@ function configFor(): SchemaScheduleConfig {
             instructor_pool: [],
             sessions: ["first", "second"].map((blockId) => ({
               audience: ["G"],
-              active: activeForBlock(blockId),
+              active: activeForPeriod(blockId),
               weekly_pattern: [
                 {
                   weekday: Weekday.TUESDAY,
@@ -180,7 +199,7 @@ describe("EditClassModal session windows", () => {
         editor.container
           .querySelector("[data-template-active]")
           ?.getAttribute("data-template-active"),
-      ).toBe(JSON.stringify(activeForBlock("second")));
+      ).toBe(JSON.stringify(activeForPeriod("second")));
     } finally {
       await editor.cleanup();
     }
@@ -206,7 +225,7 @@ describe("EditClassModal session windows", () => {
       await editor.click("Save");
       const updated = mocks.mutate.mock.lastCall![0].body as SchemaCourseConfig;
       expect(updated.components[0].sessions![1]).toMatchObject({
-        active: activeForBlock("second"),
+        active: activeForPeriod("second"),
       });
       expect(updated.components[0].sessions![1].weekly_pattern).toEqual([]);
       expect(

@@ -21,10 +21,7 @@ import { buildMeetings, type Meeting } from "./timetableViewerModel.ts";
 const publicData: SchemaPublicTimetable = {
   term: {
     name: "Fall",
-    semester: { start_date: "2026-09-01", end_date: "2026-12-31" },
-    days: [Weekday.MONDAY],
     starting_day: Weekday.MONDAY,
-    time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
     sections: [
       {
         code: "core",
@@ -32,6 +29,25 @@ const publicData: SchemaPublicTimetable = {
         programs: [{ code: "BS", name: "BS", groups: ["B", "A"] }],
       },
     ],
+    periods: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основной",
+        ...{ start_date: "2026-09-01", end_date: "2026-12-31" },
+      },
+    ],
+    main_period: "main",
+    time_grids: [
+      {
+        id: "main",
+        name: "Main",
+        name_ru: "Основная",
+        days: [Weekday.MONDAY],
+        time_slots: [{ start_time: "09:00:00", end_time: "10:30:00" }],
+      },
+    ],
+    main_time_grid: "main",
   },
   students_groups: [{ code: "A", name: "Group A" }],
   instructors: [

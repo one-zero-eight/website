@@ -1,3 +1,4 @@
+import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import type {
   SchemaScheduleConfig,
   SchemaSessionActiveWindow,
@@ -59,7 +60,7 @@ import { audienceSummaryHintProps } from "./audienceSummaryHints.ts";
 import { suggestBestRoomId } from "./roomPickerOptions.ts";
 import { weeklyPickerSlots } from "./meetingPickerSchedule.ts";
 import { validateSessionSeriesDraft } from "./sessionSeriesValidation.ts";
-import { activeForBlock, resolveSessionWindow } from "./sessionWindows.ts";
+import { activeForPeriod, resolveSessionWindow } from "./sessionWindows.ts";
 import {
   expandOccurrencesToEvents,
   expandWeeklySlotsToEvents,
@@ -201,6 +202,7 @@ export function CreateClassModal({
   defaultBlockId?: string | null;
   onCreated?: () => void;
 }) {
+  const termId = useTermId();
   const { t, i18n } = useLingui();
   const { data: courses } = useCoursesQuery();
   const { mutate, isPending } = useUpdateCourseMutation();
@@ -211,7 +213,7 @@ export function CreateClassModal({
   const [audienceValue, setAudienceValue] = useState<string[]>([]);
   const initialSessionActive =
     defaultSessionActive ??
-    (defaultBlockId ? activeForBlock(defaultBlockId) : null);
+    (defaultBlockId ? activeForPeriod(defaultBlockId) : null);
   const [storedActive, setActive] = useState<SchemaSessionActiveWindow | null>(
     initialSessionActive,
   );
@@ -944,7 +946,7 @@ export function CreateClassModal({
 
     mutate(
       {
-        params: { path: { course_name: selectedCourse.name } },
+        params: { path: { term_id: termId, course_name: selectedCourse.name } },
         body: updatedCourse,
       },
       {
