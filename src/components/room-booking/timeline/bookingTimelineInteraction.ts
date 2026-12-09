@@ -20,6 +20,10 @@ export const PIXELS_PER_MINUTE_COMPACT = 85 / 30;
 export const HEADER_HEIGHT = 60;
 export const ROW_HEIGHT = 50;
 
+/** Size of a time label (the current time and the new booking edges). */
+export const TIMEBOX_WIDTH = 50;
+export const TIMEBOX_HEIGHT = 20;
+
 export const TIME_GRID_SCALE = 5 * T.Min;
 export const MIN_BOOKING_DURATION = 15 * T.Min;
 export const MAX_BOOKING_DURATION = 3 * T.Hour;

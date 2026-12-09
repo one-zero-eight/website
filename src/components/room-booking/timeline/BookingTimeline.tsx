@@ -48,6 +48,8 @@ import {
   ROW_HEIGHT,
   SIDEBAR_WIDTH_COMPACT,
   SIDEBAR_WIDTH_DEFAULT,
+  TIMEBOX_HEIGHT,
+  TIMEBOX_WIDTH,
   slotsEqual,
   validSlotByState,
   type InteractionState,
@@ -310,15 +312,25 @@ export const BookingTimeline = forwardRef<
     return buildNewBookingData(interactionCtx, newBookingSlot);
   }, [interactionCtx, newBookingSlot, i18n.locale]);
 
-  const nowRulerCssVars = useMemo(
-    () =>
-      ({
-        "--now-x": px(
-          msToPx(msBetween(timelineStart, now), pixelsPerMinute) - scrollX,
-        ),
-      }) as CSSProperties,
-    [timelineStart, now, pixelsPerMinute, scrollX],
-  );
+  const nowX = msToPx(msBetween(timelineStart, now), pixelsPerMinute) - scrollX;
+
+  const nowCssVars = useMemo(() => {
+    // The label follows the "now" line, but never hides under the room list
+    // and never leaves the visible area. Positions come from the same numbers
+    // as the line itself, so the two can not drift apart.
+    const lineX = sidebarWidth + nowX;
+    const centerX = containerWidth
+      ? Math.min(
+          Math.max(lineX, sidebarWidth + TIMEBOX_WIDTH / 2),
+          containerWidth - TIMEBOX_WIDTH / 2,
+        )
+      : lineX;
+
+    return {
+      "--now-x": px(nowX),
+      "--now-label-left": px(centerX - TIMEBOX_WIDTH / 2),
+    } as CSSProperties;
+  }, [nowX, sidebarWidth, containerWidth]);
 
   const scrollTo = useCallback(
     (options: ScrollToOptions) => {
@@ -463,6 +475,8 @@ export const BookingTimeline = forwardRef<
     "--total-width": px(totalTimelineWidth + sidebarWidth),
     "--body-height": px(totalBodyHeight),
     "--container-height": px(containerHeight),
+    "--timebox-width": px(TIMEBOX_WIDTH),
+    "--timebox-height": px(TIMEBOX_HEIGHT),
   } as CSSProperties;
 
   const scrollerStyle = {
@@ -537,8 +551,8 @@ export const BookingTimeline = forwardRef<
               <rect fill="url(#Rulers)" width="100%" height="100%" />
             </svg>
 
-            <span className={styles.nowRuler} style={nowRulerCssVars} />
-            <div className={styles.nowTimeboxWrapper} style={nowRulerCssVars}>
+            <span className={styles.nowRuler} style={nowCssVars} />
+            <div className={styles.nowTimeboxWrapper} style={nowCssVars}>
               <button
                 type="button"
                 className={cn(styles.nowTimebox, "text-sm")}
