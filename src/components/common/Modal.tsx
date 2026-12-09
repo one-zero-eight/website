@@ -105,6 +105,7 @@ function ModalContent({
 
   const dismiss = useDismiss(context, {
     outsidePress: closeOnOutsidePress,
+    outsidePressEvent: "mousedown",
     bubbles: false,
     capture: true,
   });
