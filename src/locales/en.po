@@ -1503,7 +1503,7 @@ msgid "Bold"
 msgstr "Bold"
 
 #: src/components/room-booking/room-page/RoomCalendarViewer.tsx:1011
-#: src/components/room-booking/timeline/BookingTimeline.tsx:753
+#: src/components/room-booking/timeline/BookingTimeline.tsx:767
 #: src/components/search/ask/AskBookingChoices.tsx:210
 msgid "Book"
 msgstr "Book"
@@ -1778,7 +1778,7 @@ msgstr "Can be played now"
 #: src/components/room-booking/room-page/RoomCalendarViewer.tsx:1004
 #: src/components/room-booking/timeline/BookingModal.tsx:701
 #: src/components/room-booking/timeline/BookingModal.tsx:735
-#: src/components/room-booking/timeline/BookingTimeline.tsx:738
+#: src/components/room-booking/timeline/BookingTimeline.tsx:752
 #: src/components/schedule-assistant/timetable/CreateClassModal.tsx:1255
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:236
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:296
@@ -9725,8 +9725,7 @@ msgstr "Split players into groups"
 #: src/app/routes/_with_menu/sport/info.tsx:24
 #: src/app/routes/_with_menu/sport/profile.tsx:26
 #: src/app/routes/_with_menu/sport/trainer.tsx:26
-#: src/components/calendar/ConfigCalendarDialog.tsx:73
-#: src/components/sport/fitness-test/FitnessTestShell.tsx:16
+#: src/components/calendar/ConfigCalendarDialog.tsx:84
 msgid "Sport"
 msgstr "Sport"
 
@@ -10137,10 +10136,6 @@ msgstr "Submitted, waiting for review"
 msgid "Submitted: <0>{0}</0>"
 msgstr "Submitted: <0>{0}</0>"
 
-#: src/components/calendar/ExportModal.tsx:387
-msgid "Subscribe to your visible schedule groups in one calendar. It will update when your schedule changes."
-msgstr "Subscribe to your visible schedule groups in one calendar. It will update when your schedule changes."
-
 #: src/components/search/SourceRequests.tsx:153
 #~ msgid "Submitting a request does not join the chat. A cAtIx administrator must review it first. Approval queues the account worker to join the Telegram or MAX chat automatically. The chat administrator may still need to approve the join request. Indexing and history loading start only after chat access is confirmed."
 #~ msgstr "Submitting a request does not join the chat. A cAtIx administrator must review it first. Approval queues the account worker to join the Telegram or MAX chat automatically. The chat administrator may still need to approve the join request. Indexing and history loading start only after chat access is confirmed."
@@ -10148,6 +10143,10 @@ msgstr "Subscribe to your visible schedule groups in one calendar. It will updat
 #: src/components/search/SourceRequests.tsx:345
 #~ msgid "Submitting your request…"
 #~ msgstr "Submitting your request…"
+
+#: src/components/calendar/ExportModal.tsx:387
+msgid "Subscribe to your visible schedule groups in one calendar. It will update when your schedule changes."
+msgstr "Subscribe to your visible schedule groups in one calendar. It will update when your schedule changes."
 
 #: src/components/admin/AdminRoomsPage.tsx:73
 #: src/components/admin/useImpersonation.ts:111
@@ -10892,7 +10891,7 @@ msgid "Time's Up!"
 msgstr "Time's Up!"
 
 #: src/components/room-booking/BookingPageTabs.tsx:8
-#: src/components/room-booking/timeline/BookingTimeline.tsx:491
+#: src/components/room-booking/timeline/BookingTimeline.tsx:505
 msgid "Timeline"
 msgstr "Timeline"
 

@@ -44,18 +44,18 @@ export function ConfigCalendarDialog({
       title={t`Config & Export`}
       containerClassName="xl:max-w-[75%] bg-base-100"
     >
-      <button
-        type="button"
-        className="btn btn-ghost w-fit"
-        onClick={() => {
-          setTargetForExport({ type: "all-schedule" });
-          setExportModalOpen(true);
-        }}
-      >
-        <span className="icon-[material-symbols--cloud-download-outline] text-2xl text-green-500" />
-        <Trans>Export entire schedule</Trans>
-      </button>
       <div className="grid grid-cols-1 justify-stretch gap-4 @2xl/modal:grid-cols-2">
+        <button
+          type="button"
+          className="btn btn-ghost bg-base-200 hover:bg-base-300 justify-start gap-1.5 justify-self-start border-0 text-left shadow-none @2xl/modal:col-span-2"
+          onClick={() => {
+            setTargetForExport({ type: "all-schedule" });
+            setExportModalOpen(true);
+          }}
+        >
+          <Trans>Export entire schedule</Trans>
+          <span className="icon-[material-symbols--cloud-download-outline] shrink-0 text-2xl text-green-500" />
+        </button>
         {predefined?.event_groups.map((v) => (
           <GroupCardByAlias
             key={v}
