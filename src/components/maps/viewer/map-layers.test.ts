@@ -24,7 +24,7 @@ describe("map rendering layers", () => {
     expect(imageUrl).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
     const image = parse(decodeURIComponent(imageUrl.split(",")[1]));
     expect(image.querySelector("#walls")).not.toBeNull();
-    expect(image.querySelector("#label")?.textContent).toBe("Room 101");
+    expect(image.querySelector("#label")).toBeNull();
     expect(image.querySelector('[id="101"]')?.getAttribute("style")).toBe(
       "fill:red;opacity:1",
     );
@@ -33,7 +33,7 @@ describe("map rendering layers", () => {
     );
   });
 
-  it("keeps only interactive geometry and its coordinate system in the overlay", () => {
+  it("keeps inline labels, interactive geometry and their coordinate system", () => {
     const { interactionSvg } = createMapLayers(source, ["101", "102"]);
     const overlay = parse(interactionSvg);
     expect(overlay.documentElement.getAttribute("viewBox")).toBe(
@@ -46,7 +46,8 @@ describe("map rendering layers", () => {
     expect(overlay.querySelector("#areas")?.getAttribute("transform")).toBe(
       "rotate(15)",
     );
-    expect(overlay.querySelector("#walls, #label, #unlisted-room")).toBeNull();
+    expect(overlay.querySelector("#walls, #unlisted-room")).toBeNull();
+    expect(overlay.querySelector("#label")?.textContent).toBe("Room 101");
     expect(overlay.querySelectorAll("#areas > *")).toHaveLength(2);
     expect(overlay.querySelector('[id="101"]')?.getAttribute("d")).toBe(
       "M0 0h20v30H0z",
@@ -72,9 +73,10 @@ describe("map rendering layers", () => {
     );
   });
 
-  it("leaves no visible floor-plan geometry when no areas are registered", () => {
+  it("keeps labels without artwork when no areas are registered", () => {
     const overlay = parse(createMapLayers(source, []).interactionSvg);
-    expect(overlay.querySelector("#floor")).toBeNull();
+    expect(overlay.querySelector("#walls, #areas")).toBeNull();
+    expect(overlay.querySelector("#label")?.textContent).toBe("Room 101");
     expect(overlay.documentElement.getAttribute("viewBox")).toBe(
       "10 20 400 300",
     );
