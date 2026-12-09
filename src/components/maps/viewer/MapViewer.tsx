@@ -5,6 +5,7 @@ import {
   MAP_VIEWBOX_STRING,
   type GeoControlPoint,
 } from "@/components/maps/georeference.ts";
+import { createMapLayers } from "./map-layers.ts";
 import { DetailsPopup } from "@/components/maps/viewer/DetailsPopup.tsx";
 import { GeoControlPointMarkers } from "@/components/maps/viewer/GeoControlPointMarkers.tsx";
 import { UserLocationMarker } from "@/components/maps/viewer/UserLocationMarker.tsx";
@@ -138,6 +139,7 @@ export const MapViewer = memo(
     const containerRef = useRef<HTMLDivElement>(null);
     const transformRef = useRef<HTMLDivElement>(null);
     const imageRef = useRef<HTMLDivElement>(null);
+    const locationOverlayRef = useRef<SVGSVGElement>(null);
     const camera = useRef<Camera>({
       centerX: 0,
       centerY: 0,
@@ -212,16 +214,10 @@ export const MapViewer = memo(
       cam.centerY = clamp(cam.centerY, -marginY, height + marginY);
     }, []);
 
-    /**
-     * Push the camera to the DOM as GSAP transform properties.
-     *
-     * GSAP composes these as `translate(x, y) rotate(rotation) scale(scale)`
-     * about `transformOrigin`. Pinning the origin at the top-left keeps it
-     * constant (GSAP has to do extra work when transformOrigin changes), so the
-     * "rotate about the view centre" part is folded into x/y instead: place the
-     * already-rotated, already-scaled centre point under the middle of the
-     * viewport.
-     */
+    // GSAP animates the camera object; rendering needs only one 2D matrix
+    // write, not a new GSAP tween for every pointer event. With the origin at
+    // the top-left, x/y place the rotated and scaled centre in the viewport.
+    const appliedTransformRef = useRef("");
     const applyCamera = useCallback(() => {
       if (!transformRef.current) return;
       clampCenter();
@@ -229,16 +225,43 @@ export const MapViewer = memo(
       const { width, height } = layoutRef.current;
       const cos = Math.cos(bearing * DEG2RAD);
       const sin = Math.sin(bearing * DEG2RAD);
-      gsap.set(transformRef.current, {
-        transformOrigin: "0 0",
-        x: width / 2 - zoom * (centerX * cos - centerY * sin),
-        y: height / 2 - zoom * (centerX * sin + centerY * cos),
-        rotation: bearing,
-        scale: zoom,
-        "--map-zoom": String(zoom),
-        "--map-bearing": String(bearing),
-      });
+      const x = width / 2 - zoom * (centerX * cos - centerY * sin);
+      const y = height / 2 - zoom * (centerX * sin + centerY * cos);
+      const transform = `matrix(${zoom * cos}, ${zoom * sin}, ${-zoom * sin}, ${zoom * cos}, ${x}, ${y})`;
+      if (appliedTransformRef.current !== transform) {
+        transformRef.current.style.transform = transform;
+        appliedTransformRef.current = transform;
+      }
+      // Only the location marker needs this variable. Inheriting changing
+      // camera variables through the floor plan restyles its entire SVG tree.
+      locationOverlayRef.current?.style.setProperty("--map-zoom", String(zoom));
     }, [clampCenter]);
+
+    useEffect(() => {
+      locationOverlayRef.current?.style.setProperty(
+        "--map-zoom",
+        String(camera.current.zoom),
+      );
+    }, [userLocation, debugControlPoints]);
+
+    // Pointer/touch events can outpace the display. Keep the latest camera
+    // pose, but paint it at most once per frame instead of once per event.
+    const cameraRafRef = useRef<number | null>(null);
+    const scheduleCamera = useCallback(() => {
+      if (cameraRafRef.current !== null) return;
+      cameraRafRef.current = requestAnimationFrame(() => {
+        cameraRafRef.current = null;
+        applyCamera();
+      });
+    }, [applyCamera]);
+    useEffect(
+      () => () => {
+        if (cameraRafRef.current !== null) {
+          cancelAnimationFrame(cameraRafRef.current);
+        }
+      },
+      [],
+    );
 
     /**
      * Screen (client) coordinates -> world. Inverts the camera arithmetically
@@ -344,11 +367,6 @@ export const MapViewer = memo(
       };
     }, [mapSvgData, measureLayout, applyCamera]);
 
-    useEffect(() => {
-      // Update on every rerender to match the latest state
-      applyCamera();
-    });
-
     const centeredInitiallyRef = useRef(false);
     useEffect(() => {
       if (centeredInitiallyRef.current) return;
@@ -379,7 +397,7 @@ export const MapViewer = memo(
         const grabbed = toWorld(e.clientX, e.clientY);
         const onMouseMove = (e: MouseEvent) => {
           anchorWorldTo(grabbed, e.clientX, e.clientY);
-          applyCamera();
+          scheduleCamera();
         };
         const onMouseUp = () => {
           window.removeEventListener("mousemove", onMouseMove);
@@ -455,7 +473,7 @@ export const MapViewer = memo(
         const onTouchMove = (e: TouchEvent) => {
           if (e.touches.length !== 1) return;
           anchorWorldTo(grabbed, e.touches[0].clientX, e.touches[0].clientY);
-          applyCamera();
+          scheduleCamera();
         };
         const onTouchEnd = () => {
           window.removeEventListener("touchmove", onTouchMove);
@@ -536,7 +554,7 @@ export const MapViewer = memo(
             (touch1.clientX + touch2.clientX) / 2,
             (touch1.clientY + touch2.clientY) / 2,
           );
-          applyCamera();
+          scheduleCamera();
           notifyBearingChange();
         };
         const onTouchEnd = () => {
@@ -576,7 +594,7 @@ export const MapViewer = memo(
           // changing the bearing spins the view around what is on screen.
           camera.current.bearing =
             startBearing + (e.clientX - startX) * ROTATE_DEG_PER_PX;
-          applyCamera();
+          scheduleCamera();
           notifyBearingChange();
         };
         const onMouseUp = () => {
@@ -777,16 +795,17 @@ export const MapViewer = memo(
       });
     }, [userLocation, highlightAreas, mapPointToWorld, flyTo]);
 
-    const svgDiv = useMemo(
+    const mapLayers = useMemo(
       () =>
-        mapSvgData ? (
-          <div
-            ref={imageRef}
-            dangerouslySetInnerHTML={{ __html: mapSvgData }}
-            className="h-full w-full [transform-style:preserve-3d] [&>svg]:h-full! [&>svg]:w-full! [&>svg]:[text-rendering:geometricPrecision]"
-          />
-        ) : null,
-      [mapSvgData],
+        mapSvgData
+          ? createMapLayers(
+              mapSvgData,
+              scene.areas?.flatMap((area) =>
+                area.svg_polygon_id ? [area.svg_polygon_id] : [],
+              ) ?? [],
+            )
+          : null,
+      [mapSvgData, scene.areas],
     );
 
     return (
@@ -826,31 +845,32 @@ export const MapViewer = memo(
         }
         `}
         </style>
-        {/* preserve-3d establishes a 3D rendering context, which keeps this
-            subtree on its own compositing layer: rotating and zooming then move
-            a cached layer instead of making the browser re-render the whole
-            vector tree every frame. Measured in Firefox at zoom 3, median frame
-            time rotating: 822ms without it, 17ms with it on both this wrapper
-            and the image div below. On a zoom sweep it flattens the spikes:
-            p95 135ms -> 18ms.
-
-            The image div also sets text-rendering: geometricPrecision. Inside a
-            composited layer the glyphs are re-hinted onto a new pixel grid each
-            time the scale changes, which reads as the labels sliding around
-            while zooming; geometricPrecision turns hinting off so they scale
-            geometrically (and it steadies frame times too: rotate p95 65ms ->
-            18ms).
-
-            Deliberately NOT will-change: transform. On its own it measured
-            *worse* than no hint at all (714ms), which is the likely reason the
-            earlier "optimize maps for firefox users" attempt was reverted. */}
+        {/* Keep the interactive vector tree out of a forced 3D layer, which
+            blurs it in Firefox. Only the SVG image gets a compositing hint:
+            its renderer can rasterize it at the current zoom. Verify sharpness
+            with an OS capture, since browser screenshots can hide blurring. */}
         <div
           ref={transformRef}
-          className="relative h-full w-full [transform-style:preserve-3d] [&>svg]:[text-rendering:geometricPrecision]"
+          className="relative h-full w-full origin-top-left [&>svg]:[text-rendering:geometricPrecision]"
         >
-          {svgDiv}
+          {mapLayers && (
+            <>
+              <img
+                src={mapLayers.imageUrl}
+                alt=""
+                draggable={false}
+                className="pointer-events-none absolute inset-0 h-full w-full will-change-transform select-none"
+              />
+              <div
+                ref={imageRef}
+                dangerouslySetInnerHTML={{ __html: mapLayers.interactionSvg }}
+                className="relative h-full w-full [&>svg]:h-full! [&>svg]:w-full! [&>svg]:[text-rendering:geometricPrecision]"
+              />
+            </>
+          )}
           {(userLocation || debugControlPoints?.length) && (
             <svg
+              ref={locationOverlayRef}
               viewBox={MAP_VIEWBOX_STRING}
               preserveAspectRatio="xMidYMid meet"
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
