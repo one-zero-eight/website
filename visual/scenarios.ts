@@ -269,6 +269,8 @@ export const routes: Record<RoutePath, RouteEntry> = {
     },
   ],
   "/catix/ask": { skip: "Redirects to /catix" },
+  "/catix/how-it-works": { personas: ["anon"] },
+  "/catix/mcp": { personas: ["anon"] },
   "/catix/admin/": { personas: ["student", "admin"] },
   "/catix/admin/abuse": { personas: ["admin"] },
   "/catix/admin/admins": { personas: ["admin"] },
