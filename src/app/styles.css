@@ -22,7 +22,7 @@
   --color-base-content: oklch(100% 0.05 325.885);
   /* oklch(97.807% 0.029 256.847); */
   --color-primary: rgb(151 71 255);
-  --color-primary-content: oklch(96% 0.018 272.314);
+  --color-primary-content: rgb(255 255 255);
   --color-secondary: rgb(
     46 139 87
   ); /* Same as used on calendar for my own bookings */
@@ -52,8 +52,8 @@
   --color-base-200: oklch(96% 0.003 325.6);
   --color-base-300: oklch(92.2% 0.005 325.62);
   --color-base-content: oklch(20% 0.05 325.885);
-  --color-primary: oklch(65% 0.25 298.01);
-  --color-primary-content: oklch(93% 0.034 272.788);
+  --color-primary: rgb(151 71 255);
+  --color-primary-content: rgb(255 255 255);
   --color-secondary: rgb(
     46 139 87
   ); /* Same as used on calendar for my own bookings */
