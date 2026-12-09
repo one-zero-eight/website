@@ -109,6 +109,11 @@ export function BookingUpdates({
           Будет изменено броней: {selected.length}. Новой аудитории может
           понадобиться одобрение.
         </p>
+        <p className="text-base-content/80 mt-2 text-sm">
+          Добавленные участники получат приглашения, удалённые — отмены. Если
+          меняется только список приглашённых, остальные участники не получат
+          повторных уведомлений.
+        </p>
         <ul className="divide-base-300/60 mt-2 max-h-64 divide-y overflow-auto">
           {selected.map((update) => (
             <li key={update.update_id} className="py-2">
