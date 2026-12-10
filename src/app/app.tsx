@@ -1,5 +1,4 @@
 import "@/locales/lib";
-import { useMe } from "@/api/accounts/user.ts";
 import { AppUpdatePrompt } from "@/service-worker/page/AppUpdatePrompt.tsx";
 import { AuthManager } from "@/api/helpers/AuthManager.tsx";
 import { PwaPromptProvider } from "@/app/pwa-prompt.tsx";
@@ -41,8 +40,7 @@ export function App({ router }: { router: Register["router"] }) {
 
 // Router provider with context values
 function AppRouter({ router }: { router: Register["router"] }) {
-  const { me } = useMe();
-  return <RouterProvider router={router} context={{ isAuthenticated: !!me }} />;
+  return <RouterProvider router={router} context={{}} />;
 }
 
 // Helper to change the theme class in <html> element

@@ -6,8 +6,19 @@ export function useMe() {
     "user",
     null,
   );
-  const { data: me } = $accounts.useQuery("get", "/users/me");
+  const { data: me } = useMeRawQuery();
   return { me: me || storedMe || undefined };
+}
+
+export function useMeRawQuery() {
+  return $accounts.useQuery(
+    "get",
+    "/users/me",
+    {},
+    {
+      staleTime: 30 * 1000, // Cache response for 30 seconds
+    },
+  );
 }
 
 export function getMyAvatarUrl() {

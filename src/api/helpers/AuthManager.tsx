@@ -1,4 +1,5 @@
 import { $accounts, accountsTypes } from "@/api/accounts";
+import { useMeRawQuery } from "@/api/accounts/user.ts";
 import {
   checkIsTokenExpired,
   invalidateMyAccessToken,
@@ -25,7 +26,7 @@ export function AuthManager({ children }: PropsWithChildren) {
     {},
     { enabled: false },
   );
-  const { data: me, isPending, error } = $accounts.useQuery("get", "/users/me");
+  const { data: me, isPending, error } = useMeRawQuery();
   const isNetworkError =
     error instanceof TypeError && error.message === "Failed to fetch";
 

@@ -6,17 +6,13 @@ import Sidebar from "@/components/layout/Sidebar.tsx";
 import { AskNotifications } from "@/components/search/ask/AskNotifications";
 import { Helmet } from "@dr.pogodin/react-helmet";
 import {
-  createRootRouteWithContext,
+  createRootRoute,
   Link,
   Outlet,
   useLocation,
 } from "@tanstack/react-router";
 
-interface RouterContext {
-  isAuthenticated: boolean;
-}
-
-export const Route = createRootRouteWithContext<RouterContext>()({
+export const Route = createRootRoute({
   // Root component
   component: RouteComponent,
 

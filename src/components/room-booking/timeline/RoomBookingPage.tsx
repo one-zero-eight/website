@@ -1,4 +1,3 @@
-import { $accounts } from "@/api/accounts";
 import { useMe } from "@/api/accounts/user.ts";
 import { $roomBooking } from "@/api/room-booking";
 import { RoomAccess_levelAnyOf0 } from "@/api/room-booking/types.ts";
@@ -46,7 +45,6 @@ export function RoomBookingPage() {
   const { startDate, endDate } = getTimeRangeForWeek(0, 7);
 
   const { me } = useMe();
-  const { isFetched: isMeFetched } = $accounts.useQuery("get", "/users/me");
   const { data: myAccessList, isFetched: isAccessListFetched } =
     $roomBooking.useQuery("get", "/rooms/my-access-list");
   const myAccessListRoomIds = myAccessList?.map((room) => room.id) ?? [];
@@ -70,7 +68,7 @@ export function RoomBookingPage() {
     ) ?? [];
 
   const areBookingsDepsReady =
-    !isRoomsPending && !!rooms && isAccessListFetched && isMeFetched;
+    !isRoomsPending && !!rooms && isAccessListFetched && !!me;
 
   const bookingsQueryEnabled = areBookingsDepsReady && roomsToShow.length > 0;
 

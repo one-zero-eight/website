@@ -1,5 +1,5 @@
-import { $accounts } from "@/api/accounts";
 import { navigateToSignIn } from "@/api/accounts/sign-in.tsx";
+import { useMe } from "@/api/accounts/user.ts";
 import { useMyAccessToken } from "@/api/helpers/access-token.ts";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client.ts";
 import { $scheduleAssistant } from "@/api/schedule-assistant";
@@ -84,7 +84,7 @@ function PublicTermTimetable({ focusMeetingId }: { focusMeetingId?: string }) {
     "/terms/{term_id}/timetable",
     termPath,
   );
-  const { data: me } = $accounts.useQuery("get", "/users/me");
+  const { me } = useMe();
   const [token] = useMyAccessToken();
   const scheduleAssistantMeQuery = $scheduleAssistant.useQuery(
     "get",

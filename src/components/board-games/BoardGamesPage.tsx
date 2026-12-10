@@ -1,6 +1,6 @@
+import { useMe } from "@/api/accounts/user.ts";
 import { ReservationOverdueTag } from "./ReservationOverdueTag.tsx";
 import { $boardGames } from "@/api/board-games";
-import { $accounts } from "@/api/accounts";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import {
   ReservationStatus,
@@ -528,9 +528,8 @@ function MakeReservationModal({
   const gameTitle = game.title;
   const queryClient = useQueryClient();
   const { showError, showSuccess } = useToast();
-  const accountQuery = $accounts.useQuery("get", "/users/me");
-  const telegramAlias =
-    accountQuery.data?.telegram_info?.username?.trim() ?? "";
+  const { me } = useMe();
+  const telegramAlias = me?.telegram_info?.username?.trim() ?? "";
   const [returnDate, setReturnDate] = useState("");
   const [whenAvailable, setWhenAvailable] = useState("");
   const [comments, setComments] = useState("");
@@ -560,8 +559,7 @@ function MakeReservationModal({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (mutation.isPending || accountQuery.isPending || accountQuery.isError)
-      return;
+    if (mutation.isPending || !me) return;
     setHasAttemptedSubmit(true);
     if (!telegramAlias || !returnDate) return;
     mutation.mutate({
@@ -583,14 +581,13 @@ function MakeReservationModal({
       closeOnOutsidePress={!mutation.isPending}
     >
       <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
-        {accountQuery.isPending && <div className="skeleton h-10 w-full" />}
-        {accountQuery.isError && (
+        {!me && (
           <QueryError
             title={t`Could not load your Telegram account`}
-            error={accountQuery.error}
+            error=""
           />
         )}
-        {!accountQuery.isPending && !accountQuery.isError && !telegramAlias && (
+        {!telegramAlias && (
           <div className="alert alert-warning text-sm">
             <span>
               <Trans>
@@ -625,12 +622,7 @@ function MakeReservationModal({
           <button
             type="submit"
             className="btn btn-primary"
-            disabled={
-              mutation.isPending ||
-              accountQuery.isPending ||
-              accountQuery.isError ||
-              !telegramAlias
-            }
+            disabled={mutation.isPending || !telegramAlias}
           >
             {mutation.isPending && (
               <span className="loading loading-spinner loading-sm" />
