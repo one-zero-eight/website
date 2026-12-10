@@ -1,6 +1,6 @@
 import { useMe } from "@/api/accounts/user.ts";
-import { isRoomTvPage } from "@/api/helpers/room-tv-auth.ts";
 import { clearMirrorSession } from "@/api/helpers/mirror-session.ts";
+import { isRoomTvPage } from "@/api/helpers/room-tv-auth.ts";
 
 export function AutoSignIn() {
   const { me } = useMe();
@@ -14,7 +14,7 @@ export function AutoSignIn() {
   }
 
   console.log("AutoSignIn enabled");
-  const signInURL = buildSignInURL("/", "none");
+  const signInURL = buildSignInURL("/sign-in-callback", "none");
   return <iframe src={signInURL.toString()} style={{ display: "none" }} />;
 }
 
@@ -53,9 +53,11 @@ export function shouldAutoSignIn() {
   // Try to log in without interaction
   const lastLogin = localStorage.getItem("lastLogin");
   const isOnTvPage = isRoomTvPage();
+  const isOnCallbackPath = window.location.pathname === "/sign-in-callback";
   return (
     (lastLogin === null || Date.now() - Number(lastLogin) > 30 * 60 * 1000) && // 30 minutes
-    !isOnTvPage
+    !isOnTvPage &&
+    !isOnCallbackPath
   );
 }
 

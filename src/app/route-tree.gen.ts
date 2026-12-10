@@ -12,6 +12,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Route as rootRouteImport } from "./routes/__root";
 import { Route as TimetableRouteImport } from "./routes/timetable";
+import { Route as SignInCallbackRouteImport } from "./routes/sign-in-callback";
 import { Route as ScheduleAssistantRouteRouteImport } from "./routes/schedule-assistant/route";
 import { Route as With_menuRouteRouteImport } from "./routes/_with_menu/route";
 import { Route as IndexRouteImport } from "./routes/index";
@@ -137,6 +138,11 @@ const TimetableRoute = TimetableRouteImport.update({
   path: "/timetable",
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import("./routes/timetable.lazy").then((d) => d.Route));
+const SignInCallbackRoute = SignInCallbackRouteImport.update({
+  id: "/sign-in-callback",
+  path: "/sign-in-callback",
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ScheduleAssistantRouteRoute = ScheduleAssistantRouteRouteImport.update({
   id: "/schedule-assistant",
   path: "/schedule-assistant",
@@ -739,6 +745,7 @@ const With_menuCatixAdminMaxChatIdRoute =
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
   "/schedule-assistant": typeof ScheduleAssistantRouteRouteWithChildren;
+  "/sign-in-callback": typeof SignInCallbackRoute;
   "/timetable": typeof TimetableRoute;
   "/tv": typeof TvLazyRoute;
   "/42": typeof With_menu42Route;
@@ -847,6 +854,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   "/": typeof IndexRoute;
+  "/sign-in-callback": typeof SignInCallbackRoute;
   "/timetable": typeof TimetableRoute;
   "/tv": typeof TvLazyRoute;
   "/42": typeof With_menu42Route;
@@ -956,6 +964,7 @@ export interface FileRoutesById {
   "/": typeof IndexRoute;
   "/_with_menu": typeof With_menuRouteRouteWithChildren;
   "/schedule-assistant": typeof ScheduleAssistantRouteRouteWithChildren;
+  "/sign-in-callback": typeof SignInCallbackRoute;
   "/timetable": typeof TimetableRoute;
   "/tv": typeof TvLazyRoute;
   "/_with_menu/42": typeof With_menu42Route;
@@ -1067,6 +1076,7 @@ export interface FileRouteTypes {
   fullPaths:
     | "/"
     | "/schedule-assistant"
+    | "/sign-in-callback"
     | "/timetable"
     | "/tv"
     | "/42"
@@ -1175,6 +1185,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
+    | "/sign-in-callback"
     | "/timetable"
     | "/tv"
     | "/42"
@@ -1283,6 +1294,7 @@ export interface FileRouteTypes {
     | "/"
     | "/_with_menu"
     | "/schedule-assistant"
+    | "/sign-in-callback"
     | "/timetable"
     | "/tv"
     | "/_with_menu/42"
@@ -1394,6 +1406,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   With_menuRouteRoute: typeof With_menuRouteRouteWithChildren;
   ScheduleAssistantRouteRoute: typeof ScheduleAssistantRouteRouteWithChildren;
+  SignInCallbackRoute: typeof SignInCallbackRoute;
   TimetableRoute: typeof TimetableRoute;
   TvLazyRoute: typeof TvLazyRoute;
   FormsSubmitRoute: typeof FormsSubmitRoute;
@@ -1416,6 +1429,13 @@ declare module "@tanstack/react-router" {
       path: "/timetable";
       fullPath: "/timetable";
       preLoaderRoute: typeof TimetableRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/sign-in-callback": {
+      id: "/sign-in-callback";
+      path: "/sign-in-callback";
+      fullPath: "/sign-in-callback";
+      preLoaderRoute: typeof SignInCallbackRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/schedule-assistant": {
@@ -2418,6 +2438,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   With_menuRouteRoute: With_menuRouteRouteWithChildren,
   ScheduleAssistantRouteRoute: ScheduleAssistantRouteRouteWithChildren,
+  SignInCallbackRoute: SignInCallbackRoute,
   TimetableRoute: TimetableRoute,
   TvLazyRoute: TvLazyRoute,
   FormsSubmitRoute: FormsSubmitRoute,

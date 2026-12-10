@@ -42,6 +42,7 @@ export const routes: Record<RoutePath, RouteEntry> = {
   "/extension": { personas: ["anon"] },
   "/scholarship": { personas: ["anon"] },
   "/start": { personas: ["anon"] },
+  "/sign-in-callback": { personas: ["anon"] },
   "/timer/": { personas: ["anon"] },
   "/timer/latest": { skip: "Redirects to the last used timer mode" },
   "/timer/pomodoro": { personas: ["anon"] },
