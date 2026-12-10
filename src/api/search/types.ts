@@ -402,6 +402,57 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/mcp-oauth/requests/{request_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Request */
+    get: operations["mcp_oauth_get_request"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/mcp-oauth/requests/{request_id}/approve": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Approve Request */
+    post: operations["mcp_oauth_approve_request"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/mcp-oauth/requests/{request_id}/deny": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Deny Request */
+    post: operations["mcp_oauth_deny_request"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/ask/chats/{chat_id}": {
     parameters: {
       query?: never;
@@ -1856,6 +1907,29 @@ export interface components {
       resource_download_url?: string | null;
       preview_location?: components["schemas"]["PdfLocation"] | null;
     };
+    /** McpConsentRedirect */
+    McpConsentRedirect: {
+      /**
+       * Redirect To
+       * @description The client's redirect URI with the code (approved) or the error (denied); the page sends the browser there
+       */
+      redirect_to: string;
+    };
+    /** McpConsentRequest */
+    McpConsentRequest: {
+      /**
+       * Client Name
+       * @description The name the client gave itself at registration: unverified
+       */
+      client_name: string | null;
+      /**
+       * Redirect Target
+       * @description Where the browser returns to after the answer: scheme and host of the client's redirect URI
+       */
+      redirect_target: string;
+      /** Scopes */
+      scopes: string[];
+    };
     /** MoodleUnknownSource */
     MoodleUnknownSource: {
       /**
@@ -2265,6 +2339,10 @@ export type SchemaHotelSource = components["schemas"]["HotelSource"];
 export type SchemaMapsSource = components["schemas"]["MapsSource"];
 export type SchemaMoodleFileLink = components["schemas"]["MoodleFileLink"];
 export type SchemaMoodleFileSource = components["schemas"]["MoodleFileSource"];
+export type SchemaMcpConsentRedirect =
+  components["schemas"]["McpConsentRedirect"];
+export type SchemaMcpConsentRequest =
+  components["schemas"]["McpConsentRequest"];
 export type SchemaMoodleUnknownSource =
   components["schemas"]["MoodleUnknownSource"];
 export type SchemaMoodleUrlSource = components["schemas"]["MoodleUrlSource"];
@@ -3118,6 +3196,120 @@ export interface operations {
         };
       };
       /** @description Chat not found or user has no access to it */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  mcp_oauth_get_request: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        request_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["McpConsentRequest"];
+        };
+      };
+      /** @description The request expired or was already used */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  mcp_oauth_approve_request: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        request_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["McpConsentRedirect"];
+        };
+      };
+      /** @description The request expired or was already used */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  mcp_oauth_deny_request: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        request_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["McpConsentRedirect"];
+        };
+      };
+      /** @description The request expired or was already used */
       404: {
         headers: {
           [name: string]: unknown;

@@ -247,6 +247,9 @@ export const routes: Record<RoutePath, RouteEntry> = {
     },
   ],
   "/catix/ask": { skip: "Redirects to /catix" },
+  "/catix/authorize": {
+    skip: "Needs a pending MCP sign-in request from an app",
+  },
   "/catix/admin/": { personas: ["student", "admin"] },
   "/catix/admin/abuse": { personas: ["admin"] },
   "/catix/admin/admins": { personas: ["admin"] },

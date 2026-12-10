@@ -1115,9 +1115,21 @@ msgstr "All tournaments"
 msgid "All University Services"
 msgstr "All University Services"
 
+#: src/components/search/McpConsentPage.tsx:150
+msgid "Allow"
+msgstr "Allow"
+
+#: src/components/search/McpConsentPage.tsx:103
+msgid "Allow {name} to use catix on your behalf?"
+msgstr "Allow {name} to use catix on your behalf?"
+
 #: src/components/account/ConnectTelegramPage.tsx:91
 msgid "Allow <0>InNoHassle</0> to message you on Telegram."
 msgstr "Allow <0>InNoHassle</0> to message you on Telegram."
+
+#: src/app/routes/_with_menu/catix/authorize.tsx:29
+msgid "Allow an application to use catix on your behalf."
+msgstr "Allow an application to use catix on your behalf."
 
 #: src/components/onboarding/OnboardingSteps.tsx:128
 msgid "Allow InNoHassle to message you on Telegram."
@@ -1134,6 +1146,10 @@ msgstr "Amazing discovery! You've found the exclusive Ryan Gosling resource link
 #: src/components/clubs/EditClubPage.tsx:414
 msgid "An admin needs to review your changes before they go live."
 msgstr "An admin needs to review your changes before they go live."
+
+#: src/components/search/McpConsentPage.tsx:96
+msgid "an unnamed app"
+msgstr "an unnamed app"
 
 #: src/components/admin/AdminUserDetails.tsx:218
 msgid "Analytics"
@@ -2638,6 +2654,10 @@ msgstr "Congratulations! You've Unlocked a Special Link!"
 msgid "Connect"
 msgstr "Connect"
 
+#: src/app/routes/_with_menu/catix/authorize.tsx:26
+msgid "Connect an app to catix"
+msgstr "Connect an app to catix"
+
 #: src/components/search/admin/ConnectProposalModal.tsx:152
 msgid "Connect chat"
 msgstr "Connect chat"
@@ -3461,6 +3481,10 @@ msgstr "Deleted"
 msgid "Deleting booking..."
 msgstr "Deleting booking..."
 
+#: src/components/search/McpConsentPage.tsx:139
+msgid "Deny"
+msgstr "Deny"
+
 #: src/components/admin/ImpersonateCard.tsx:39
 msgid "Depersonate"
 msgstr "Depersonate"
@@ -4046,6 +4070,7 @@ msgstr "Equipment"
 #: src/components/search/admin/TelegramChatPage.tsx:245
 #: src/components/search/admin/TelegramChatPage.tsx:256
 #: src/components/search/admin/useRefreshTelegram.ts:22
+#: src/components/search/McpConsentPage.tsx:59
 #: src/components/sport/SportOverviewSection.tsx:300
 #: src/components/sport/SportOverviewSection.tsx:501
 #: src/components/sport/SportOverviewSection.tsx:618
@@ -8089,6 +8114,10 @@ msgstr "Read only. Results can be changed throughout the session day (Moscow tim
 msgid "Read rules and guides on how to access the Music room. Every visitor should accept these conditions."
 msgstr "Read rules and guides on how to access the Music room. Every visitor should accept these conditions."
 
+#: src/components/search/McpConsentPage.tsx:118
+msgid "Read your Moodle: courses, deadlines, grades and files"
+msgstr "Read your Moodle: courses, deadlines, grades and files"
+
 #: src/components/search/admin/ChatProposalsPage.tsx:26
 #~ msgid "Read-only: connect a chat on the Telegram tab."
 #~ msgstr "Read-only: connect a chat on the Telegram tab."
@@ -8413,6 +8442,10 @@ msgstr "Report form will be published to Club Leaders telegram group every month
 msgid "Request declined"
 msgstr "Request declined"
 
+#: src/components/search/McpConsentPage.tsx:20
+msgid "Request expired"
+msgstr "Request expired"
+
 #: src/components/search/SourceRequests.tsx:471
 #~ msgid "Request rejected"
 #~ msgstr "Request rejected"
@@ -8626,6 +8659,10 @@ msgstr "Return date is required."
 #: src/components/board-games/reservation-presentation.ts:52
 msgid "Returned"
 msgstr "Returned"
+
+#: src/components/search/McpConsentPage.tsx:91
+msgid "Returning to the app… You can close this tab."
+msgstr "Returning to the app… You can close this tab."
 
 #: src/components/clubs/EditClubPage.tsx:1338
 msgid "Revert changes"
@@ -9053,6 +9090,10 @@ msgstr "Search results: {query}"
 #: src/components/dashboard/links/SearchInput.tsx:31
 msgid "Search services..."
 msgstr "Search services..."
+
+#: src/components/search/McpConsentPage.tsx:109
+msgid "Search university documents, sites and the chats of your study groups"
+msgstr "Search university documents, sites and the chats of your study groups"
 
 #: src/components/admin/AdminPage.tsx:25
 msgid "Search users"
@@ -10399,6 +10440,10 @@ msgstr "The access information could not be updated."
 msgid "The action result could not be confirmed. Check the service before trying again."
 msgstr "The action result could not be confirmed. Check the service before trying again."
 
+#: src/components/search/McpConsentPage.tsx:126
+msgid "The app chose its name itself. Allow only if you have just started connecting it."
+msgstr "The app chose its name itself. Allow only if you have just started connecting it."
+
 #: src/components/search/ask/AskPage.tsx:330
 msgid "The assistant asks for confirmation before changing data in services."
 msgstr "The assistant asks for confirmation before changing data in services."
@@ -10750,6 +10795,10 @@ msgstr "This page is available only for InNoHassle admins."
 #: src/components/calendar/ExportModal.tsx:284
 msgid "This private link grants read access to your AI Calendar. External calendar apps refresh on their own schedule; revoking the link cannot erase events already copied by an app. The feed includes only AI Calendar events and does not include their source-message provenance."
 msgstr "This private link grants read access to your AI Calendar. External calendar apps refresh on their own schedule; revoking the link cannot erase events already copied by an app. The feed includes only AI Calendar events and does not include their source-message provenance."
+
+#: src/components/search/McpConsentPage.tsx:23
+msgid "This request has expired or was already used. Start connecting the app again in the app."
+msgstr "This request has expired or was already used. Start connecting the app again in the app."
 
 #: src/components/when2meet/MeetingPage.tsx:1572
 msgid "This room booking no longer exists."
@@ -12118,6 +12167,10 @@ msgstr "You may not be registered in the sport system yet."
 #: src/components/clubs/HowToCreateClubPage.tsx:164
 msgid "You need <0>at least two responsible clubmates</0> to set up a club. Think about positions like communications officer, marketing assistant, treasurer, etc."
 msgstr "You need <0>at least two responsible clubmates</0> to set up a club. Think about positions like communications officer, marketing assistant, treasurer, etc."
+
+#: src/components/search/McpConsentPage.tsx:123
+msgid "You will be returned to {redirectTarget}."
+msgstr "You will be returned to {redirectTarget}."
 
 #: src/components/sport/SportPageShell.tsx:81
 msgid "You will get access after the semester start."
