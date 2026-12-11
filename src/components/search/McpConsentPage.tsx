@@ -52,6 +52,14 @@ function ConsentRequestView({ requestId }: { requestId: string }) {
 
   const mutationOptions = {
     onSuccess: ({ redirect_to }: { redirect_to: string }) => {
+      // Never navigate to a script or data URL, whatever the server sent.
+      if (
+        !/^(https?|[a-z][a-z0-9+.-]*):/i.test(redirect_to) ||
+        /^(javascript|data|vbscript|blob|file):/i.test(redirect_to)
+      ) {
+        showError(t`Error`, t`Unsafe redirect`);
+        return;
+      }
       setReturning(true);
       window.location.assign(redirect_to);
     },

@@ -1115,11 +1115,11 @@ msgstr ""
 msgid "All University Services"
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:150
+#: src/components/search/McpConsentPage.tsx:160
 msgid "Allow"
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:103
+#: src/components/search/McpConsentPage.tsx:111
 msgid "Allow {name} to use catix on your behalf?"
 msgstr ""
 
@@ -1147,7 +1147,7 @@ msgstr ""
 msgid "An admin needs to review your changes before they go live."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:96
+#: src/components/search/McpConsentPage.tsx:104
 msgid "an unnamed app"
 msgstr ""
 
@@ -3485,7 +3485,7 @@ msgstr ""
 msgid "Deleting booking..."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:139
+#: src/components/search/McpConsentPage.tsx:149
 msgid "Deny"
 msgstr ""
 
@@ -4074,7 +4074,8 @@ msgstr ""
 #: src/components/search/admin/TelegramChatPage.tsx:245
 #: src/components/search/admin/TelegramChatPage.tsx:256
 #: src/components/search/admin/useRefreshTelegram.ts:22
-#: src/components/search/McpConsentPage.tsx:59
+#: src/components/search/McpConsentPage.tsx:60
+#: src/components/search/McpConsentPage.tsx:67
 #: src/components/sport/SportOverviewSection.tsx:300
 #: src/components/sport/SportOverviewSection.tsx:501
 #: src/components/sport/SportOverviewSection.tsx:618
@@ -8118,7 +8119,7 @@ msgstr ""
 msgid "Read rules and guides on how to access the Music room. Every visitor should accept these conditions."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:118
+#: src/components/search/McpConsentPage.tsx:126
 msgid "Read your Moodle: courses, deadlines, grades and files"
 msgstr ""
 
@@ -8664,7 +8665,7 @@ msgstr ""
 msgid "Returned"
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:91
+#: src/components/search/McpConsentPage.tsx:99
 msgid "Returning to the app… You can close this tab."
 msgstr ""
 
@@ -9095,7 +9096,7 @@ msgstr ""
 msgid "Search services..."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:109
+#: src/components/search/McpConsentPage.tsx:117
 msgid "Search university documents, sites and the chats of your study groups"
 msgstr ""
 
@@ -10444,7 +10445,7 @@ msgstr ""
 msgid "The action result could not be confirmed. Check the service before trying again."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:126
+#: src/components/search/McpConsentPage.tsx:136
 msgid "The app chose its name itself. Allow only if you have just started connecting it."
 msgstr ""
 
@@ -11284,6 +11285,10 @@ msgstr ""
 #: src/components/events/shared/EventSummaryCard.tsx:65
 #: src/components/events/submissions/SubmissionPage.tsx:238
 msgid "Unpublished"
+msgstr ""
+
+#: src/components/search/McpConsentPage.tsx:60
+msgid "Unsafe redirect"
 msgstr ""
 
 #: src/components/tabletennis/ValidationMatches.tsx:559
@@ -12172,7 +12177,7 @@ msgstr ""
 msgid "You need <0>at least two responsible clubmates</0> to set up a club. Think about positions like communications officer, marketing assistant, treasurer, etc."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:123
+#: src/components/search/McpConsentPage.tsx:133
 msgid "You will be returned to {redirectTarget}."
 msgstr ""
 
