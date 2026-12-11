@@ -103,6 +103,7 @@ function ConsentRequestView({ requestId }: { requestId: string }) {
 
   const name = data.client_name ?? t`an unnamed app`;
   const redirectTarget = data.redirect_target;
+  const verifiedHost = data.verified_client_host;
   const isBusy = isApproving || isDenying;
 
   return (
@@ -132,12 +133,21 @@ function ConsentRequestView({ requestId }: { requestId: string }) {
       <p className="wrap-break-word">
         <Trans>You will be returned to {redirectTarget}.</Trans>
       </p>
-      <p className="text-base-content/75">
-        <Trans>
-          The app chose its name itself. Allow only if you have just started
-          connecting it.
-        </Trans>
-      </p>
+      {verifiedHost ? (
+        <p className="text-base-content/75 wrap-break-word">
+          <Trans>
+            The app is published by {verifiedHost}. Allow only if you have just
+            started connecting it.
+          </Trans>
+        </p>
+      ) : (
+        <p className="text-base-content/75">
+          <Trans>
+            The app chose its name itself. Allow only if you have just started
+            connecting it.
+          </Trans>
+        </p>
+      )}
       <div className="flex flex-row justify-end gap-2">
         <button
           type="button"

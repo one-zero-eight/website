@@ -1115,11 +1115,11 @@ msgstr "Все турниры"
 msgid "All University Services"
 msgstr "Все сервисы университета"
 
-#: src/components/search/McpConsentPage.tsx:160
+#: src/components/search/McpConsentPage.tsx:170
 msgid "Allow"
 msgstr "Разрешить"
 
-#: src/components/search/McpConsentPage.tsx:111
+#: src/components/search/McpConsentPage.tsx:112
 msgid "Allow {name} to use catix on your behalf?"
 msgstr "Разрешить {name} использовать catix от вашего имени?"
 
@@ -3481,7 +3481,7 @@ msgstr "Удалено"
 msgid "Deleting booking..."
 msgstr "Удаление бронирования..."
 
-#: src/components/search/McpConsentPage.tsx:149
+#: src/components/search/McpConsentPage.tsx:159
 msgid "Deny"
 msgstr "Отклонить"
 
@@ -8115,7 +8115,7 @@ msgstr "Только просмотр. Результаты можно изме�
 msgid "Read rules and guides on how to access the Music room. Every visitor should accept these conditions."
 msgstr "Прочитайте правила и инструкции по доступу в музкомнату. Каждый посетитель должен принять эти условия."
 
-#: src/components/search/McpConsentPage.tsx:126
+#: src/components/search/McpConsentPage.tsx:127
 msgid "Read your Moodle: courses, deadlines, grades and files"
 msgstr "Читать ваш Moodle: курсы, дедлайны, оценки и файлы"
 
@@ -9092,7 +9092,7 @@ msgstr "Результаты поиска: {query}"
 msgid "Search services..."
 msgstr "Поиск сервисов..."
 
-#: src/components/search/McpConsentPage.tsx:117
+#: src/components/search/McpConsentPage.tsx:118
 msgid "Search university documents, sites and the chats of your study groups"
 msgstr "Искать по документам и сайтам университета и чатам ваших учебных групп"
 
@@ -10441,9 +10441,13 @@ msgstr "Не удалось обновить сведения о доступе.
 msgid "The action result could not be confirmed. Check the service before trying again."
 msgstr "Результат действия не подтверждён. Проверьте его в сервисе перед повторной попыткой."
 
-#: src/components/search/McpConsentPage.tsx:136
+#: src/components/search/McpConsentPage.tsx:145
 msgid "The app chose its name itself. Allow only if you have just started connecting it."
 msgstr "Приложение само выбрало себе название. Разрешайте, только если вы только что начали его подключать."
+
+#: src/components/search/McpConsentPage.tsx:138
+msgid "The app is published by {verifiedHost}. Allow only if you have just started connecting it."
+msgstr "Приложение опубликовано доменом {verifiedHost}. Разрешайте, только если вы только что начали его подключать."
 
 #: src/components/search/ask/AskPage.tsx:330
 msgid "The assistant asks for confirmation before changing data in services."
@@ -12173,7 +12177,7 @@ msgstr "Возможно, вы ещё не зарегистрированы на
 msgid "You need <0>at least two responsible clubmates</0> to set up a club. Think about positions like communications officer, marketing assistant, treasurer, etc."
 msgstr "Нужно <0>как минимум два ответственных участника</0>, чтобы создать клуб. Продумайте роли: коммуникации, маркетинг, казначей и т.д."
 
-#: src/components/search/McpConsentPage.tsx:133
+#: src/components/search/McpConsentPage.tsx:134
 msgid "You will be returned to {redirectTarget}."
 msgstr "Вы вернётесь в {redirectTarget}."
 

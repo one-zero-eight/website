@@ -1919,9 +1919,14 @@ export interface components {
     McpConsentRequest: {
       /**
        * Client Name
-       * @description The name the client gave itself at registration: unverified
+       * @description The client's name: from its metadata document when verified_client_host is set, otherwise chosen by the client itself
        */
       client_name: string | null;
+      /**
+       * Verified Client Host
+       * @description The domain of a client identified by its metadata document (CIMD): its name and redirect URIs are published there. None for a self-registered client, whose name is unverified
+       */
+      verified_client_host: string | null;
       /**
        * Redirect Target
        * @description Where the browser returns to after the answer: scheme and host of the client's redirect URI
