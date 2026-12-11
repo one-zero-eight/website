@@ -1115,11 +1115,11 @@ msgstr "Все турниры"
 msgid "All University Services"
 msgstr "Все сервисы университета"
 
-#: src/components/search/McpConsentPage.tsx:170
+#: src/components/search/McpConsentPage.tsx:185
 msgid "Allow"
 msgstr "Разрешить"
 
-#: src/components/search/McpConsentPage.tsx:112
+#: src/components/search/McpConsentPage.tsx:111
 msgid "Allow {name} to use catix on your behalf?"
 msgstr "Разрешить {name} использовать catix от вашего имени?"
 
@@ -2364,6 +2364,14 @@ msgstr "Кликните по ячейке или заголовку в расп
 msgid "Click to upload or paste an image"
 msgstr "Нажмите, чтобы загрузить, или вставьте изображение"
 
+#: src/components/search/McpConsentPage.tsx:142
+msgid "Client ID"
+msgstr "ID клиента"
+
+#: src/components/search/McpConsentPage.tsx:136
+msgid "Client name"
+msgstr "Название клиента"
+
 #: src/components/schedule-assistant/timetable/EditClassModal.tsx:702
 #: src/components/search/ask/AskInput.tsx:205
 #: src/components/search/ask/AskInput.tsx:206
@@ -3481,7 +3489,7 @@ msgstr "Удалено"
 msgid "Deleting booking..."
 msgstr "Удаление бронирования..."
 
-#: src/components/search/McpConsentPage.tsx:159
+#: src/components/search/McpConsentPage.tsx:174
 msgid "Deny"
 msgstr "Отклонить"
 
@@ -8115,7 +8123,7 @@ msgstr "Только просмотр. Результаты можно изме�
 msgid "Read rules and guides on how to access the Music room. Every visitor should accept these conditions."
 msgstr "Прочитайте правила и инструкции по доступу в музкомнату. Каждый посетитель должен принять эти условия."
 
-#: src/components/search/McpConsentPage.tsx:127
+#: src/components/search/McpConsentPage.tsx:126
 msgid "Read your Moodle: courses, deadlines, grades and files"
 msgstr "Читать ваш Moodle: курсы, дедлайны, оценки и файлы"
 
@@ -8180,6 +8188,10 @@ msgstr "Красный (для сотрудников)"
 #: src/components/room-booking/access-level-label.ts:27
 msgid "Red access level (for employees)"
 msgstr "Красный уровень доступа (для сотрудников)"
+
+#: src/components/search/McpConsentPage.tsx:148
+msgid "Redirect URI"
+msgstr "Адрес возврата (Redirect URI)"
 
 #: src/app/routes/guard.google.files.$slug.join.tsx:147
 msgid "Redirecting to spreadsheet in <0>{countdown}</0> seconds..."
@@ -8458,6 +8470,10 @@ msgstr "Запрашивайте аудитории, проекторы, спо�
 #: src/components/search/SourceRequests.tsx:326
 #~ msgid "Request saved. Current status: <0/>"
 #~ msgstr "Заявка сохранена. Текущий статус: <0/>"
+
+#: src/components/search/McpConsentPage.tsx:154
+msgid "Requested scopes"
+msgstr "Запрашиваемые права"
 
 #: src/components/web-print/PrintPage.tsx:452
 msgid "Required"
@@ -9092,7 +9108,7 @@ msgstr "Результаты поиска: {query}"
 msgid "Search services..."
 msgstr "Поиск сервисов..."
 
-#: src/components/search/McpConsentPage.tsx:118
+#: src/components/search/McpConsentPage.tsx:117
 msgid "Search university documents, sites and the chats of your study groups"
 msgstr "Искать по документам и сайтам университета и чатам ваших учебных групп"
 
@@ -10442,10 +10458,10 @@ msgid "The action result could not be confirmed. Check the service before trying
 msgstr "Результат действия не подтверждён. Проверьте его в сервисе перед повторной попыткой."
 
 #: src/components/search/McpConsentPage.tsx:145
-msgid "The app chose its name itself. Allow only if you have just started connecting it."
-msgstr "Приложение само выбрало себе название. Разрешайте, только если вы только что начали его подключать."
+#~ msgid "The app chose its name itself. Allow only if you have just started connecting it."
+#~ msgstr "Приложение само выбрало себе название. Разрешайте, только если вы только что начали его подключать."
 
-#: src/components/search/McpConsentPage.tsx:138
+#: src/components/search/McpConsentPage.tsx:161
 msgid "The app is published by {verifiedHost}. Allow only if you have just started connecting it."
 msgstr "Приложение опубликовано доменом {verifiedHost}. Разрешайте, только если вы только что начали его подключать."
 
@@ -12178,8 +12194,8 @@ msgid "You need <0>at least two responsible clubmates</0> to set up a club. Thin
 msgstr "Нужно <0>как минимум два ответственных участника</0>, чтобы создать клуб. Продумайте роли: коммуникации, маркетинг, казначей и т.д."
 
 #: src/components/search/McpConsentPage.tsx:134
-msgid "You will be returned to {redirectTarget}."
-msgstr "Вы вернётесь в {redirectTarget}."
+#~ msgid "You will be returned to {redirectTarget}."
+#~ msgstr "Вы вернётесь в {redirectTarget}."
 
 #: src/components/sport/SportPageShell.tsx:81
 msgid "You will get access after the semester start."

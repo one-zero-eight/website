@@ -1115,11 +1115,11 @@ msgstr ""
 msgid "All University Services"
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:170
+#: src/components/search/McpConsentPage.tsx:185
 msgid "Allow"
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:112
+#: src/components/search/McpConsentPage.tsx:111
 msgid "Allow {name} to use catix on your behalf?"
 msgstr ""
 
@@ -2368,6 +2368,14 @@ msgstr ""
 msgid "Click to upload or paste an image"
 msgstr ""
 
+#: src/components/search/McpConsentPage.tsx:142
+msgid "Client ID"
+msgstr ""
+
+#: src/components/search/McpConsentPage.tsx:136
+msgid "Client name"
+msgstr ""
+
 #: src/components/schedule-assistant/timetable/EditClassModal.tsx:702
 #: src/components/search/ask/AskInput.tsx:205
 #: src/components/search/ask/AskInput.tsx:206
@@ -3485,7 +3493,7 @@ msgstr ""
 msgid "Deleting booking..."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:159
+#: src/components/search/McpConsentPage.tsx:174
 msgid "Deny"
 msgstr ""
 
@@ -8119,7 +8127,7 @@ msgstr ""
 msgid "Read rules and guides on how to access the Music room. Every visitor should accept these conditions."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:127
+#: src/components/search/McpConsentPage.tsx:126
 msgid "Read your Moodle: courses, deadlines, grades and files"
 msgstr ""
 
@@ -8183,6 +8191,10 @@ msgstr ""
 
 #: src/components/room-booking/access-level-label.ts:27
 msgid "Red access level (for employees)"
+msgstr ""
+
+#: src/components/search/McpConsentPage.tsx:148
+msgid "Redirect URI"
 msgstr ""
 
 #: src/app/routes/guard.google.files.$slug.join.tsx:147
@@ -8462,6 +8474,10 @@ msgstr ""
 #: src/components/search/SourceRequests.tsx:326
 #~ msgid "Request saved. Current status: <0/>"
 #~ msgstr ""
+
+#: src/components/search/McpConsentPage.tsx:154
+msgid "Requested scopes"
+msgstr ""
 
 #: src/components/web-print/PrintPage.tsx:452
 msgid "Required"
@@ -9096,7 +9112,7 @@ msgstr ""
 msgid "Search services..."
 msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:118
+#: src/components/search/McpConsentPage.tsx:117
 msgid "Search university documents, sites and the chats of your study groups"
 msgstr ""
 
@@ -10446,10 +10462,10 @@ msgid "The action result could not be confirmed. Check the service before trying
 msgstr ""
 
 #: src/components/search/McpConsentPage.tsx:145
-msgid "The app chose its name itself. Allow only if you have just started connecting it."
-msgstr ""
+#~ msgid "The app chose its name itself. Allow only if you have just started connecting it."
+#~ msgstr ""
 
-#: src/components/search/McpConsentPage.tsx:138
+#: src/components/search/McpConsentPage.tsx:161
 msgid "The app is published by {verifiedHost}. Allow only if you have just started connecting it."
 msgstr ""
 
@@ -12182,8 +12198,8 @@ msgid "You need <0>at least two responsible clubmates</0> to set up a club. Thin
 msgstr ""
 
 #: src/components/search/McpConsentPage.tsx:134
-msgid "You will be returned to {redirectTarget}."
-msgstr ""
+#~ msgid "You will be returned to {redirectTarget}."
+#~ msgstr ""
 
 #: src/components/sport/SportPageShell.tsx:81
 msgid "You will get access after the semester start."

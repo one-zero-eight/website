@@ -102,7 +102,6 @@ function ConsentRequestView({ requestId }: { requestId: string }) {
   }
 
   const name = data.client_name ?? t`an unnamed app`;
-  const redirectTarget = data.redirect_target;
   const verifiedHost = data.verified_client_host;
   const isBusy = isApproving || isDenying;
 
@@ -130,24 +129,40 @@ function ConsentRequestView({ requestId }: { requestId: string }) {
           </div>
         </li>
       </ul>
-      <p className="wrap-break-word">
-        <Trans>You will be returned to {redirectTarget}.</Trans>
+      <table className="bg-base-200 rounded-box table text-sm">
+        <tbody>
+          <tr>
+            <th className="w-1/3 font-normal">
+              <Trans>Client name</Trans>
+            </th>
+            <td className="font-mono break-all">{data.client_name ?? "—"}</td>
+          </tr>
+          <tr>
+            <th className="font-normal">
+              <Trans>Client ID</Trans>
+            </th>
+            <td className="font-mono break-all">{data.client_id}</td>
+          </tr>
+          <tr>
+            <th className="font-normal">
+              <Trans>Redirect URI</Trans>
+            </th>
+            <td className="font-mono break-all">{data.redirect_uri}</td>
+          </tr>
+          <tr>
+            <th className="font-normal">
+              <Trans>Requested scopes</Trans>
+            </th>
+            <td className="font-mono break-all">{data.scopes.join(" ")}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="text-base-content/75 wrap-break-word">
+        <Trans>
+          The app is published by {verifiedHost}. Allow only if you have just
+          started connecting it.
+        </Trans>
       </p>
-      {verifiedHost ? (
-        <p className="text-base-content/75 wrap-break-word">
-          <Trans>
-            The app is published by {verifiedHost}. Allow only if you have just
-            started connecting it.
-          </Trans>
-        </p>
-      ) : (
-        <p className="text-base-content/75">
-          <Trans>
-            The app chose its name itself. Allow only if you have just started
-            connecting it.
-          </Trans>
-        </p>
-      )}
       <div className="flex flex-row justify-end gap-2">
         <button
           type="button"
