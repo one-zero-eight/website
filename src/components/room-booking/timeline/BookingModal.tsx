@@ -579,7 +579,7 @@ export function BookingModal({
         onChange={(e) =>
           e.target.value && setStart(fromLocalTimeString(e.target.value))
         }
-        className="bg-base-300 focus:ring-primary mb-2 w-full grow rounded-xl px-4 py-2 text-base outline-hidden focus:ring-2"
+        className="bg-base-300 focus:ring-primary mb-2 w-full grow appearance-none rounded-xl px-4 py-2 text-base outline-hidden focus:ring-2"
       />
       <label htmlFor="end" className="text-base-content/75 text-base">
         <Trans>End</Trans>
@@ -592,7 +592,7 @@ export function BookingModal({
         onChange={(e) =>
           e.target.value && setEnd(fromLocalTimeString(e.target.value))
         }
-        className="bg-base-300 focus:ring-primary mb-2 w-full grow rounded-xl px-4 py-2 text-base outline-hidden focus:ring-2"
+        className="bg-base-300 focus:ring-primary mb-2 w-full grow appearance-none rounded-xl px-4 py-2 text-base outline-hidden focus:ring-2"
       />
     </div>
   );
