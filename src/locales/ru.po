@@ -250,7 +250,7 @@ msgstr "{capacity} чел."
 msgid "{classCount, plural, one {# class} other {# classes}}"
 msgstr "{classCount, plural, one {# занятие} few {# занятия} many {# занятий} other {# занятия}}"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4083
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4057
 msgid "{col} (cap. {capacity})"
 msgstr "{col} (вм. {capacity})"
 
@@ -305,7 +305,7 @@ msgid "{from}–{to} of {total}"
 msgstr "{from}–{to} из {total}"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:579
-#: src/components/board-games/BoardGamesPage.tsx:277
+#: src/components/board-games/BoardGamesPage.tsx:305
 msgid "{gameCount} titles"
 msgstr "Игр: {gameCount}"
 
@@ -313,7 +313,7 @@ msgstr "Игр: {gameCount}"
 msgid "{gameTitle} has been removed."
 msgstr "Игра «{gameTitle}» удалена."
 
-#: src/components/board-games/BoardGamesPage.tsx:552
+#: src/components/board-games/BoardGamesPage.tsx:579
 msgid "{gameTitle} has been reserved."
 msgstr "Игра «{gameTitle}» забронирована."
 
@@ -416,7 +416,7 @@ msgstr "Активных: {reservationCount}"
 msgid "{reservationCount} reservations"
 msgstr "Бронирований: {reservationCount}"
 
-#: src/components/board-games/BoardGamesPage.tsx:102
+#: src/components/board-games/BoardGamesPage.tsx:130
 msgid "{reservationCount} total"
 msgstr "Всего: {reservationCount}"
 
@@ -462,7 +462,7 @@ msgid "{value} min"
 msgstr "{value} мин"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:575
-#: src/components/board-games/BoardGamesPage.tsx:273
+#: src/components/board-games/BoardGamesPage.tsx:301
 msgid "{visibleGameCount} of {gameCount} titles"
 msgstr "Игр: {visibleGameCount} из {gameCount}"
 
@@ -515,7 +515,7 @@ msgid "<0/> is about friendship, support, and passion for what you do. We used t
 msgstr "<0/> — это про дружбу, поддержку и увлечённость своим делом. Мы делимся друг с другом своими увлечениями, будь то программирование, походы или стрельба из лука."
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:656
-#: src/components/board-games/BoardGamesPage.tsx:370
+#: src/components/board-games/BoardGamesPage.tsx:398
 msgid "<0>{availableCopies}</0><1> of {totalCopies} available</1>"
 msgstr "<0>{availableCopies}</0><1> из {totalCopies} доступно</1>"
 
@@ -563,7 +563,7 @@ msgstr "<0>компенсация</0> — если вы участвуете в 
 msgid "<0>support</0> — if you require financial assistance due to personal or unexpected reasons, you can <1>submit a financial support application</1> to Department of Documentary support for Students (319)."
 msgstr "<0>поддержка</0> — если нужна финансовая помощь по личным или непредвиденным причинам, вы можете <1>подать заявку на финансовую поддержку</1> в Отдел документального сопровождения студентов (319)."
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:822
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:828
 msgid "<0>Teaching</0><1> · </1>classes where you are the instructor"
 msgstr "<0>Веду</0><1> · </1>занятия, где вы преподаватель"
 
@@ -660,11 +660,11 @@ msgstr "3 этаж"
 msgid "4 pages"
 msgstr "4 страницы"
 
-#: src/app/routes/__root.tsx:63
+#: src/app/routes/__root.tsx:59
 msgid "403 / forbidden"
 msgstr "403 / доступ запрещён"
 
-#: src/app/routes/__root.tsx:36
+#: src/app/routes/__root.tsx:32
 msgid "404 / not found"
 msgstr "404 / страница не найдена"
 
@@ -778,8 +778,8 @@ msgstr "Токен доступа"
 msgid "Access:"
 msgstr "Доступ:"
 
-#: src/components/board-games/BoardGamesPage.tsx:602
-#: src/components/board-games/UserReservationDetailsModal.tsx:290
+#: src/components/board-games/BoardGamesPage.tsx:627
+#: src/components/board-games/UserReservationDetailsModal.tsx:277
 msgid "Account settings"
 msgstr "Настройки аккаунта"
 
@@ -861,7 +861,7 @@ msgstr "Добавьте хотя бы один слот."
 msgid "Add board game"
 msgstr "Добавить игру"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1717
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1691
 msgid "Add class"
 msgstr "Добавить занятие"
 
@@ -959,7 +959,7 @@ msgstr "Добавлено в ваш календарь"
 msgid "Adding you to the file..."
 msgstr "Добавляем вас к файлу..."
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:399
+#: src/components/board-games/UserReservationDetailsModal.tsx:381
 msgid "Additional information"
 msgstr "Дополнительная информация"
 
@@ -1074,7 +1074,7 @@ msgstr "Все 0 ч"
 msgid "All day"
 msgstr "Весь день"
 
-#: src/components/board-games/BoardGamesPage.tsx:268
+#: src/components/board-games/BoardGamesPage.tsx:296
 msgid "All games"
 msgstr "Все игры"
 
@@ -1363,7 +1363,7 @@ msgstr "Доступность проверена в сервисе бронир
 #~ msgstr "Доступно"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:757
-#: src/components/board-games/BoardGamesPage.tsx:483
+#: src/components/board-games/BoardGamesPage.tsx:511
 msgid "Available copies"
 msgstr "Доступно копий"
 
@@ -1405,6 +1405,7 @@ msgstr "B25"
 
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:388
 #: src/components/onboarding/OnboardingPage.tsx:300
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1615
 msgid "Back"
 msgstr "Назад"
 
@@ -1681,11 +1682,11 @@ msgstr "По группам"
 msgid "By groups (compact)"
 msgstr "По группам (компактно)"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2214
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2188
 msgid "By instructors"
 msgstr "По преподавателям"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2215
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2189
 msgid "By locations"
 msgstr "По локациям"
 
@@ -1748,9 +1749,9 @@ msgstr "Можно играть сейчас"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:438
 #: src/components/board-games/BoardGamesAdminPage.tsx:1021
-#: src/components/board-games/BoardGamesPage.tsx:623
+#: src/components/board-games/BoardGamesPage.tsx:648
 #: src/components/board-games/ReservationDetailsModal.tsx:304
-#: src/components/board-games/UserReservationDetailsModal.tsx:311
+#: src/components/board-games/UserReservationDetailsModal.tsx:298
 #: src/components/calendar/import/ImportModal.tsx:109
 #: src/components/clubs/AddClubDialog.tsx:160
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:232
@@ -2279,11 +2280,11 @@ msgid "Clarify end time with the assistant"
 msgstr "Уточнить окончание с ассистентом"
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:387
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2428
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2402
 msgid "Class"
 msgstr "Занятие"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2428
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2402
 msgid "Class · {course}"
 msgstr "Занятие · {course}"
 
@@ -2340,7 +2341,7 @@ msgstr "Очистить сообщения"
 msgid "Clear selection"
 msgstr "Сбросить выбор"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2660
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2634
 msgid "Click a cell or a header in the timetable to see details here."
 msgstr "Кликните по ячейке или заголовку в расписании — здесь появятся детали."
 
@@ -2542,7 +2543,7 @@ msgstr "Комментарий"
 #: src/components/board-games/BoardGamesAdminPage.tsx:361
 #: src/components/board-games/ReservationDetailsModal.tsx:267
 #: src/components/board-games/UserReservationDetailsModal.tsx:123
-#: src/components/board-games/UserReservationDetailsModal.tsx:393
+#: src/components/board-games/UserReservationDetailsModal.tsx:375
 msgid "Comments"
 msgstr "Комментарии"
 
@@ -2597,7 +2598,7 @@ msgstr "Компонент {componentNumber}"
 msgid "Config & Export"
 msgstr "Настройки и экспорт"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:633
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:616
 msgid "config.yaml does not look like a schedule config (no term)."
 msgstr "config.yaml не похож на конфиг расписания (нет term)."
 
@@ -2653,11 +2654,11 @@ msgctxt "title"
 msgid "Connect Telegram"
 msgstr "Подключение Telegram"
 
-#: src/components/board-games/BoardGamesPage.tsx:596
+#: src/components/board-games/BoardGamesPage.tsx:621
 msgid "Connect Telegram in your account settings and make sure it has a username before reserving a game."
 msgstr "Подключите Telegram в настройках аккаунта и убедитесь, что у него указан username, прежде чем бронировать игру."
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:284
+#: src/components/board-games/UserReservationDetailsModal.tsx:271
 msgid "Connect Telegram in your account settings and make sure it has a username before saving your reservation."
 msgstr "Подключите Telegram в настройках аккаунта и убедитесь, что у него указан username, прежде чем сохранить бронирование."
 
@@ -2753,7 +2754,7 @@ msgstr "Скопируйте существующую Google-таблицу в �
 msgid "Copy join link"
 msgstr "Скопировать ссылку для подключения"
 
-#: src/components/board-games/BoardGamesPage.tsx:504
+#: src/components/board-games/BoardGamesPage.tsx:532
 msgid "Copy link"
 msgstr "Скопировать ссылку"
 
@@ -2770,7 +2771,7 @@ msgstr "Копировать таблицу"
 msgid "Copy sheet — Guard"
 msgstr "Копировать лист — Guard"
 
-#: src/components/board-games/BoardGamesPage.tsx:447
+#: src/components/board-games/BoardGamesPage.tsx:475
 msgid "Copy the game URL from your browser’s address bar."
 msgstr "Скопируйте URL игры из адресной строки браузера."
 
@@ -2818,7 +2819,7 @@ msgstr "Не удалось проверить доступ"
 msgid "Could not complete the request."
 msgstr "Не удалось завершить запрос."
 
-#: src/components/board-games/BoardGamesPage.tsx:446
+#: src/components/board-games/BoardGamesPage.tsx:474
 msgid "Could not copy link"
 msgstr "Не удалось скопировать ссылку"
 
@@ -2857,7 +2858,7 @@ msgid "Could not load game names"
 msgstr "Не удалось загрузить названия игр"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:614
-#: src/components/board-games/BoardGamesPage.tsx:303
+#: src/components/board-games/BoardGamesPage.tsx:331
 msgid "Could not load games"
 msgstr "Не удалось загрузить игры"
 
@@ -2870,7 +2871,7 @@ msgid "Could not load preview"
 msgstr "Не удалось загрузить предпросмотр"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:150
-#: src/components/board-games/BoardGamesPage.tsx:139
+#: src/components/board-games/BoardGamesPage.tsx:167
 #: src/components/board-games/ReservationsAdminPage.tsx:200
 msgid "Could not load reservations"
 msgstr "Не удалось загрузить бронирования"
@@ -2883,13 +2884,14 @@ msgstr "Не удалось загрузить источники."
 #~ msgid "Could not load your requests. Refresh to try again."
 #~ msgstr "Не удалось загрузить ваши заявки. Обновите список, чтобы повторить попытку."
 
-#: src/components/board-games/BoardGamesPage.tsx:589
+#: src/components/board-games/BoardGamesPage.tsx:614
+#: src/components/board-games/UserReservationDetailsModal.tsx:264
 msgid "Could not load your Telegram account"
 msgstr "Не удалось загрузить ваш аккаунт Telegram"
 
 #: src/components/board-games/UserReservationDetailsModal.tsx:275
-msgid "Could not load your Telegram account: {accountErrorMessage}"
-msgstr "Не удалось загрузить ваш аккаунт Telegram: {accountErrorMessage}"
+#~ msgid "Could not load your Telegram account: {accountErrorMessage}"
+#~ msgstr "Не удалось загрузить ваш аккаунт Telegram: {accountErrorMessage}"
 
 #: src/components/sport/SportTrainerBaamImportButton.tsx:123
 msgid "Could not mark attendance"
@@ -2911,7 +2913,7 @@ msgstr "Не удалось переименовать чат"
 msgid "Could not replace image"
 msgstr "Не удалось заменить изображение"
 
-#: src/components/board-games/BoardGamesPage.tsx:556
+#: src/components/board-games/BoardGamesPage.tsx:583
 msgid "Could not reserve game"
 msgstr "Не удалось забронировать игру"
 
@@ -2946,7 +2948,7 @@ msgid "Could not update notification settings. Please try again."
 msgstr "Не удалось изменить настройки уведомлений. Попробуйте ещё раз."
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:480
-#: src/components/board-games/UserReservationDetailsModal.tsx:220
+#: src/components/board-games/UserReservationDetailsModal.tsx:216
 msgid "Could not update reservation"
 msgstr "Не удалось обновить бронирование"
 
@@ -3234,12 +3236,12 @@ msgid "Dates"
 msgstr "Даты"
 
 #: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:1017
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3194
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3619
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3168
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3593
 msgid "Day"
 msgstr "День"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4064
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4038
 msgid "Day / time"
 msgstr "День / время"
 
@@ -3467,7 +3469,7 @@ msgstr "Вернуться к своему аккаунту"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:749
 #: src/components/board-games/BoardGamesAdminPage.tsx:953
-#: src/components/board-games/BoardGamesPage.tsx:467
+#: src/components/board-games/BoardGamesPage.tsx:495
 #: src/components/calendar/import/ImportModal.tsx:185
 #: src/components/clubs/ClubReviewChangeDetailPage.tsx:351
 #: src/components/search/ask/AskApproval.tsx:288
@@ -3502,11 +3504,11 @@ msgstr "Подробные критерии начисления баллов в
 msgid "Details"
 msgstr "Подробнее"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2651
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2625
 msgid "Details for this selection will appear later."
 msgstr "Детали этого выбора появятся позже."
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2657
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2631
 msgid "Details panel is empty"
 msgstr "Панель деталей пуста"
 
@@ -3549,7 +3551,7 @@ msgstr "Отключить этот чат? Сохранённые сообще�
 msgid "Disconnected"
 msgstr "Отключён"
 
-#: src/components/board-games/BoardGamesPage.tsx:315
+#: src/components/board-games/BoardGamesPage.tsx:343
 #: src/components/guard/SetupResult.tsx:64
 msgid "Dismiss"
 msgstr "Закрыть"
@@ -3777,7 +3779,7 @@ msgid "Edit meeting name, dates, times, and availability setup."
 msgstr "Измените название встречи, даты, время и настройки доступности."
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:380
-#: src/components/board-games/UserReservationDetailsModal.tsx:267
+#: src/components/board-games/UserReservationDetailsModal.tsx:257
 msgid "Edit reservation"
 msgstr "Редактировать бронирование"
 
@@ -4296,7 +4298,7 @@ msgstr "Экспорт"
 msgid "Export AI Calendar"
 msgstr "Экспорт AI Calendar"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1737
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1711
 msgid "Export all sections to XLSX"
 msgstr "Экспорт всех разделов в XLSX"
 
@@ -4305,7 +4307,7 @@ msgstr "Экспорт всех разделов в XLSX"
 msgid "Export entire schedule"
 msgstr "Экспорт всего расписания"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:549
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:532
 msgid "Export error"
 msgstr "Ошибка экспорта"
 
@@ -4314,7 +4316,7 @@ msgstr "Ошибка экспорта"
 msgid "Export failed"
 msgstr "Не удалось экспортировать"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1736
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1710
 msgid "Export is not available on the instructor and location tabs"
 msgstr "Экспорт недоступен на вкладках преподавателей и локаций"
 
@@ -4343,7 +4345,7 @@ msgstr "Экспорт спортивных тренировок"
 msgid "Export to your calendar"
 msgstr "Экспорт в календарь"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1751
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1725
 msgid "Export XLSX"
 msgstr "Экспорт XLSX"
 
@@ -4391,7 +4393,7 @@ msgstr "Не сдал"
 msgid "Failed to apply the change to the class."
 msgstr "Не удалось применить изменение к занятию."
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:637
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:620
 msgid "Failed to build group columns from the config."
 msgstr "Не удалось построить колонки групп из config."
 
@@ -4403,7 +4405,7 @@ msgstr "Не удалось создать занятие."
 msgid "Failed to download image"
 msgstr "Не удалось скачать изображение"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:531
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:514
 msgid "Failed to export the timetable"
 msgstr "Не удалось экспортировать расписание"
 
@@ -4423,7 +4425,7 @@ msgstr "Не удалось загрузить мероприятие."
 msgid "Failed to load submission."
 msgstr "Не удалось загрузить заявку."
 
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:174
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:143
 msgid "Failed to load the timetable: {errorMessage}"
 msgstr "Не удалось загрузить расписание: {errorMessage}"
 
@@ -4431,7 +4433,7 @@ msgstr "Не удалось загрузить расписание: {errorMessa
 msgid "Failed to load TV page"
 msgstr "Не удалось загрузить TV-страницу"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:783
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:789
 msgid "Failed to load your groups: {errorMessage}"
 msgstr "Не удалось загрузить ваши группы: {errorMessage}"
 
@@ -4491,7 +4493,7 @@ msgstr "Меньше групп"
 msgid "File is too large!"
 msgstr "Файл слишком большой!"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4250
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4224
 msgid "fill {fillPercent}"
 msgstr "заполн. {fillPercent}"
 
@@ -4742,11 +4744,11 @@ msgid "Game filter:"
 msgstr "Фильтр игр:"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:733
-#: src/components/board-games/BoardGamesPage.tsx:454
+#: src/components/board-games/BoardGamesPage.tsx:482
 msgid "Game information"
 msgstr "Информация об игре"
 
-#: src/components/board-games/BoardGamesPage.tsx:552
+#: src/components/board-games/BoardGamesPage.tsx:579
 msgid "Game reserved"
 msgstr "Игра забронирована"
 
@@ -4855,8 +4857,8 @@ msgstr "Перейти к {navigationTarget}"
 msgid "Go to calendar"
 msgstr "В календарь"
 
-#: src/app/routes/__root.tsx:39
-#: src/app/routes/__root.tsx:69
+#: src/app/routes/__root.tsx:35
+#: src/app/routes/__root.tsx:65
 msgid "Go to dashboard"
 msgstr "Перейти на главную"
 
@@ -4917,7 +4919,7 @@ msgstr "Зелёный"
 msgid "Group"
 msgstr "Группа"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2433
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2407
 msgid "Group · {value}"
 msgstr "Группа · {value}"
 
@@ -4949,7 +4951,7 @@ msgstr "Групповой этап"
 #: src/components/schedule-assistant/timetable/EditClassAudienceModal.tsx:185
 #: src/components/schedule-assistant/timetable/EditClassAudienceMultiSelect.tsx:251
 #: src/components/schedule-assistant/timetable/MeetingInstanceMetadata.tsx:117
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:807
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:813
 #: src/components/tabletennis/ValidationMatches.tsx:329
 #: src/components/tabletennis/ValidationMatches.tsx:380
 msgid "Groups"
@@ -5032,7 +5034,7 @@ msgstr "HEX"
 #~ msgid "Hi! I'm AI Assistant."
 #~ msgstr "Привет! Я ИИ-ассистент."
 
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:56
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:969
 #: src/components/tabletennis/TabletennisPlayersTop.tsx:408
 msgid "hidden"
 msgstr "скрыт"
@@ -5064,7 +5066,7 @@ msgid "Hide chats"
 msgstr "Скрыть чаты"
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:421
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:451
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:457
 msgid "Hide dates"
 msgstr "Скрыть даты"
 
@@ -5423,13 +5425,13 @@ msgstr "преподаватель"
 msgid "Instructor"
 msgstr "Преподаватель"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2435
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2409
 msgid "Instructor · {value}"
 msgstr "Преподаватель · {value}"
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:480
 #: src/components/schedule-assistant/timetable/MeetingInstanceMetadata.tsx:138
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4044
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4018
 msgid "Instructors"
 msgstr "Преподаватели"
 
@@ -5703,7 +5705,7 @@ msgstr "Ссылка"
 msgid "Link {0}"
 msgstr "Ссылка {0}"
 
-#: src/components/board-games/BoardGamesPage.tsx:443
+#: src/components/board-games/BoardGamesPage.tsx:471
 msgid "Link copied"
 msgstr "Ссылка скопирована"
 
@@ -5815,7 +5817,7 @@ msgstr "ошибка загрузки"
 msgid "Loading sources"
 msgstr "Загрузка источников"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2117
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2091
 msgid "Loading table…"
 msgstr "Загрузка таблицы…"
 
@@ -5843,7 +5845,7 @@ msgstr "локация"
 msgid "Location"
 msgstr "Место"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2437
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2411
 msgid "Location · {value}"
 msgstr "Локация · {value}"
 
@@ -5855,7 +5857,7 @@ msgstr "Доступ к геолокации запрещён"
 msgid "Location unavailable"
 msgstr "Геолокация недоступна"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4049
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4023
 #: src/components/web-print/WebPrintLandingPage.tsx:63
 msgid "Locations"
 msgstr "Локации"
@@ -6148,11 +6150,11 @@ msgstr "Встреча создана без id."
 #~ msgstr "занятий: {occurrenceCount}"
 
 #: src/app/routes/_with_menu/menu.tsx:15
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:937
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:953
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1727
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1923
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2598
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:945
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:962
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1701
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1897
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2572
 msgid "Menu"
 msgstr "Меню"
 
@@ -6298,11 +6300,11 @@ msgstr "Мои брони"
 msgid "My dashboard"
 msgstr "Мой кабинет"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2763
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2737
 msgid "My group"
 msgstr "Моя группа"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1613
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1596
 msgid "My groups"
 msgstr "Мои группы"
 
@@ -6445,12 +6447,12 @@ msgid "Next page"
 msgstr "Следующая страница"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:131
-#: src/components/board-games/BoardGamesPage.tsx:121
+#: src/components/board-games/BoardGamesPage.tsx:149
 msgid "Next reservations"
 msgstr "Следующие бронирования"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:858
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1679
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:864
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1657
 msgid "Next week"
 msgstr "Следующая неделя"
 
@@ -6566,15 +6568,15 @@ msgstr "Чатов нет. Для MAX войдите в аккаунт и обн
 msgid "No class dates"
 msgstr "Нет дат проведения"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1601
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1584
 msgid "No classes found in config.yaml."
 msgstr "В config.yaml не найдено занятий."
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:868
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:874
 msgid "No classes next week."
 msgstr "На следующей неделе занятий нет."
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:835
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:841
 msgid "No classes this week."
 msgstr "На этой неделе занятий нет."
 
@@ -6700,7 +6702,7 @@ msgstr "Сегодня нет фитнес-тестов. Можно создат
 msgid "No fresh access confirmation; catalog refresh requested. Try again after it."
 msgstr "Нет свежего подтверждения доступа; обновление каталога запрошено. Повторите после него."
 
-#: src/components/board-games/BoardGamesPage.tsx:320
+#: src/components/board-games/BoardGamesPage.tsx:348
 msgid "No games are available yet."
 msgstr "Игр пока нет."
 
@@ -6709,7 +6711,7 @@ msgid "No games have been added yet."
 msgstr "Игры ещё не добавлены."
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:626
-#: src/components/board-games/BoardGamesPage.tsx:327
+#: src/components/board-games/BoardGamesPage.tsx:355
 msgid "No games match \"{trimmedSearchQuery}\"."
 msgstr "По запросу «{trimmedSearchQuery}» игры не найдены."
 
@@ -6747,7 +6749,7 @@ msgid "No hosts yet."
 msgstr "Пока нет организаторов."
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:125
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:435
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:441
 msgid "No instructor"
 msgstr "Без преподавателя"
 
@@ -6784,7 +6786,7 @@ msgstr "Нет ссылок."
 
 #: src/components/schedule-assistant/timetable/InstructorDetailPanel.tsx:125
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:104
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:400
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:406
 msgid "No location"
 msgstr "Без локации"
 
@@ -6996,7 +6998,7 @@ msgstr "В этой группе нет пользователей."
 #~ msgid "No verified study groups are available. Choose all cAtIx users or refresh after verification is available."
 #~ msgstr "Нет доступных подтверждённых учебных групп. Выберите всех пользователей cAtIx или обновите список после подтверждения группы."
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1570
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1553
 msgid "No weeks"
 msgstr "Нет недель"
 
@@ -7110,8 +7112,8 @@ msgstr "Не ваши группы? <0>Измените их в расписан
 
 #: src/components/editor/extensions/Callout.ts:21
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:457
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3811
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4296
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:3785
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:4270
 msgid "Note"
 msgstr "Note"
 
@@ -7124,7 +7126,7 @@ msgid "Note: {notes}"
 msgstr "Заметка: {notes}"
 
 #: src/components/schedule-assistant/timetable/EditClassAudienceMultiSelect.tsx:381
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:293
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:299
 #: src/components/schedule-assistant/timetable/UnarrangedLessonsPanel.tsx:108
 msgid "Nothing found"
 msgstr "Ничего не найдено"
@@ -7133,7 +7135,7 @@ msgstr "Ничего не найдено"
 msgid "Nothing found: {query}"
 msgstr "Ничего не найдено: {query}"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2445
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2419
 msgid "Nothing selected"
 msgstr "Ничего не выбрано"
 
@@ -7394,7 +7396,7 @@ msgstr "Открыть календарь"
 msgid "Open the chat to read the reply."
 msgstr "Откройте чат, чтобы прочитать ответ."
 
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:45
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:40
 msgid "Open the current term"
 msgstr "Открыть текущий семестр"
 
@@ -7810,7 +7812,7 @@ msgstr "Предустановленные пользователи"
 msgid "Preferences"
 msgstr "Предпочтения"
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:387
+#: src/components/board-games/UserReservationDetailsModal.tsx:369
 msgid "Preferred pickup time"
 msgstr "Предпочтительное время получения"
 
@@ -7818,13 +7820,13 @@ msgstr "Предпочтительное время получения"
 msgid "Preferred time"
 msgstr "Предпочтительное время"
 
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:57
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:971
 msgid "preliminary"
 msgstr "предварительное"
 
 #: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:71
-msgid "Preliminary"
-msgstr "Предварительное"
+#~ msgid "Preliminary"
+#~ msgstr "Предварительное"
 
 #: src/components/search/ask/ask-mood.ts:22
 msgid "Preparing the action"
@@ -7859,11 +7861,11 @@ msgid "Previous page"
 msgstr "Предыдущая страница"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:122
-#: src/components/board-games/BoardGamesPage.tsx:112
+#: src/components/board-games/BoardGamesPage.tsx:140
 msgid "Previous reservations"
 msgstr "Предыдущие бронирования"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1662
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1640
 msgid "Previous week"
 msgstr "Предыдущая неделя"
 
@@ -7950,7 +7952,7 @@ msgstr "Обработка…"
 msgid "Profile"
 msgstr "Профиль"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2431
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2405
 msgid "Program · {value}"
 msgstr "Программа · {value}"
 
@@ -8010,7 +8012,7 @@ msgstr "Публичное расписание занятий Универси�
 msgid "Publish this event? This cannot be undone from here."
 msgstr "Опубликовать это мероприятие? Отсюда это нельзя будет отменить."
 
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:58
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:972
 msgid "published"
 msgstr "опубликовано"
 
@@ -8479,7 +8481,7 @@ msgstr "Статус бронирования"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:473
 #: src/components/board-games/ReservationDetailsModal.tsx:68
-#: src/components/board-games/UserReservationDetailsModal.tsx:213
+#: src/components/board-games/UserReservationDetailsModal.tsx:209
 msgid "Reservation updated"
 msgstr "Бронирование обновлено"
 
@@ -8496,16 +8498,16 @@ msgstr "Бронирования"
 #~ msgid "Reservations: {visibleReservationCount} of {reservationCount}"
 #~ msgstr "Бронирований: {visibleReservationCount} из {reservationCount}"
 
-#: src/components/board-games/BoardGamesPage.tsx:389
+#: src/components/board-games/BoardGamesPage.tsx:417
 msgid "Reserve"
 msgstr "Забронировать"
 
-#: src/components/board-games/BoardGamesPage.tsx:582
+#: src/components/board-games/BoardGamesPage.tsx:608
 msgid "Reserve {gameTitle}"
 msgstr "Забронировать «{gameTitle}»"
 
-#: src/components/board-games/BoardGamesPage.tsx:512
-#: src/components/board-games/BoardGamesPage.tsx:638
+#: src/components/board-games/BoardGamesPage.tsx:540
+#: src/components/board-games/BoardGamesPage.tsx:658
 msgid "Reserve game"
 msgstr "Забронировать игру"
 
@@ -8593,8 +8595,8 @@ msgstr "Пересдача"
 #: src/components/events/event/EventPage.tsx:157
 #: src/components/events/submissions/SubmissionPage.tsx:154
 #: src/components/events/submissions/SubmissionsPage.tsx:83
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:180
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:790
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:149
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:796
 #: src/components/schedule/SchedulePage.tsx:124
 #: src/components/search/admin/AdminStates.tsx:27
 #: src/components/search/ask/AskChatList.tsx:68
@@ -8622,7 +8624,7 @@ msgstr "Повторить загрузку истории"
 msgid "Return by"
 msgstr "Вернуть до"
 
-#: src/components/board-games/BoardGamesPage.tsx:219
+#: src/components/board-games/BoardGamesPage.tsx:247
 msgid "Return by {returnDate}"
 msgstr "Вернуть до {returnDate}"
 
@@ -8637,12 +8639,12 @@ msgstr "Вернуть до {returnDate}"
 msgid "Return date"
 msgstr "Дата возврата"
 
-#: src/components/board-games/UserReservationDetailsModal.tsx:365
+#: src/components/board-games/UserReservationDetailsModal.tsx:347
 msgid "Return date *"
 msgstr "Дата возврата *"
 
-#: src/components/board-games/BoardGamesPage.tsx:539
-#: src/components/board-games/UserReservationDetailsModal.tsx:206
+#: src/components/board-games/BoardGamesPage.tsx:566
+#: src/components/board-games/UserReservationDetailsModal.tsx:202
 msgid "Return date is required."
 msgstr "Укажите дату возврата."
 
@@ -8845,7 +8847,7 @@ msgstr "Сохранить"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:1031
 #: src/components/board-games/ReservationDetailsModal.tsx:315
-#: src/components/board-games/UserReservationDetailsModal.tsx:326
+#: src/components/board-games/UserReservationDetailsModal.tsx:308
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
@@ -9039,7 +9041,7 @@ msgstr "Поиск клубов..."
 msgid "Search email"
 msgstr "Поиск email"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:258
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:264
 msgid "Search events…"
 msgstr "Поиск событий…"
 
@@ -9048,7 +9050,7 @@ msgid "Search for a group, program, section or @selector…"
 msgstr "Поиск группы, программы, секции или @селектора…"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:601
-#: src/components/board-games/BoardGamesPage.tsx:290
+#: src/components/board-games/BoardGamesPage.tsx:318
 msgid "Search games by name"
 msgstr "Поиск игр по названию"
 
@@ -9388,7 +9390,7 @@ msgstr "Такой никнейм есть у нескольких игроко�
 msgid "Share a join link; respondents sign in via SSO and get the role you choose"
 msgstr "Поделитесь ссылкой: пользователи войдут через SSO и получат выбранную вами роль"
 
-#: src/components/board-games/BoardGamesPage.tsx:443
+#: src/components/board-games/BoardGamesPage.tsx:471
 msgid "Share it to open this game directly."
 msgstr "Поделитесь ей, чтобы открыть эту игру напрямую."
 
@@ -9470,11 +9472,11 @@ msgid "Show chats"
 msgstr "Показать чаты"
 
 #: src/components/schedule-assistant/timetable/MeetingDetailPanel.tsx:421
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:452
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:458
 msgid "Show dates"
 msgstr "Показать даты"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:446
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:452
 msgid "Show dates (→), collapse (←)"
 msgstr "Показать даты (→), свернуть (←)"
 
@@ -9547,13 +9549,13 @@ msgstr "Показать только первые 3 места"
 msgid "Show VK Zone on map"
 msgstr "Показать VK Zone на карте"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:471
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:477
 msgid "Showing the first 50 of {resultCount}. Refine your search."
 msgstr "Показаны первые 50 из {resultCount}. Уточните запрос."
 
 #: src/components/common/SignInButton.tsx:25
 #: src/components/onboarding/OnboardingProgress.tsx:7
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:772
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:778
 msgid "Sign in"
 msgstr "Войти"
 
@@ -9579,7 +9581,7 @@ msgstr "Войдите и посмотрите своё расписание в 
 msgid "Sign in to get access"
 msgstr "Войдите, чтобы получить доступ"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:765
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:771
 msgid "Sign in to highlight your groups."
 msgstr "Войдите, чтобы подсветить свои группы."
 
@@ -10229,7 +10231,7 @@ msgstr "Система <0>автоматически указала количе
 msgid "Table"
 msgstr "Таблица"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2223
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:2197
 msgid "Table mode"
 msgstr "Режим таблицы"
 
@@ -10380,7 +10382,7 @@ msgid "Telegram ID {0}"
 msgstr "ID Telegram: {0}"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:261
-#: src/components/board-games/BoardGamesPage.tsx:212
+#: src/components/board-games/BoardGamesPage.tsx:240
 #: src/components/board-games/ReservationsAdminPage.tsx:311
 msgid "Telegram not provided"
 msgstr "Telegram не указан"
@@ -10640,7 +10642,7 @@ msgstr "Идентификатор источника вне поддержив�
 #~ msgid "The Telegram bot notifies you when events are added to AI Calendar. To receive notifications, open the bot in Telegram and press Start."
 #~ msgstr "Telegram-бот уведомляет о добавлении событий в ИИ-календарь. Чтобы получать уведомления, откройте бота в Telegram и нажмите «Запустить»."
 
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:44
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:39
 msgid "The term from the link was not found."
 msgstr "Семестр из ссылки не найден."
 
@@ -10665,13 +10667,13 @@ msgstr "Таймер запущен"
 msgid "The timer stopped"
 msgstr "Таймер остановлен"
 
-#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:41
+#: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:36
 msgid "The timetable is not published yet."
 msgstr "Расписание ещё не опубликовано."
 
 #: src/components/schedule-assistant/timetable/PublicTimetablePage.tsx:69
-msgid "The timetable is preliminary and may change"
-msgstr "Расписание предварительное и может измениться"
+#~ msgid "The timetable is preliminary and may change"
+#~ msgstr "Расписание предварительное и может измениться"
 
 #: src/components/about/AboutPage.tsx:66
 msgid "The website is an ecosystem that brings together all <0/> team services and useful Innopolis resources for students in one place."
@@ -10685,7 +10687,7 @@ msgstr "Сайт обновлён."
 msgid "There are no active reservations."
 msgstr "Нет активных бронирований."
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1600
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1583
 msgid "There are no classes in the timetable yet."
 msgstr "В расписании пока нет занятий."
 
@@ -10745,11 +10747,11 @@ msgstr "Этот email уже есть в группе."
 msgid "This file cannot be previewed in the browser."
 msgstr "Этот файл нельзя просмотреть в браузере."
 
-#: src/components/board-games/BoardGamesPage.tsx:662
+#: src/components/board-games/BoardGamesPage.tsx:682
 msgid "This game cannot be reserved right now. You may already have an active reservation, or no copies may be available."
 msgstr "Сейчас эту игру нельзя забронировать. Возможно, у вас уже есть активное бронирование или нет свободных копий."
 
-#: src/components/board-games/BoardGamesPage.tsx:665
+#: src/components/board-games/BoardGamesPage.tsx:685
 msgid "This game is no longer available in the catalogue. Refresh the page and choose another game."
 msgstr "Этой игры больше нет в каталоге. Обновите страницу и выберите другую игру."
 
@@ -10757,7 +10759,7 @@ msgstr "Этой игры больше нет в каталоге. Обнови�
 #~ msgid "This game is no longer available. Refresh the page and choose another game."
 #~ msgstr "Эта игра больше недоступна. Обновите страницу и выберите другую."
 
-#: src/components/board-games/BoardGamesPage.tsx:308
+#: src/components/board-games/BoardGamesPage.tsx:336
 msgid "This game is no longer in the catalogue."
 msgstr "Этой игры больше нет в каталоге."
 
@@ -10925,7 +10927,7 @@ msgstr "Временные слоты сохранены"
 msgid "Timetable"
 msgstr "Расписание"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:999
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:1021
 msgid "Timetable composer"
 msgstr "Составление расписания"
 
@@ -11009,7 +11011,7 @@ msgstr "Учить лидеров студенческих клубов вест
 
 #: src/components/calendar/CalendarViewer.tsx:657
 #: src/components/room-booking/room-page/RoomCalendarViewer.tsx:297
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:647
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:653
 #: src/components/sport/fitness-test/FitnessTestListPage.tsx:61
 #: src/components/sport/SportSchedulePage.tsx:241
 msgid "Today"
@@ -11045,7 +11047,7 @@ msgstr "ID топика"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:754
 #: src/components/board-games/BoardGamesAdminPage.tsx:982
-#: src/components/board-games/BoardGamesPage.tsx:475
+#: src/components/board-games/BoardGamesPage.tsx:503
 msgid "Total copies"
 msgstr "Всего копий"
 
@@ -11237,7 +11239,7 @@ msgid "Unknown error"
 msgstr "Неизвестная ошибка"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:229
-#: src/components/board-games/BoardGamesPage.tsx:195
+#: src/components/board-games/BoardGamesPage.tsx:223
 #: src/components/board-games/ReservationDetailsModal.tsx:143
 #: src/components/board-games/ReservationsAdminPage.tsx:74
 #: src/components/board-games/ReservationsAdminPage.tsx:271
@@ -11280,7 +11282,7 @@ msgstr "Снято с публикации"
 msgid "Unsaved changes"
 msgstr "Несохранённые изменения"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:984
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:1006
 #: src/components/schedule-assistant/timetable/UnarrangedLessonsPanel.tsx:57
 msgid "Unscheduled"
 msgstr "Неразмещённые"
@@ -11370,7 +11372,7 @@ msgstr "Перевести в продвинутые"
 msgid "Upload a file, pick a printer, send the job"
 msgstr "Загрузите файл, выберите принтер, отправьте на печать"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1559
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1542
 msgid "Upload config.yaml in the “Settings” tab."
 msgstr "Загрузите config.yaml во вкладке «Настройки»."
 
@@ -11516,7 +11518,7 @@ msgctxt "reservations"
 msgid "View all"
 msgstr "Показать всё"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:1011
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:1033
 msgid "View as student"
 msgstr "Посмотреть как студент"
 
@@ -11533,7 +11535,7 @@ msgstr "Смотреть клуб"
 msgid "View games"
 msgstr "Посмотреть игры"
 
-#: src/components/board-games/BoardGamesPage.tsx:225
+#: src/components/board-games/BoardGamesPage.tsx:253
 msgid "View information"
 msgstr "Смотреть информацию"
 
@@ -11753,7 +11755,7 @@ msgstr "Неделя {week}"
 msgid "Week {weekNumber}"
 msgstr "Неделя {weekNumber}"
 
-#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1571
+#: src/components/schedule-assistant/timetable/TimetableWorkspace.tsx:1554
 msgid "Week {weekNumber}/{weekCount}: {weekRange}"
 msgstr "Нед. {weekNumber}/{weekCount}: {weekRange}"
 
@@ -11844,7 +11846,7 @@ msgstr "Когда"
 
 #: src/components/board-games/BoardGamesAdminPage.tsx:353
 #: src/components/board-games/UserReservationDetailsModal.tsx:115
-#: src/components/board-games/UserReservationDetailsModal.tsx:380
+#: src/components/board-games/UserReservationDetailsModal.tsx:362
 msgid "When available"
 msgstr "Когда получить"
 
@@ -12011,7 +12013,7 @@ msgstr "Да"
 msgid "You"
 msgstr "Вы"
 
-#: src/components/board-games/BoardGamesPage.tsx:659
+#: src/components/board-games/BoardGamesPage.tsx:679
 msgid "You already have an active reservation for this game."
 msgstr "У вас уже есть активное бронирование этой игры."
 
@@ -12118,7 +12120,7 @@ msgstr "У вас нет доступа к админке настольных �
 msgid "You don't have any bookings now."
 msgstr "У вас нет бронирований."
 
-#: src/app/routes/__root.tsx:66
+#: src/app/routes/__root.tsx:62
 msgid "You don't have permission to access this page."
 msgstr "У вас нет доступа к этой странице."
 
@@ -12142,7 +12144,7 @@ msgstr "У вас нет архивных встреч."
 msgid "You have no bookings"
 msgstr "У вас нет бронирований"
 
-#: src/components/board-games/BoardGamesPage.tsx:142
+#: src/components/board-games/BoardGamesPage.tsx:170
 msgid "You have no reservations yet."
 msgstr "У вас пока нет бронирований."
 
@@ -12180,11 +12182,11 @@ msgid "Your avatar"
 msgstr "Ваш аватар"
 
 #: src/components/board-games/ReservationDetailsModal.tsx:69
-#: src/components/board-games/UserReservationDetailsModal.tsx:214
+#: src/components/board-games/UserReservationDetailsModal.tsx:210
 msgid "Your changes have been saved."
 msgstr "Изменения сохранены."
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:754
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:760
 msgid "Your classes"
 msgstr "Ваши занятия"
 
@@ -12216,7 +12218,7 @@ msgstr "Ваш GPA:"
 msgid "Your group from official lists"
 msgstr "Ваша группа по официальным спискам"
 
-#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:795
+#: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:801
 msgid "Your groups and teaching classes were not found yet. You can still browse the whole timetable."
 msgstr "Ваши группы и занятия преподавателя пока не найдены. Можно просматривать всё расписание."
 
@@ -12240,7 +12242,7 @@ msgstr "Ваши бронирования музкомнаты"
 msgid "Your reservation was removed."
 msgstr "Ваше бронирование удалено."
 
-#: src/components/board-games/BoardGamesPage.tsx:98
+#: src/components/board-games/BoardGamesPage.tsx:126
 msgid "Your reservations"
 msgstr "Ваши бронирования"
 
@@ -12252,7 +12254,7 @@ msgstr "Ваши бронирования аудиторий"
 #~ msgid "Your selected study group is no longer verified. Refresh your requests and select a currently verified group before submitting."
 #~ msgstr "Выбранная учебная группа больше не подтверждена. Обновите заявки и перед отправкой выберите группу, подтверждённую сейчас."
 
-#: src/components/board-games/BoardGamesPage.tsx:668
+#: src/components/board-games/BoardGamesPage.tsx:688
 msgid "Your session has expired. Sign in again and retry the reservation."
 msgstr "Сессия истекла. Войдите снова и повторите бронирование."
 
