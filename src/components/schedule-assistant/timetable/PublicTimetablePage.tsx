@@ -4,14 +4,9 @@ import { useMyAccessToken } from "@/api/helpers/access-token.ts";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client.ts";
 import { $scheduleAssistant } from "@/api/schedule-assistant";
 import {
-  TermStatus,
-  type TermStatus as TermStatusType,
-} from "@/api/schedule-assistant/types.ts";
-import {
   TermGate,
   useTerm,
 } from "@/components/schedule-assistant/terms/TermContext.tsx";
-import { TermSelect } from "@/components/schedule-assistant/terms/TermSelect.tsx";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
@@ -46,32 +41,6 @@ export function PublicTimetablePage({
     >
       <PublicTermTimetable focusMeetingId={focusMeetingId} />
     </TermGate>
-  );
-}
-
-function PublicTermControl() {
-  const { t } = useLingui();
-  const term = useTerm();
-  const statusLabels: Record<TermStatusType, string> = {
-    [TermStatus.hidden]: t`hidden`,
-    [TermStatus.preliminary]: t`preliminary`,
-    [TermStatus.published]: t`published`,
-  };
-  return (
-    <div className="flex shrink-0 items-center gap-2">
-      <TermSelect
-        statusLabel={(status) => statusLabels[status]}
-        className="w-40"
-      />
-      {term.status === TermStatus.preliminary ? (
-        <span
-          className="badge badge-warning badge-sm"
-          title={t`The timetable is preliminary and may change`}
-        >
-          <Trans>Preliminary</Trans>
-        </span>
-      ) : null}
-    </div>
   );
 }
 
@@ -192,7 +161,6 @@ function PublicTermTimetable({ focusMeetingId }: { focusMeetingId?: string }) {
       userEmail={userEmail}
       sidebarAction={showComposerLink ? "composer" : undefined}
       showDashboardBack
-      termControl={<PublicTermControl />}
       focusMeetingId={focusMeetingId}
     />
   );

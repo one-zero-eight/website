@@ -1,3 +1,9 @@
+import {
+  TermStatus,
+  type TermStatus as TermStatusType,
+} from "@/api/schedule-assistant/types.ts";
+import { useOptionalTermContext } from "@/components/schedule-assistant/terms/TermContext.tsx";
+import { TermSelect } from "@/components/schedule-assistant/terms/TermSelect.tsx";
 import type { TimetableViewConfig as SchemaScheduleConfig } from "./timetableViewTypes.ts";
 import { meetingCourseTitle } from "./localizedNames.ts";
 import { cn } from "@/lib/ui/cn";
@@ -917,6 +923,8 @@ export function TimetableSidebarMenu({
   userEmail?: string | null;
   sidebarAction?: "composer" | "student";
 }) {
+  const { t } = useLingui();
+  const termContext = useOptionalTermContext();
   const [page, setPage] = useState<"menu" | "unarranged">("menu");
   const canShowUnarranged =
     showUnarranged && onSelectUnarranged && onCancelPlace;
@@ -949,9 +957,23 @@ export function TimetableSidebarMenu({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <h2 className="text-lg font-semibold">
-        <Trans>Menu</Trans>
-      </h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold">
+          <Trans>Menu</Trans>
+        </h2>
+        {termContext ? (
+          <TermSelect
+            className="w-40 max-w-[65%]"
+            statusLabel={(status: TermStatusType) =>
+              status === TermStatus.hidden
+                ? t`hidden`
+                : status === TermStatus.preliminary
+                  ? t`preliminary`
+                  : t`published`
+            }
+          />
+        ) : null}
+      </div>
       <TimetableEventSearch
         meetings={meetings}
         config={config}

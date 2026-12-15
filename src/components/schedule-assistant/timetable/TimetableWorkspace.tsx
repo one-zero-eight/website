@@ -1,4 +1,3 @@
-import { timetablePeriods } from "./timetableBlocks.ts";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import {
   localizedSectionName,
@@ -13,7 +12,6 @@ import {
 } from "@/api/schedule-assistant/types.ts";
 import { SelectDropdown } from "@/components/common/SelectDropdown.tsx";
 import Tooltip from "@/components/common/Tooltip.tsx";
-import innohassleLogo from "@/components/icons/logo-invert.svg";
 import { DetailFullscreenModal } from "@/components/schedule-assistant/DetailFullscreenModal.tsx";
 import { ReturnToChecksLink } from "@/components/schedule-assistant/checks/ReturnToChecksLink.tsx";
 import {
@@ -45,7 +43,6 @@ import { useMediaQuery } from "usehooks-ts";
 import { CalendarCourseLegendPanel } from "./CalendarCourseLegendPanel.tsx";
 import { buildCalendarCourseLegend } from "./calendarCourseLegend.ts";
 import { CreateClassModal } from "./CreateClassModal.tsx";
-import { TimetableWeekPeriodLabel } from "./TimetableBlockNavigation.tsx";
 import { buildTeachingWeeks } from "./timetableBlocks.ts";
 import {
   createSelectionStore,
@@ -335,8 +332,6 @@ type TimetableViewerProps = {
   userEmail?: string | null;
   sidebarAction?: "composer" | "student";
   showDashboardBack?: boolean;
-  /** Term picker and status shown at the start of the toolbar. */
-  termControl?: React.ReactNode;
 } & (
   | { mode: "view"; config: SchemaScheduleConfig }
   | { mode: "edit"; config: EditableScheduleConfig | null; termId: string }
@@ -358,7 +353,6 @@ export function TimetableViewer(props: TimetableViewerProps) {
     userEmail,
     sidebarAction,
     showDashboardBack = false,
-    termControl,
   } = props;
   const editConfig = props.mode === "edit" ? props.config : null;
   const editTermId = props.mode === "edit" ? props.termId : null;
@@ -485,17 +479,6 @@ export function TimetableViewer(props: TimetableViewerProps) {
   }, [config?.term?.sections]);
 
   const isUtilizationTab = activeTab === "instructor" || activeTab === "room";
-  const teachingPeriods = useMemo(
-    () =>
-      config
-        ? timetablePeriods(
-            config,
-            activeTab,
-            layoutMode === "calendar" ? activeProgramCode : null,
-          )
-        : [],
-    [config, activeTab, activeProgramCode, layoutMode],
-  );
   const activeSectionPrograms = useMemo(
     () =>
       getScheduleSections(config).find((section) => section.code === activeTab)
@@ -1629,16 +1612,11 @@ export function TimetableViewer(props: TimetableViewerProps) {
                       <Link
                         to="/"
                         className="btn btn-sm btn-ghost btn-circle p-0"
-                        title="InNoHassle"
+                        title={t`Back`}
                       >
-                        <img
-                          src={innohassleLogo}
-                          alt="InNoHassle"
-                          className="size-8"
-                        />
+                        <span className="icon-[material-symbols--arrow-back-rounded] text-xl" />
                       </Link>
                     ) : null}
-                    {termControl}
                     {returnFromChecks ? <ReturnToChecksLink /> : null}
                     {layoutMode === "calendar" &&
                     activeSectionPrograms.length > 1 ? (
@@ -1702,10 +1680,6 @@ export function TimetableViewer(props: TimetableViewerProps) {
                         ) : null}
                       </div>
                     ) : null}
-                    <TimetableWeekPeriodLabel
-                      periods={teachingPeriods}
-                      week={weeks[weekIndex]}
-                    />
                     <div className="ml-auto flex shrink-0 items-center gap-2">
                       {editConfig && !isUtilizationTab ? (
                         <button

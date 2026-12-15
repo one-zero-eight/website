@@ -2,7 +2,7 @@ import {
   TermStatus,
   type TermStatus as TermStatusType,
 } from "@/api/schedule-assistant/types.ts";
-import { cn } from "@/lib/ui/cn";
+import { SelectDropdown } from "@/components/common/SelectDropdown.tsx";
 import { useTermContext } from "./TermContext.tsx";
 
 export function TermSelect({
@@ -13,20 +13,20 @@ export function TermSelect({
   className?: string;
 }) {
   const { term, terms, selectTerm } = useTermContext();
+  const options = terms.map((candidate) => ({
+    value: candidate.id,
+    label:
+      candidate.status === TermStatus.published
+        ? candidate.name
+        : `${candidate.name} · ${statusLabel(candidate.status)}`,
+  }));
 
   return (
-    <select
-      className={cn("select select-sm", className)}
+    <SelectDropdown
       value={term.id}
-      onChange={(event) => selectTerm(event.target.value)}
-    >
-      {terms.map((candidate) => (
-        <option key={candidate.id} value={candidate.id}>
-          {candidate.status === TermStatus.published
-            ? candidate.name
-            : `${candidate.name} · ${statusLabel(candidate.status)}`}
-        </option>
-      ))}
-    </select>
+      onChange={selectTerm}
+      options={options}
+      className={className}
+    />
   );
 }

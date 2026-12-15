@@ -1,4 +1,3 @@
-import { expandStudentGroupSelectors } from "@/components/schedule-assistant/config/studentGroupSelectors.ts";
 import { termTeachingWindow } from "@/components/schedule-assistant/config/termCalendar.ts";
 import type {
   SchemaDateRange,
@@ -12,54 +11,6 @@ import {
   type Meeting,
   type WeekRange,
 } from "./timetableViewerModel.ts";
-
-/** Named windows relevant to the selected programs and their series; the main period needs no extra badge. */
-export function timetablePeriods(
-  config: TimetableViewConfig,
-  sectionCode: string,
-  programCode?: string | null,
-): SchemaTermPeriod[] {
-  const programs = (config.term.sections ?? [])
-    .filter((section) => section.code === sectionCode)
-    .flatMap((section) => section.programs)
-    .filter((program) => !programCode || program.code === programCode);
-  const groups = new Set(
-    programs.flatMap((program) => [
-      ...program.groups,
-      ...program.tracks.flatMap((track) => track.groups),
-    ]),
-  );
-  const periodIds = new Set(
-    programs.flatMap((program) => (program.period ? [program.period] : [])),
-  );
-  for (const course of config.courses ?? []) {
-    if (programs.length && course.section_code !== sectionCode) continue;
-    for (const component of course.components) {
-      for (const series of component.sessions ?? []) {
-        const periodId = periodIdFromActive(series.active);
-        if (!periodId) continue;
-        const audience = series.audience?.length
-          ? series.audience
-          : component.audience;
-        if (
-          programs.length &&
-          audience?.length &&
-          !expandStudentGroupSelectors(config, audience).some((group) =>
-            groups.has(group),
-          )
-        )
-          continue;
-        periodIds.add(periodId);
-      }
-    }
-  }
-  return config.term.periods
-    .filter(
-      (period) =>
-        period.id !== config.term.main_period && periodIds.has(period.id),
-    )
-    .sort((a, b) => a.start_date.localeCompare(b.start_date));
-}
 
 /** Include empty teaching weeks so a not-yet-placed period remains reachable. */
 export function buildTeachingWeeks(

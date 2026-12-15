@@ -24,8 +24,12 @@ type TermContextValue = {
 
 const TermContext = createContext<TermContextValue | null>(null);
 
+export function useOptionalTermContext(): TermContextValue | null {
+  return useContext(TermContext);
+}
+
 export function useTermContext(): TermContextValue {
-  const value = useContext(TermContext);
+  const value = useOptionalTermContext();
   if (!value) throw new Error("useTermContext must be used inside TermGate");
   return value;
 }
