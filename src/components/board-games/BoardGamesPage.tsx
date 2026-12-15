@@ -21,6 +21,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { FormEvent, ReactNode, useRef, useState } from "react";
+import { useLocalStorage } from "usehooks-ts";
 import {
   getReservationStatusLabel,
   isReservationOverdue,
@@ -30,6 +31,10 @@ import {
 type BoardGame = SchemaBoardGameWithAvailabilityOut & { id: string };
 
 export function BoardGamesPage({ gameId }: { gameId?: string }) {
+  const [reservationNoticeShown, setReservationNoticeShown] = useLocalStorage(
+    "widget-board-games-reservation-contact-v2",
+    true,
+  );
   const reservationsQuery = $boardGames.useQuery(
     "get",
     "/users/me/reservations",
@@ -50,6 +55,29 @@ export function BoardGamesPage({ gameId }: { gameId?: string }) {
 
   return (
     <main className="@container/content mx-auto flex w-full max-w-6xl flex-col gap-8 p-4 @md/content:p-6">
+      {reservationNoticeShown && (
+        <div className="bg-base-200 rounded-box relative flex items-center gap-4 px-4 py-4 pr-16 text-base">
+          <span className="icon-[mdi--telegram] text-primary shrink-0 text-3xl" />
+          <span className="grow">
+            По вопросам броней писать{" "}
+            <a
+              className="link font-semibold"
+              href="https://t.me/The_83e19_the"
+              target="_blank"
+              rel="noreferrer"
+            >
+              @The_83e19_the
+            </a>
+          </span>
+          <button
+            type="button"
+            className="text-base-content/50 hover:bg-base-300 hover:text-base-content/75 rounded-box absolute top-0 right-0 flex h-12 w-12 items-center justify-center"
+            onClick={() => setReservationNoticeShown(false)}
+          >
+            <span className="icon-[material-symbols--close] text-xl" />
+          </button>
+        </div>
+      )}
       <UserReservationsSection
         reservations={prioritizeOverdueReservations(reservationsNewestFirst)}
         gameTitles={gameTitles}
