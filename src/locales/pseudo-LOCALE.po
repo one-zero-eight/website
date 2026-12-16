@@ -752,6 +752,10 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
+#: src/components/search/catix-docs/McpConnectedApps.tsx:112
+msgid "Access expires: {expires}"
+msgstr ""
+
 #: src/components/maps/viewer/DetailsPopup.tsx:176
 #: src/components/room-booking/room-page/RoomPage.tsx:83
 #: src/components/room-booking/rooms-list/RoomsList.tsx:55
@@ -1181,6 +1185,18 @@ msgstr ""
 
 #: src/components/web-print/ScanPage.tsx:608
 msgid "Applicable only for automatic mode"
+msgstr ""
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:47
+msgid "Application already disconnected"
+msgstr ""
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:37
+msgid "Application disconnected"
+msgstr ""
+
+#: src/components/search/ask/CatixPageTabs.tsx:11
+msgid "Applications"
 msgstr ""
 
 #: src/components/clubs/HowToCreateClubPage.tsx:77
@@ -2717,6 +2733,11 @@ msgstr ""
 msgid "Connected"
 msgstr ""
 
+#: src/app/routes/_with_menu/catix/apps.tsx:18
+#: src/components/search/catix-docs/McpConnectedApps.tsx:17
+msgid "Connected applications"
+msgstr ""
+
 #: src/components/search/admin/ChatsPage.tsx:75
 msgid "Connected only"
 msgstr ""
@@ -2762,6 +2783,7 @@ msgstr ""
 #: src/components/guard/CopyLinkButton.tsx:34
 #: src/components/guard/Instructions.tsx:29
 #: src/components/schedule/ScheduleLinkCopy.tsx:54
+#: src/components/search/catix-docs/CatixMcp.tsx:44
 msgid "Copied!"
 msgstr ""
 
@@ -2779,6 +2801,10 @@ msgstr ""
 
 #: src/app/routes/_with_menu/guard/copy.tsx:20
 msgid "Copy an existing Google Spreadsheet into a protected Guard sheet."
+msgstr ""
+
+#: src/components/search/catix-docs/CatixMcp.tsx:25
+msgid "Copy it manually from the text above."
 msgstr ""
 
 #: src/components/guard/CopyLinkButton.tsx:34
@@ -2812,6 +2838,10 @@ msgstr ""
 
 #: src/components/calendar/ExportModal.tsx:293
 msgid "Copy the private link."
+msgstr ""
+
+#: src/components/search/catix-docs/CatixMcp.tsx:44
+msgid "Copy URL"
 msgstr ""
 
 #: src/components/guard/CopySheetPage.tsx:204
@@ -2858,6 +2888,10 @@ msgstr ""
 msgid "Could not copy link to clipboard."
 msgstr ""
 
+#: src/components/search/catix-docs/CatixMcp.tsx:24
+msgid "Could not copy the MCP URL"
+msgstr ""
+
 #: src/components/board-games/BoardGamesAdminPage.tsx:559
 msgid "Could not delete game"
 msgstr ""
@@ -2871,6 +2905,10 @@ msgstr ""
 msgid "Could not delete the chat"
 msgstr ""
 
+#: src/components/search/catix-docs/McpConnectedApps.tsx:51
+msgid "Could not disconnect the application"
+msgstr ""
+
 #: src/components/maps/viewer/MapView.tsx:160
 #: src/components/maps/viewer/MapView.tsx:171
 msgid "Could not download maps PDF."
@@ -2878,6 +2916,10 @@ msgstr ""
 
 #: src/components/sport/SportTrainerBaamImportButton.tsx:51
 msgid "Could not import attendance"
+msgstr ""
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:71
+msgid "Could not load connected applications."
 msgstr ""
 
 #: src/app/routes/forms.submit.tsx:178
@@ -3574,7 +3616,17 @@ msgstr ""
 #: src/components/search/admin/TelegramChatPage.tsx:273
 #: src/components/search/admin/TelegramChatPage.tsx:275
 #: src/components/search/admin/TelegramChatPage.tsx:308
+#: src/components/search/catix-docs/McpConnectedApps.tsx:61
+#: src/components/search/catix-docs/McpConnectedApps.tsx:121
 msgid "Disconnect"
+msgstr ""
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:60
+msgid "Disconnect {name}? It will need to sign in again to use Catix."
+msgstr ""
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:59
+msgid "Disconnect application"
 msgstr ""
 
 #: src/components/search/admin/TelegramChatPage.tsx:274
@@ -5176,7 +5228,7 @@ msgstr ""
 msgid "How do I get to Innopolis University from Kazan?"
 msgstr ""
 
-#: src/components/search/ask/CatixPageTabs.tsx:12
+#: src/components/search/ask/CatixPageTabs.tsx:15
 msgid "How it works?"
 msgstr ""
 
@@ -6066,6 +6118,14 @@ msgstr ""
 #~ msgid "Maximum 2000 characters."
 #~ msgstr ""
 
+#: src/components/search/catix-docs/CatixMcp.tsx:35
+msgid "MCP endpoint"
+msgstr ""
+
+#: src/components/search/catix-docs/CatixMcp.tsx:31
+#~ msgid "MCP page sections"
+#~ msgstr ""
+
 #: src/components/sport/SportProfilePage.tsx:349
 msgid "Medical group change request · In review"
 msgstr ""
@@ -6840,6 +6900,10 @@ msgstr ""
 #: src/components/search/admin/MaxSourcesPage.tsx:85
 #~ msgid "No MAX sources yet. Log in with the account, then refresh the catalog: the chats and channels it sees appear here."
 #~ msgstr ""
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:85
+msgid "No MCP applications connected yet."
+msgstr ""
 
 #: src/components/sport/SportProfilePage.tsx:271
 msgid "No medical group changes yet."
@@ -8627,6 +8691,7 @@ msgstr ""
 #: src/components/search/ask/AskChatList.tsx:68
 #: src/components/search/ask/AskPage.tsx:358
 #: src/components/search/ask/AskSources.tsx:43
+#: src/components/search/catix-docs/McpConnectedApps.tsx:77
 #: src/components/sport/fitness-test/FitnessResultsTable.tsx:336
 #: src/components/sport/fitness-test/FitnessTestFeedback.tsx:16
 #: src/components/sport/SportRequirementsList.tsx:55

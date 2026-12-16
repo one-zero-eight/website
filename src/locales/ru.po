@@ -752,6 +752,10 @@ msgstr "доступ есть"
 msgid "Access denied"
 msgstr "Доступ запрещён"
 
+#: src/components/search/catix-docs/McpConnectedApps.tsx:112
+msgid "Access expires: {expires}"
+msgstr "Срок доступа: {expires}"
+
 #: src/components/maps/viewer/DetailsPopup.tsx:176
 #: src/components/room-booking/room-page/RoomPage.tsx:83
 #: src/components/room-booking/rooms-list/RoomsList.tsx:55
@@ -1182,6 +1186,18 @@ msgstr "Взгляд App"
 #: src/components/web-print/ScanPage.tsx:608
 msgid "Applicable only for automatic mode"
 msgstr "Применимо только для автоматического режима"
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:47
+msgid "Application already disconnected"
+msgstr "Приложение уже отключено"
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:37
+msgid "Application disconnected"
+msgstr "Приложение отключено"
+
+#: src/components/search/ask/CatixPageTabs.tsx:11
+msgid "Applications"
+msgstr "Приложения"
 
 #: src/components/clubs/HowToCreateClubPage.tsx:77
 msgid "Apply for innopoints at the end of every semester via the Innopoints Website."
@@ -2713,6 +2729,11 @@ msgstr "Подключите Telegram"
 msgid "Connected"
 msgstr "Подключён"
 
+#: src/app/routes/_with_menu/catix/apps.tsx:18
+#: src/components/search/catix-docs/McpConnectedApps.tsx:17
+msgid "Connected applications"
+msgstr "Подключённые приложения"
+
 #: src/components/search/admin/ChatsPage.tsx:75
 msgid "Connected only"
 msgstr "Только подключённые"
@@ -2758,6 +2779,7 @@ msgstr "Скопировано"
 #: src/components/guard/CopyLinkButton.tsx:34
 #: src/components/guard/Instructions.tsx:29
 #: src/components/schedule/ScheduleLinkCopy.tsx:54
+#: src/components/search/catix-docs/CatixMcp.tsx:44
 msgid "Copied!"
 msgstr "Скопировано!"
 
@@ -2776,6 +2798,10 @@ msgstr "Копировать"
 #: src/app/routes/_with_menu/guard/copy.tsx:20
 msgid "Copy an existing Google Spreadsheet into a protected Guard sheet."
 msgstr "Скопируйте существующую Google-таблицу в защищённый лист Guard."
+
+#: src/components/search/catix-docs/CatixMcp.tsx:25
+msgid "Copy it manually from the text above."
+msgstr "Скопируйте адрес вручную из текста выше."
 
 #: src/components/guard/CopyLinkButton.tsx:34
 msgid "Copy join link"
@@ -2809,6 +2835,10 @@ msgstr "Скопируйте ссылку."
 #: src/components/calendar/ExportModal.tsx:293
 msgid "Copy the private link."
 msgstr "Скопируйте приватную ссылку."
+
+#: src/components/search/catix-docs/CatixMcp.tsx:44
+msgid "Copy URL"
+msgstr "Скопировать URL"
 
 #: src/components/guard/CopySheetPage.tsx:204
 msgid "Copying..."
@@ -2854,6 +2884,10 @@ msgstr "Не удалось скопировать ссылку"
 msgid "Could not copy link to clipboard."
 msgstr "Не удалось скопировать ссылку в буфер обмена."
 
+#: src/components/search/catix-docs/CatixMcp.tsx:24
+msgid "Could not copy the MCP URL"
+msgstr "Не удалось скопировать адрес MCP"
+
 #: src/components/board-games/BoardGamesAdminPage.tsx:559
 msgid "Could not delete game"
 msgstr "Не удалось удалить игру"
@@ -2867,6 +2901,10 @@ msgstr "Не удалось удалить бронирование"
 msgid "Could not delete the chat"
 msgstr "Не удалось удалить чат"
 
+#: src/components/search/catix-docs/McpConnectedApps.tsx:51
+msgid "Could not disconnect the application"
+msgstr "Не удалось отключить приложение"
+
 #: src/components/maps/viewer/MapView.tsx:160
 #: src/components/maps/viewer/MapView.tsx:171
 msgid "Could not download maps PDF."
@@ -2875,6 +2913,10 @@ msgstr "Не удалось скачать PDF карты."
 #: src/components/sport/SportTrainerBaamImportButton.tsx:51
 msgid "Could not import attendance"
 msgstr "Не удалось импортировать посещаемость"
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:71
+msgid "Could not load connected applications."
+msgstr "Не удалось загрузить список подключённых приложений."
 
 #: src/app/routes/forms.submit.tsx:178
 msgid "Could not load form"
@@ -3570,8 +3612,18 @@ msgstr "Отклонить предложенные изменения клуб�
 #: src/components/search/admin/TelegramChatPage.tsx:273
 #: src/components/search/admin/TelegramChatPage.tsx:275
 #: src/components/search/admin/TelegramChatPage.tsx:308
+#: src/components/search/catix-docs/McpConnectedApps.tsx:61
+#: src/components/search/catix-docs/McpConnectedApps.tsx:121
 msgid "Disconnect"
 msgstr "Отключить"
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:60
+msgid "Disconnect {name}? It will need to sign in again to use Catix."
+msgstr "Отключить {name}? Чтобы снова пользоваться Catix, приложению потребуется войти заново."
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:59
+msgid "Disconnect application"
+msgstr "Отключить приложение"
 
 #: src/components/search/admin/TelegramChatPage.tsx:274
 msgid "Disconnect this chat? Messages stay in the database."
@@ -5172,7 +5224,7 @@ msgstr "Как работает catix"
 msgid "How do I get to Innopolis University from Kazan?"
 msgstr "Как добраться до Университета Иннополис из Казани?"
 
-#: src/components/search/ask/CatixPageTabs.tsx:12
+#: src/components/search/ask/CatixPageTabs.tsx:15
 msgid "How it works?"
 msgstr "Как это работает?"
 
@@ -6062,6 +6114,14 @@ msgstr "MAX: нужен вход, выполните <0>catix-maxuserbot login</
 #~ msgid "Maximum 2000 characters."
 #~ msgstr "Не более 2000 символов."
 
+#: src/components/search/catix-docs/CatixMcp.tsx:35
+msgid "MCP endpoint"
+msgstr "Адрес MCP"
+
+#: src/components/search/catix-docs/CatixMcp.tsx:31
+#~ msgid "MCP page sections"
+#~ msgstr "Разделы MCP"
+
 #: src/components/sport/SportProfilePage.tsx:349
 msgid "Medical group change request · In review"
 msgstr "Запрос на смену медицинской группы · На проверке"
@@ -6836,6 +6896,10 @@ msgstr "Совпадений нет."
 #: src/components/search/admin/MaxSourcesPage.tsx:85
 #~ msgid "No MAX sources yet. Log in with the account, then refresh the catalog: the chats and channels it sees appear here."
 #~ msgstr "Источников MAX пока нет. Войдите в аккаунт и обновите каталог: чаты и каналы, которые он видит, появятся здесь."
+
+#: src/components/search/catix-docs/McpConnectedApps.tsx:85
+msgid "No MCP applications connected yet."
+msgstr "Подключённых MCP-приложений пока нет."
 
 #: src/components/sport/SportProfilePage.tsx:271
 msgid "No medical group changes yet."
@@ -8623,6 +8687,7 @@ msgstr "Пересдача"
 #: src/components/search/ask/AskChatList.tsx:68
 #: src/components/search/ask/AskPage.tsx:358
 #: src/components/search/ask/AskSources.tsx:43
+#: src/components/search/catix-docs/McpConnectedApps.tsx:77
 #: src/components/sport/fitness-test/FitnessResultsTable.tsx:336
 #: src/components/sport/fitness-test/FitnessTestFeedback.tsx:16
 #: src/components/sport/SportRequirementsList.tsx:55

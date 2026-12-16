@@ -6,6 +6,7 @@ import {
   type SchemaAskChat,
   type SchemaAskChatHistory,
 } from "../../../src/api/search/types.ts";
+import type { components as McpGrantComponents } from "../../../src/api/search/mcp-grants.gen.ts";
 import { http, HttpResponse } from "msw";
 import { apiUrls } from "../../env.ts";
 import type { Persona } from "../../personas.ts";
@@ -86,9 +87,31 @@ const chatHistory: SchemaAskChatHistory = {
   ],
 };
 
+const mcpGrants: McpGrantComponents["schemas"]["McpGrant"][] = [
+  {
+    id: "visual-mcp-grant",
+    client_id: "https://claude.ai/oauth/client.json",
+    client_name: "Claude",
+    verified_client_host: "claude.ai",
+    created_at: 1_790_000_000,
+    expires_at: 1_810_000_000,
+  },
+];
+
 export function searchHandlers(persona: Persona) {
   const signedIn = !!persona.account;
+  const grants = [...mcpGrants];
   return [
+    api.search.get("/mcp-oauth/grants", ({ response }) =>
+      signedIn ? response(200).json(grants) : notAuthenticated(),
+    ),
+    api.search.delete("/mcp-oauth/grants/{grant_id}", ({ params }) => {
+      if (!signedIn) return notAuthenticated();
+      const index = grants.findIndex((grant) => grant.id === params.grant_id);
+      if (index === -1) return notFound();
+      grants.splice(index, 1);
+      return emptyResponse(204);
+    }),
     api.search.get("/ask/chats", ({ response }) =>
       signedIn ? response(200).json(chats) : notAuthenticated(),
     ),

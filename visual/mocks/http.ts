@@ -12,6 +12,7 @@ import type { paths as RoomBookingPaths } from "../../src/api/room-booking/types
 import type { paths as ScheduleAssistantPaths } from "../../src/api/schedule-assistant/types.ts";
 import type { paths as SchedulePaths } from "../../src/api/schedule/types.ts";
 import type { paths as SearchPaths } from "../../src/api/search/types.ts";
+import type { paths as McpGrantPaths } from "../../src/api/search/mcp-grants.gen.ts";
 import type { paths as SportPaths } from "../../src/api/sport/types.ts";
 import type { paths as StudentAffairsPaths } from "../../src/api/student-affairs/types.ts";
 import type { paths as TabletennisPaths } from "../../src/api/tabletennis/types.ts";
@@ -38,7 +39,9 @@ export const api = {
   scheduleAssistant: createOpenApiHttp<ScheduleAssistantPaths>({
     baseUrl: apiUrls.scheduleAssistant,
   }),
-  search: createOpenApiHttp<SearchPaths>({ baseUrl: apiUrls.search }),
+  search: createOpenApiHttp<SearchPaths & McpGrantPaths>({
+    baseUrl: apiUrls.search,
+  }),
   sport: createOpenApiHttp<SportPaths>({ baseUrl: apiUrls.sport }),
   studentAffairs: createOpenApiHttp<StudentAffairsPaths>({
     baseUrl: apiUrls.studentAffairs,

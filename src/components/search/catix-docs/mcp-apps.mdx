@@ -1,0 +1,40 @@
+## Connect an application
+
+Use the endpoint shown above for each client below.
+
+### Claude on the web
+
+Open claude.ai, then Settings → Connectors → Add custom connector. Enter any name and the MCP endpoint above. Sign in to innohassle.ru when asked.
+
+### ChatGPT on the web
+
+Open chatgpt.com, then Settings → Connectors → Advanced settings and turn on Developer mode. Create a connector, enter any name and the MCP endpoint above, and choose OAuth. Sign in to innohassle.ru when asked.
+
+### Claude Code
+
+```sh
+claude mcp add --transport http innohassle https://api.innohassle.ru/catix/v0/mcp
+```
+
+Then run `/mcp` in Claude Code and choose Authenticate.
+
+### Codex
+
+```sh
+codex mcp add catix --url https://api.innohassle.ru/catix/v0/mcp
+codex mcp login catix
+```
+
+Run `/mcp` in Codex to see connected servers.
+
+### Cursor and other JSON-configured clients
+
+```json
+{
+  "mcpServers": {
+    "innohassle": { "url": "https://api.innohassle.ru/catix/v0/mcp" }
+  }
+}
+```
+
+Add the server to the client's MCP configuration, then complete OAuth sign-in when prompted.

@@ -1,0 +1,40 @@
+## Подключить приложение
+
+Используйте адрес выше для каждого клиента.
+
+### Claude в вебе
+
+Откройте claude.ai → Settings → Connectors → Add custom connector. Введите любое имя и адрес MCP выше. Войдите в innohassle.ru, когда появится запрос.
+
+### ChatGPT в вебе
+
+Откройте chatgpt.com → Settings → Connectors → Advanced settings и включите Developer mode. Создайте коннектор: введите любое имя и адрес MCP выше, выберите OAuth. Войдите в innohassle.ru, когда появится запрос.
+
+### Claude Code
+
+```sh
+claude mcp add --transport http innohassle https://api.innohassle.ru/catix/v0/mcp
+```
+
+Затем выполните `/mcp` в Claude Code и выберите Authenticate.
+
+### Codex
+
+```sh
+codex mcp add catix --url https://api.innohassle.ru/catix/v0/mcp
+codex mcp login catix
+```
+
+Команда `/mcp` в Codex покажет подключённые серверы.
+
+### Cursor и другие клиенты с JSON-конфигурацией
+
+```json
+{
+  "mcpServers": {
+    "innohassle": { "url": "https://api.innohassle.ru/catix/v0/mcp" }
+  }
+}
+```
+
+Добавьте сервер в MCP-конфигурацию клиента и пройдите OAuth-вход, когда появится запрос.

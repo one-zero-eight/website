@@ -7,6 +7,9 @@ export function CatixPageTabs() {
       <TabLink to="/catix">
         <Trans>Chat</Trans>
       </TabLink>
+      <TabLink to="/catix/apps">
+        <Trans>Applications</Trans>
+      </TabLink>
       <TabLink to="/catix/mcp">MCP</TabLink>
       <TabLink to="/catix/how-it-works">
         <Trans>How it works?</Trans>

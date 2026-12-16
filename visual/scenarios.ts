@@ -246,6 +246,12 @@ export const routes: Record<RoutePath, RouteEntry> = {
       personas: ["student"],
     },
   ],
+  "/catix/apps": {
+    personas: ["anon", "student"],
+    personaVariants: { anon: authWall },
+  },
+  "/catix/mcp": { personas: ["anon"] },
+  "/catix/how-it-works": { personas: ["anon"] },
   "/catix/ask": { skip: "Redirects to /catix" },
   "/catix/authorize": {
     skip: "Needs a pending MCP sign-in request from an app",

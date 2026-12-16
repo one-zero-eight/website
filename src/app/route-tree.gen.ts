@@ -78,6 +78,7 @@ import { Route as With_menuCatixMcpRouteImport } from "./routes/_with_menu/catix
 import { Route as With_menuCatixHowItWorksRouteImport } from "./routes/_with_menu/catix/how-it-works";
 import { Route as With_menuCatixAuthorizeRouteImport } from "./routes/_with_menu/catix/authorize";
 import { Route as With_menuCatixAskRouteImport } from "./routes/_with_menu/catix/ask";
+import { Route as With_menuCatixAppsRouteImport } from "./routes/_with_menu/catix/apps";
 import { Route as With_menuBoardGamesAdminRouteImport } from "./routes/_with_menu/board-games/admin";
 import { Route as With_menuAdminRoomsRouteImport } from "./routes/_with_menu/admin/rooms";
 import { Route as With_menuAdminPredefinedRouteImport } from "./routes/_with_menu/admin/predefined";
@@ -530,6 +531,11 @@ const With_menuCatixAskRoute = With_menuCatixAskRouteImport.update({
   path: "/catix/ask",
   getParentRoute: () => With_menuRouteRoute,
 } as any);
+const With_menuCatixAppsRoute = With_menuCatixAppsRouteImport.update({
+  id: "/catix/apps",
+  path: "/catix/apps",
+  getParentRoute: () => With_menuRouteRoute,
+} as any);
 const With_menuBoardGamesAdminRoute =
   With_menuBoardGamesAdminRouteImport.update({
     id: "/board-games/admin",
@@ -771,6 +777,7 @@ export interface FileRoutesByFullPath {
   "/admin/predefined": typeof With_menuAdminPredefinedRoute;
   "/admin/rooms": typeof With_menuAdminRoomsRoute;
   "/board-games/admin": typeof With_menuBoardGamesAdminRouteWithChildren;
+  "/catix/apps": typeof With_menuCatixAppsRoute;
   "/catix/ask": typeof With_menuCatixAskRoute;
   "/catix/authorize": typeof With_menuCatixAuthorizeRoute;
   "/catix/how-it-works": typeof With_menuCatixHowItWorksRoute;
@@ -877,6 +884,7 @@ export interface FileRoutesByTo {
   "/admin/academic-calendars": typeof With_menuAdminAcademicCalendarsRoute;
   "/admin/predefined": typeof With_menuAdminPredefinedRoute;
   "/admin/rooms": typeof With_menuAdminRoomsRoute;
+  "/catix/apps": typeof With_menuCatixAppsRoute;
   "/catix/ask": typeof With_menuCatixAskRoute;
   "/catix/authorize": typeof With_menuCatixAuthorizeRoute;
   "/catix/how-it-works": typeof With_menuCatixHowItWorksRoute;
@@ -988,6 +996,7 @@ export interface FileRoutesById {
   "/_with_menu/admin/predefined": typeof With_menuAdminPredefinedRoute;
   "/_with_menu/admin/rooms": typeof With_menuAdminRoomsRoute;
   "/_with_menu/board-games/admin": typeof With_menuBoardGamesAdminRouteWithChildren;
+  "/_with_menu/catix/apps": typeof With_menuCatixAppsRoute;
   "/_with_menu/catix/ask": typeof With_menuCatixAskRoute;
   "/_with_menu/catix/authorize": typeof With_menuCatixAuthorizeRoute;
   "/_with_menu/catix/how-it-works": typeof With_menuCatixHowItWorksRoute;
@@ -1099,6 +1108,7 @@ export interface FileRouteTypes {
     | "/admin/predefined"
     | "/admin/rooms"
     | "/board-games/admin"
+    | "/catix/apps"
     | "/catix/ask"
     | "/catix/authorize"
     | "/catix/how-it-works"
@@ -1205,6 +1215,7 @@ export interface FileRouteTypes {
     | "/admin/academic-calendars"
     | "/admin/predefined"
     | "/admin/rooms"
+    | "/catix/apps"
     | "/catix/ask"
     | "/catix/authorize"
     | "/catix/how-it-works"
@@ -1315,6 +1326,7 @@ export interface FileRouteTypes {
     | "/_with_menu/admin/predefined"
     | "/_with_menu/admin/rooms"
     | "/_with_menu/board-games/admin"
+    | "/_with_menu/catix/apps"
     | "/_with_menu/catix/ask"
     | "/_with_menu/catix/authorize"
     | "/_with_menu/catix/how-it-works"
@@ -1911,6 +1923,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof With_menuCatixAskRouteImport;
       parentRoute: typeof With_menuRouteRoute;
     };
+    "/_with_menu/catix/apps": {
+      id: "/_with_menu/catix/apps";
+      path: "/catix/apps";
+      fullPath: "/catix/apps";
+      preLoaderRoute: typeof With_menuCatixAppsRouteImport;
+      parentRoute: typeof With_menuRouteRoute;
+    };
     "/_with_menu/board-games/admin": {
       id: "/_with_menu/board-games/admin";
       path: "/board-games/admin";
@@ -2203,6 +2222,7 @@ interface With_menuRouteRouteChildren {
   With_menuAdminPredefinedRoute: typeof With_menuAdminPredefinedRoute;
   With_menuAdminRoomsRoute: typeof With_menuAdminRoomsRoute;
   With_menuBoardGamesAdminRoute: typeof With_menuBoardGamesAdminRouteWithChildren;
+  With_menuCatixAppsRoute: typeof With_menuCatixAppsRoute;
   With_menuCatixAskRoute: typeof With_menuCatixAskRoute;
   With_menuCatixAuthorizeRoute: typeof With_menuCatixAuthorizeRoute;
   With_menuCatixHowItWorksRoute: typeof With_menuCatixHowItWorksRoute;
@@ -2295,6 +2315,7 @@ const With_menuRouteRouteChildren: With_menuRouteRouteChildren = {
   With_menuAdminPredefinedRoute: With_menuAdminPredefinedRoute,
   With_menuAdminRoomsRoute: With_menuAdminRoomsRoute,
   With_menuBoardGamesAdminRoute: With_menuBoardGamesAdminRouteWithChildren,
+  With_menuCatixAppsRoute: With_menuCatixAppsRoute,
   With_menuCatixAskRoute: With_menuCatixAskRoute,
   With_menuCatixAuthorizeRoute: With_menuCatixAuthorizeRoute,
   With_menuCatixHowItWorksRoute: With_menuCatixHowItWorksRoute,
