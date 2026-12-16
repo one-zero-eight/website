@@ -6,7 +6,7 @@ import McpAppsRu from "./mcp-apps.ru.mdx";
 import McpInfo from "./mcp.mdx";
 import McpInfoRu from "./mcp.ru.mdx";
 
-const MCP_ENDPOINT = "https://api.innohassle.ru/catix/v0/mcp";
+const MCP_ENDPOINT = "https://grand-tundra-5389.a.tuna.free/mcp";
 
 export function CatixMcp() {
   const { i18n, t } = useLingui();

@@ -66,7 +66,10 @@ describe("MCP endpoint copy", () => {
       "Скопируйте адрес вручную из текста выше.",
     );
     expect(container.textContent).toContain(
-      "https://api.innohassle.ru/catix/v0/mcp",
+      "https://grand-tundra-5389.a.tuna.free/mcp",
+    );
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
+      "https://grand-tundra-5389.a.tuna.free/mcp",
     );
   });
 });
