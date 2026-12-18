@@ -105,21 +105,21 @@ export function ExtensionPage() {
       <div className="grid gap-4 @xl/content:grid-cols-2 @4xl/content:grid-cols-3">
         {[
           {
-            file: "01-services-popup.png",
+            file: "01-services-popup.webp",
             alt: t`Extension menu with shortcuts to university services and the Moodle autologin switch`,
           },
           {
-            file: "02-course-search.png",
+            file: "02-course-search.webp",
             alt: t`Searching for math in the extension shows two matching Moodle courses`,
           },
           {
-            file: "03-customize-links.png",
+            file: "03-customize-links.webp",
             alt: t`Extension settings showing Moodle autologin and successful calendar and course data sync`,
           },
         ].map(({ file, alt }) => (
           <img
             key={file}
-            src={`/extension/${file}`}
+            src={`https://storage.innohassle.ru/website-static/extension/${file}`}
             alt={alt}
             width={1280}
             height={800}
