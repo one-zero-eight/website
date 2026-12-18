@@ -4,21 +4,14 @@ import { parseSportEventDate } from "@/components/sport/sport-calendar-events.ts
 import { sportTrainingTitle } from "@/components/sport/sport-training-label.ts";
 import { toScheduleApiDateTime } from "@/components/sport/sport-week-utils.ts";
 import { T } from "@/lib/utils/dates.ts";
-import { useNowMS } from "@/lib/utils/use-now.ts";
 import { useLingui } from "@lingui/react";
 import { Link } from "@tanstack/react-router";
-import {
-  ActivitySchedule,
-  ActivityScheduleSkeleton,
-} from "./ActivitySchedule.tsx";
+import { ActivitySchedule } from "./ActivitySchedule.tsx";
 import { getUpcomingActivities, startOfDay } from "./dashboard-activities.ts";
 import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 
-export function SportsWidget() {
+export function useSportSchedule(now: number) {
   const [sportToken] = useMySportAccessToken();
-  const { i18n } = useLingui();
-  const copy = getDashboardWidgetCopy(i18n.locale);
-  const now = useNowMS(true);
   const profile = $sport.useQuery(
     "get",
     "/users/me",
@@ -45,18 +38,6 @@ export function SportsWidget() {
     },
     { enabled: studentId !== undefined, refetchInterval: T.Min },
   );
-  const hoursQuery = $sport.useQuery(
-    "get",
-    "/students/{student_id}/hours-summary",
-    { params: { path: { student_id: studentId ?? 0 } } },
-    { enabled: studentId !== undefined },
-  );
-  const semesterQuery = $sport.useQuery(
-    "get",
-    "/semesters/current",
-    {},
-    { enabled: studentId !== undefined },
-  );
 
   const activities = getUpcomingActivities(
     (studentId === undefined ? [] : (schedule.data ?? [])).flatMap((row) => {
@@ -75,6 +56,38 @@ export function SportsWidget() {
     }),
     now,
     3,
+  );
+
+  return {
+    activities,
+    studentId,
+    isLoading: profile.isLoading || schedule.isLoading,
+    isProfileLoading: profile.isLoading,
+  };
+}
+
+export function SportsWidget({
+  now,
+  schedule: { activities, studentId, isProfileLoading },
+  isLoading,
+}: {
+  now: number;
+  schedule: ReturnType<typeof useSportSchedule>;
+  isLoading: boolean;
+}) {
+  const { i18n } = useLingui();
+  const copy = getDashboardWidgetCopy(i18n.locale);
+  const hoursQuery = $sport.useQuery(
+    "get",
+    "/students/{student_id}/hours-summary",
+    { params: { path: { student_id: studentId ?? 0 } } },
+    { enabled: studentId !== undefined },
+  );
+  const semesterQuery = $sport.useQuery(
+    "get",
+    "/semesters/current",
+    {},
+    { enabled: studentId !== undefined },
   );
 
   const hours = studentId === undefined ? undefined : hoursQuery.data;
@@ -96,8 +109,7 @@ export function SportsWidget() {
     year: "numeric",
   });
 
-  const isScheduleLoading = profile.isLoading || schedule.isLoading;
-  const areHoursLoading = profile.isLoading || hoursQuery.isLoading;
+  const areHoursLoading = isProfileLoading || hoursQuery.isLoading;
 
   return (
     <section className="bg-base-200 rounded-box flex min-w-0 flex-col gap-4 p-4">
@@ -121,13 +133,12 @@ export function SportsWidget() {
           areHoursLoading && <div className="skeleton h-4 w-24" />
         )}
       </div>
-      {activities.length > 0 ? (
-        <ActivitySchedule activities={activities} now={now} />
-      ) : isScheduleLoading ? (
-        <ActivityScheduleSkeleton />
-      ) : (
-        <p className="text-base-content/60 text-sm">{copy.noSportClasses}</p>
-      )}
+      <ActivitySchedule
+        activities={activities}
+        now={now}
+        isLoading={isLoading}
+        emptyMessage={copy.noSportClasses}
+      />
       <Link
         to="/sport"
         className="text-primary mt-auto flex w-fit items-center gap-1 text-sm font-medium hover:underline"

@@ -5,19 +5,19 @@ import { AcademicCalendarWidget } from "./AcademicCalendarWidget.tsx";
 import { AccountWidget } from "./AccountWidget.tsx";
 import { ActivityScheduleSkeleton } from "./ActivitySchedule.tsx";
 import { AdvWidget } from "./AdvWidget.tsx";
-import { BookingsWidget } from "./BookingsWidget.tsx";
 import { CountdownWidget } from "./CountdownWidget.tsx";
 import { NewsWidget } from "@/components/dashboard/news/NewsWidget.tsx";
 import Links from "./links/Links.tsx";
 import { MusicRoomWidget } from "./MusicRoomWidget.tsx";
 import { PwaWidget } from "./PwaWidget.tsx";
-import { SportsWidget } from "./SportsWidget.tsx";
 import { TelegramReconnectWidget } from "./TelegramReconnectWidget.tsx";
 
-const CalendarWidget = lazy(() =>
-  import("./CalendarWidget.tsx").then(({ CalendarWidget }) => ({
-    default: CalendarWidget,
-  })),
+const UpcomingActivityWidgets = lazy(() =>
+  import("./UpcomingActivityWidgets.tsx").then(
+    ({ UpcomingActivityWidgets }) => ({
+      default: UpcomingActivityWidgets,
+    }),
+  ),
 );
 
 export function DashboardPage() {
@@ -47,15 +47,17 @@ export function DashboardPage() {
       <div className="grid gap-4 @3xl/content:grid-cols-2 @6xl/content:grid-cols-[repeat(auto-fit,minmax(0,1fr))] @3xl/content:[&>section:nth-child(3)]:col-span-full @6xl/content:[&>section:nth-child(3)]:col-span-1">
         <Suspense
           fallback={
-            <section className="bg-base-200 rounded-box p-4">
-              <ActivityScheduleSkeleton />
-            </section>
+            <>
+              {["calendar", "sports", "bookings"].map((widget) => (
+                <section key={widget} className="bg-base-200 rounded-box p-4">
+                  <ActivityScheduleSkeleton />
+                </section>
+              ))}
+            </>
           }
         >
-          <CalendarWidget />
+          <UpcomingActivityWidgets />
         </Suspense>
-        <SportsWidget />
-        <BookingsWidget />
       </div>
       <div className="grid gap-4 @4xl/content:grid-cols-2 @7xl/content:grid-cols-3">
         <MusicRoomWidget />
