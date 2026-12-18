@@ -8,7 +8,6 @@ import {
 import { getUpcomingActivities, startOfDay } from "./dashboard-activities.ts";
 import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 import { useDashboardCalendar } from "./useDashboardCalendar.ts";
-import { WidgetLoadError } from "./WidgetLoadError.tsx";
 
 export function CalendarWidget() {
   const { i18n, t } = useLingui();
@@ -16,8 +15,7 @@ export function CalendarWidget() {
   const now = useNowMS(true);
   const day = startOfDay(now);
   const days = 7;
-  const { activities, isPending, isError, isFetching, refetch } =
-    useDashboardCalendar(day.getTime(), days);
+  const { activities, isPending } = useDashboardCalendar(day.getTime(), days);
   const upcoming = getUpcomingActivities(activities, now, 5).map(
     (activity) => ({
       ...activity,
@@ -46,10 +44,6 @@ export function CalendarWidget() {
         <ActivitySchedule activities={upcoming} now={now} />
       ) : isPending ? (
         <ActivityScheduleSkeleton />
-      ) : isError ? (
-        <WidgetLoadError isFetching={isFetching} onRetry={() => void refetch()}>
-          {copy.calendarLoadError}
-        </WidgetLoadError>
       ) : (
         <p className="text-base-content/60 text-sm">
           {copy.noCalendarEvents(days)}
