@@ -3,11 +3,8 @@ const russianDayPlural = new Intl.PluralRules("ru");
 const english = {
   today: (date: string) => `Today, ${date}`,
   tomorrow: (date: string) => `Tomorrow, ${date}`,
-  calendarLoadError: "Could not load calendar events.",
   noCalendarEvents: (days: number) =>
     `No upcoming events in the next ${days} days.`,
-  bookingLoadError: "Could not load your room bookings.",
-  roomNamesLoadError: "Could not load room names.",
   noBookings: "No upcoming room bookings.",
   goToRoomBooking: "Go to room booking",
   sports: "Sports",
@@ -16,19 +13,15 @@ const english = {
     debt > 0
       ? `${earned} / ${required} + ${debt} (debt) hours`
       : `${earned} / ${required} hours`,
-  sportLoadError: "Some sport data could not be loaded.",
-  noSportCheckIns: "No upcoming sport check-ins.",
+  noSportClasses: "No upcoming sport classes",
   goToSports: "Go to Sports",
 };
 
 const russian: typeof english = {
   today: (date) => `Сегодня, ${date}`,
   tomorrow: (date) => `Завтра, ${date}`,
-  calendarLoadError: "Не удалось загрузить события календаря.",
   noCalendarEvents: (days) =>
     `Нет предстоящих событий на ближайшие ${days} дней.`,
-  bookingLoadError: "Не удалось загрузить ваши бронирования.",
-  roomNamesLoadError: "Не удалось загрузить названия аудиторий.",
   noBookings: "Нет предстоящих бронирований аудиторий.",
   goToRoomBooking: "Перейти к бронированию",
   sports: "Спорт",
@@ -42,8 +35,7 @@ const russian: typeof english = {
     debt > 0
       ? `${earned} из ${required} ч. + ${debt} ч. долга`
       : `${earned} из ${required} ч.`,
-  sportLoadError: "Не удалось загрузить часть данных о спорте.",
-  noSportCheckIns: "Нет предстоящих тренировок, на которые вы записаны.",
+  noSportClasses: "Нет предстоящих спортивных занятий",
   goToSports: "Перейти в раздел спорта",
 };
 

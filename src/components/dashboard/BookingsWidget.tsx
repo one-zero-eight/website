@@ -14,7 +14,6 @@ import {
   ActivityScheduleSkeleton,
 } from "./ActivitySchedule.tsx";
 import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
-import { WidgetLoadError } from "./WidgetLoadError.tsx";
 
 const MAX_ENTRIES = 5;
 
@@ -50,14 +49,6 @@ export function BookingsWidget() {
       location: sanitizeBookingTitle(booking.title),
     };
   });
-  const roomsFailed = activities.length > 0 && roomsQuery.isError;
-  const isError = bookingsQuery.isError || roomsFailed;
-
-  function handleRetry() {
-    if (bookingsQuery.isError) void bookingsQuery.refetch();
-    if (roomsFailed) void roomsQuery.refetch();
-  }
-
   return (
     <section className="bg-base-200 rounded-box flex min-w-0 flex-col gap-4 p-4">
       <div className="flex items-center gap-3">
@@ -66,16 +57,6 @@ export function BookingsWidget() {
           <Trans>Room booking</Trans>
         </h2>
       </div>
-      {isError && (
-        <WidgetLoadError
-          isFetching={bookingsQuery.isFetching || roomsQuery.isFetching}
-          onRetry={handleRetry}
-        >
-          {bookingsQuery.isError
-            ? copy.bookingLoadError
-            : copy.roomNamesLoadError}
-        </WidgetLoadError>
-      )}
       {activities.length > 0 ? (
         <ActivitySchedule
           activities={activities}
@@ -93,9 +74,7 @@ export function BookingsWidget() {
       ) : bookingsQuery.isPending ? (
         <ActivityScheduleSkeleton />
       ) : (
-        !isError && (
-          <p className="text-base-content/60 text-sm">{copy.noBookings}</p>
-        )
+        <p className="text-base-content/60 text-sm">{copy.noBookings}</p>
       )}
       <Link
         to="/room-booking"

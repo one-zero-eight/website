@@ -13,7 +13,6 @@ import {
 } from "./ActivitySchedule.tsx";
 import { getUpcomingActivities, startOfDay } from "./dashboard-activities.ts";
 import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
-import { WidgetLoadError } from "./WidgetLoadError.tsx";
 
 export function SportsWidget() {
   const [sportToken] = useMySportAccessToken();
@@ -99,12 +98,10 @@ function SportScheduleWidget() {
     year: "numeric",
   });
 
-  const queries =
-    studentId === undefined
-      ? [profile]
-      : [profile, hoursQuery, semesterQuery, schedule];
-  const hasError = queries.some((query) => query.isError);
-  const isFetching = queries.some((query) => query.isFetching);
+  const isSchedulePending =
+    profile.isPending || (studentId !== undefined && schedule.isPending);
+  const areHoursPending =
+    profile.isPending || (studentId !== undefined && hoursQuery.isPending);
 
   return (
     <section className="bg-base-200 rounded-box flex min-w-0 flex-col gap-4 p-4">
@@ -125,30 +122,15 @@ function SportScheduleWidget() {
             {copy.sportHours(earnedHours, requiredHours, debtHours)}
           </p>
         ) : (
-          !hasError &&
-          hoursQuery.isPending && <div className="skeleton h-4 w-24" />
+          areHoursPending && <div className="skeleton h-4 w-24" />
         )}
       </div>
-      {hasError && (
-        <WidgetLoadError
-          isFetching={isFetching}
-          onRetry={() =>
-            void Promise.all(queries.map((query) => query.refetch()))
-          }
-        >
-          {copy.sportLoadError}
-        </WidgetLoadError>
-      )}
       {activities.length > 0 ? (
         <ActivitySchedule activities={activities} now={now} />
-      ) : profile.isPending ||
-        (studentId !== undefined && schedule.isPending) ? (
+      ) : isSchedulePending ? (
         <ActivityScheduleSkeleton />
       ) : (
-        !schedule.isError &&
-        !profile.isError && (
-          <p className="text-base-content/60 text-sm">{copy.noSportCheckIns}</p>
-        )
+        <p className="text-base-content/60 text-sm">{copy.noSportClasses}</p>
       )}
       <Link
         to="/sport"
