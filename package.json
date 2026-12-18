@@ -132,7 +132,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.3",
     "usehooks-ts": "^3.1.1",
-    "vite": "^8.0.13",
+    "vite": "^8.4.4",
     "vite-node": "^6.0.0",
     "vite-plugin-minify": "^2.1.0",
     "vite-plugin-mkcert": "^2.0.0",
