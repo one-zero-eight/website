@@ -44,11 +44,14 @@ export function DashboardPage() {
         <CountdownWidget />
         <AcademicCalendarWidget />
       </div>
-      <div className="grid gap-4 @3xl/content:grid-cols-2 @6xl/content:grid-cols-[repeat(auto-fit,minmax(0,1fr))] @3xl/content:[&>section:nth-child(3)]:col-span-full @6xl/content:[&>section:nth-child(3)]:col-span-1">
+      <div className="grid grid-cols-1 gap-4 @min-[46rem]/content:grid-cols-2">
         <Suspense
           fallback={
             <>
-              {["calendar", "sports", "bookings"].map((widget) => (
+              <section className="bg-base-200 rounded-box @container/calendar col-span-full p-4">
+                <ActivityScheduleSkeleton />
+              </section>
+              {["sports", "bookings"].map((widget) => (
                 <section key={widget} className="bg-base-200 rounded-box p-4">
                   <ActivityScheduleSkeleton />
                 </section>

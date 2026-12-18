@@ -2,7 +2,7 @@ import { cn } from "@/lib/ui/cn";
 import { clockTime } from "@/lib/utils/dates.ts";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { type DashboardActivity, startOfDay } from "./dashboard-activities.ts";
 import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 
@@ -43,7 +43,7 @@ export function ActivitySchedule<Activity extends DashboardActivity>({
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 @2xl/calendar:grid @2xl/calendar:auto-cols-fr @2xl/calendar:grid-flow-col @2xl/calendar:grid-rows-[auto_1fr]">
       {Array.from(byDay, ([day, group]) => {
         const date = new Date(day).toLocaleDateString(i18n.locale, {
           weekday: "short",
@@ -58,11 +58,15 @@ export function ActivitySchedule<Activity extends DashboardActivity>({
               : date;
 
         return (
-          <div key={day} className="flex flex-col gap-2">
-            <p className="border-base-content/20 text-base-content/60 border-b pb-2 text-sm">
+          <div
+            key={day}
+            style={{ "--event-count": group.length } as CSSProperties}
+            className="flex min-w-0 flex-col gap-y-2 @2xl/calendar:col-span-(--event-count) @2xl/calendar:row-span-2 @2xl/calendar:grid @2xl/calendar:grid-rows-subgrid"
+          >
+            <p className="border-base-content/20 text-base-content/60 border-b pb-2 text-sm @2xl/calendar:self-end">
               {label}
             </p>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-3 @2xl/calendar:grid @2xl/calendar:auto-cols-fr @2xl/calendar:grid-flow-col">
               {group.map((activity) => {
                 const inProgress =
                   activity.start.getTime() <= now &&
@@ -71,7 +75,7 @@ export function ActivitySchedule<Activity extends DashboardActivity>({
                   <li
                     key={activity.id}
                     className={cn(
-                      "flex flex-col gap-0.5 border-l-2 pl-3",
+                      "flex min-w-0 flex-col gap-0.5 border-l-2 pl-3",
                       inProgress ? "border-error" : "border-primary",
                     )}
                   >
@@ -108,8 +112,8 @@ export function ActivitySchedule<Activity extends DashboardActivity>({
 
 export function ActivityScheduleSkeleton() {
   return (
-    <div className="flex flex-col gap-3">
-      <div className="skeleton h-5 w-36" />
+    <div className="flex flex-col gap-3 @2xl/calendar:grid @2xl/calendar:grid-cols-3">
+      <div className="skeleton col-span-full h-5 w-36" />
       {[0, 1, 2].map((index) => (
         <div key={index} className="flex flex-col gap-2 py-1">
           <div className="skeleton h-4 w-3/4" />
