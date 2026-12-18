@@ -15,7 +15,7 @@ export function CalendarWidget() {
   const now = useNowMS(true);
   const day = startOfDay(now);
   const days = 7;
-  const { activities, isPending } = useDashboardCalendar(day.getTime(), days);
+  const { activities, isLoading } = useDashboardCalendar(day.getTime(), days);
   const upcoming = getUpcomingActivities(activities, now, 5).map(
     (activity) => ({
       ...activity,
@@ -42,7 +42,7 @@ export function CalendarWidget() {
       </div>
       {upcoming.length > 0 ? (
         <ActivitySchedule activities={upcoming} now={now} />
-      ) : isPending ? (
+      ) : isLoading ? (
         <ActivityScheduleSkeleton />
       ) : (
         <p className="text-base-content/60 text-sm">
