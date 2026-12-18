@@ -30,10 +30,10 @@ export function CalendarWidget({
   );
 
   return (
-    <section className="bg-base-200 rounded-box flex min-w-0 flex-col gap-4 p-4">
-      <div className="flex items-center gap-3">
+    <section className="bg-base-200 rounded-box @container/calendar col-span-full grid min-w-0 grid-cols-[1fr_auto] items-center gap-y-4 p-4">
+      <div className="col-span-full flex items-center gap-3 @2xl/calendar:col-span-1">
         <span className="icon-[material-symbols--calendar-month-outline] text-primary shrink-0 text-3xl" />
-        <div>
+        <div className="@2xl/calendar:flex @2xl/calendar:items-baseline @2xl/calendar:gap-3">
           <h2 className="text-lg font-semibold">
             <Trans>Calendar</Trans>
           </h2>
@@ -46,15 +46,17 @@ export function CalendarWidget({
           </p>
         </div>
       </div>
-      <ActivitySchedule
-        activities={upcoming}
-        now={now}
-        isLoading={isLoading}
-        emptyMessage={copy.noCalendarEvents(days)}
-      />
+      <div className="col-span-full min-w-0">
+        <ActivitySchedule
+          activities={upcoming}
+          now={now}
+          isLoading={isLoading}
+          emptyMessage={copy.noCalendarEvents(days)}
+        />
+      </div>
       <Link
         to="/calendar"
-        className="text-primary mt-auto flex w-fit items-center gap-1 text-sm font-medium hover:underline"
+        className="text-primary col-span-full flex w-fit items-center gap-1 text-sm font-medium hover:underline @2xl/calendar:col-span-1 @2xl/calendar:col-start-2 @2xl/calendar:row-start-1"
       >
         <Trans>Go to calendar</Trans>
         <span className="icon-[material-symbols--arrow-forward] text-lg" />
