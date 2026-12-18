@@ -1,21 +1,27 @@
-import { useNowMS } from "@/lib/utils/use-now.ts";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
+import { ActivitySchedule } from "./ActivitySchedule.tsx";
 import {
-  ActivitySchedule,
-  ActivityScheduleSkeleton,
-} from "./ActivitySchedule.tsx";
-import { getUpcomingActivities, startOfDay } from "./dashboard-activities.ts";
+  getUpcomingActivities,
+  type DashboardActivity,
+} from "./dashboard-activities.ts";
 import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
-import { useDashboardCalendar } from "./useDashboardCalendar.ts";
 
-export function CalendarWidget() {
+export function CalendarWidget({
+  now,
+  day,
+  days,
+  activities,
+  isLoading,
+}: {
+  now: number;
+  day: Date;
+  days: number;
+  activities: DashboardActivity[];
+  isLoading: boolean;
+}) {
   const { i18n, t } = useLingui();
   const copy = getDashboardWidgetCopy(i18n.locale);
-  const now = useNowMS(true);
-  const day = startOfDay(now);
-  const days = 7;
-  const { activities, isLoading } = useDashboardCalendar(day.getTime(), days);
   const upcoming = getUpcomingActivities(activities, now, 5).map(
     (activity) => ({
       ...activity,
@@ -40,15 +46,12 @@ export function CalendarWidget() {
           </p>
         </div>
       </div>
-      {upcoming.length > 0 ? (
-        <ActivitySchedule activities={upcoming} now={now} />
-      ) : isLoading ? (
-        <ActivityScheduleSkeleton />
-      ) : (
-        <p className="text-base-content/60 text-sm">
-          {copy.noCalendarEvents(days)}
-        </p>
-      )}
+      <ActivitySchedule
+        activities={upcoming}
+        now={now}
+        isLoading={isLoading}
+        emptyMessage={copy.noCalendarEvents(days)}
+      />
       <Link
         to="/calendar"
         className="text-primary mt-auto flex w-fit items-center gap-1 text-sm font-medium hover:underline"

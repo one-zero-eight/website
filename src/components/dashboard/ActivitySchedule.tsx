@@ -9,13 +9,26 @@ import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 export function ActivitySchedule<Activity extends DashboardActivity>({
   activities,
   now,
+  isLoading,
+  emptyMessage,
   renderTitle = (activity) => activity.title,
 }: {
   activities: Activity[];
   now: number;
+  isLoading: boolean;
+  emptyMessage: string;
   renderTitle?: (activity: Activity) => ReactNode;
 }) {
   const { i18n } = useLingui();
+
+  if (activities.length === 0) {
+    return isLoading ? (
+      <ActivityScheduleSkeleton />
+    ) : (
+      <p className="text-base-content/60 text-sm">{emptyMessage}</p>
+    );
+  }
+
   const copy = getDashboardWidgetCopy(i18n.locale);
   const today = startOfDay(now);
   const tomorrow = new Date(today);

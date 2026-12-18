@@ -5,29 +5,38 @@ import {
   sanitizeBookingTitle,
 } from "@/components/room-booking/utils.ts";
 import { T } from "@/lib/utils/dates.ts";
-import { useNowMS } from "@/lib/utils/use-now.ts";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import {
-  ActivitySchedule,
-  ActivityScheduleSkeleton,
-} from "./ActivitySchedule.tsx";
+import { ActivitySchedule } from "./ActivitySchedule.tsx";
 import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 
 const MAX_ENTRIES = 5;
 
-export function BookingsWidget() {
-  const { i18n } = useLingui();
-  const copy = getDashboardWidgetCopy(i18n.locale);
-  const now = useNowMS(true);
+export function useUpcomingBookings(now: number) {
   const bookingsQuery = $roomBooking.useQuery(
     "get",
     "/bookings/my",
     undefined,
     { refetchInterval: T.Min },
   );
-  const upcomingBookings = getUpcomingBookings(bookingsQuery.data ?? [], now);
+  return {
+    upcomingBookings: getUpcomingBookings(bookingsQuery.data ?? [], now),
+    isLoading: bookingsQuery.isLoading,
+  };
+}
+
+export function BookingsWidget({
+  now,
+  upcomingBookings,
+  isLoading,
+}: {
+  now: number;
+  upcomingBookings: ReturnType<typeof getUpcomingBookings>;
+  isLoading: boolean;
+}) {
+  const { i18n } = useLingui();
+  const copy = getDashboardWidgetCopy(i18n.locale);
   const roomsQuery = $roomBooking.useQuery(
     "get",
     "/rooms/",
@@ -57,25 +66,21 @@ export function BookingsWidget() {
           <Trans>Room booking</Trans>
         </h2>
       </div>
-      {activities.length > 0 ? (
-        <ActivitySchedule
-          activities={activities}
-          now={now}
-          renderTitle={({ roomId, title }) => (
-            <Link
-              to="/room-booking/rooms/$room"
-              params={{ room: roomId }}
-              className="hover:underline"
-            >
-              {title}
-            </Link>
-          )}
-        />
-      ) : bookingsQuery.isLoading ? (
-        <ActivityScheduleSkeleton />
-      ) : (
-        <p className="text-base-content/60 text-sm">{copy.noBookings}</p>
-      )}
+      <ActivitySchedule
+        activities={activities}
+        now={now}
+        isLoading={isLoading}
+        emptyMessage={copy.noBookings}
+        renderTitle={({ roomId, title }) => (
+          <Link
+            to="/room-booking/rooms/$room"
+            params={{ room: roomId }}
+            className="hover:underline"
+          >
+            {title}
+          </Link>
+        )}
+      />
       <Link
         to="/room-booking"
         className="text-primary mt-auto flex w-fit items-center gap-1 text-sm font-medium hover:underline"
