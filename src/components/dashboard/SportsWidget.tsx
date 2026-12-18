@@ -16,18 +16,17 @@ import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 
 export function SportsWidget() {
   const [sportToken] = useMySportAccessToken();
-  if (!sportToken) return null;
-  return <SportScheduleWidget />;
-}
-
-function SportScheduleWidget() {
   const { i18n } = useLingui();
   const copy = getDashboardWidgetCopy(i18n.locale);
   const now = useNowMS(true);
-  const profile = $sport.useQuery("get", "/users/me", {}, { retry: 1 });
-  const studentId = profile.data?.student_info
-    ? profile.data.user_id
-    : undefined;
+  const profile = $sport.useQuery(
+    "get",
+    "/users/me",
+    {},
+    { enabled: !!sportToken, retry: 1 },
+  );
+  const studentId =
+    sportToken && profile.data?.student_info ? profile.data.user_id : undefined;
 
   const start = startOfDay(now);
   const end = new Date(start);
@@ -59,10 +58,10 @@ function SportScheduleWidget() {
     { enabled: studentId !== undefined },
   );
 
-  if (profile.isSuccess && studentId === undefined) return null;
+  if (sportToken && profile.isSuccess && studentId === undefined) return null;
 
   const activities = getUpcomingActivities(
-    (schedule.data ?? []).flatMap((row) => {
+    (studentId === undefined ? [] : (schedule.data ?? [])).flatMap((row) => {
       const { training } = row;
       if (!row.checked_in || training.max_checkins <= 0) return [];
       return [
@@ -80,15 +79,16 @@ function SportScheduleWidget() {
     3,
   );
 
-  const hours = hoursQuery.data;
+  const hours = studentId === undefined ? undefined : hoursQuery.data;
   const earnedHours = hours
     ? hours.hours_from_groups + hours.self_sport_hours
     : 0;
   const requiredHours = hours?.required_hours ?? 0;
   const debtHours = hours?.debt ?? 0;
-  const deadline = semesterQuery.data
-    ? new Date(semesterQuery.data.end)
-    : undefined;
+  const deadline =
+    studentId !== undefined && semesterQuery.data
+      ? new Date(semesterQuery.data.end)
+      : undefined;
   const daysLeft = deadline
     ? Math.max(0, Math.ceil((deadline.getTime() - now) / T.Day))
     : 0;
@@ -98,10 +98,8 @@ function SportScheduleWidget() {
     year: "numeric",
   });
 
-  const isSchedulePending =
-    profile.isPending || (studentId !== undefined && schedule.isPending);
-  const areHoursPending =
-    profile.isPending || (studentId !== undefined && hoursQuery.isPending);
+  const isScheduleLoading = profile.isLoading || schedule.isLoading;
+  const areHoursLoading = profile.isLoading || hoursQuery.isLoading;
 
   return (
     <section className="bg-base-200 rounded-box flex min-w-0 flex-col gap-4 p-4">
@@ -122,12 +120,12 @@ function SportScheduleWidget() {
             {copy.sportHours(earnedHours, requiredHours, debtHours)}
           </p>
         ) : (
-          areHoursPending && <div className="skeleton h-4 w-24" />
+          areHoursLoading && <div className="skeleton h-4 w-24" />
         )}
       </div>
       {activities.length > 0 ? (
         <ActivitySchedule activities={activities} now={now} />
-      ) : isSchedulePending ? (
+      ) : isScheduleLoading ? (
         <ActivityScheduleSkeleton />
       ) : (
         <p className="text-base-content/60 text-sm">{copy.noSportClasses}</p>

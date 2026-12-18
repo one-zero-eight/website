@@ -71,7 +71,7 @@ export function BookingsWidget() {
             </Link>
           )}
         />
-      ) : bookingsQuery.isPending ? (
+      ) : bookingsQuery.isLoading ? (
         <ActivityScheduleSkeleton />
       ) : (
         <p className="text-base-content/60 text-sm">{copy.noBookings}</p>

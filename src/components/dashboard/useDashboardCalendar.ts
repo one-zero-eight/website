@@ -192,6 +192,8 @@ export function useDashboardCalendar(dayStart: number, days: number) {
 
   return {
     activities: [...activities.values()],
-    isPending: queries.some((query) => query.isPending),
+    isLoading:
+      !queries.some((query) => query.isError) &&
+      queries.some((query) => query.isPending && query.isFetching),
   };
 }
