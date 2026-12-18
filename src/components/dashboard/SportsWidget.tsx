@@ -58,8 +58,6 @@ export function SportsWidget() {
     { enabled: studentId !== undefined },
   );
 
-  if (sportToken && profile.isSuccess && studentId === undefined) return null;
-
   const activities = getUpcomingActivities(
     (studentId === undefined ? [] : (schedule.data ?? [])).flatMap((row) => {
       const { training } = row;
