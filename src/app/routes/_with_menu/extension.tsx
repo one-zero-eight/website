@@ -16,7 +16,7 @@ function RouteComponent() {
         <title>{t`Browser extension`}</title>
         <meta
           name="description"
-          content={t`Convenient tools for Moodle, InNoHassle and other services at Innopolis University.`}
+          content={t`Sign in to Moodle automatically, find courses by name, and sync deadlines to your InNoHassle calendar.`}
         />
       </Helmet>
 

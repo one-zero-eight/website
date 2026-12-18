@@ -1328,8 +1328,8 @@ msgid "Auto"
 msgstr "Авто"
 
 #: src/components/extension/ExtensionPage.tsx:30
-msgid "Autologin to Moodle without entering credentials"
-msgstr "Автоматический вход в Moodle без ввода данных"
+#~ msgid "Autologin to Moodle without entering credentials"
+#~ msgstr "Автоматический вход в Moodle без ввода данных"
 
 #: src/components/common/CompactColorPicker.tsx:144
 #: src/components/common/CompactColorPicker.tsx:246
@@ -2121,7 +2121,7 @@ msgstr "Записаться на спорт в <0>Sport bot</0>"
 msgid "Check out"
 msgstr "Отменить запись"
 
-#: src/components/extension/ExtensionPage.tsx:104
+#: src/components/extension/ExtensionPage.tsx:97
 msgid "Check out the source code, report issues and contribute to the project on GitHub."
 msgstr "Исходный код, сообщения о багах и вклад в проект — на GitHub."
 
@@ -2271,7 +2271,7 @@ msgstr "Выберите время начала"
 msgid "Choose time"
 msgstr "Выбрать время"
 
-#: src/components/extension/ExtensionPage.tsx:59
+#: src/components/extension/ExtensionPage.tsx:52
 msgid "Chrome extension"
 msgstr "Расширение для Chrome"
 
@@ -2715,8 +2715,8 @@ msgstr "Продолжить"
 #~ msgstr "Удобный спортивный бот для студентов Университета Иннополис."
 
 #: src/app/routes/_with_menu/extension.tsx:19
-msgid "Convenient tools for Moodle, InNoHassle and other services at Innopolis University."
-msgstr "Удобные инструменты для Moodle, InNoHassle и других сервисов Университета Иннополис."
+#~ msgid "Convenient tools for Moodle, InNoHassle and other services at Innopolis University."
+#~ msgstr "Удобные инструменты для Moodle, InNoHassle и других сервисов Университета Иннополис."
 
 #: src/components/schedule-assistant/timetable/editableSessionEvents.ts:334
 msgid "Converting to a weekly template will change the set of class dates. Classes may be added on previously inactive weeks, or one-off exceptions may disappear. Apply the conversion?"
@@ -4358,9 +4358,17 @@ msgstr "Экспорт личного календаря"
 msgid "Export your schedule"
 msgstr "Экспортировать расписание"
 
+#: src/components/extension/ExtensionPage.tsx:109
+msgid "Extension menu with shortcuts to university services and the Moodle autologin switch"
+msgstr "Меню расширения с быстрыми ссылками на сервисы университета и переключателем автологина Moodle"
+
 #: src/components/extension/ExtensionPage.tsx:115
-msgid "Extension screenshot"
-msgstr "Скриншот расширения"
+#~ msgid "Extension screenshot"
+#~ msgstr "Скриншот расширения"
+
+#: src/components/extension/ExtensionPage.tsx:117
+msgid "Extension settings showing Moodle autologin and successful calendar and course data sync"
+msgstr "Настройки расширения: автологин Moodle и успешная синхронизация календаря и данных курсов"
 
 #: src/components/events/shared/EnrollmentFields.tsx:113
 #: src/components/events/shared/EventInfoCard.tsx:42
@@ -4468,7 +4476,6 @@ msgstr "Не удалось: {failed}"
 #~ msgstr "Не удалось загрузить FAQ."
 
 #: src/components/dorms/DormsPage.tsx:21
-#: src/components/extension/ExtensionPage.tsx:25
 msgid "Features:"
 msgstr "Возможности:"
 
@@ -4562,7 +4569,7 @@ msgstr "Завершённые бронирования:"
 msgid "Finished trainings from the last 8 weeks. Click a training to view or update attendance."
 msgstr "Завершённые тренировки за последние 8 недель. Нажмите на тренировку, чтобы посмотреть или обновить посещаемость."
 
-#: src/components/extension/ExtensionPage.tsx:79
+#: src/components/extension/ExtensionPage.tsx:72
 msgid "Firefox extension"
 msgstr "Расширение для Firefox"
 
@@ -5355,8 +5362,8 @@ msgid "InNoHassle logo"
 msgstr "Логотип InNoHassle"
 
 #: src/components/extension/ExtensionPage.tsx:18
-msgid "InNoHassle Tools is a browser extension that provides convenient tools for Moodle, InNoHassle and other services at Innopolis University."
-msgstr "InNoHassle Tools — браузерное расширение с удобными инструментами для Moodle, InNoHassle и других сервисов Университета Иннополис."
+#~ msgid "InNoHassle Tools is a browser extension that provides convenient tools for Moodle, InNoHassle and other services at Innopolis University."
+#~ msgstr "InNoHassle Tools — браузерное расширение с удобными инструментами для Moodle, InNoHassle и других сервисов Университета Иннополис."
 
 #: src/components/clubs/HowToCreateClubPage.tsx:76
 msgid "Innopoints Rewards"
@@ -5398,11 +5405,11 @@ msgstr "Установить как PWA"
 msgid "Install the browser extension to sync Moodle calendar"
 msgstr "Установите расширение браузера для синхронизации календаря Moodle"
 
-#: src/components/extension/ExtensionPage.tsx:63
+#: src/components/extension/ExtensionPage.tsx:56
 msgid "Install the extension for Chromium-based browsers (Chrome, Edge, Yandex Browser, Arc) from the Chrome Web Store."
 msgstr "Установите расширение для браузеров на Chromium (Chrome, Edge, Яндекс Браузер, Arc) из Chrome Web Store."
 
-#: src/components/extension/ExtensionPage.tsx:83
+#: src/components/extension/ExtensionPage.tsx:76
 msgid "Install the extension for Firefox-based browsers from our servers (supports automatic updates)."
 msgstr "Установите расширение для браузеров на Firefox с наших серверов (поддерживает автообновления)."
 
@@ -5440,8 +5447,8 @@ msgid "Insufficient capacity"
 msgstr "Недостаточная вместимость"
 
 #: src/components/extension/ExtensionPage.tsx:42
-msgid "Integrated AI search engine for all Moodle materials"
-msgstr "Интегрированный ИИ-поиск по всем материалам Moodle"
+#~ msgid "Integrated AI search engine for all Moodle materials"
+#~ msgstr "Интегрированный ИИ-поиск по всем материалам Moodle"
 
 #: src/components/dashboard/CountdownWidget.tsx:46
 msgid "Introduction to <0/> countdown"
@@ -7698,6 +7705,10 @@ msgstr "Выберите двух игроков для следующего м�
 msgid "Pickup availability"
 msgstr "Когда можно забрать"
 
+#: src/components/extension/ExtensionPage.tsx:27
+msgid "Pin the university services you use most, such as campus maps, room booking, and mail."
+msgstr "Закрепите нужные сервисы университета, например карту кампуса, бронирование аудиторий и почту."
+
 #: src/components/editor/extensions/Highlight.ts:49
 msgid "Pink"
 msgstr "Розовый"
@@ -8064,8 +8075,8 @@ msgid "Quality · {quality} dpi"
 msgstr "Качество · {quality} dpi"
 
 #: src/components/extension/ExtensionPage.tsx:36
-msgid "Quick links to your courses and IU resources"
-msgstr "Быстрые ссылки на ваши курсы и ресурсы УИ"
+#~ msgid "Quick links to your courses and IU resources"
+#~ msgstr "Быстрые ссылки на ваши курсы и ресурсы УИ"
 
 #: src/components/timer/countdown/components/PresetButtons.tsx:20
 msgid "Quick Presets:"
@@ -9058,6 +9069,10 @@ msgstr "Поиск игр по названию"
 msgid "Search meeting name..."
 msgstr "Поиск по названию встречи..."
 
+#: src/components/extension/ExtensionPage.tsx:21
+msgid "Search Moodle courses by name, open your grades, and download course files as ZIP archives from the extension menu."
+msgstr "Ищите курсы Moodle по названию, открывайте оценки и скачивайте файлы курса архивом ZIP из меню расширения."
+
 #: src/components/search/admin/admin-utils.ts:13
 #: src/components/search/admin/ChatsPage.tsx:126
 msgid "Search only"
@@ -9099,6 +9114,10 @@ msgstr "Поиск…"
 #: src/components/search/ask/ask-mood.ts:19
 msgid "Searching"
 msgstr "Ищу"
+
+#: src/components/extension/ExtensionPage.tsx:113
+msgid "Searching for math in the extension shows two matching Moodle courses"
+msgstr "Поиск math в расширении показывает два подходящих курса Moodle"
 
 #: src/components/search/ask/AskSources.tsx:8
 msgid "Searching on request"
@@ -9584,6 +9603,18 @@ msgstr "Войдите, чтобы получить доступ"
 #: src/components/schedule-assistant/timetable/TimetableSidebarMenu.tsx:771
 msgid "Sign in to highlight your groups."
 msgstr "Войдите, чтобы подсветить свои группы."
+
+#: src/components/extension/ExtensionPage.tsx:10
+msgid "Sign in to Moodle automatically"
+msgstr "Автоматический вход в Moodle"
+
+#: src/app/routes/_with_menu/extension.tsx:19
+msgid "Sign in to Moodle automatically, find courses by name, and sync deadlines to your InNoHassle calendar."
+msgstr "Автоматически входите в Moodle, ищите курсы по названию и синхронизируйте сроки заданий с календарём InNoHassle."
+
+#: src/components/extension/ExtensionPage.tsx:13
+msgid "Sign in to Moodle once with your university account. When you open an assignment or lecture link later, InNoHassle Tools can sign you back in and return you to that page."
+msgstr "Войдите в Moodle один раз с университетской учётной записью. При следующем открытии ссылки на задание или лекцию InNoHassle Tools повторно войдёт в Moodle и вернёт вас на нужную страницу."
 
 #: src/components/onboarding/OnboardingSteps.tsx:27
 msgid "Sign in via Innopolis SSO"
@@ -10210,6 +10241,10 @@ msgstr "Сменить тему"
 #: src/components/admin/AdminUserDetails.tsx:340
 msgid "Sync error"
 msgstr "Ошибка синхронизации"
+
+#: src/components/extension/ExtensionPage.tsx:33
+msgid "Sync Moodle deadlines to your InNoHassle calendar. Sending additional Moodle data for InNoHassle search and recommendations is off by default."
+msgstr "Синхронизируйте сроки заданий из Moodle с календарём InNoHassle. Отправка дополнительных данных Moodle для поиска и рекомендаций InNoHassle по умолчанию выключена."
 
 #: src/components/admin/AdminUserDetails.tsx:336
 msgid "Sync status code"
@@ -11800,7 +11835,6 @@ msgid "What is in the attached file?"
 msgstr "Что в прикреплённом файле?"
 
 #: src/components/dorms/DormsPage.tsx:15
-#: src/components/extension/ExtensionPage.tsx:15
 msgid "What is it?"
 msgstr "Что это?"
 
