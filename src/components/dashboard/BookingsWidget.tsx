@@ -9,6 +9,7 @@ import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { ActivitySchedule } from "./ActivitySchedule.tsx";
+import { ActivityWidget } from "./ActivityWidget.tsx";
 import { getDashboardWidgetCopy } from "./dashboard-widget-copy.ts";
 
 const MAX_ENTRIES = 5;
@@ -59,13 +60,18 @@ export function BookingsWidget({
     };
   });
   return (
-    <section className="bg-base-200 rounded-box flex min-w-0 flex-col gap-4 p-4">
-      <div className="flex items-center gap-3">
-        <span className="icon-[material-symbols--meeting-room-outline] text-primary shrink-0 text-3xl" />
-        <h2 className="text-lg font-semibold">
-          <Trans>Room booking</Trans>
-        </h2>
-      </div>
+    <ActivityWidget
+      showLabel={copy.showBookings}
+      hideLabel={copy.hideBookings}
+      renderHeader={() => (
+        <div className="flex items-center gap-3">
+          <span className="icon-[material-symbols--meeting-room-outline] text-primary shrink-0 text-3xl" />
+          <h2 className="text-lg font-semibold">
+            <Trans>Room booking</Trans>
+          </h2>
+        </div>
+      )}
+    >
       <ActivitySchedule
         activities={activities}
         now={now}
@@ -88,7 +94,7 @@ export function BookingsWidget({
         {copy.goToRoomBooking}
         <span className="icon-[material-symbols--arrow-forward] text-lg" />
       </Link>
-    </section>
+    </ActivityWidget>
   );
 }
 

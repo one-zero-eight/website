@@ -6,6 +6,8 @@ const english = {
   noCalendarEvents: (days: number) =>
     `No upcoming events in the next ${days} days.`,
   noBookings: "No upcoming room bookings.",
+  showBookings: "Show room bookings",
+  hideBookings: "Hide room bookings",
   goToRoomBooking: "Go to room booking",
   sports: "Sports",
   daysLeft: (days: number) => (days === 1 ? "1 day left" : `${days} days left`),
@@ -14,6 +16,8 @@ const english = {
       ? `${earned} / ${required} + ${debt} (debt) hours`
       : `${earned} / ${required} hours`,
   noSportClasses: "No upcoming sport classes",
+  showSportClasses: "Show sport classes",
+  hideSportClasses: "Hide sport classes",
   goToSports: "Go to Sports",
 };
 
@@ -23,6 +27,8 @@ const russian: typeof english = {
   noCalendarEvents: (days) =>
     `Нет предстоящих событий на ближайшие ${days} дней.`,
   noBookings: "Нет предстоящих бронирований аудиторий.",
+  showBookings: "Показать бронирования аудиторий",
+  hideBookings: "Скрыть бронирования аудиторий",
   goToRoomBooking: "Перейти к бронированию",
   sports: "Спорт",
   daysLeft: (days) => {
@@ -36,6 +42,8 @@ const russian: typeof english = {
       ? `${earned} из ${required} ч. + ${debt} ч. долга`
       : `${earned} из ${required} ч.`,
   noSportClasses: "Нет предстоящих спортивных занятий",
+  showSportClasses: "Показать спортивные занятия",
+  hideSportClasses: "Скрыть спортивные занятия",
   goToSports: "Перейти в раздел спорта",
 };
 

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import { useMediaQuery } from "usehooks-ts";
 import { ActivitySchedule } from "./ActivitySchedule.tsx";
+import { ActivityWidget } from "./ActivityWidget.tsx";
 import {
   getUpcomingActivities,
   type DashboardActivity,
@@ -23,9 +23,6 @@ export function CalendarWidget({
 }) {
   const { i18n, t } = useLingui();
   const copy = getDashboardWidgetCopy(i18n.locale);
-  const isPortraitPhone = useMediaQuery(
-    "(max-width: 599px) and (orientation: portrait) and (pointer: coarse)",
-  );
   const upcoming = getUpcomingActivities(activities, now, 5).map(
     (activity) => ({
       ...activity,
@@ -51,8 +48,13 @@ export function CalendarWidget({
     </div>
   );
 
-  const content = (
-    <>
+  return (
+    <ActivityWidget
+      staticLayout="@container/calendar col-span-full grid grid-cols-[1fr_auto] items-center gap-y-4"
+      renderHeader={() => header}
+      showLabel={t`Show calendar events`}
+      hideLabel={t`Hide calendar events`}
+    >
       <div className="col-span-full min-w-0">
         <ActivitySchedule
           activities={upcoming}
@@ -68,25 +70,6 @@ export function CalendarWidget({
         <Trans>Go to calendar</Trans>
         <span className="icon-[material-symbols--arrow-forward] text-lg" />
       </Link>
-    </>
-  );
-
-  return (
-    <section className="bg-base-200 rounded-box @container/calendar col-span-full min-w-0 p-4">
-      {isPortraitPhone ? (
-        <details open className="group">
-          <summary className="rounded-box -m-4 flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
-            {header}
-            <span className="icon-[material-symbols--keyboard-arrow-down] text-base-content/60 shrink-0 text-2xl group-open:rotate-180" />
-          </summary>
-          <div className="mt-4 flex flex-col gap-4">{content}</div>
-        </details>
-      ) : (
-        <div className="grid grid-cols-[1fr_auto] items-center gap-y-4">
-          {header}
-          {content}
-        </div>
-      )}
-    </section>
+    </ActivityWidget>
   );
 }
