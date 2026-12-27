@@ -158,9 +158,7 @@ function AskChatItem({
     onSuccess: (renamed) => {
       queryClient.setQueriesData(
         {
-          queryKey: $search
-            .queryOptions("get", "/ask/chats")
-            .queryKey.slice(0, 2),
+          queryKey: $search.queryOptions("get", "/ask/chats").queryKey,
         },
         (chats: searchTypes.SchemaAskChat[] | undefined) =>
           chats?.map((c) => (c.chat_id === renamed.chat_id ? renamed : c)),
@@ -179,9 +177,7 @@ function AskChatItem({
       forgetChat(chat.chat_id);
       queryClient.setQueriesData(
         {
-          queryKey: $search
-            .queryOptions("get", "/ask/chats")
-            .queryKey.slice(0, 2),
+          queryKey: $search.queryOptions("get", "/ask/chats").queryKey,
         },
         (chats: searchTypes.SchemaAskChat[] | undefined) =>
           chats?.filter((c) => c.chat_id !== chat.chat_id),
