@@ -24,7 +24,7 @@ import {
   resolveEndTimeForStart,
   timeOptionsForConfig,
 } from "./meetingEditUtils.ts";
-import { suggestBestInstructorId } from "./instructorPickerOptions.ts";
+import { suggestBestInstructors } from "./instructorPickerOptions.ts";
 import type { MeetingPickerIndex } from "./meetingPickerIndex.ts";
 import { suggestBestRoomId } from "./roomPickerOptions.ts";
 import type { TimetableLayoutMode } from "./TimetableLayoutSelector.tsx";
@@ -553,7 +553,7 @@ export function seedWeeklyFromCell(
 
 export type PlacementResourceSuggestion = {
   room: string | null;
-  instructor: string | null;
+  instructor: string | string[] | null;
 };
 
 /** Best free room + instructor for a place-preview / create seed cell. */
@@ -610,7 +610,7 @@ export function suggestPlacementResources({
         audienceTokens: audience,
         index,
       }),
-      instructor: suggestBestInstructorId({
+      instructor: suggestBestInstructors({
         config,
         meetings,
         dates: [date],
@@ -640,7 +640,7 @@ export function suggestPlacementResources({
       audienceTokens: audience,
       index,
     }),
-    instructor: suggestBestInstructorId({
+    instructor: suggestBestInstructors({
       config,
       meetings,
       dates,

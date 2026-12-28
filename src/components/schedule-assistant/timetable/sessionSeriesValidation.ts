@@ -6,13 +6,6 @@ import { t } from "@lingui/core/macro";
 
 import { normalizeTypedHhmm } from "./meetingEditUtils.ts";
 
-export function instructorValue(
-  instructor: string | string[] | null | undefined,
-): string {
-  if (Array.isArray(instructor)) return String(instructor[0] || "").trim();
-  return String(instructor || "").trim();
-}
-
 /** Returns a Russian error message, or null when the draft is valid. */
 export function validateSessionSeriesDraft({
   placement,

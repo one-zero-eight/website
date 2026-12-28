@@ -7,6 +7,7 @@ import type {
 import { InstructorPicker } from "@/components/schedule-assistant/timetable/InstructorPicker.tsx";
 import { DateInput } from "@/components/schedule-assistant/DateInput.tsx";
 import {
+  meetingInstructorsLabel,
   occurrenceExcludeRef,
   weeklySlotExcludeRef,
   type MeetingRef,
@@ -29,6 +30,7 @@ import {
 } from "@/components/schedule-assistant/timetable/sessionSeriesRows.tsx";
 import {
   dayKey,
+  instructorKey,
   type Meeting,
 } from "@/components/schedule-assistant/timetable/timetableViewerModel.ts";
 import { SessionEventCard } from "@/components/schedule-assistant/timetable/SessionEventCard.tsx";
@@ -138,10 +140,10 @@ function fieldMarksForEvent(
       onRestore: () => onRestore(event.key, { room: original.room }),
     };
   }
-  if (String(event.instructor || "") !== String(original.instructor || "")) {
+  if (instructorKey(event.instructor) !== instructorKey(original.instructor)) {
     marks.instructor = {
       mark: "changed",
-      originalLabel: String(original.instructor || "—"),
+      originalLabel: meetingInstructorsLabel(original.instructor) || "—",
       onRestore: () =>
         onRestore(event.key, { instructor: original.instructor }),
     };
@@ -204,7 +206,8 @@ const ConcreteEventRowFields = memo(function ConcreteEventRowFields({
   const overriddenRoom =
     !!base && String(event.room || "") !== String(base.room || "");
   const overriddenInstructor =
-    !!base && String(event.instructor || "") !== String(base.instructor || "");
+    !!base &&
+    instructorKey(event.instructor) !== instructorKey(base.instructor);
   const excludeRef = useMemo(
     () =>
       event.source.kind === "weekly" && meetingRef

@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { act, createElement } from "react";
+import { act, createElement, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { beforeEach, expect, it, vi } from "vitest";
 import {
@@ -10,17 +10,71 @@ import {
 import { InstructorPicker } from "./InstructorPicker.tsx";
 
 const mocks = vi.hoisted(() => ({
-  buildOptions: vi.fn((_options: { dates: string[] }) => []),
+  buildOptions: vi.fn((_options: { dates: string[] }) => [
+    { value: "a", label: "Alice" },
+    { value: "b", label: "Bob" },
+    { value: "c", label: "Carol" },
+  ]),
 }));
 vi.mock("./instructorPickerOptions.ts", () => ({
   buildInstructorPickerOptions: mocks.buildOptions,
 }));
-vi.mock("@/components/common/SelectDropdown.tsx", () => ({
-  SelectDropdown: () => null,
-}));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 beforeEach(() => mocks.buildOptions.mockClear());
+
+it("toggles co-teachers only on Ctrl-click and replaces them on plain click", async () => {
+  const container = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(container);
+  const previous = HTMLElement.prototype.scrollIntoView;
+  HTMLElement.prototype.scrollIntoView = vi.fn();
+  function Picker() {
+    const [value, onChange] = useState<string | string[] | null>("a");
+    return createElement(InstructorPicker, {
+      config: {} as SchemaScheduleConfig,
+      meetings: [],
+      meetingIndex: null,
+      value,
+      onChange,
+      weekday: "Tue",
+      start: "09:00",
+      end: "10:30",
+    });
+  }
+  async function select(label: string, modifiers: MouseEventInit = {}) {
+    const button = [...document.querySelectorAll("li button")].find(
+      (item) => item.textContent === label,
+    )!;
+    await act(async () => {
+      button.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, ...modifiers }),
+      );
+    });
+  }
+  try {
+    await act(async () =>
+      root.render(createElement(I18nProvider, { i18n }, createElement(Picker))),
+    );
+    const trigger = container.querySelector("button")!;
+    await act(async () => trigger.click());
+    await select("Bob", { ctrlKey: true });
+    expect(trigger.textContent).toBe("AliceBob");
+    await select("Carol", { ctrlKey: true });
+    expect(trigger.textContent).toBe("AliceBobCarol");
+    await select("Alice", { ctrlKey: true });
+    expect(trigger.textContent).toBe("BobCarol");
+    await select("Bob", { metaKey: true });
+    expect(trigger.textContent).toBe("Bob");
+    await act(async () => trigger.click());
+    await select("Alice");
+    expect(trigger.textContent).toBe("Alice");
+    expect(document.querySelector("li button")).toBeNull();
+  } finally {
+    await act(async () => root.unmount());
+    container.remove();
+    HTMLElement.prototype.scrollIntoView = previous;
+  }
+});
 
 it("checks instructors only on source dates inside the selected session window", async () => {
   const config = {

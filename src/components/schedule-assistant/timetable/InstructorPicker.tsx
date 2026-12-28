@@ -6,7 +6,10 @@ import type {
   SchemaScheduleConfig,
   SchemaWeeklyPatternSlot,
 } from "@/api/schedule-assistant/types.ts";
-import { SelectDropdown } from "@/components/common/SelectDropdown.tsx";
+import {
+  SelectDropdown,
+  type SelectDropdownOption,
+} from "@/components/common/SelectDropdown.tsx";
 import type { TermWeekdayKey } from "@/components/schedule-assistant/settings/weekdays.ts";
 import { cn } from "@/lib/ui/cn";
 import {
@@ -18,7 +21,11 @@ import {
 } from "react";
 
 import { buildInstructorPickerOptions } from "./instructorPickerOptions.ts";
-import type { MeetingRef } from "./meetingEditUtils.ts";
+import {
+  instructorIds,
+  instructorValue,
+  type MeetingRef,
+} from "./meetingEditUtils.ts";
 import {
   buildMeetingPickerIndex,
   type MeetingPickerIndex,
@@ -58,7 +65,7 @@ export function InstructorPicker({
   meetingIndex: MeetingPickerIndex | null;
   extraMeetings?: Meeting[];
   pickerSelection?: Meeting[];
-  value: string;
+  value: string | string[] | null | undefined;
   weekday: TermWeekdayKey;
   date?: string;
   weeklySlot?: SchemaWeeklyPatternSlot;
@@ -70,7 +77,7 @@ export function InstructorPicker({
   instructorPool?: unknown[] | null;
   excludeRef?: MeetingRef | null;
   excludeInstanceId?: string | null;
-  onChange: (instructorId: string) => void;
+  onChange: (value: string | string[] | null) => void;
   placeholder?: string;
   allowEmpty?: boolean;
   className?: string;
@@ -80,6 +87,7 @@ export function InstructorPicker({
   showHintOnTrigger?: boolean;
 }) {
   const { t, i18n } = useLingui();
+  const selectedIds = useMemo(() => instructorIds(value), [value]);
   const [statusReady, setStatusReady] = useState(false);
 
   useEffect(() => {
@@ -116,7 +124,7 @@ export function InstructorPicker({
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const buildOptions = useCallback(
-    (selection?: Meeting[]) => {
+    (selection?: Meeting[]): SelectDropdownOption[] => {
       const explicitDate = date?.trim();
       const slots = explicitDate
         ? [{ date: explicitDate, start, end }]
@@ -154,7 +162,7 @@ export function InstructorPicker({
           instructorPool,
           excludeRef,
           excludeInstanceId,
-          includeInstructorIds: value ? [value] : undefined,
+          includeInstructorIds: selectedIds,
           index: indexForStatus,
           includeStatus: statusReady,
         }),
@@ -176,7 +184,7 @@ export function InstructorPicker({
       meetings,
       start,
       statusReady,
-      value,
+      selectedIds,
       weekday,
       weeklySlot,
       audienceTokens,
@@ -191,19 +199,56 @@ export function InstructorPicker({
     [activeSelection, buildOptions, options],
   );
 
+  const selectedOptions = selectedIds.map((id) =>
+    options.find((option) => option.value === id),
+  );
+  const multiple = selectedIds.length > 1;
+
+  function handleToggle(id: string) {
+    const next = selectedIds.includes(id)
+      ? selectedIds.filter((selected) => selected !== id)
+      : [...selectedIds, id];
+    if (allowEmpty || next.length) onChange(instructorValue(next));
+  }
+
   return (
     <SelectDropdown
-      value={value}
-      onChange={onChange}
+      value={selectedIds[0] ?? ""}
+      onChange={(id) => onChange(id || null)}
+      multiSelect={{ values: selectedIds, onToggle: handleToggle }}
       options={menuOptions}
-      triggerOption={options.find((option) => option.value === value)}
+      triggerOption={selectedOptions[0]}
+      triggerContent={
+        multiple ? (
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
+            {selectedIds.map((id, index) => {
+              const option = selectedOptions[index];
+              return (
+                <span key={id} className="flex min-w-0 items-center gap-1.5">
+                  {option?.startAdornment}
+                  <span
+                    data-select-value
+                    className="wrap-anywhere whitespace-normal"
+                  >
+                    {option?.label ?? id}
+                  </span>
+                </span>
+              );
+            })}
+          </span>
+        ) : undefined
+      }
       onOpenChange={setPickerOpen}
       placeholder={placeholder ?? t`Instructor`}
       searchable
       matchTriggerWidth={matchTriggerWidth}
       showHintOnTrigger={showHintOnTrigger}
       className={cn("w-full min-w-0", className)}
-      triggerClassName={cn("btn-sm w-full justify-between", triggerClassName)}
+      triggerClassName={cn(
+        "btn-sm w-full justify-between",
+        multiple && "h-auto py-1.5",
+        triggerClassName,
+      )}
       menuClassName={cn("min-w-[min(100vw-2rem,22rem)]", menuClassName)}
     />
   );

@@ -230,6 +230,14 @@ describe("EditClassModal session windows", () => {
       expect(updated.components[0].sessions![1].weekly_pattern).toEqual([]);
       expect(
         updated.components[0].sessions![1].dates_pattern?.map(
+          (row) => row.instructor,
+        ),
+      ).toEqual([
+        ["T1", "T2"],
+        ["T1", "T2"],
+      ]);
+      expect(
+        updated.components[0].sessions![1].dates_pattern?.map(
           (occurrence) => occurrence.date,
         ),
       ).toEqual(["2026-09-22", "2026-09-29"]);

@@ -583,8 +583,8 @@ export function buildInstructorPickerOptions({
     );
 }
 
-/** Best free instructor for a slot: preferred/pool, green, preference-aware. */
-export function suggestBestInstructorId({
+/** A nested pool entry can only be suggested as a complete team. */
+export function suggestBestInstructors({
   config,
   meetings,
   dates,
@@ -606,7 +606,7 @@ export function suggestBestInstructorId({
   courseInstructors?: CourseInstructor[] | null;
   instructorPool?: unknown[] | null;
   index?: MeetingPickerIndex | null;
-}): string | null {
+}): string | string[] | null {
   const startHhmm = String(start || "")
     .trim()
     .slice(0, 5);
@@ -630,19 +630,12 @@ export function suggestBestInstructorId({
     preferredIds.push(id);
   }
 
-  const poolIdSet = new Set<string>();
-  for (const entry of instructorPool ?? []) {
-    if (Array.isArray(entry)) {
-      for (const id of entry) {
-        const value = String(id || "").trim();
-        if (value) poolIdSet.add(value);
-      }
-      continue;
-    }
-    const value = String(entry || "").trim();
-    if (value) poolIdSet.add(value);
-  }
-
+  const teams = (instructorPool ?? []).map((entry) =>
+    (Array.isArray(entry) ? entry : [entry])
+      .map((id) => String(id || "").trim())
+      .filter(Boolean),
+  );
+  const poolIdSet = new Set(teams.flat());
   const candidateIds = [
     ...preferredIds,
     ...[...poolIdSet].filter((id) => !seenPreferred.has(id)),
@@ -687,5 +680,16 @@ export function suggestBestInstructorId({
       return a.label.localeCompare(b.label, "ru");
     });
 
-  return ranked[0]?.id ?? null;
+  if (!instructorPool?.some(Array.isArray)) return ranked[0]?.id ?? null;
+
+  const available = new Set(ranked.map(({ id }) => id));
+  for (const { id } of ranked) {
+    const team = teams.find(
+      (members) =>
+        members.includes(id) &&
+        members.every((member) => available.has(member)),
+    );
+    if (team) return team.length === 1 ? id : team;
+  }
+  return null;
 }

@@ -51,11 +51,12 @@ import {
   occurrenceExcludeRef,
   perGroupAudienceOptions,
   applySeriesScheduleToCourse,
+  instructorValue,
   resolveEndTimeForStart,
   weeklySlotExcludeRef,
 } from "./meetingEditUtils.ts";
 import { MeetingInstanceMetadata } from "./MeetingInstanceMetadata.tsx";
-import { suggestBestInstructorId } from "./instructorPickerOptions.ts";
+import { suggestBestInstructors } from "./instructorPickerOptions.ts";
 import type { MeetingPickerIndex } from "./meetingPickerIndex.ts";
 import { audienceSummaryHintProps } from "./audienceSummaryHints.ts";
 import { suggestBestRoomId } from "./roomPickerOptions.ts";
@@ -625,12 +626,7 @@ export function CreateClassModal({
         const slot = slots[draftIndex]!;
         const needRoom = !String(slot.room || "").trim();
         const needInstructor =
-          Boolean(selectedComponent) &&
-          !String(
-            Array.isArray(slot.instructor)
-              ? slot.instructor[0]
-              : slot.instructor || "",
-          ).trim();
+          Boolean(selectedComponent) && !instructorValue(slot.instructor);
         if (!needRoom && !needInstructor) return slots;
 
         const weekday = weekdayToKey(String(slot.weekday));
@@ -671,7 +667,7 @@ export function CreateClassModal({
           }
         }
         if (needInstructor && selectedComponent) {
-          const instructor = suggestBestInstructorId({
+          const instructor = suggestBestInstructors({
             config,
             meetings,
             dates: instructorSlots.map((slot) => slot.date),
@@ -701,12 +697,7 @@ export function CreateClassModal({
       const occurrence = items[draftIndex]!;
       const needRoom = !String(occurrence.room || "").trim();
       const needInstructor =
-        Boolean(selectedComponent) &&
-        !String(
-          Array.isArray(occurrence.instructor)
-            ? occurrence.instructor[0]
-            : occurrence.instructor || "",
-        ).trim();
+        Boolean(selectedComponent) && !instructorValue(occurrence.instructor);
       if (!needRoom && !needInstructor) return items;
 
       const date = String(occurrence.date || "").trim();
@@ -733,7 +724,7 @@ export function CreateClassModal({
         }
       }
       if (needInstructor && selectedComponent) {
-        const instructor = suggestBestInstructorId({
+        const instructor = suggestBestInstructors({
           config,
           meetings,
           dates: [date],

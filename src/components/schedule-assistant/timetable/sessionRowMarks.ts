@@ -14,8 +14,10 @@ import {
   type SessionRowFieldMarks,
   type SessionWindowValue,
 } from "./sessionSeriesRows.tsx";
-import { sessionActiveEqual } from "./meetingEditUtils.ts";
-import { instructorValue } from "./sessionSeriesValidation.ts";
+import {
+  sessionActiveEqual,
+  meetingInstructorsLabel,
+} from "./meetingEditUtils.ts";
 import type { MeetingOverrideField } from "./timetableViewerModel.ts";
 import { formatDisplayDate } from "./timetableViewerModel.ts";
 
@@ -47,7 +49,7 @@ export function normalizeOccurrence(occurrence: SchemaSessionOccurrence) {
     start_time: toUiTime(occurrence.start_time),
     end_time: toUiTime(occurrence.end_time),
     room: String(occurrence.room || "").trim() || null,
-    instructor: instructorValue(occurrence.instructor) || null,
+    instructor: meetingInstructorsLabel(occurrence.instructor) || null,
   };
 }
 
@@ -57,7 +59,7 @@ export function normalizeWeeklySlot(slot: SchemaWeeklyPatternSlot) {
     start_time: toUiTime(slot.start_time),
     end_time: toUiTime(slot.end_time),
     room: String(slot.room || "").trim() || null,
-    instructor: instructorValue(slot.instructor) || null,
+    instructor: meetingInstructorsLabel(slot.instructor) || null,
     alternation: slot.alternation ?? null,
     edits: slot.edits ?? null,
   };

@@ -74,7 +74,7 @@ import { EditClassModal } from "./EditClassModal.tsx";
 import { MeetingDetailPanel } from "./MeetingDetailPanel.tsx";
 import { InstructorDetailPanel } from "./InstructorDetailPanel.tsx";
 import type { TimetableViewConfig as SchemaScheduleConfig } from "./timetableViewTypes.ts";
-import { parseMeetingInstanceId } from "./meetingEditUtils.ts";
+import { instructorIds, parseMeetingInstanceId } from "./meetingEditUtils.ts";
 import {
   findProgramByNameOrCode,
   programSlotLabelForTermRow,
@@ -1336,10 +1336,9 @@ export function TimetableViewer(props: TimetableViewerProps) {
   ]);
 
   const placeGhostRoom = placeGhostPreview?.room?.trim() || "";
-  const placeGhostInstructor = placeGhostPreview?.instructor
-    ? instructorLabelById[placeGhostPreview.instructor] ||
-      placeGhostPreview.instructor
-    : "";
+  const placeGhostInstructor = instructorIds(placeGhostPreview?.instructor)
+    .map((id) => resolveInstructorLabel(id, instructorLabelById))
+    .join(" / ");
 
   useEffect(() => {
     if (!placeTargetKey) return;
@@ -3758,6 +3757,13 @@ const MeetingCard = memo(function MeetingCard({
   const instructorLabels = instructorNames.map((id) =>
     resolveInstructorLabel(id, instructorLabelById),
   );
+  const stackInstructors = !isWideCell && instructorNames.length > 1;
+  // Reserve space for the title, room and any off-grid time label.
+  const maxLines = hideClassTag ? 1 : m.off_grid ? 2 : 3;
+  const visibleInstructors = stackInstructors
+    ? instructorNames.slice(0, maxLines)
+    : instructorNames;
+  const hiddenCount = instructorNames.length - visibleInstructors.length;
 
   const meetingHighlightClass = clsx(
     isSelected &&
@@ -3836,29 +3842,46 @@ const MeetingCard = memo(function MeetingCard({
           )}
           title={instructorLabels.join(" / ")}
         >
-          <span className="inline-flex max-w-full flex-wrap items-center gap-1">
-            <span className={clsx("min-w-0", !isWideCell && "truncate")}>
-              {instructorNames.length
-                ? instructorNames.map((name, idx) => {
-                    const label = instructorLabels[idx]!;
-                    return (
-                      <span key={name}>
-                        <span
-                          className="clickable inline cursor-pointer font-semibold text-[#4f5c6d] underline decoration-dotted decoration-2 underline-offset-2 hover:text-[#303a47] hover:decoration-solid"
-                          title={instructorDetailTooltip(label)}
-                          onClick={(ev) => {
-                            ev.stopPropagation();
-                            selectInstructorCell(name);
-                          }}
-                        >
-                          {label}
-                        </span>
-                        {idx < instructorNames.length - 1 ? " / " : null}
+          <span
+            className={cn(
+              "max-w-full",
+              stackInstructors &&
+                "flex w-full flex-col items-stretch gap-0 leading-[1.1]",
+            )}
+          >
+            {visibleInstructors.length
+              ? visibleInstructors.map((name, idx) => {
+                  const label = instructorLabels[idx]!;
+                  const last = idx === visibleInstructors.length - 1;
+                  return (
+                    <span
+                      key={name}
+                      className={cn("min-w-0", !isWideCell && "flex")}
+                    >
+                      <span
+                        className={cn(
+                          "clickable inline cursor-pointer font-semibold text-[#4f5c6d] underline decoration-dotted decoration-2 underline-offset-2 hover:text-[#303a47] hover:decoration-solid",
+                          !isWideCell && "truncate",
+                          stackInstructors && "no-underline hover:underline",
+                        )}
+                        title={instructorDetailTooltip(label)}
+                        onClick={(ev) => {
+                          ev.stopPropagation();
+                          selectInstructorCell(name);
+                        }}
+                      >
+                        {label}
                       </span>
-                    );
-                  })
-                : "-"}
-            </span>
+                      {!stackInstructors && !last ? " / " : null}
+                      {last && hiddenCount > 0 ? (
+                        <span className="ml-1 shrink-0 font-semibold">
+                          +{hiddenCount}
+                        </span>
+                      ) : null}
+                    </span>
+                  );
+                })
+              : "-"}
           </span>
         </div>
         <div

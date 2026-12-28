@@ -1861,12 +1861,12 @@ export interface components {
       id: string;
       /**
        * Name En
-       * @description English display name
+       * @description Full English display name, usually given name then family name (e.g. Alex Kim). Preserve preferred order.
        */
       name_en?: string | null;
       /**
        * Name Ru
-       * @description Russian display name
+       * @description Full Russian display name, usually family name, given name and optional patronymic (e.g. Ким Алексей Иванович).
        */
       name_ru?: string | null;
       /**
@@ -2461,9 +2461,15 @@ export interface components {
     PublicInstructor: {
       /** Id */
       id: string;
-      /** Name En */
+      /**
+       * Name En
+       * @description Full English display name, usually given name then family name (e.g. Alex Kim). Preserve preferred order.
+       */
       name_en?: string | null;
-      /** Name Ru */
+      /**
+       * Name Ru
+       * @description Full Russian display name, usually family name, given name and optional patronymic (e.g. Ким Алексей Иванович).
+       */
       name_ru?: string | null;
       /** Email */
       email?: string | null;

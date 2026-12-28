@@ -140,7 +140,11 @@ export function SelectDropdown<T extends string>({
   trailingOption,
   onOpenChange,
   triggerOption,
+  triggerContent,
+  multiSelect,
 }: {
+  triggerContent?: ReactNode;
+  multiSelect?: { values: T[]; onToggle: (value: T) => void };
   value: T | "";
   onChange: (value: T, context?: SelectDropdownChangeContext) => void;
   options: SelectDropdownOption<T>[];
@@ -221,7 +225,10 @@ export function SelectDropdown<T extends string>({
     const visible = searchable
       ? options.filter(
           (option) =>
-            hasQuery || !option.requireSearch || option.value === value,
+            hasQuery ||
+            !option.requireSearch ||
+            option.value === value ||
+            multiSelect?.values.includes(option.value),
         )
       : options;
     const filtered = searchable
@@ -229,7 +236,7 @@ export function SelectDropdown<T extends string>({
       : visible;
     if (!resolvedTrailing) return filtered;
     return filtered.filter((option) => option.value !== resolvedTrailing.value);
-  }, [options, resolvedTrailing, searchQuery, searchable, value]);
+  }, [options, resolvedTrailing, searchQuery, searchable, value, multiSelect]);
 
   /** Matched presets + trailing (always last when present). */
   const filteredOptions = useMemo(() => {
@@ -270,12 +277,17 @@ export function SelectDropdown<T extends string>({
     searchable && open ? (highlightedIndex ?? firstEnabledIndex) : null;
 
   const selectOption = useCallback(
-    (optionValue: T) => {
+    (optionValue: T, toggle = false) => {
       if (isOptionDisabled?.(optionValue)) return;
+      if (toggle && multiSelect && optionValue) {
+        multiSelect.onToggle(optionValue);
+        searchInputRef.current?.focus();
+        return;
+      }
       onChange(optionValue, { searchQuery });
       handleOpenChange(false);
     },
-    [handleOpenChange, isOptionDisabled, onChange, searchQuery],
+    [handleOpenChange, isOptionDisabled, onChange, searchQuery, multiSelect],
   );
 
   useEffect(() => {
@@ -372,20 +384,22 @@ export function SelectDropdown<T extends string>({
         )}
         {...getReferenceProps()}
       >
-        <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-1.5">
-            {currentOption?.startAdornment}
-            <span className="-my-1 min-w-0 truncate py-1">
-              <OptionLabel
-                label={currentOption?.label ?? placeholder}
-                hint={showHintOnTrigger ? currentOption?.hint : undefined}
-                muted={!value}
-                truncate
-              />
+        {triggerContent ?? (
+          <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
+            <span className="flex min-w-0 items-center gap-1.5">
+              {currentOption?.startAdornment}
+              <span className="-my-1 min-w-0 truncate py-1">
+                <OptionLabel
+                  label={currentOption?.label ?? placeholder}
+                  hint={showHintOnTrigger ? currentOption?.hint : undefined}
+                  muted={!value}
+                  truncate
+                />
+              </span>
             </span>
+            {currentOption?.endAdornment}
           </span>
-          {currentOption?.endAdornment}
-        </span>
+        )}
         <span className="icon-[material-symbols--expand-more] shrink-0 text-base" />
       </button>
 
@@ -417,6 +431,9 @@ export function SelectDropdown<T extends string>({
               <ul className="min-h-0 flex-1 overflow-y-auto p-1">
                 {matchedOptions.map((option, index) => {
                   const disabled = isOptionDisabled?.(option.value) ?? false;
+                  const selected =
+                    value === option.value ||
+                    multiSelect?.values.includes(option.value);
                   const highlighted =
                     searchable && activeHighlightedIndex === index;
                   return (
@@ -430,13 +447,13 @@ export function SelectDropdown<T extends string>({
                           "hover:bg-base-200 w-full rounded-md px-2 py-1.5 text-left text-sm",
                           highlighted &&
                             "bg-primary/12 ring-primary ring-2 ring-inset",
-                          value === option.value && "font-semibold",
+                          selected && "font-semibold",
                           disabled && "cursor-not-allowed opacity-50",
                         )}
                         disabled={disabled}
-                        onClick={() => {
+                        onClick={(event) => {
                           if (disabled) return;
-                          selectOption(option.value);
+                          selectOption(option.value, event.ctrlKey);
                         }}
                       >
                         <span className="flex w-full items-center justify-between gap-2">

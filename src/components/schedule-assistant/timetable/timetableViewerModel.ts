@@ -356,7 +356,7 @@ const editLookupByWeekCache = new WeakMap<
   { startingDay: Weekday; map: Map<string, SchemaWeeklyPatternSlotEdit> }
 >();
 
-function instructorKey(value: string | string[] | null | undefined) {
+export function instructorKey(value: string | string[] | null | undefined) {
   const list = typeof value === "string" ? [value] : value || [];
   return list
     .map((item) => String(item).trim())

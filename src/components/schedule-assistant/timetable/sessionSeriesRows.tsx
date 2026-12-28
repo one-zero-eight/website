@@ -37,7 +37,6 @@ import {
   resolveWeeklyMeetingFields,
   type Meeting,
 } from "@/components/schedule-assistant/timetable/timetableViewerModel.ts";
-import { instructorValue } from "@/components/schedule-assistant/timetable/sessionSeriesValidation.ts";
 import { SessionEventCard } from "@/components/schedule-assistant/timetable/SessionEventCard.tsx";
 import { cn } from "@/lib/ui/cn";
 import { i18n } from "@lingui/core";
@@ -1099,7 +1098,7 @@ export function WeeklySlotRow({
               meetings={meetings}
               meetingIndex={meetingIndex}
               extraMeetings={extraMeetings}
-              value={instructorValue(slot.instructor)}
+              value={slot.instructor}
               weekday={weekdayKey}
               weeklySlot={slot}
               active={resolvedActive}
@@ -1255,7 +1254,7 @@ export function OccurrenceRow({
               meetings={meetings}
               meetingIndex={meetingIndex}
               extraMeetings={extraMeetings}
-              value={instructorValue(occurrence.instructor)}
+              value={occurrence.instructor}
               weekday={weekdayKey}
               date={occurrence.date || undefined}
               start={start}

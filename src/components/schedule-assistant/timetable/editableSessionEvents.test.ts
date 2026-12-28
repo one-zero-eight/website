@@ -56,6 +56,37 @@ function testConfig(): SchemaScheduleConfig {
   };
 }
 
+it("round-trips co-teacher changes and clearing a single date without changing the weekly team", () => {
+  const config = testConfig();
+  const slot = {
+    weekday: Weekday.MONDAY,
+    start_time: "09:00:00",
+    end_time: "10:30:00",
+    instructor: ["a", "b"],
+  };
+  const expand = (weeklySlots: SchemaWeeklyPatternSlot[]) =>
+    expandWeeklySlotsToEvents({ config, weeklySlots, audienceTokens: [] });
+  const events = expand([slot]);
+  const changed = patchEditableEvents(events, [events[0]!.key], {
+    instructor: ["a", "c"],
+  });
+  const cleared = patchEditableEvents(changed, [events[1]!.key], {
+    instructor: null,
+  });
+  const saved = serializeWeeklyEventsToSlots({
+    config,
+    originalSlots: [slot],
+    events: cleared,
+  });
+  expect(saved[0]!.instructor).toEqual(["a", "b"]);
+  expect(saved[0]!.edits).toHaveLength(2);
+  expect(
+    expand(saved)
+      .slice(0, 3)
+      .map((event) => event.instructor),
+  ).toEqual([["a", "c"], null, ["a", "b"]]);
+});
+
 describe("course notes", () => {
   const slot: SchemaWeeklyPatternSlot = {
     weekday: Weekday.MONDAY,

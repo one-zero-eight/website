@@ -19,6 +19,7 @@ import type { MeetingRef } from "./meetingEditUtils.ts";
 import {
   buildInstructorPickerOptions,
   instructorAvailabilityForSlot,
+  suggestBestInstructors,
 } from "./instructorPickerOptions.ts";
 import {
   buildRoomPickerOptions,
@@ -112,6 +113,27 @@ function meeting(date: string, overrides: Partial<Meeting> = {}): Meeting {
 }
 
 describe("picker schedule", () => {
+  it("only suggests a co-teaching team when all members are free", () => {
+    const options = {
+      config,
+      dates: ["2026-09-11"],
+      start: "16:00",
+      end: "17:30",
+      weekday: "Fri" as const,
+      instructorPool: [["A", "B"]],
+    };
+    expect(suggestBestInstructors({ ...options, meetings: [] })).toEqual([
+      "A",
+      "B",
+    ]);
+    expect(
+      suggestBestInstructors({
+        ...options,
+        meetings: [meeting("2026-09-11", { instructors: ["B"] })],
+      }),
+    ).toBeNull();
+  });
+
   it("preserves every co-instructor in sibling drafts, including weekly edits", () => {
     const occurrences = draftMeetingsFromOccurrences(
       [

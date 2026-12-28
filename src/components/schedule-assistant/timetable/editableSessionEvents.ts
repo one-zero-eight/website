@@ -14,14 +14,15 @@ import { dayKey, findEditForMeetingDate } from "./timetableViewerModel.ts";
 
 import {
   applySeriesScheduleToCourse,
+  instructorValue as normalizeInstructor,
   normalizeTypedHhmm,
   parseMeetingInstanceId,
   resolveEndTimeForStart,
   type MeetingRef,
 } from "./meetingEditUtils.ts";
-import { instructorValue } from "./sessionSeriesValidation.ts";
 import { activeWeeklySlotDates } from "./timetableViewerModel.ts";
 import {
+  instructorKey,
   resolveWeeklyMeetingFields,
   weekStartForDate,
   type Meeting,
@@ -47,7 +48,7 @@ export type EditableSessionEvent = {
   start_time: string;
   end_time: string;
   room: string | null;
-  instructor: string | null;
+  instructor: string | string[] | null;
   cancelled: boolean;
   weeklyBase?: Pick<
     EditableSessionEvent,
@@ -60,7 +61,7 @@ export type EditableSessionEventPatch = {
   start_time?: string;
   end_time?: string;
   room?: string | null;
-  instructor?: string | null;
+  instructor?: string | string[] | null;
   cancelled?: boolean;
 };
 
@@ -86,18 +87,11 @@ function nextOccurrenceDraftId() {
   return `new-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-function normalizeInstructor(
-  value: string | string[] | null | undefined,
-): string | null {
-  const first = instructorValue(value);
-  return first || null;
-}
-
 function instructorsEqual(
   a: string | string[] | null | undefined,
   b: string | string[] | null | undefined,
 ) {
-  return normalizeInstructor(a) === normalizeInstructor(b);
+  return instructorKey(a) === instructorKey(b);
 }
 
 function timesEqual(
@@ -428,7 +422,8 @@ function buildWeeklyEditFromEvent(
     edit.room = event.room;
   }
   if (!instructorsEqual(event.instructor, slot.instructor)) {
-    edit.instructor = event.instructor;
+    // null inherits the weekly instructors; an empty list clears this date.
+    edit.instructor = event.instructor ?? [];
   }
   return edit;
 }

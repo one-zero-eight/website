@@ -129,7 +129,7 @@ export type MeetingOriginalValues = {
   endTime: string;
   weekday: TermWeekdayKey;
   date: string;
-  instructor: string;
+  instructor: string | string[];
   audience: string[];
 };
 
@@ -297,17 +297,13 @@ export function meetingEditOriginalValues(
   component: { audience?: string[]; per_group?: boolean } | null | undefined,
   series: { audience?: string[] } | null | undefined,
 ): MeetingOriginalValues {
-  const instructors =
-    typeof meeting.instructors === "string"
-      ? meeting.instructors
-      : meeting.instructors?.[0] || "";
   return {
     room: String(meeting.room || "").trim(),
     time: String(meeting.start || "").slice(0, 5),
     endTime: String(meeting.end || "").slice(0, 5),
     weekday: currentMeetingWeekday(meeting),
     date: String(meeting.date || "").trim(),
-    instructor: String(instructors || "").trim(),
+    instructor: instructorValue(meeting.instructors) ?? "",
     audience: resolveMeetingAudienceTokens(component, series, meeting.groups),
   };
 }
@@ -345,17 +341,13 @@ export function perGroupAudienceOptions(
 }
 
 export function meetingOriginalValues(meeting: Meeting): MeetingOriginalValues {
-  const instructors =
-    typeof meeting.instructors === "string"
-      ? meeting.instructors
-      : meeting.instructors?.[0] || "";
   return {
     room: String(meeting.room || "").trim(),
     time: String(meeting.start || "").slice(0, 5),
     endTime: String(meeting.end || "").slice(0, 5),
     weekday: currentMeetingWeekday(meeting),
     date: String(meeting.date || "").trim(),
-    instructor: String(instructors || "").trim(),
+    instructor: instructorValue(meeting.instructors) ?? "",
     audience: [...(meeting.groups || [])].sort((a, b) =>
       a.localeCompare(b, "ru"),
     ),
@@ -968,6 +960,18 @@ export function applyMeetingEditToCourse(
   return applyMeetingEditsToCourse(course, ref, meeting, config, scope, edits);
 }
 
+export function instructorIds(
+  value: string | string[] | null | undefined,
+): string[] {
+  const ids = Array.isArray(value) ? value : value ? [value] : [];
+  return [...new Set(ids.map((id) => id.trim()).filter(Boolean))];
+}
+
+export function instructorValue(value: string | string[] | null | undefined) {
+  const ids = instructorIds(value);
+  return ids.length > 1 ? ids : (ids[0] ?? null);
+}
+
 export function meetingInstructorsLabel(
   instructors: string | string[] | null | undefined,
 ) {
@@ -1127,16 +1131,13 @@ export function meetingPatternBaseValues(
   slot: SchemaWeeklyPatternSlot,
 ): MeetingOriginalValues {
   const weekday = weeklyPatternDayKey(String(slot.weekday));
-  const instructor = Array.isArray(slot.instructor)
-    ? slot.instructor[0]
-    : slot.instructor;
   return {
     room: String(slot.room ?? "").trim(),
     time: String(slot.start_time).slice(0, 5),
     endTime: String(slot.end_time).slice(0, 5),
     weekday: (weekday || "Mon") as TermWeekdayKey,
     date: "",
-    instructor: String(instructor ?? "").trim(),
+    instructor: instructorValue(slot.instructor) ?? "",
     audience: [],
   };
 }
