@@ -1,4 +1,6 @@
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
+import { $scheduleAssistant } from "@/api/schedule-assistant";
+import type { SchemaScheduleConfig } from "@/api/schedule-assistant/types.ts";
 import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import type { ConfigLoadResult } from "@/components/schedule-assistant/settings/ConfigLoadModal.tsx";
 import {
@@ -8,10 +10,24 @@ import {
 import { ConfigLoadModal } from "@/components/schedule-assistant/settings/ConfigLoadModal.tsx";
 import { SemesterDetails } from "@/components/schedule-assistant/settings/SettingsSidebarDetails.tsx";
 import { TermsManager } from "@/components/schedule-assistant/terms/TermsManager.tsx";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { stringify } from "yaml";
 
+function downloadConfig(config: SchemaScheduleConfig, filename: string) {
+  const blob = new Blob([stringify(config)], {
+    type: "application/x-yaml;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export function SemesterTabContent() {
+  const queryClient = useQueryClient();
   const termId = useTermId();
   const { config } = useConfig();
   const { mutateAsync: uploadConfigYaml, isPending: isUploading } =
@@ -21,14 +37,30 @@ export function SemesterTabContent() {
   async function loadConfigFiles(
     configFile: File | null,
   ): Promise<ConfigLoadResult> {
+    if (!configFile) {
+      return { ok: false, message: "Выберите файл config.yaml." };
+    }
+    const params = { path: { term_id: termId } };
     try {
-      if (!configFile) {
-        return { ok: false, message: "Выберите файл config.yaml." };
-      }
-      await uploadConfigYaml({
-        params: { path: { term_id: termId } },
-        body: await configFile.text(),
+      const currentConfig = await queryClient.fetchQuery({
+        ...$scheduleAssistant.queryOptions(
+          "get",
+          "/terms/{term_id}/schedule-config/",
+          { params },
+        ),
+        staleTime: 0,
       });
+      const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+      downloadConfig(currentConfig, `config-${termId}-${timestamp}.yaml`);
+    } catch (e: unknown) {
+      return {
+        ok: false,
+        message: `Не удалось создать резервную копию. Загрузка отменена: ${formatApiErrorMessage(e)}`,
+      };
+    }
+
+    try {
+      await uploadConfigYaml({ params, body: await configFile.text() });
       return { ok: true };
     } catch (e: unknown) {
       return {
@@ -36,18 +68,6 @@ export function SemesterTabContent() {
         message: `Ошибка загрузки YAML: ${formatApiErrorMessage(e)}`,
       };
     }
-  }
-
-  function exportConfig() {
-    if (!config) return;
-    const text = stringify(config);
-    const blob = new Blob([text], { type: "application/x-yaml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "config.yaml";
-    a.click();
-    URL.revokeObjectURL(url);
   }
 
   return (
@@ -73,7 +93,7 @@ export function SemesterTabContent() {
               type="button"
               className="btn btn-outline btn-secondary btn-sm"
               disabled={!config}
-              onClick={exportConfig}
+              onClick={() => config && downloadConfig(config, "config.yaml")}
             >
               Выгрузить конфигурацию
             </button>

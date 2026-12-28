@@ -131,6 +131,10 @@ export function ConfigLoadModal({
                     {loadError}
                   </div>
                 ) : null}
+                <p className="text-base-content/70 text-sm">
+                  Перед заменой конфигурации браузер начнёт скачивание резервной
+                  копии текущего семестра в формате YAML.
+                </p>
                 <label className="form-control min-w-0 gap-1.5">
                   <span className="label-text text-base-content/70 text-xs font-medium tracking-wide uppercase">
                     Config YAML
