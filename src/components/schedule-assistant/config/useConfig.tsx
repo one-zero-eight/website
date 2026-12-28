@@ -1,6 +1,7 @@
 import { $scheduleAssistant } from "@/api/schedule-assistant";
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import type {
+  SchemaDateRange,
   SchemaCourseConfig,
   SchemaInstructor,
   SchemaRoom,
@@ -55,6 +56,32 @@ function useScheduleConfigInvalidation() {
   return useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ["scheduleAssistant"] });
   }, [queryClient]);
+}
+
+const placementPath = "/terms/{term_id}/schedule/placement-status";
+
+export function usePlacementStatus(
+  range?: SchemaDateRange | null,
+  enabled = true,
+) {
+  const termId = useTermId();
+  return $scheduleAssistant.useQuery(
+    "get",
+    placementPath,
+    { params: { path: { term_id: termId }, query: range ?? undefined } },
+    { enabled, staleTime: 30_000 },
+  );
+}
+
+function useInvalidatePlacement() {
+  const client = useQueryClient();
+  const termId = useTermId();
+  return () =>
+    client.invalidateQueries({
+      queryKey: $scheduleAssistant.queryOptions("get", placementPath, {
+        params: { path: { term_id: termId } },
+      }).queryKey,
+    });
 }
 
 function coursesQueryKey(termId: string) {
@@ -478,6 +505,7 @@ export function useDeleteInstructorMutation() {
 }
 
 export function useCreateCourseMutation() {
+  const invalidatePlacement = useInvalidatePlacement();
   const writeCourses = useCoursesCacheWrite();
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
@@ -486,6 +514,7 @@ export function useCreateCourseMutation() {
     {
       onSuccess: (saved) => {
         writeCourses((prev) => (prev ? [...prev, saved] : [saved]));
+        void invalidatePlacement();
       },
       onError,
     },
@@ -493,6 +522,7 @@ export function useCreateCourseMutation() {
 }
 
 export function useUpdateCourseMutation() {
+  const invalidatePlacement = useInvalidatePlacement();
   const queryClient = useQueryClient();
   const termId = useTermId();
   const writeCourses = useCoursesCacheWrite();
@@ -524,12 +554,14 @@ export function useUpdateCourseMutation() {
         // Always merge the server course. Skipping this left the UI stuck when
         // the optimistic write was cancelled/raced and never rebuilt meetings.
         writeCourses((prev) => replaceCourseInList(prev, pathName, saved));
+        void invalidatePlacement();
       },
     },
   );
 }
 
 export function useDeleteCourseMutation() {
+  const invalidatePlacement = useInvalidatePlacement();
   const writeCourses = useCoursesCacheWrite();
   const onError = useScheduleConfigMutationToast();
   return $scheduleAssistant.useMutation(
@@ -541,6 +573,7 @@ export function useDeleteCourseMutation() {
         writeCourses((prev) =>
           (prev ?? []).filter((course) => course.name !== pathName),
         );
+        void invalidatePlacement();
       },
       onError,
     },

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   Weekday,
-  type SchemaComponent,
+  PlacementStatus,
   type SchemaDateRange,
   type SchemaScheduleConfig,
   type SchemaTermPeriod,
@@ -18,7 +18,7 @@ import { buildMeetings, buildWeeks } from "./timetableViewerModel.ts";
 import { buildCalendarGrid } from "./timetableCalendarModel.ts";
 import {
   buildUnarrangedComponentGroups,
-  buildUnarrangedLessons,
+  flattenUnarrangedGroups,
 } from "./unarrangedLessons.ts";
 
 const first: SchemaDateRange = {
@@ -144,26 +144,6 @@ function configFor(): SchemaScheduleConfig {
   } as unknown as SchemaScheduleConfig;
 }
 
-function groupsFor(
-  config: SchemaScheduleConfig,
-  active?: SchemaDateRange | null,
-) {
-  return buildUnarrangedComponentGroups(
-    config.courses ?? [],
-    config,
-    { sectionCode: "core" },
-    {},
-    active,
-  );
-}
-
-function setComponent(
-  config: SchemaScheduleConfig,
-  component: SchemaComponent,
-) {
-  config.courses![1].components = [component];
-}
-
 describe("timetable block helpers", () => {
   it("includes empty weeks throughout term and program windows", () => {
     const config = configFor();
@@ -271,86 +251,53 @@ describe("timetable block helpers", () => {
   });
 });
 
-describe("block-specific unarranged lessons", () => {
-  it("does not let block one coverage hide an unplaced block two component", () => {
-    const config = configFor();
-    expect(groupsFor(config, first).map((group) => group.componentIdx)).toEqual(
-      [2],
-    );
-    const groups = groupsFor(config, second);
-    expect(groups.map((group) => group.componentIdx)).toEqual([1, 2]);
-    expect(groups.map((group) => group.componentStatus)).toEqual([
-      "empty",
-      "partial",
-    ]);
-    expect(groups.map((group) => group.sessions[0].progressHint)).toEqual([
-      "0/1",
-      "1/2",
-    ]);
-    expect(groups.map((group) => group.key)).toEqual(["1:1", "1:2"]);
-    expect(groups.every((group) => group.courseIdx === 1)).toBe(true);
-    expect(groups.map((group) => group.sessions[0].componentIdx)).toEqual([
-      1, 2,
-    ]);
-  });
+describe("unarranged lessons from server placement status", () => {
+  const covered = {
+    status: PlacementStatus.covered,
+    placed: 1,
+    required: 1,
+    by_group: {},
+  };
+  const empty = { ...covered, status: PlacementStatus.empty, placed: 0 };
+  const partial = { ...covered, status: PlacementStatus.partial, required: 2 };
 
-  it("forwards the selected window through the flattened lessons helper", () => {
+  it("uses server progress and retains indices across section filtering", () => {
     const config = configFor();
+    const groups = buildUnarrangedComponentGroups(
+      config.courses!,
+      config,
+      { Math: [covered, empty, partial] },
+      { sectionCode: "core" },
+    );
+    expect(groups.map((group) => group.key)).toEqual(["1:1", "1:2"]);
     expect(
-      buildUnarrangedLessons(
-        config.courses!,
-        config,
-        { sectionCode: "core" },
-        second,
-      ).map((item) => [item.componentIdx, item.status, item.progressHint]),
+      flattenUnarrangedGroups(groups).map((item) => [
+        item.componentIdx,
+        item.status,
+        item.progressHint,
+      ]),
     ).toEqual([
       [1, "empty", "0/1"],
       [2, "partial", "1/2"],
     ]);
   });
 
-  it("evaluates each per-group bucket in the selected window", () => {
+  it("lists only missing groups and does not infer status from the cached sessions", () => {
     const config = configFor();
-    setComponent(config, {
-      ...config.courses![1].components[1],
-      per_group: true,
-      audience: ["G1", "G2"],
-      sessions: [
-        { audience: ["G1"], active: first, weekly_pattern: [slot] },
-        { audience: ["G2"], active: second, weekly_pattern: [slot] },
-      ],
+    const course = config.courses![1];
+    course.components = [
+      { ...course.components[0], per_group: true, audience: ["G1", "G2"] },
+    ];
+    const groups = buildUnarrangedComponentGroups(config.courses!, config, {
+      Math: [{ ...partial, by_group: { G1: empty, G2: covered } }],
     });
-    for (const [active, missingGroup] of [
-      [first, "G2"],
-      [second, "G1"],
-    ] as const) {
-      const groups = groupsFor(config, active);
-      expect(groups).toHaveLength(1);
-      expect(groups[0].componentStatus).toBe("partial");
-      expect(groups[0].sessions).toHaveLength(1);
-      expect(groups[0].sessions[0]).toMatchObject({
-        groupIds: [missingGroup],
-        status: "empty",
-        progressHint: "0/1",
-      });
-    }
-  });
-
-  it("keeps semester targets and occurrence counts global across split windows", () => {
-    const config = configFor();
-    setComponent(config, {
-      ...config.courses![1].components[0],
-      per_week: null,
-      per_semester: 6,
+    expect(groups).toHaveLength(1);
+    expect(groups[0].componentStatus).toBe("partial");
+    expect(groups[0].sessions).toHaveLength(1);
+    expect(groups[0].sessions[0]).toMatchObject({
+      groupIds: ["G1"],
+      status: "empty",
+      progressHint: "0/1",
     });
-    for (const active of [first, second, null]) {
-      const groups = groupsFor(config, active);
-      expect(groups).toHaveLength(1);
-      expect(groups[0].componentStatus).toBe("partial");
-      expect(groups[0].sessions[0].progressHint).toBe("5/6");
-    }
-    config.courses![1].components[0].per_semester = 5;
-    expect(groupsFor(config, first)).toEqual([]);
-    expect(groupsFor(config, second)).toEqual([]);
   });
 });

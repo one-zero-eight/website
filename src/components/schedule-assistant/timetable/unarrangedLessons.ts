@@ -1,7 +1,7 @@
 import type {
   SchemaComponent,
   SchemaCourseConfig,
-  SchemaDateRange,
+  SchemaPlacementProgress,
   SchemaScheduleConfig,
 } from "@/api/schedule-assistant/types.ts";
 import { i18n } from "@lingui/core";
@@ -15,8 +15,7 @@ import {
   minimizeAudienceTokens,
 } from "./audienceSelectorTree.ts";
 import {
-  componentProgressHint,
-  componentScheduleStatus,
+  type PlacementMap,
   componentScheduleStatusLabel,
   expandedAudience,
   type ComponentScheduleStatus,
@@ -90,11 +89,10 @@ function buildSessionItem(params: {
   componentIdx: number;
   audience: string[];
   groupIds: string[];
-  status: ComponentScheduleStatus;
+  progress: SchemaPlacementProgress;
   config: SchemaScheduleConfig;
-  active?: SchemaDateRange | null;
 }): UnarrangedLessonItem | null {
-  if (params.status === "covered") return null;
+  if (params.progress.status === "covered") return null;
   if (!params.audience.length) return null;
 
   const shortName = courseTitle(params.course);
@@ -104,17 +102,8 @@ function buildSessionItem(params: {
     params.config,
     params.audience,
   );
-  const focusGroupId =
-    params.component.per_group && params.groupIds.length === 1
-      ? params.groupIds[0]
-      : undefined;
-  const progressHint = componentProgressHint(
-    params.component,
-    params.config,
-    params.course.section_code,
-    focusGroupId,
-    params.active,
-  );
+  const { placed, required } = params.progress;
+  const progressHint = required == null ? "" : `${placed}/${required}`;
   const key = `${params.courseIdx}:${params.componentIdx}:${params.audience.join("|")}`;
   const sessionLabel = audienceLabel ? `${label} · ${audienceLabel}` : label;
 
@@ -130,8 +119,8 @@ function buildSessionItem(params: {
     perGroup: Boolean(params.component.per_group),
     audience: params.audience,
     groupIds: params.groupIds,
-    status: params.status,
-    statusLabel: componentScheduleStatusLabel(params.status),
+    status: params.progress.status,
+    statusLabel: componentScheduleStatusLabel(params.progress.status),
     progressHint,
     audienceLabel,
     searchText: [
@@ -149,76 +138,14 @@ function buildSessionItem(params: {
   };
 }
 
-function sessionBucketsForComponent(
-  course: SchemaCourseConfig,
-  courseIdx: number,
-  component: SchemaComponent,
-  componentIdx: number,
-  config: SchemaScheduleConfig,
-  focusGroupId?: string,
-  active?: SchemaDateRange | null,
-): UnarrangedLessonItem[] {
-  const sectionCode = course.section_code;
-  const tree = buildAudienceSelectorTree(config, { sectionCode });
-  const pool = expandedAudience(config, component.audience || []);
-  const sessions: UnarrangedLessonItem[] = [];
-
-  if (component.per_group) {
-    for (const groupId of pool) {
-      const status = componentScheduleStatus(
-        component,
-        config,
-        sectionCode,
-        groupId,
-        active,
-      );
-      const item = buildSessionItem({
-        course,
-        courseIdx,
-        component,
-        componentIdx,
-        audience: minimizeAudienceTokens([groupId], tree),
-        groupIds: [groupId],
-        status,
-        config,
-        active,
-      });
-      if (item) sessions.push(item);
-    }
-    return sessions;
-  }
-
-  const status = componentScheduleStatus(
-    component,
-    config,
-    sectionCode,
-    focusGroupId,
-    active,
-  );
-  const item = buildSessionItem({
-    course,
-    courseIdx,
-    component,
-    componentIdx,
-    audience: minimizeAudienceTokens(component.audience || [], tree),
-    groupIds: pool,
-    status,
-    config,
-    active,
-  });
-  if (item) sessions.push(item);
-  return sessions;
-}
-
 export function buildUnarrangedComponentGroups(
   courses: SchemaCourseConfig[],
   config: SchemaScheduleConfig,
+  placements: PlacementMap,
   view?: CreateMeetingViewContext,
   instructorLabelById: Record<string, string> = {},
-  active?: SchemaDateRange | null,
 ): UnarrangedComponentGroup[] {
   const groups: UnarrangedComponentGroup[] = [];
-  const focusGroupId = view?.groupId;
 
   for (const [courseIdx, course] of courses.entries()) {
     if (view?.sectionCode && course.section_code !== view.sectionCode) {
@@ -228,29 +155,36 @@ export function buildUnarrangedComponentGroups(
     for (const [componentIdx, component] of (
       course.components || []
     ).entries()) {
-      const sessions = sessionBucketsForComponent(
-        course,
-        courseIdx,
-        component,
-        componentIdx,
-        config,
-        focusGroupId,
-        active,
-      ).sort((a, b) => {
+      const progress = placements[course.name]?.[componentIdx];
+      if (!progress || progress.status === "covered") continue;
+      const tree = buildAudienceSelectorTree(config, {
+        sectionCode: course.section_code,
+      });
+      const sessions: UnarrangedLessonItem[] = [];
+      const buckets = component.per_group
+        ? Object.entries(progress.by_group)
+        : [[null, progress] as const];
+      for (const [group, bucket] of buckets) {
+        const tokens = group ? [group] : (component.audience ?? []);
+        const item = buildSessionItem({
+          course,
+          courseIdx,
+          component,
+          componentIdx,
+          config,
+          progress: bucket,
+          audience: minimizeAudienceTokens(tokens, tree),
+          groupIds: expandedAudience(config, tokens),
+        });
+        if (item) sessions.push(item);
+      }
+      sessions.sort((a, b) => {
         if (a.status !== b.status) {
           return STATUS_RANK[a.status] - STATUS_RANK[b.status];
         }
         return a.audienceLabel.localeCompare(b.audienceLabel, i18n.locale);
       });
-      const componentStatus = componentScheduleStatus(
-        component,
-        config,
-        course.section_code,
-        focusGroupId,
-        active,
-      );
-      if (componentStatus === "covered" && !sessions.length) continue;
-
+      const componentStatus = progress.status;
       const label = componentLabel(course, component);
       const shortName = courseTitle(course);
       const tag = String(component.tag || "").trim() || "—";
@@ -300,18 +234,6 @@ export function flattenUnarrangedGroups(
   groups: UnarrangedComponentGroup[],
 ): UnarrangedLessonItem[] {
   return groups.flatMap((group) => group.sessions);
-}
-
-/** @deprecated Use buildUnarrangedComponentGroups + flattenUnarrangedGroups. */
-export function buildUnarrangedLessons(
-  courses: SchemaCourseConfig[],
-  config: SchemaScheduleConfig,
-  view?: CreateMeetingViewContext,
-  active?: SchemaDateRange | null,
-): UnarrangedLessonItem[] {
-  return flattenUnarrangedGroups(
-    buildUnarrangedComponentGroups(courses, config, view, undefined, active),
-  );
 }
 
 export function findUnarrangedLesson(

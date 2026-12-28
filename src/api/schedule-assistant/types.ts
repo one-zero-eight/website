@@ -394,6 +394,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/terms/{term_id}/schedule/placement-status": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Placement Status
+     * @description Progress by course name and component index, optionally within an inclusive teaching window.
+     */
+    get: operations["schedule_get_placement_status"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/terms/{term_id}/schedule/my-groups": {
     parameters: {
       query?: never;
@@ -1055,6 +1075,8 @@ export interface components {
             [key: string]: unknown;
           }[]
         | null;
+      /** Participant Emails */
+      participant_emails: string[];
       /**
        * Can Cancel
        * @default false
@@ -1394,6 +1416,18 @@ export interface components {
        * @description Concrete placed sessions when known (for example, summer electives from spreadsheet dates)
        */
       sessions?: components["schemas"]["ComponentSessionSeries"][] | null;
+    };
+    /** ComponentPlacement */
+    ComponentPlacement: {
+      status: components["schemas"]["PlacementStatus"];
+      /** Placed */
+      placed: number;
+      /** Required */
+      required: number | null;
+      /** By Group */
+      by_group: {
+        [key: string]: components["schemas"]["PlacementProgress"];
+      };
     };
     /**
      * ComponentSessionSeries
@@ -2293,6 +2327,19 @@ export interface components {
        */
       period: string;
     };
+    /** PlacementProgress */
+    PlacementProgress: {
+      status: components["schemas"]["PlacementStatus"];
+      /** Placed */
+      placed: number;
+      /** Required */
+      required: number | null;
+    };
+    /**
+     * PlacementStatus
+     * @enum {string}
+     */
+    PlacementStatus: PlacementStatus;
     /** PredefinedAliasesResponse */
     PredefinedAliasesResponse: {
       /** Event Groups */
@@ -3615,6 +3662,8 @@ export type SchemaCapacityIssue = components["schemas"]["CapacityIssue"];
 export type SchemaCheckParameters = components["schemas"]["CheckParameters"];
 export type SchemaCheckResults = components["schemas"]["CheckResults"];
 export type SchemaComponent = components["schemas"]["Component"];
+export type SchemaComponentPlacement =
+  components["schemas"]["ComponentPlacement"];
 export type SchemaComponentSessionSeries =
   components["schemas"]["ComponentSessionSeries"];
 export type SchemaConflictHit = components["schemas"]["ConflictHit"];
@@ -3674,6 +3723,8 @@ export type SchemaParseLocationStringResponse =
   components["schemas"]["ParseLocationStringResponse"];
 export type SchemaPerWeekIssue = components["schemas"]["PerWeekIssue"];
 export type SchemaPeriodRef = components["schemas"]["PeriodRef"];
+export type SchemaPlacementProgress =
+  components["schemas"]["PlacementProgress"];
 export type SchemaPredefinedAliasesResponse =
   components["schemas"]["PredefinedAliasesResponse"];
 export type SchemaPreferenceShareLinkResponse =
@@ -4497,6 +4548,42 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["PublicTimetable"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  schedule_get_placement_status: {
+    parameters: {
+      query?: {
+        start_date?: string | null;
+        end_date?: string | null;
+      };
+      header?: never;
+      path: {
+        term_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: components["schemas"]["ComponentPlacement"][];
+          };
         };
       };
       /** @description Validation Error */
@@ -5952,6 +6039,11 @@ export enum OutlookIssueIssue_type {
 }
 export enum PerWeekIssueIssue_type {
   per_week = "per_week",
+}
+export enum PlacementStatus {
+  empty = "empty",
+  partial = "partial",
+  covered = "covered",
 }
 export enum PublicSectionDefault_layoutAnyOf0 {
   groups = "groups",

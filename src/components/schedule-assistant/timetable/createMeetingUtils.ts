@@ -1,5 +1,6 @@
 import type {
   SchemaComponent,
+  SchemaComponentPlacement,
   SchemaComponentSessionSeries,
   SchemaCourseConfig,
   SchemaScheduleConfig,
@@ -24,15 +25,12 @@ import {
   timeOptionsForConfig,
 } from "./meetingEditUtils.ts";
 import { suggestBestInstructorId } from "./instructorPickerOptions.ts";
-import { resolveSessionWindow } from "./sessionWindows.ts";
 import type { MeetingPickerIndex } from "./meetingPickerIndex.ts";
 import { suggestBestRoomId } from "./roomPickerOptions.ts";
 import type { TimetableLayoutMode } from "./TimetableLayoutSelector.tsx";
 import type { Meeting, WeekRange } from "./timetableViewerModel.ts";
 import {
   activeWeeklySlotDates,
-  countWeeklyPatternSlotOccurrences,
-  dayKey,
   weekStartForDate,
 } from "./timetableViewerModel.ts";
 
@@ -63,7 +61,8 @@ export type CreateMeetingPreset = {
 
 export type CreatePlacement = "weekly" | "dates_pattern";
 
-export type ComponentScheduleStatus = "empty" | "partial" | "covered";
+export type PlacementMap = Record<string, SchemaComponentPlacement[]>;
+export type ComponentScheduleStatus = SchemaComponentPlacement["status"];
 
 export type CreateSeriesAction = "append" | "create";
 
@@ -159,167 +158,6 @@ export function expandedAudience(
       ),
     ),
   ].filter(Boolean);
-}
-
-function seriesCoversGroup(
-  component: SchemaComponent,
-  series: SchemaComponentSessionSeries,
-  config: SchemaScheduleConfig,
-  groupId: string,
-  sectionCode: string,
-) {
-  return expandedAudience(
-    config,
-    audienceForSeries(component, series, config, sectionCode),
-  ).includes(groupId);
-}
-
-function seriesAudienceMatches(
-  component: SchemaComponent,
-  series: SchemaComponentSessionSeries,
-  config: SchemaScheduleConfig,
-  sectionCode: string,
-  audience: string[],
-) {
-  return audienceTokensEquivalent(
-    config,
-    audienceForSeries(component, series, config, sectionCode),
-    audience,
-  );
-}
-
-/** Sessions whose expanded audience equals `audience`. */
-function sessionsMatchingAudience(
-  component: SchemaComponent,
-  config: SchemaScheduleConfig,
-  sectionCode: string,
-  audience: string[],
-) {
-  const target = expandedAudience(config, audience);
-  if (!target.length) return [];
-  return (component.sessions || []).filter((series) =>
-    seriesAudienceMatches(component, series, config, sectionCode, audience),
-  );
-}
-
-function relevantSessionsForProgress(
-  component: SchemaComponent,
-  config: SchemaScheduleConfig,
-  sectionCode: string,
-  focusGroupId?: string,
-) {
-  if (component.per_group && focusGroupId) {
-    return (component.sessions || []).filter((series) =>
-      seriesCoversGroup(component, series, config, focusGroupId, sectionCode),
-    );
-  }
-  if (!component.per_group) {
-    return sessionsMatchingAudience(
-      component,
-      config,
-      sectionCode,
-      component.audience || [],
-    );
-  }
-  return component.sessions || [];
-}
-
-function placementProgress(
-  component: SchemaComponent,
-  sessions: SchemaComponentSessionSeries[],
-  config: SchemaScheduleConfig,
-  active?: SchemaSessionActiveWindow | null,
-) {
-  const startingDay = config.term.starting_day ?? Weekday.MONDAY;
-  const countsByWeek = new Map<string, number>();
-  let placed = 0;
-
-  for (const series of sessions) {
-    const audience = series.audience?.length
-      ? series.audience
-      : (component.audience ?? []);
-    const window = resolveSessionWindow(config, audience, active);
-    if (!window) continue;
-    const withinWindow = (date: string) =>
-      date >= window.start_date && date <= window.end_date;
-    const addPlacement = (date: string) => {
-      if (!withinWindow(date)) return;
-      placed += 1;
-      const week = weekStartForDate(date, startingDay);
-      countsByWeek.set(week, (countsByWeek.get(week) ?? 0) + 1);
-    };
-
-    for (const slot of series.weekly_pattern ?? []) {
-      // Seed expected weeks from the requested window, not the series window.
-      // Disjoint blocks and alternating templates must not add their quotas.
-      for (const date of activeWeeklySlotDates(
-        config,
-        { ...slot, alternation: null },
-        audience,
-        active,
-      )) {
-        const week = weekStartForDate(date, startingDay);
-        if (!countsByWeek.has(week)) countsByWeek.set(week, 0);
-      }
-      // per_week counts configured templates in concurrent teaching weeks,
-      // independently of biweekly phase and one-off cancellations or moves.
-      for (const date of activeWeeklySlotDates(
-        config,
-        { ...slot, alternation: null },
-        audience,
-        series.active,
-      )) {
-        addPlacement(date);
-      }
-    }
-    for (const occurrence of series.dates_pattern ?? []) {
-      // Explicit dates remain concrete even when outside the stored active range.
-      const referenceSlot = {
-        weekday: termWeekdayKeyToWeekday(dayKey(occurrence.date)),
-        start_time: occurrence.start_time,
-        end_time: occurrence.end_time,
-      };
-      for (const date of activeWeeklySlotDates(
-        config,
-        referenceSlot,
-        audience,
-        active,
-      )) {
-        const week = weekStartForDate(date, startingDay);
-        if (!countsByWeek.has(week)) countsByWeek.set(week, 0);
-      }
-      addPlacement(occurrence.date);
-    }
-  }
-
-  return {
-    placed,
-    weekly: countsByWeek.size ? Math.min(...countsByWeek.values()) : 0,
-  };
-}
-
-function semesterOccurrenceCount(
-  component: SchemaComponent,
-  sessions: SchemaComponentSessionSeries[],
-  config: SchemaScheduleConfig,
-) {
-  return sessions.reduce((total, series) => {
-    const audienceTokens = series.audience?.length
-      ? series.audience
-      : (component.audience ?? []);
-    const weeklyOccurrences = (series.weekly_pattern ?? []).reduce(
-      (sum, slot) =>
-        sum +
-        countWeeklyPatternSlotOccurrences(
-          config,
-          slot,
-          audienceTokens,
-          series.active,
-        ),
-      0,
-    );
-    return total + weeklyOccurrences + (series.dates_pattern?.length ?? 0);
-  }, 0);
 }
 
 export function defaultAudienceForCreate(
@@ -516,58 +354,6 @@ export function previewCreateSeriesAction(
     : "create";
 }
 
-export function componentScheduleStatus(
-  component: SchemaComponent,
-  config: SchemaScheduleConfig,
-  sectionCode: string,
-  focusGroupId?: string,
-  active?: SchemaSessionActiveWindow | null,
-): ComponentScheduleStatus {
-  if (component.per_group && !focusGroupId) {
-    const pool = expandedAudience(config, component.audience || []);
-    if (pool.length) {
-      const statuses = pool.map((groupId) =>
-        componentScheduleStatus(
-          component,
-          config,
-          sectionCode,
-          groupId,
-          active,
-        ),
-      );
-      if (statuses.every((status) => status === "covered")) return "covered";
-      if (statuses.every((status) => status === "empty")) return "empty";
-      return "partial";
-    }
-  }
-
-  const relevant = relevantSessionsForProgress(
-    component,
-    config,
-    sectionCode,
-    focusGroupId,
-  );
-
-  const perWeek = component.per_week;
-  const perSemester = component.per_semester;
-  if (
-    !(perWeek != null && perWeek > 0) &&
-    perSemester != null &&
-    perSemester > 0
-  ) {
-    const placed = semesterOccurrenceCount(component, relevant, config);
-    if (!placed) return "empty";
-    return placed >= perSemester ? "covered" : "partial";
-  }
-
-  const progress = placementProgress(component, relevant, config, active);
-  if (!progress.placed) return "empty";
-  if (perWeek != null && perWeek > 0) {
-    return progress.weekly >= perWeek ? "covered" : "partial";
-  }
-  return "covered";
-}
-
 export function componentScheduleStatusLabel(
   status: ComponentScheduleStatus,
 ): string {
@@ -576,34 +362,10 @@ export function componentScheduleStatusLabel(
   return t`fully scheduled`;
 }
 
-/** Placed/target for a component, optionally scoped to one per_group audience. */
-export function componentProgressHint(
-  component: SchemaComponent,
-  config: SchemaScheduleConfig,
-  sectionCode: string,
-  focusGroupId?: string,
-  active?: SchemaSessionActiveWindow | null,
-): string {
-  const relevant = relevantSessionsForProgress(
-    component,
-    config,
-    sectionCode,
-    focusGroupId,
-  );
-
-  if (component.per_week != null) {
-    const { weekly } = placementProgress(component, relevant, config, active);
-    return `${weekly}/${component.per_week}`;
-  }
-  if (component.per_semester != null) {
-    return `${semesterOccurrenceCount(component, relevant, config)}/${component.per_semester}`;
-  }
-  return "";
-}
-
 export function courseComponentOptions(
   courses: SchemaCourseConfig[],
-  config?: SchemaScheduleConfig,
+  config: SchemaScheduleConfig,
+  placements: PlacementMap,
   view?: CreateMeetingViewContext,
   active?: SchemaSessionActiveWindow | null,
 ): CourseComponentCreateOption[] {
@@ -620,33 +382,26 @@ export function courseComponentOptions(
     ).entries()) {
       const tag = String(component.tag || "").trim() || "—";
       const perGroup = Boolean(component.per_group);
-      const status = config
-        ? componentScheduleStatus(
+      const progress = placements[course.name]?.[componentIdx];
+      if (!progress) continue;
+      const status = focusGroupId
+        ? (progress.by_group[focusGroupId] ?? progress).status
+        : progress.status;
+      const audience = defaultAudienceForCreate(
+        component,
+        config,
+        course.section_code,
+        focusGroupId,
+      );
+      const seriesAction = audience.length
+        ? previewCreateSeriesAction(
             component,
+            audience,
             config,
             course.section_code,
-            focusGroupId,
             active,
           )
-        : "empty";
-      const audience = config
-        ? defaultAudienceForCreate(
-            component,
-            config,
-            course.section_code,
-            focusGroupId,
-          )
-        : [];
-      const seriesAction =
-        config && audience.length
-          ? previewCreateSeriesAction(
-              component,
-              audience,
-              config,
-              course.section_code,
-              active,
-            )
-          : "create";
+        : "create";
       const statusLabel = componentScheduleStatusLabel(status);
       const modeLabel = perGroup ? t`by groups` : "";
 

@@ -1,6 +1,7 @@
 import {
   CommonCourseClassTags,
   InstructorSlotPreferenceLevel,
+  PlacementStatus,
   ReviewKind,
   RoomAttributeDefType,
   SectionConfigDefault_layoutAnyOf0,
@@ -392,6 +393,37 @@ export function scheduleAssistantHandlers(persona: Persona) {
     api.scheduleAssistant.get(
       "/terms/{term_id}/schedule-config/term",
       ({ response }) => moderatorOnly(response(200).json(term)),
+    ),
+    api.scheduleAssistant.get(
+      "/terms/{term_id}/schedule/placement-status",
+      ({ response }) => {
+        const covered = {
+          status: PlacementStatus.covered,
+          placed: 1,
+          required: 1,
+        };
+        const byGroup = Object.fromEntries(
+          allGroups.map((group) => [group, covered]),
+        );
+        return moderatorOnly(
+          response(200).json(
+            Object.fromEntries(
+              courses.map((course) => [
+                course.name,
+                [
+                  { ...covered, by_group: {} },
+                  {
+                    status: PlacementStatus.covered,
+                    placed: allGroups.length,
+                    required: allGroups.length,
+                    by_group: byGroup,
+                  },
+                ],
+              ]),
+            ),
+          ),
+        );
+      },
     ),
     api.scheduleAssistant.get(
       "/terms/{term_id}/schedule-config/courses",

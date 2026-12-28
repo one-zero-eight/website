@@ -17,6 +17,7 @@ import { ReturnToChecksLink } from "@/components/schedule-assistant/checks/Retur
 import {
   getScheduleSections,
   useConfig,
+  usePlacementStatus,
 } from "@/components/schedule-assistant/config/useConfig.tsx";
 import type { TermWeekdayKey } from "@/components/schedule-assistant/settings/weekdays.ts";
 import { useToast } from "@/components/toast";
@@ -66,6 +67,7 @@ import {
   type CreateMeetingCellContext,
   type CreateMeetingPreset,
   type CreateMeetingViewContext,
+  type PlacementMap,
   type PlacementResourceSuggestion,
 } from "./createMeetingUtils.ts";
 import { EditClassModal } from "./EditClassModal.tsx";
@@ -334,7 +336,12 @@ type TimetableViewerProps = {
   showDashboardBack?: boolean;
 } & (
   | { mode: "view"; config: SchemaScheduleConfig }
-  | { mode: "edit"; config: EditableScheduleConfig | null; termId: string }
+  | {
+      mode: "edit";
+      config: EditableScheduleConfig | null;
+      termId: string;
+      placements?: PlacementMap;
+    }
 );
 
 const EMPTY_PERSONAL_GROUPS: string[] = [];
@@ -1267,19 +1274,20 @@ export function TimetableViewer(props: TimetableViewerProps) {
     return { sectionCode };
   }, [activeTab, isUtilizationTab]);
 
-  const deferredCourses = useDeferredValue(config?.courses);
+  const placements = props.mode === "edit" ? props.placements : undefined;
   const unarrangedGroups = useMemo(() => {
-    if (!editConfig || isUtilizationTab || !deferredCourses) return [];
+    if (!editConfig || isUtilizationTab || !placements) return [];
     const courses = editConfig.courses ?? [];
     return buildUnarrangedComponentGroups(
       courses,
       editConfig,
+      placements,
       unarrangedViewContext,
       instructorLabelById,
     );
   }, [
     editConfig,
-    deferredCourses,
+    placements,
     instructorLabelById,
     isUtilizationTab,
     unarrangedViewContext,
@@ -1849,6 +1857,7 @@ export function TimetableViewer(props: TimetableViewerProps) {
                       placePending={placePending}
                       showUnarranged={
                         !!editConfig &&
+                        !!placements &&
                         !isUtilizationTab &&
                         layoutMode !== "compact_groups"
                       }
@@ -1880,6 +1889,7 @@ export function TimetableViewer(props: TimetableViewerProps) {
             placePending={placePending}
             showUnarranged={
               !!editConfig &&
+              !!placements &&
               !isUtilizationTab &&
               layoutMode !== "compact_groups"
             }
@@ -1911,6 +1921,7 @@ export function TimetableViewer(props: TimetableViewerProps) {
               placing={placePending}
               showUnarranged={
                 !!editConfig &&
+                !!placements &&
                 !isUtilizationTab &&
                 layoutMode !== "compact_groups"
               }
@@ -1964,16 +1975,26 @@ export function TimetableWorkspace({
 } = {}) {
   const { config } = useConfig();
   const termId = useTermId();
+  const placement = usePlacementStatus();
   return (
-    <TimetableViewer
-      mode="edit"
-      config={config}
-      termId={termId}
-      focusMeetingId={focusMeetingId}
-      onFocusMeetingHandled={onFocusMeetingHandled}
-      returnFromChecks={returnFromChecks}
-      sidebarAction="student"
-    />
+    <>
+      {placement.isError && (
+        <div className="alert alert-error">
+          {formatApiErrorMessage(placement.error)}
+        </div>
+      )}
+      {placement.isPending && <div className="skeleton h-2 w-full" />}
+      <TimetableViewer
+        mode="edit"
+        placements={placement.data}
+        config={config}
+        termId={termId}
+        focusMeetingId={focusMeetingId}
+        onFocusMeetingHandled={onFocusMeetingHandled}
+        returnFromChecks={returnFromChecks}
+        sidebarAction="student"
+      />
+    </>
   );
 }
 

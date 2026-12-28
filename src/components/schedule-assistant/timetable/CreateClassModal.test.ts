@@ -16,6 +16,11 @@ import { buildMeetings } from "./timetableViewerModel.ts";
 
 const mocks = vi.hoisted(() => ({
   courses: [] as SchemaCourseConfig[],
+  placement: vi.fn(() => ({
+    data: {
+      Math: [{ status: "covered", placed: 1, required: 1, by_group: {} }],
+    },
+  })),
   mutate: vi.fn(),
   showError: vi.fn(),
 }));
@@ -24,6 +29,7 @@ vi.mock("@/components/schedule-assistant/terms/TermContext.tsx", () => ({
 }));
 vi.mock("@/components/schedule-assistant/config/useConfig.tsx", () => ({
   useCoursesQuery: () => ({ data: mocks.courses }),
+  usePlacementStatus: mocks.placement,
   useUpdateCourseMutation: () => ({ mutate: mocks.mutate, isPending: false }),
 }));
 vi.mock("@/components/toast", () => ({
@@ -158,6 +164,7 @@ it("creates inside the default block without leaking same-audience sibling rows"
       ),
     );
     const editor = container.querySelector("[data-active]")!;
+    expect(mocks.placement).toHaveBeenCalledWith(second, true);
     expect(editor.getAttribute("data-active")).toBe(
       JSON.stringify(activeForPeriod("second")),
     );

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   Weekday,
+  PlacementStatus,
   type SchemaComponent,
   type SchemaCourseConfig,
   type SchemaDateRange,
@@ -9,8 +10,6 @@ import {
 } from "@/api/schedule-assistant/types.ts";
 import {
   applyCreateMeetingToCourse,
-  componentProgressHint,
-  componentScheduleStatus,
   courseComponentOptions,
   defaultCreatePlacement,
   findMatchingSessionSeries,
@@ -156,67 +155,45 @@ describe("window-aware create matching", () => {
       components: [component],
     } as SchemaCourseConfig;
     expect(
-      courseComponentOptions([course], config, undefined, second)[0],
+      courseComponentOptions(
+        [course],
+        config,
+        {
+          Math: [
+            {
+              status: PlacementStatus.empty,
+              placed: 0,
+              required: 1,
+              by_group: {},
+            },
+          ],
+        },
+        undefined,
+        second,
+      )[0],
     ).toMatchObject({ status: "empty", seriesAction: "create" });
     expect(
-      courseComponentOptions([course], config, undefined, first)[0],
+      courseComponentOptions(
+        [course],
+        config,
+        {
+          Math: [
+            {
+              status: PlacementStatus.covered,
+              placed: 1,
+              required: 1,
+              by_group: {},
+            },
+          ],
+        },
+        undefined,
+        first,
+      )[0],
     ).toMatchObject({ status: "covered", seriesAction: "append" });
   });
 });
 
-describe("weekly progress on relevant dates", () => {
-  it("does not add quotas across disjoint blocks and detects incomplete weeks", () => {
-    const component = componentFor();
-    component.sessions![1].dates_pattern = null;
-    component.sessions![1].weekly_pattern = [slot];
-    expect(componentScheduleStatus(component, config, "core")).toBe("covered");
-    expect(componentProgressHint(component, config, "core")).toBe("1/1");
-    component.per_week = 2;
-    expect(componentScheduleStatus(component, config, "core")).toBe("partial");
-    expect(componentProgressHint(component, config, "core")).toBe("1/2");
-    component.sessions = [component.sessions![0]];
-    expect(
-      componentScheduleStatus(component, config, "core", undefined, second),
-    ).toBe("empty");
-    expect(
-      componentProgressHint(component, config, "core", undefined, second),
-    ).toBe("0/2");
-    expect(componentScheduleStatus(component, config, "core")).toBe("partial");
-  });
-
-  it("counts concurrent templates independently of alternation and cancellations, but semester totals use actual dates", () => {
-    const component = componentFor();
-    component.sessions = [
-      {
-        audience: ["G"],
-        active: null,
-        weekly_pattern: [
-          { ...slot, alternation: { anchor_week: "2026-08-31" } },
-        ],
-      },
-    ];
-    expect(componentScheduleStatus(component, config, "core")).toBe("covered");
-    expect(componentProgressHint(component, config, "core")).toBe("1/1");
-    component.sessions[0].weekly_pattern = [
-      { ...slot, edits: [{ select_week: "2026-09-07", cancel: true }] },
-    ];
-    expect(componentScheduleStatus(component, config, "core")).toBe("covered");
-    component.sessions[0].dates_pattern = [
-      { date: "2026-09-08", start_time: "09:00:00", end_time: "10:30:00" },
-    ];
-    expect(componentScheduleStatus(component, config, "core")).toBe("covered");
-    component.per_week = null;
-    component.per_semester = 6;
-    for (const active of [first, second, null]) {
-      expect(
-        componentProgressHint(component, config, "core", undefined, active),
-      ).toBe("5/6");
-      expect(
-        componentScheduleStatus(component, config, "core", undefined, active),
-      ).toBe("partial");
-    }
-  });
-
+describe("draft resource conflicts", () => {
   it("limits peer draft resource conflicts to the current window and ignores locked siblings", () => {
     const drafts = draftMeetingsFromWeeklySlots(
       config,

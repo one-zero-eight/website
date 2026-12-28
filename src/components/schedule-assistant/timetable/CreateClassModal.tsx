@@ -13,6 +13,7 @@ import {
 } from "@/components/common/SelectDropdown.tsx";
 import {
   useCoursesQuery,
+  usePlacementStatus,
   useUpdateCourseMutation,
 } from "@/components/schedule-assistant/config/useConfig.tsx";
 import { termWeekdayKeyToWeekday } from "@/components/schedule-assistant/settings/weekdays.ts";
@@ -60,7 +61,12 @@ import { audienceSummaryHintProps } from "./audienceSummaryHints.ts";
 import { suggestBestRoomId } from "./roomPickerOptions.ts";
 import { weeklyPickerSlots } from "./meetingPickerSchedule.ts";
 import { validateSessionSeriesDraft } from "./sessionSeriesValidation.ts";
-import { activeForPeriod, resolveSessionWindow } from "./sessionWindows.ts";
+import {
+  activeForPeriod,
+  resolveSessionWindow,
+  sessionWindowRange,
+} from "./sessionWindows.ts";
+import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import {
   expandOccurrencesToEvents,
   expandWeeklySlotsToEvents,
@@ -267,11 +273,16 @@ export function CreateClassModal({
 
   const perGroup = selectedComponent?.per_group ?? false;
 
+  const placementQuery = usePlacementStatus(
+    sessionWindowRange(config, storedActive),
+    open,
+  );
   const createOptions = useMemo(() => {
-    if (!courses) return [];
+    if (!courses || !placementQuery.data) return [];
     return courseComponentOptions(
       courses,
       config,
+      placementQuery.data,
       {
         ...viewContext,
         groupId: cellContext?.groupId ?? viewContext?.groupId,
@@ -280,6 +291,7 @@ export function CreateClassModal({
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    placementQuery.data,
     storedActive,
     cellContext?.groupId,
     config,
@@ -999,6 +1011,12 @@ export function CreateClassModal({
       overlayClassName="!flex items-start justify-center overflow-hidden py-4"
       containerClassName="max-h-[calc(100dvh-2rem)] max-w-xl overflow-y-auto"
     >
+      {placementQuery.isError && (
+        <div className="alert alert-error">
+          {formatApiErrorMessage(placementQuery.error)}
+        </div>
+      )}
+      {placementQuery.isPending && <div className="skeleton h-2 w-full" />}
       <div className="flex flex-col gap-3">
         <CreateClassField label={t`Course · component`}>
           <CreateClassDropdown
