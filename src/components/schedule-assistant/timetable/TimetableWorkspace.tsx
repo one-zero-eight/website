@@ -7,6 +7,7 @@ import {
 import { scheduleAssistantFetch } from "@/api/schedule-assistant";
 import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import {
+  GroupLanguage,
   SchemaScheduleConfig as EditableScheduleConfig,
   Weekday,
 } from "@/api/schedule-assistant/types.ts";
@@ -128,6 +129,7 @@ import {
   buildUnarrangedComponentGroups,
   flattenUnarrangedGroups,
   findUnarrangedLesson,
+  placementLabel,
   type UnarrangedComponentGroup,
   type UnarrangedLessonItem,
 } from "./unarrangedLessons.ts";
@@ -224,6 +226,7 @@ function columnsEqual(a: Column[], b: Column[]) {
       prev.yearLabel !== next.yearLabel ||
       prev.groupId !== next.groupId ||
       prev.groupLabel !== next.groupLabel ||
+      prev.language !== next.language ||
       prev.programCode !== next.programCode
     ) {
       return false;
@@ -253,6 +256,7 @@ type MeetingCardProps = {
   hideClassTag?: boolean;
   hideRoomCapacity?: boolean;
   preferShortCourseName?: boolean;
+  language?: GroupLanguage;
   selectMeeting: (valueKey: string, course: string, focusTag?: string) => void;
   openMeetingEdit?: (meeting: Meeting) => void;
   selectInstructorCell: (name: string) => void;
@@ -271,6 +275,7 @@ function meetingCardPropsEqual(
   if (prev.hideClassTag !== next.hideClassTag) return false;
   if (prev.hideRoomCapacity !== next.hideRoomCapacity) return false;
   if (prev.preferShortCourseName !== next.preferShortCourseName) return false;
+  if (prev.language !== next.language) return false;
   if (prev.row.sign !== next.row.sign || prev.row.count !== next.row.count)
     return false;
   const pm = prev.row.sample;
@@ -278,6 +283,8 @@ function meetingCardPropsEqual(
   if (
     pm.instance_id !== nm.instance_id ||
     pm.course !== nm.course ||
+    pm.course_name_ru !== nm.course_name_ru ||
+    pm.course_short_name_ru !== nm.course_short_name_ru ||
     pm.course_short_name !== nm.course_short_name ||
     pm.notes !== nm.notes ||
     pm.tag !== nm.tag ||
@@ -1336,9 +1343,7 @@ export function TimetableViewer(props: TimetableViewerProps) {
   ]);
 
   const placeGhostRoom = placeGhostPreview?.room?.trim() || "";
-  const placeGhostInstructor = instructorIds(placeGhostPreview?.instructor)
-    .map((id) => resolveInstructorLabel(id, instructorLabelById))
-    .join(" / ");
+  const placeGhostInstructorIds = instructorIds(placeGhostPreview?.instructor);
 
   useEffect(() => {
     if (!placeTargetKey) return;
@@ -1814,7 +1819,7 @@ export function TimetableViewer(props: TimetableViewerProps) {
                                 : placeTarget
                             }
                             placeGhostRoom={placeGhostRoom}
-                            placeGhostInstructor={placeGhostInstructor}
+                            placeGhostInstructorIds={placeGhostInstructorIds}
                             hoverPlaceCell={hoverPlaceCell}
                             onHoverPlaceCell={
                               placeTarget ? setHoverPlaceCell : undefined
@@ -2024,7 +2029,7 @@ function TimetableMainGrid({
   onEmptyCellClick,
   placeTarget,
   placeGhostRoom,
-  placeGhostInstructor,
+  placeGhostInstructorIds,
   hoverPlaceCell,
   onHoverPlaceCell,
 }: {
@@ -2054,7 +2059,7 @@ function TimetableMainGrid({
   onEmptyCellClick?: (context: CreateMeetingCellContext) => void;
   placeTarget: UnarrangedLessonItem | null;
   placeGhostRoom?: string;
-  placeGhostInstructor?: string;
+  placeGhostInstructorIds: string[];
   hoverPlaceCell: CreateMeetingCellContext | null;
   onHoverPlaceCell?: (context: CreateMeetingCellContext | null) => void;
 }) {
@@ -2095,7 +2100,9 @@ function TimetableMainGrid({
         onEmptyCellClick={onEmptyCellClick}
         placeTarget={placeTarget}
         placeGhostRoom={placeGhostRoom}
-        placeGhostInstructor={placeGhostInstructor}
+        placeGhostInstructor={placeGhostInstructorIds
+          .map((id) => resolveInstructorLabel(id, instructorLabelById))
+          .join(" / ")}
         hoverPlaceCell={hoverPlaceCell}
         onHoverPlaceCell={onHoverPlaceCell}
       />
@@ -2139,7 +2146,7 @@ function TimetableMainGrid({
       onEmptyCellClick={onEmptyCellClick}
       placeTarget={placeTarget}
       placeGhostRoom={placeGhostRoom}
-      placeGhostInstructor={placeGhostInstructor}
+      placeGhostInstructorIds={placeGhostInstructorIds}
       hoverPlaceCell={hoverPlaceCell}
       onHoverPlaceCell={onHoverPlaceCell}
     />
@@ -2277,7 +2284,7 @@ type TimetableTableProps = {
   onEmptyCellClick?: (context: CreateMeetingCellContext) => void;
   placeTarget: UnarrangedLessonItem | null;
   placeGhostRoom?: string;
-  placeGhostInstructor?: string;
+  placeGhostInstructorIds: string[];
   hoverPlaceCell: CreateMeetingCellContext | null;
   onHoverPlaceCell?: (context: CreateMeetingCellContext | null) => void;
 };
@@ -2306,7 +2313,7 @@ function TimetableTable({
   onEmptyCellClick,
   placeTarget,
   placeGhostRoom,
-  placeGhostInstructor,
+  placeGhostInstructorIds,
   hoverPlaceCell,
   onHoverPlaceCell,
 }: TimetableTableProps) {
@@ -2342,7 +2349,6 @@ function TimetableTable({
           courseColors={courseColors}
           roomCapacityById={roomCapacityById}
           groupSizeById={groupSizeById}
-          instructorLabelById={instructorLabelById}
           selectMeeting={selectMeeting}
           openMeetingEdit={openMeetingEdit}
           selectInstructorCell={selectInstructorCell}
@@ -2353,7 +2359,7 @@ function TimetableTable({
           onEmptyCellClick={onEmptyCellClick}
           placeTarget={placeTarget}
           placeGhostRoom={placeGhostRoom}
-          placeGhostInstructor={placeGhostInstructor}
+          placeGhostInstructorIds={placeGhostInstructorIds}
           hoverPlaceCell={hoverPlaceCell}
           onHoverPlaceCell={onHoverPlaceCell}
         />
@@ -2853,6 +2859,7 @@ const UtilResourceHeadCell = memo(function UtilResourceHeadCell({
 
 type CorePreparedCell = {
   key: string;
+  language: GroupLanguage;
   groupId: string;
   groupIds: string[];
   span: number;
@@ -2890,6 +2897,7 @@ function buildCorePrepared(
   grid: BuiltGrid,
   visibleColumns: Column[],
   compactRows: TimetableGridRow[] | null,
+  interfaceLanguage: GroupLanguage,
 ): CorePrepared {
   const columnsByYear: Record<string, Column[]> = {};
   for (const col of visibleColumns) {
@@ -2956,6 +2964,7 @@ function buildCorePrepared(
         return {
           groupId: col.groupId,
           yearLabel: col.yearLabel,
+          language: col.language ?? interfaceLanguage,
           mergedRows,
           sign: cellSignature(mergedRows),
         };
@@ -2980,6 +2989,7 @@ function buildCorePrepared(
           while (
             i + span < visibleColumns.length &&
             cellCache[i + span]!.sign === current.sign &&
+            cellCache[i + span]!.language === current.language &&
             cellCache[i + span]!.yearLabel === current.yearLabel
           ) {
             span += 1;
@@ -2988,6 +2998,7 @@ function buildCorePrepared(
         const col = visibleColumns[i]!;
         cells.push({
           key: `${day}-${slot.start}-${i}-${col.groupId}`,
+          language: current.language,
           groupId: col.groupId,
           groupIds: visibleColumns
             .slice(i, i + span)
@@ -3034,7 +3045,6 @@ function CoreGroupsTable({
   courseColors,
   roomCapacityById,
   groupSizeById,
-  instructorLabelById,
   selectMeeting,
   openMeetingEdit,
   selectInstructorCell,
@@ -3045,7 +3055,7 @@ function CoreGroupsTable({
   onEmptyCellClick,
   placeTarget,
   placeGhostRoom,
-  placeGhostInstructor,
+  placeGhostInstructorIds,
   hoverPlaceCell,
   onHoverPlaceCell,
 }: {
@@ -3059,7 +3069,6 @@ function CoreGroupsTable({
   courseColors: Record<string, { bg: string; border: string }>;
   roomCapacityById: Record<string, number>;
   groupSizeById: Record<string, number | null | undefined>;
-  instructorLabelById: Record<string, string>;
   selectMeeting: (valueKey: string, course: string, focusTag?: string) => void;
   openMeetingEdit?: (meeting: Meeting) => void;
   selectInstructorCell: (name: string) => void;
@@ -3070,10 +3079,20 @@ function CoreGroupsTable({
   onEmptyCellClick?: (context: CreateMeetingCellContext) => void;
   placeTarget: UnarrangedLessonItem | null;
   placeGhostRoom?: string;
-  placeGhostInstructor?: string;
+  placeGhostInstructorIds: string[];
   hoverPlaceCell: CreateMeetingCellContext | null;
   onHoverPlaceCell?: (context: CreateMeetingCellContext | null) => void;
 }) {
+  const { i18n } = useLingui();
+  const interfaceLanguage =
+    i18n.locale === "ru" ? GroupLanguage.ru : GroupLanguage.en;
+  const instructorLabels = useMemo(
+    () => ({
+      en: buildInstructorLabelById(config, GroupLanguage.en),
+      ru: buildInstructorLabelById(config, GroupLanguage.ru),
+    }),
+    [config],
+  );
   const startingDay = config.term.starting_day ?? Weekday.MONDAY;
   const personalGroups = usePersonalGroupSet();
   const termRange = useMemo(() => termSemesterRange(config), [config]);
@@ -3108,9 +3127,14 @@ function CoreGroupsTable({
   const prepared = useMemo(
     () =>
       visibleColumns.length
-        ? buildCorePrepared(grid, visibleColumns, compactRows)
+        ? buildCorePrepared(
+            grid,
+            visibleColumns,
+            compactRows,
+            interfaceLanguage,
+          )
         : null,
-    [compactRows, grid, visibleColumns],
+    [compactRows, grid, visibleColumns, interfaceLanguage],
   );
 
   const focusGroupSet = useMemo(() => {
@@ -3126,7 +3150,7 @@ function CoreGroupsTable({
     );
   }, [courseColors, placeTarget]);
 
-  const ghostLabel = placeTarget?.label ?? "";
+  const ghostCourse = placeTarget && config.courses?.[placeTarget.courseIdx];
 
   if (!visibleColumns.length) {
     const lastSlotStart = grid.slots.at(-1)?.start;
@@ -3338,6 +3362,7 @@ function CoreGroupsTable({
 
       while (cellIndex < preparedRow.cells.length) {
         const cell = preparedRow.cells[cellIndex]!;
+        const instructorLabelById = instructorLabels[cell.language];
         if (groupYear.get(cell.groupId) !== yearLabel) break;
         const isLastInTable =
           yearIndex === yearLabels.length - 1 &&
@@ -3502,11 +3527,20 @@ function CoreGroupsTable({
                   onEmptyCellClick(cellContext);
                 }}
               >
-                {showGhost ? (
+                {showGhost && ghostCourse && placeTarget ? (
                   <PlaceGhostCard
-                    label={ghostLabel}
+                    label={placementLabel(
+                      ghostCourse,
+                      placeTarget.tag,
+                      placeTarget.audienceLabel,
+                      cell.language,
+                    )}
                     room={placeGhostRoom}
-                    instructor={placeGhostInstructor}
+                    instructor={placeGhostInstructorIds
+                      .map((id) =>
+                        resolveInstructorLabel(id, instructorLabelById),
+                      )
+                      .join(" / ")}
                     colors={ghostColors}
                   />
                 ) : null}
@@ -3520,6 +3554,7 @@ function CoreGroupsTable({
                     hideClassTag={!!compactRows}
                     hideRoomCapacity={!!compactRows || !onEmptyCellClick}
                     preferShortCourseName={!!compactRows}
+                    language={cell.language}
                     row={row}
                     grid={grid}
                     selectMeeting={selectMeeting}
@@ -3685,6 +3720,7 @@ const MeetingCard = memo(function MeetingCard({
   hideClassTag = false,
   hideRoomCapacity = false,
   preferShortCourseName = false,
+  language,
   selectMeeting,
   openMeetingEdit,
   selectInstructorCell,
@@ -3697,9 +3733,9 @@ const MeetingCard = memo(function MeetingCard({
   const m = row.sample;
   const canEdit = !!parseMeetingInstanceId(m.instance_id);
   const count = row.count;
-  const fullCourseTitle = meetingCourseTitle(m) || "—";
+  const fullCourseTitle = meetingCourseTitle(m, language) || "—";
   const courseTitle = preferShortCourseName
-    ? meetingCourseShortTitle(m) || "—"
+    ? meetingCourseShortTitle(m, language) || "—"
     : fullCourseTitle;
   const colors = colorBySubject(m.course || courseTitle, courseColors);
   const roomLoadLabel = meetingRoomLoadLabel(

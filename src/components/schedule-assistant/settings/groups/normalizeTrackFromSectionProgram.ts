@@ -1,4 +1,7 @@
-import type { SchemaSectionProgram } from "@/api/schedule-assistant/types.ts";
+import type {
+  GroupLanguage,
+  SchemaSectionProgram,
+} from "@/api/schedule-assistant/types.ts";
 
 /**
  * Единый список треков для программы в `sections[].programs[]`:
@@ -10,6 +13,7 @@ export function normalizeTracksFromSectionProgram(
   name: string;
   groups: string[];
   code?: string;
+  language?: GroupLanguage | null;
   kind?: string | null;
 }> {
   if (Array.isArray(program?.tracks) && program.tracks.length) {

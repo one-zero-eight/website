@@ -12,6 +12,7 @@ import type {
   TimetableViewCourse as SchemaCourseConfig,
 } from "./timetableViewTypes.ts";
 import type {
+  GroupLanguage,
   SchemaSessionActiveWindow,
   SchemaWeeklyPatternSlot,
   SchemaWeeklyPatternSlotEdit,
@@ -136,12 +137,13 @@ export function instructorDetailTooltip(name: string) {
 /** Table UI: name in the active locale, else the other locale, alias/email/id. */
 export function buildInstructorLabelById(
   config: SchemaScheduleConfig,
+  locale?: string,
 ): Record<string, string> {
   const out: Record<string, string> = {};
   for (const instructor of config.instructors ?? []) {
     const id = String(instructor.id || "").trim();
     if (!id) continue;
-    const label = localizedInstructorName({ ...instructor, id });
+    const label = localizedInstructorName({ ...instructor, id }, locale);
     out[id] = label;
     const email = instructor.email?.trim();
     if (email && !(email in out)) out[email] = label;
@@ -199,6 +201,7 @@ export type Column = {
   yearLabel: string;
   groupId: string;
   groupLabel: string;
+  language?: GroupLanguage;
   /** SectionProgram.code when known. */
   programCode?: string;
 };
@@ -831,6 +834,7 @@ export function buildColumns(config: SchemaScheduleConfig) {
             groupId: gid,
             groupLabel: meta.groupNames[gid] || gid,
             programCode,
+            language: track.language ?? program.language ?? undefined,
           });
           known.add(gid);
         }
@@ -1382,6 +1386,7 @@ export function columnsForTab(
             yearLabel: trackLabel,
             groupId: gid,
             groupLabel: baseGroupLabel,
+            language: track.language ?? program.language ?? undefined,
             programCode:
               base?.programCode ||
               String(program.code || "").trim() ||
@@ -1400,6 +1405,7 @@ export function columnsForTab(
         groupId: gid,
         groupLabel: base?.groupLabel || gid,
         programCode: base?.programCode,
+        language: base?.language,
       });
     }
     return ordered;

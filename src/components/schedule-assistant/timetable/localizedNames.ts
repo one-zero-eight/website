@@ -15,8 +15,8 @@ type LocalizedInstructor = {
   email?: string | null;
 };
 
-function prefersRussian() {
-  return i18n.locale === "ru";
+function prefersRussian(locale = i18n.locale) {
+  return locale === "ru";
 }
 
 function firstFilled(...values: (string | null | undefined)[]) {
@@ -28,15 +28,21 @@ function firstFilled(...values: (string | null | undefined)[]) {
 }
 
 /** Full course name in the active locale; the English name is the canonical fallback. */
-export function localizedCourseName(course: LocalizedCourse): string {
-  return prefersRussian()
+export function localizedCourseName(
+  course: LocalizedCourse,
+  locale?: string,
+): string {
+  return prefersRussian(locale)
     ? firstFilled(course.name_ru, course.name)
     : firstFilled(course.name);
 }
 
 /** Short course name in the active locale, or an empty string when none is configured. */
-export function localizedCourseShortName(course: LocalizedCourse): string {
-  return prefersRussian()
+export function localizedCourseShortName(
+  course: LocalizedCourse,
+  locale?: string,
+): string {
+  return prefersRussian(locale)
     ? firstFilled(course.short_name_ru, course.short_name)
     : firstFilled(course.short_name);
 }
@@ -66,8 +72,9 @@ export function localizedPeriodName(period: {
 /** Instructor name in the active locale, then the other locale, alias, email and id. */
 export function localizedInstructorName(
   instructor: LocalizedInstructor,
+  locale?: string,
 ): string {
-  const [preferred, other] = prefersRussian()
+  const [preferred, other] = prefersRussian(locale)
     ? [instructor.name_ru, instructor.name_en]
     : [instructor.name_en, instructor.name_ru];
   return firstFilled(
@@ -93,28 +100,40 @@ export function alternateInstructorName(
 }
 
 /** Meeting course title, preferring the short name for compact UI. */
-export function meetingCourseShortTitle(meeting: {
-  course: string;
-  course_name_ru?: string;
-  course_short_name?: string;
-  course_short_name_ru?: string;
-}): string {
+export function meetingCourseShortTitle(
+  meeting: {
+    course: string;
+    course_name_ru?: string;
+    course_short_name?: string;
+    course_short_name_ru?: string;
+  },
+  locale?: string,
+): string {
   const course = {
     name: meeting.course,
     name_ru: meeting.course_name_ru,
     short_name: meeting.course_short_name,
     short_name_ru: meeting.course_short_name_ru,
   };
-  return localizedCourseShortName(course) || localizedCourseName(course);
+  return (
+    localizedCourseShortName(course, locale) ||
+    localizedCourseName(course, locale)
+  );
 }
 
 /** Full meeting course title in the active locale. */
-export function meetingCourseTitle(meeting: {
-  course: string;
-  course_name_ru?: string;
-}): string {
-  return localizedCourseName({
-    name: meeting.course,
-    name_ru: meeting.course_name_ru,
-  });
+export function meetingCourseTitle(
+  meeting: {
+    course: string;
+    course_name_ru?: string;
+  },
+  locale?: string,
+): string {
+  return localizedCourseName(
+    {
+      name: meeting.course,
+      name_ru: meeting.course_name_ru,
+    },
+    locale,
+  );
 }

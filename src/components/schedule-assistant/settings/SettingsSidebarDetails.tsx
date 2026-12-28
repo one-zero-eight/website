@@ -3,6 +3,7 @@ import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { $scheduleAssistant } from "@/api/schedule-assistant";
 import {
+  GroupLanguage,
   SchemaInstructor,
   SchemaRoomAttributeDef,
   SchemaSectionConfig,
@@ -1355,6 +1356,41 @@ function formatPeriodDate(isoDate: string) {
   return `${day}.${month}.${year}`;
 }
 
+function GroupLanguageSelect({
+  language,
+  inheritLabel,
+  onChange,
+}: {
+  language?: GroupLanguage | null;
+  inheritLabel: string;
+  onChange: (language: GroupLanguage | null) => void;
+}) {
+  return (
+    <label className={`${detailControlClass} shrink-0`}>
+      <span className={detailLabelUpperClass}>Язык таблицы групп</span>
+      <select
+        className="select select-sm w-full"
+        value={language ?? ""}
+        onChange={(event) => {
+          const value = event.target.value;
+          onChange(
+            value === GroupLanguage.en || value === GroupLanguage.ru
+              ? value
+              : null,
+          );
+        }}
+      >
+        <option value="">{inheritLabel}</option>
+        <option value={GroupLanguage.ru}>Русский</option>
+        <option value={GroupLanguage.en}>Английский</option>
+      </select>
+      <span className="text-base-content/60 text-xs">
+        Для названий предметов и имён преподавателей.
+      </span>
+    </label>
+  );
+}
+
 export function ProgramDetails({
   sectionCode,
   programIndex,
@@ -1452,6 +1488,15 @@ export function ProgramDetails({
             <span className={detailLabelUpperClass}>Код</span>
             <input className={detailInputClass} {...codeField} />
           </label>
+          <GroupLanguageSelect
+            language={program?.language}
+            inheritLabel="Как в интерфейсе"
+            onChange={(language) =>
+              updateProgram((target) => {
+                target.language = language;
+              })
+            }
+          />
           <label className={`${detailControlClass} shrink-0`}>
             <span className={detailLabelUpperClass}>Период обучения</span>
             <select
@@ -1783,6 +1828,17 @@ export function TrackDetails({
             detailLayout
           />
 
+          {program && programUsesExplicitTracks(program) && (
+            <GroupLanguageSelect
+              language={track?.language}
+              inheritLabel="Как у программы"
+              onChange={(language) =>
+                updateProgram((target) => {
+                  target.tracks[trackIndex].language = language;
+                })
+              }
+            />
+          )}
           <SettingsDetailNestedList
             sectionTitle="Группы"
             addButtonLabel="Добавить группу"

@@ -69,8 +69,27 @@ const STATUS_RANK: Record<ComponentScheduleStatus, number> = {
   covered: 2,
 };
 
-function courseTitle(course: SchemaCourseConfig) {
-  return localizedCourseShortName(course) || localizedCourseName(course) || "—";
+type CourseNames = Pick<
+  SchemaCourseConfig,
+  "name" | "name_ru" | "short_name" | "short_name_ru"
+>;
+
+function courseTitle(course: CourseNames, locale?: string) {
+  return (
+    localizedCourseShortName(course, locale) ||
+    localizedCourseName(course, locale) ||
+    "—"
+  );
+}
+
+export function placementLabel(
+  course: CourseNames,
+  tag: string,
+  audienceLabel: string,
+  locale?: string,
+) {
+  const label = `${courseTitle(course, locale)} (${tag})`;
+  return audienceLabel ? `${label} · ${audienceLabel}` : label;
 }
 
 function componentLabel(
@@ -105,7 +124,6 @@ function buildSessionItem(params: {
   const { placed, required } = params.progress;
   const progressHint = required == null ? "" : `${placed}/${required}`;
   const key = `${params.courseIdx}:${params.componentIdx}:${params.audience.join("|")}`;
-  const sessionLabel = audienceLabel ? `${label} · ${audienceLabel}` : label;
 
   return {
     key,
@@ -115,7 +133,7 @@ function buildSessionItem(params: {
     shortName,
     tag,
     componentLabel: label,
-    label: sessionLabel,
+    label: placementLabel(params.course, tag, audienceLabel),
     perGroup: Boolean(params.component.per_group),
     audience: params.audience,
     groupIds: params.groupIds,

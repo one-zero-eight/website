@@ -1847,6 +1847,11 @@ export interface components {
       /** Meetings */
       meetings: components["schemas"]["ScheduledMeeting"][];
     };
+    /**
+     * GroupLanguage
+     * @enum {string}
+     */
+    GroupLanguage: GroupLanguage;
     /** HTTPValidationError */
     HTTPValidationError: {
       /** Detail */
@@ -2367,6 +2372,8 @@ export interface components {
        * @description Track display name
        */
       name: string;
+      /** @description Language of course and instructor names in the group timetable; null inherits the program language */
+      language?: components["schemas"]["GroupLanguage"] | null;
       /**
        * Groups
        * @description Track groups as plain group codes
@@ -2489,6 +2496,7 @@ export interface components {
       code: string;
       /** Name */
       name: string;
+      language?: components["schemas"]["GroupLanguage"] | null;
       /** Tracks */
       tracks?: components["schemas"]["PublicTrack"][];
       /** Groups */
@@ -2634,6 +2642,7 @@ export interface components {
       code: string;
       /** Name */
       name: string;
+      language?: components["schemas"]["GroupLanguage"] | null;
       /** Groups */
       groups?: string[];
     };
@@ -2975,6 +2984,9 @@ export interface components {
      *     - Programs organize cohorts by degree, year and sometimes language. For example, `BS_Y1_EN` is the
      *       English-taught first-year bachelor cohort. It is separate from the English language classes below.
      *       A track such as `CSE` contains academic groups such as `B26-CSE-01` and `B26-CSE-02`.
+     *     - Set `language: en` or `language: ru` on a program to display course and instructor names in that
+     *       language in the group timetable. A track can override the program language. If neither sets it,
+     *       the interface language is used. Other timetable views follow the interface language.
      *     - For a lecture shared by a program use `audience: ['@BS_Y1_EN']`. For just its CSE track use
      *       `audience: ['@BS_Y1_EN/Computer Science and Engineering']` if that is the track name. For one group
      *       use `audience: [B26-CSE-01]`. Do not infer the current program or track from a group prefix alone.
@@ -3350,6 +3362,8 @@ export interface components {
        * @description Program display name
        */
       name: string;
+      /** @description Language of course and instructor names in the group timetable; null follows the interface language */
+      language?: components["schemas"]["GroupLanguage"] | null;
       /**
        * Tracks
        * @description Program tracks (optional wrapper when groups are split by track)
@@ -6283,6 +6297,10 @@ export enum ConflictMode {
 }
 export enum GroupIssueIssue_type {
   group = "group",
+}
+export enum GroupLanguage {
+  en = "en",
+  ru = "ru",
 }
 export enum InstructorBannedSlotIssueIssue_type {
   instructor_banned_slot = "instructor_banned_slot",
