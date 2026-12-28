@@ -4,7 +4,12 @@ import {
   type SchemaReviewSlot,
 } from "@/api/schedule-assistant/types.ts";
 import { describe, expect, it } from "vitest";
-import { countSlotStatuses, extraIds, slotStatus } from "./bookingModel.ts";
+import {
+  countSlotStatuses,
+  extraIds,
+  formatReviewSlotLabel,
+  slotStatus,
+} from "./bookingModel.ts";
 
 const slot: SchemaReviewSlot = {
   slot_id: "seminar",
@@ -43,6 +48,37 @@ const extra: SchemaExtraAutoBooking = {
 };
 
 describe("booking review", () => {
+  it("distinguishes Friday series with identical times and rooms", () => {
+    const friday = { ...slot, recurring: true, date: "FRIDAY" };
+    expect(
+      formatReviewSlotLabel({
+        ...friday,
+        recurrence_start: "2027-01-22",
+        recurrence_end: "2027-03-05",
+      }),
+    ).toContain("10:00–11:00 (209) · 22.01.2027 – 05.03.2027");
+    expect(
+      formatReviewSlotLabel({
+        ...friday,
+        recurrence_start: "2027-03-19",
+        recurrence_end: "2027-04-30",
+      }),
+    ).toContain("10:00–11:00 (209) · 19.03.2027 – 30.04.2027");
+    expect(formatReviewSlotLabel(friday)).not.toContain(" · ");
+  });
+
+  it("shows a single occurrence like a one-off booking", () => {
+    expect(
+      formatReviewSlotLabel({
+        ...slot,
+        recurring: true,
+        date: "FRIDAY",
+        recurrence_start: slot.date,
+        recurrence_end: slot.date,
+      }),
+    ).toBe(formatReviewSlotLabel(slot));
+  });
+
   it("counts approvals, confirmations and declines separately", () => {
     const slots = [
       { ...slot, review_kind: ReviewKind.booked, partially_booked: true },

@@ -3018,9 +3018,10 @@ export interface components {
      *       `term.sections[].programs`. In Spring 2027, `main` runs from 2027-01-18 through 2027-05-05, while
      *       `BS_Y1_AI360` references `ai360_y1` through 2027-05-27. The program period replaces the default.
      *       Leave other programs unchanged. For a late start, use the same mechanism with a later `start_date`.
-     *     - **Different class hours:** add a complete grid to `term.time_grids` and set the program's `time_grid`.
-     *       In Spring 2027, `BS_Y2_RU` and `BS_Y3_RU` use `ru_senior` with a final slot ending at 21:00 instead
-     *       of 20:50. Changing a grid does not rewrite the times stored on existing meetings. Check them separately.
+     *     - **Different class hours:** use the main grid unless a program has a confirmed separate timetable.
+     *       For a recurring program-wide difference, add a complete grid to `term.time_grids` and set the
+     *       program's `time_grid`. Check isolated differences against the source timetable first. Changing a
+     *       grid does not rewrite existing meeting times, so check the slots and their overrides separately.
      *     - **One series:** without `active`, teaching dates are the intersection of the attending programs'
      *       periods. A shared spring lecture for main and AI360 groups ends by May 5; an AI360-only series can
      *       continue through May 27. `active: {period: main}` would shorten it. Splitting a shared series may

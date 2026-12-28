@@ -239,7 +239,13 @@ export function formatReviewSlotLabel(slot: SchemaReviewSlot) {
   const room = slot.room ? ` (${slot.room})` : "";
   const weekdayKey = weeklyPatternDayKey(slot.date);
   if (slot.recurring || weekdayKey) {
-    return `${everyWeekdayPhrase(weekdayKey ?? "")} ${time}${room}`;
+    const label = `${everyWeekdayPhrase(weekdayKey ?? "")} ${time}${room}`;
+    const { recurrence_start: start, recurrence_end: end } = slot;
+    if (!start || !end) return label;
+    if (start === end) {
+      return `${weekdayLabel(dayKey(start))} ${formatDisplayDate(start)} ${time}${room}`;
+    }
+    return `${label} · ${formatDisplayDate(start)} – ${formatDisplayDate(end)}`;
   }
   if (/^\d{4}-\d{2}-\d{2}$/.test(slot.date)) {
     return `${weekdayLabel(dayKey(slot.date))} ${formatDisplayDate(slot.date)} ${time}${room}`;
