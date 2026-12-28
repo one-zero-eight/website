@@ -7971,7 +7971,8 @@ msgstr ""
 msgid "Program · {value}"
 msgstr ""
 
-#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:566
+#: src/components/schedule-assistant/settings/courses/CourseBlocksEditor.tsx:37
+#: src/components/schedule-assistant/timetable/sessionSeriesRows.tsx:565
 msgid "Program study period"
 msgstr ""
 
@@ -9328,6 +9329,10 @@ msgstr ""
 #: src/components/schedule-assistant/settings/courses/CourseBlocksEditor.tsx:21
 #~ msgid "Series blocks"
 #~ msgstr ""
+
+#: src/components/schedule-assistant/settings/courses/CourseBlocksEditor.tsx:19
+msgid "Series periods"
+msgstr ""
 
 #: src/components/schedule-assistant/timetable/EditClassModal.tsx:584
 msgid "Series template"
