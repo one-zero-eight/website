@@ -456,7 +456,7 @@ function ExtraRow({
   );
 }
 
-function TreeRow({
+export function TreeRow({
   depth,
   expanded,
   hasChildren,

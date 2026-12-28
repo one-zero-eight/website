@@ -530,6 +530,7 @@ export function scheduleAssistantHandlers(persona: Persona) {
             ],
             extra_auto_bookings: [],
             updates: [],
+            invitations: [],
           }),
         ),
     ),

@@ -1206,6 +1206,8 @@ export interface components {
       extra_auto_bookings: components["schemas"]["ExtraAutoBooking"][];
       /** Updates */
       updates: components["schemas"]["BookingUpdate"][];
+      /** Invitations */
+      invitations: components["schemas"]["BookingUpdate"][];
     };
     /** BookingUpdate */
     BookingUpdate: {

@@ -23,6 +23,7 @@ describe("booking invitation updates", () => {
       await act(async () =>
         root.render(
           createElement(BookingUpdates, {
+            kind: "invitations",
             updates: [
               {
                 update_id: "invite-existing",
@@ -31,6 +32,13 @@ describe("booking invitation updates", () => {
                 before: "08.06.2026 · 107 · Приглашённые: нет",
                 after: "08.06.2026 · 107 · Приглашённые: teacher@example.test",
               },
+              {
+                update_id: "invite-next",
+                slot_id: "next",
+                title: "Algorithms",
+                before: "15.06.2026 · 107 · Приглашённые: нет",
+                after: "15.06.2026 · 107 · Приглашённые: other@example.test",
+              },
             ],
             disabled: false,
             applying: false,
@@ -38,21 +46,25 @@ describe("booking invitation updates", () => {
           }),
         ),
       );
-      expect(container.textContent).toContain("teacher@example.test");
-      expect(onApply).not.toHaveBeenCalled();
-      const checkbox = container.querySelector<HTMLInputElement>(
+      const group = container.querySelector<HTMLInputElement>(
         'input[type="checkbox"]',
       );
-      expect(checkbox).not.toBeNull();
+      await act(async () => group!.click());
+      expect(findButton("Отправить приглашения (2)")).toBeTruthy();
+      await act(async () => findButton("Сбросить выбор").click());
+      await act(async () => group!.parentElement!.click());
+      expect(container.textContent).toContain("teacher@example.test");
+      const checkbox = container.querySelector<HTMLInputElement>("label input");
       await act(async () => checkbox!.click());
+      expect(group!.indeterminate).toBe(true);
       expect(onApply).not.toHaveBeenCalled();
-      await act(async () => findButton("Изменить (1)").click());
+      await act(async () => findButton("Отправить приглашения (1)").click());
       expect(document.body.textContent).toContain(
         "Добавленные участники получат приглашения",
       );
       expect(document.body.textContent).toContain("удалённые — отмены");
       expect(onApply).not.toHaveBeenCalled();
-      await act(async () => findButton("Изменить").click());
+      await act(async () => findButton("Отправить").click());
       expect(onApply).toHaveBeenCalledExactlyOnceWith(["invite-existing"]);
     } finally {
       await act(async () => root.unmount());

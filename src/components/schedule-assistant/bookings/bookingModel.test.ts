@@ -69,6 +69,7 @@ describe("booking review", () => {
       extraIds({
         programs: [],
         updates: [],
+        invitations: [],
         extra_auto_bookings: [
           extra,
           { ...extra, extra_id: "protected-series", can_cancel: false },

@@ -499,6 +499,7 @@ export function BookingWorkspace() {
       ) : null}
 
       <BookingUpdates
+        kind="placement"
         updates={data.updates}
         disabled={busy}
         applying={isUpdating}
@@ -527,6 +528,16 @@ export function BookingWorkspace() {
           onToggleConflictDetails={handleToggleConflictDetails}
         />
       )}
+
+      <BookingUpdates
+        kind="invitations"
+        updates={data.invitations}
+        disabled={busy || isFetching}
+        applying={isUpdating}
+        onApply={(updateIds) =>
+          updateBookings({ ...termPath, body: { update_ids: updateIds } })
+        }
+      />
 
       <CopyableTextModal
         open={conflictsTextOpen}
@@ -593,7 +604,7 @@ function ConfirmModal({
     >
       <p className="text-base-content/80 text-sm">
         {isBook
-          ? `Будет забронировано слотов: ${selectedSlotIds.size}`
+          ? `Будет забронировано слотов: ${selectedSlotIds.size}. Приглашения преподавателям можно отправить отдельно в разделе «Приглашения».`
           : `Будет отменено: ${selectedExtraIds.size}`}
       </p>
       {isBook ? (
