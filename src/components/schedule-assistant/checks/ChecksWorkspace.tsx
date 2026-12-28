@@ -5,6 +5,7 @@ import { CheckOptionsPanel } from "@/components/schedule-assistant/checks/CheckO
 import { formatIssuesText } from "@/components/schedule-assistant/checks/checksModel.ts";
 import { useChecksSession } from "@/components/schedule-assistant/checks/checksSession.tsx";
 import { IssuesResults } from "@/components/schedule-assistant/checks/IssuesResults.tsx";
+import { groupIssueRepetitions } from "./issueRepetitions";
 import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import { useToast } from "@/components/toast";
 import { useMemo, useState } from "react";
@@ -21,6 +22,7 @@ export function ChecksWorkspace() {
   } = useChecksSession();
   const [issuesTextOpen, setIssuesTextOpen] = useState(false);
   const issuesText = useMemo(() => formatIssuesText(issues), [issues]);
+  const grouped = useMemo(() => groupIssueRepetitions(issues), [issues]);
 
   const { mutate, isPending } = $scheduleAssistant.useMutation(
     "post",
@@ -44,7 +46,7 @@ export function ChecksWorkspace() {
             <p className="text-base-content/70 text-sm">
               {issues.length === 0
                 ? "Проблем не найдено"
-                : `Найдено проблем: ${issues.length}`}
+                : `Проблем: ${grouped.representatives.length} · Случаев: ${issues.length}`}
             </p>
           ) : (
             <p className="text-base-content/70 text-sm">
@@ -90,7 +92,7 @@ export function ChecksWorkspace() {
         disabled={isPending}
       />
 
-      <IssuesResults issues={issues} hasRun={hasRun} />
+      <IssuesResults issues={issues} grouped={grouped} hasRun={hasRun} />
 
       <CopyableTextModal
         open={issuesTextOpen}

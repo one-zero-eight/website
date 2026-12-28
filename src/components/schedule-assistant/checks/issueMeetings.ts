@@ -213,20 +213,23 @@ export function formatRuDate(dateStr: string) {
   return formatDisplayDate(dateStr);
 }
 
-export function formatScheduledMeetingWhen(scheduled: SchemaScheduledMeeting) {
+export function formatScheduledMeetingWhen(
+  scheduled: SchemaScheduledMeeting,
+  repeated = false,
+) {
   const start = timeKey(scheduled.start_time);
   const end = timeKey(scheduled.end_time);
   const timeRange = `${start}–${end}`;
-  const roomSuffix = scheduled.room ? ` (${scheduled.room})` : "";
 
   if (scheduled.placement.kind === "occurrence") {
     const weekday = weekdayLabel(dayKey(scheduled.placement.date));
-    return `${weekday} ${formatRuDate(scheduled.placement.date)} ${timeRange}${roomSuffix}`;
+    if (repeated) return `${weekday} ${timeRange}`;
+    return `${weekday} ${formatRuDate(scheduled.placement.date)} ${timeRange}`;
   }
 
   const weekdayKey =
     weeklyPatternDayKey(String(scheduled.placement.weekday)) ?? "";
-  return `${everyWeekdayPhrase(weekdayKey)} ${timeRange}${roomSuffix}`;
+  return `${everyWeekdayPhrase(weekdayKey)} ${timeRange}`;
 }
 
 export function formatInstructorLabel(

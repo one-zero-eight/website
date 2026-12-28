@@ -18,6 +18,7 @@ import { groupIssuesByProgram } from "@/components/schedule-assistant/checks/iss
 import { useConfig } from "@/components/schedule-assistant/config/useConfig.tsx";
 import { buildMeetings } from "@/components/schedule-assistant/timetable/timetableViewerModel.ts";
 import { useEffect, useMemo, useState } from "react";
+import type { groupIssueRepetitions } from "./issueRepetitions";
 
 type IssueGroupingMode = "none" | "program";
 
@@ -27,15 +28,20 @@ const GROUPING_OPTIONS: { value: IssueGroupingMode; label: string }[] = [
 ];
 
 export function IssuesResults({
-  issues,
+  issues: allIssues,
+  grouped,
   hasRun,
 }: {
   issues: SchemaIssue[];
+  grouped: ReturnType<typeof groupIssueRepetitions>;
   hasRun: boolean;
 }) {
   const { selectedIssueType, setSelectedIssueType } = useChecksSession();
   const { config } = useConfig();
   const [grouping, setGrouping] = useState<IssueGroupingMode>("none");
+  const [combine, setCombine] = useState(true);
+  const issues = combine ? grouped.representatives : allIssues;
+  const datesByIssue = combine ? grouped.datesByIssue : undefined;
 
   const meetingIndex = useMemo(() => {
     if (!config) return buildMeetingInstanceIndex([]);
@@ -136,6 +142,17 @@ export function IssuesResults({
             className="w-full sm:max-w-xs sm:flex-1"
             triggerClassName="select-sm h-9 min-h-9"
           />
+          {grouped.datesByIssue.size > 0 && (
+            <label className="flex cursor-pointer items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="toggle toggle-sm toggle-primary"
+                checked={combine}
+                onChange={(event) => setCombine(event.target.checked)}
+              />
+              Объединять повторения
+            </label>
+          )}
         </div>
         <p className="text-base-content/70 text-xs">
           Показано {filteredIssues.length} из {issues.length}
@@ -148,6 +165,7 @@ export function IssuesResults({
             <IssueListItem
               key={`${selectedIssueType}-${index}`}
               issue={issue}
+              dates={datesByIssue?.get(issue)}
               meetingIndex={meetingIndex}
               instructorsById={instructorsById}
             />
@@ -168,6 +186,7 @@ export function IssuesResults({
                   <IssueListItem
                     key={`${group.key}-${selectedIssueType}-${index}`}
                     issue={issue}
+                    dates={datesByIssue?.get(issue)}
                     meetingIndex={meetingIndex}
                     instructorsById={instructorsById}
                   />
