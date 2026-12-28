@@ -1,5 +1,4 @@
 import {
-  CommonCourseClassTags,
   InstructorSlotPreferenceLevel,
   PlacementStatus,
   ReviewKind,
@@ -207,7 +206,7 @@ function course(
     ],
     components: [
       {
-        tag: CommonCourseClassTags.lec,
+        tag: "lec",
         per_week: 1,
         instructor_pool: [lecturer],
         audience: allGroups,
@@ -215,7 +214,7 @@ function course(
         sessions: [{ audience: allGroups, weekly_pattern: [lecture] }],
       },
       {
-        tag: CommonCourseClassTags.lab,
+        tag: "lab",
         per_week: 1,
         instructor_pool: [ta],
         audience: allGroups,

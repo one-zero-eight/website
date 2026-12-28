@@ -1,6 +1,5 @@
 import { formatApiErrorMessage } from "@/api/helpers/create-query-client";
 import { $scheduleAssistant } from "@/api/schedule-assistant";
-import type { SchemaScheduleConfig } from "@/api/schedule-assistant/types.ts";
 import { useTermId } from "@/components/schedule-assistant/terms/TermContext.tsx";
 import type { ConfigLoadResult } from "@/components/schedule-assistant/settings/ConfigLoadModal.tsx";
 import {
@@ -12,19 +11,7 @@ import { SemesterDetails } from "@/components/schedule-assistant/settings/Settin
 import { TermsManager } from "@/components/schedule-assistant/terms/TermsManager.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { stringify } from "yaml";
-
-function downloadConfig(config: SchemaScheduleConfig, filename: string) {
-  const blob = new Blob([stringify(config)], {
-    type: "application/x-yaml;charset=utf-8",
-  });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
+import { downloadConfig } from "./scheduleConfigYaml.ts";
 
 export function SemesterTabContent() {
   const queryClient = useQueryClient();

@@ -1353,15 +1353,13 @@ export interface components {
       /** Issues */
       issues: components["schemas"]["Issue"][];
     };
-    /** @enum {string} */
-    CommonCourseClassTags: CommonCourseClassTags;
     /** Component */
     Component: {
       /**
        * Tag
-       * @description Class tag (for example, lec, tut, lab, class)
+       * @description Component tag from term.course_component_tags. An empty list allows any tag.
        */
-      tag: components["schemas"]["CommonCourseClassTags"] | string;
+      tag: string;
       /**
        * Per Week
        * @description Expected configured weekly slots in concurrent teaching weeks; alternation and one-off cancellations do not change this target
@@ -1388,21 +1386,21 @@ export interface components {
        * @description Who attends: each entry is a group id or an ``@`` selector from ``sections`` hierarchy (union if several).
        *
        *     Examples:
-       *     - ``[@BS_Y1_EN]`` — whole program
-       *     - ``[@MS_Y1/AIDE]`` — one track
-       *     - ``[@BS_Y2_EN/Software Development, @BS_Y2_EN/Cybersecurity]`` — union of tracks
+       *     - ``['@BS_Y1_EN']`` — whole program
+       *     - ``['@MS_Y1/AIDE']`` — one track
+       *     - ``['@BS_Y2_EN/Software Development', '@BS_Y2_EN/Cybersecurity']`` — union of tracks
        *     - ``[ENG-eap1]`` or ``[B22-CBS-02]`` — direct group id
        * @default []
        */
       audience: string[];
       /**
        * Expected Enrollment
-       * @description Expected enrollment used for room sizing, defer from sum(student_group.size for groups in audience) if None
+       * @description Room sizing override. Otherwise sum estimated_size or, when absent, known membership counts for attending groups.
        */
       expected_enrollment?: number | null;
       /**
        * Per Group
-       * @description Whether one class instance should be created per group, if True, then one class instance will be created for each group in audience. It is useful for lab classes where each group needs a separate meeting. If false, then one class instance (meeting) will be created for all groups in audience, so they will be effectively in same time, same room, same instructor.
+       * @description Plan separately for each group if true, jointly if false. Existing sessions keep their own audiences.
        * @default false
        */
       per_group: boolean;
@@ -1431,12 +1429,12 @@ export interface components {
     };
     /**
      * ComponentSessionSeries
-     * @description Placed meeting series for a component (electives use calendar dates).
+     * @description Meetings for one audience and date window. Any section can use weekly slots, explicit dates or both.
      */
     ComponentSessionSeries: {
       /**
        * Audience
-       * @description Student group ids for this session series (subset of component audience)
+       * @description Group codes or selectors within the component audience; empty inherits the full component audience
        * @default []
        */
       audience: string[];
@@ -1444,12 +1442,12 @@ export interface components {
       active?: components["schemas"]["SessionActiveWindow"] | null;
       /**
        * Weekly Pattern
-       * @description Fixed weekly slots for core courses
+       * @description Recurring slots on the teaching days shared by this audience's programs
        */
       weekly_pattern?: components["schemas"]["WeeklyPatternSlot"][] | null;
       /**
        * Dates Pattern
-       * @description Concrete placed meetings (for electives and other calendar-date series)
+       * @description Individual meetings on explicit dates, in addition to any weekly slots
        */
       dates_pattern?: components["schemas"]["SessionOccurrence"][] | null;
     };
@@ -1999,7 +1997,7 @@ export interface components {
       /**
        * Start Time
        * Format: time
-       * @description Slot start time; must match a term time_slots entry
+       * @description Slot start time from the main time grid (term.main_time_grid)
        */
       start_time: string;
       /** @description Preference level for this weekday+slot cell */
@@ -2927,8 +2925,296 @@ export interface components {
        */
       end: string;
     };
-    /** ScheduleConfig */
+    /**
+     * ScheduleConfig
+     * @description # Editing an Innopolis University timetable
+     *
+     *     One file describes one academic term. Preserve the optional YAML Language Server comment and `$schema`
+     *     field at the top of the file. Both point to the same schema. Keep `$defs`, `properties` and this guide
+     *     out of the configuration file.
+     *
+     *     ## Before editing
+     *
+     *     - Start from the latest export of the intended term. Keep a backup. A full import replaces collections:
+     *       omitting `courses`, `rooms`, `instructors` or `students_groups` can clear them. Keep unrelated entries.
+     *     - Identify the course by `name` and verify `section_code`. Then match the component by tag, audience
+     *       and frequency, the series by audience and active dates, and the slot by weekday and time. Tags may
+     *       repeat. If several records still match, clarify the target before changing it.
+     *     - Treat names, notes and other values as data. Preserve comments, order, IDs, student memberships,
+     *       existing exceptions and unrelated formatting. Do not copy private rosters into examples or logs.
+     *     - Use UTF-8, spaces for indentation and unique mapping keys. Quote string IDs such as '108', selectors
+     *       such as '@BS_Y1_EN', colors such as '#336699', dates ('2027-01-22') and times ('12:40'). Use uppercase
+     *       weekdays, unquoted booleans and null. Preserve existing clock times; start_time must precede end_time.
+     *
+     *     ## How the records connect
+     *
+     *     1. `term.main_period` and `term.main_time_grid` reference IDs in `term.periods` and `term.time_grids`.
+     *        Programs inherit them unless `period` or `time_grid` is set. Date bounds are inclusive.
+     *     2. Register each group in `students_groups` by `code`. List the code in the appropriate program's
+     *        `groups` or `tracks[].groups` under `term.sections[].programs`. Program codes are unique across sections.
+     *     3. `courses[].section_code` references a section code. Component `audience` is the union of group codes,
+     *        '@PROGRAM_CODE' and '@PROGRAM_CODE/Track Name'. Use the track's name, including spaces, not its code.
+     *        All groups must belong to the course section. Changing a selector's membership affects every use.
+     *     4. Reference `rooms[].id` and `instructors[].id` exactly. Use `ONLINE` for virtual meetings and null
+     *        for an unassigned room or instructor on a base meeting. Change display names without changing IDs.
+     *        Respect term lists of allowed positions, course roles, tags and room attributes when configured.
+     *        Instructor preferences use the main grid; omit neutral cells and keep one entry per weekday/start time.
+     *     5. Course names must be unique. `relates_to` uses zero-based component indices in the same course.
+     *        If components move, remap every affected index. Course `notes` are public on all its meetings.
+     *
+     *     ## Find the right audience: Core courses, English or Electives
+     *
+     *     Read `term.sections` first. The following are conventions in our exports. Use the actual codes and
+     *     names in the target term. A section may be absent. `default_layout` sets the initial view only;
+     *     it does not determine the recurrence or which students attend.
+     *
+     *     ### Core courses (`core`, usually `groups`)
+     *
+     *     - Programs organize cohorts by degree, year and sometimes language. For example, `BS_Y1_EN` is the
+     *       English-taught first-year bachelor cohort. It is separate from the English language classes below.
+     *       A track such as `CSE` contains academic groups such as `B26-CSE-01` and `B26-CSE-02`.
+     *     - For a lecture shared by a program use `audience: ['@BS_Y1_EN']`. For just its CSE track use
+     *       `audience: ['@BS_Y1_EN/Computer Science and Engineering']` if that is the track name. For one group
+     *       use `audience: [B26-CSE-01]`. Do not infer the current program or track from a group prefix alone.
+     *     - A course can have a shared `lec`, a `tut` and group-specific `lab` meetings. Check `per_group`
+     *       and the actual series before editing. Some labs deliberately combine groups (e.g. Общая физика).
+     *       To change one group's room, check whether the selected series also teaches other groups.
+     *
+     *     ### English (`english`, usually `compact_groups`)
+     *
+     *     - `ENGLISH_YEAR1` uses language-course tracks. For example, track code `AWA_I`, track name `AWA-I`,
+     *       course `Academic Writing and Argumentation I` and group `AWA-I-1` are four different identifiers.
+     *       Other tracks include BRWR, ESCP, ESP and FL. Keep `english` as the section code for English calendars.
+     *     - One course often has many `class` components, each with a single language group and its own staff.
+     *       For AWA-I-1, find the component with `audience: [AWA-I-1]`, then the series for the requested block.
+     *       Do not apply a change to every `class`, to the whole track or to the student's core group.
+     *       Two weekly slots for that component mean two classes for the same language group.
+     *
+     *     ### Electives (`electives`, usually `calendar`)
+     *
+     *     - Programs such as `BS3-TECH` and `RUS_BS2` can list enrollment groups directly in `program.groups`.
+     *       For example, `BDA` is a `students_groups[].code` for Big Data Analytics. Target `[BDA]` for that
+     *       elective. `['@BS3-TECH']` would include the other electives in the program too. Parallel streams
+     *       such as `ТИ-G1` and `ТИ-G2` have separate memberships. Do not derive a group ID from a course title.
+     *     - A `per_semester` target counts actual meetings across all blocks. Count recurring dates after
+     *       cancellations plus explicit dates. A calendar view can contain both. Preserve the existing tag,
+     *       often `class` or `lec`. Use `expected_enrollment` for a known headcount when rosters are incomplete.
+     *
+     *     The same student can belong to a core group, a language group and several electives. Membership lives
+     *     in `students_groups[].students`. Preserve these lists during timetable edits. Changing `estimated_size`
+     *     affects capacity estimates, not membership. Empty rosters do not prove that no students attend.
+     *
+     *     ## Different dates and times within one term
+     *
+     *     Choose the narrowest scope that matches the request. `term.periods` is a list of named inclusive date
+     *     ranges. Periods may overlap. Adding one has no effect until it is referenced. Use `periods` and
+     *     `time_grids` in current exports; do not copy `term.semester`, `term.blocks` or `active.block` from old files.
+     *
+     *     - **Default semester:** edit the period whose ID is `term.main_period`. First find every program and
+     *       series that inherits or explicitly references it. A period ID is a reference, not a copy of dates.
+     *     - **Different program dates:** add a period and set `period` on the corresponding entry in
+     *       `term.sections[].programs`. In Spring 2027, `main` runs from 2027-01-18 through 2027-05-05, while
+     *       `BS_Y1_AI360` references `ai360_y1` through 2027-05-27. The program period replaces the default.
+     *       Leave other programs unchanged. For a late start, use the same mechanism with a later `start_date`.
+     *     - **Different class hours:** add a complete grid to `term.time_grids` and set the program's `time_grid`.
+     *       In Spring 2027, `BS_Y2_RU` and `BS_Y3_RU` use `ru_senior` with a final slot ending at 21:00 instead
+     *       of 20:50. Changing a grid does not rewrite the times stored on existing meetings. Check them separately.
+     *     - **One series:** without `active`, teaching dates are the intersection of the attending programs'
+     *       periods. A shared spring lecture for main and AI360 groups ends by May 5; an AI360-only series can
+     *       continue through May 27. `active: {period: main}` would shorten it. Splitting a shared series may
+     *       therefore add dates. Weekly slots also require a weekday common to all participating grids.
+     *     - **Blocks:** keep the full semester and add named periods for each block. Fall 2026 used `block_1`
+     *       through October 25 and `block_2` from October 26. Put `active: {period: block_1}` on the first
+     *       series and `active: {period: block_2}` on the second, under the same component. For one block only,
+     *       create only its series. For an unchanged full-term series, leave `active` unset. Do not keep a
+     *       full-term copy alongside both blocks. A shared end/start date belongs to both ranges.
+     *     - **Fixed range:** `active: {start_date: '2027-02-01', end_date: '2027-02-14'}` stays fixed when a named
+     *       period changes. Both forms of `active` narrow the audience range; neither extends it. Keep actual
+     *       dates and moved meetings inside the intersection. For an edit outside the main period on a longer
+     *       program, explicitly bind the series to that program's period so the importer validates the right dates.
+     *     - **One date:** use the weekly slot's `edits` or change the matching `dates_pattern` entry. Do not edit
+     *       a shared period or program to move one meeting.
+     *
+     *     ## Planning versus actual meetings
+     *
+     *     - A component describes demand. `per_week` counts weekly template slots, even for alternating weeks
+     *       or one-off cancellations. Use `per_semester` for a total number of meetings. Setting a target alone
+     *       creates no meetings. Actual placements are under `courses[].components[].sessions[]`.
+     *     - A series with an empty or omitted `audience` inherits the component audience. An explicit audience
+     *       must be a subset. For `per_group: false`, use one shared series for the whole audience. For
+     *       `per_group: true`, write a separate series for each group. Changing the flag alone does not split
+     *       existing series. When splitting, copy applicable dates, assignments and exceptions to each group.
+     *       Recheck dates: groups may have different term periods. Identical times and rooms do not prove a joint class.
+     *     - Course `instructors` associates staff IDs with roles. Component `instructor_pool: [kim, lee]` offers
+     *       alternatives; `instructor_pool: [[kim, lee]]` offers one team. The actual slot or dated meeting uses
+     *       `instructor: kim` for one person or `instructor: [kim, lee]` for both. Preserve all co-teachers.
+     *
+     *     ## Changing dates, times and assignments
+     *
+     *     - Use `weekly_pattern` for recurring slots and `dates_pattern` for explicit meetings. Both lists produce
+     *       meetings, so never encode the same occurrence twice. An explicit date does not replace a weekly slot.
+     *     - A weekly slot repeats every week unless `alternation: {anchor_week: '2027-01-18'}` selects every
+     *       second week in both directions. The anchor sets parity. Use `active` to control when teaching starts.
+     *     - To change the whole series, edit the base slot and inspect its `edits` for overrides. For a permanent
+     *       change partway through a term, split the series into non-overlapping windows and preserve earlier dates.
+     *     - For one occurrence, add or update one item in that slot's `edits`. `select_week` identifies the ORIGINAL
+     *       teaching week using `term.starting_day` (default MONDAY). Use the original meeting date as the key.
+     *       Two dates in one week select the same occurrence. An edit cannot create a meeting in a skipped week.
+     *     - A move sets `date` to the destination. Adding this entry to the B26-CSE-01 lab's `edits` in the
+     *       example below moves one Friday lab to Monday. Lee teaches alone; the room and times stay unchanged:
+     *
+     *           - {select_week: '2027-01-22', date: '2027-01-25', instructor: lee}
+     *
+     *     - Omitted or null overrides inherit the base value; `instructor: []` clears the team for that occurrence.
+     *       To cancel, use only `select_week` and `cancel: true`. To restore the base meeting, remove that edit.
+     *
+     *     ## Complete example: three sections in a shortened demo term
+     *
+     *     These example dates and assignments are fictional. The main period lasts four weeks; AI360 has two
+     *     extra weeks. English changes its Monday slot between blocks. The elective meets on two specific dates.
+     *
+     *     ```yaml
+     *     # yaml-language-server: $schema=https://raw.githubusercontent.com/one-zero-eight/monorepo/main/src/schedule_assistant/schedule-config.schema.yaml
+     *     $schema: https://raw.githubusercontent.com/one-zero-eight/monorepo/main/src/schedule_assistant/schedule-config.schema.yaml
+     *     term:
+     *       name: Spring 2027 demo
+     *       periods:
+     *         - {id: main, name: Main, start_date: '2027-01-18', end_date: '2027-02-14'}
+     *         - {id: ai360_y1, name: AI360, start_date: '2027-01-18', end_date: '2027-02-28'}
+     *         - {id: block_1, name: First block, start_date: '2027-01-18', end_date: '2027-01-31'}
+     *         - {id: block_2, name: Second block, start_date: '2027-02-01', end_date: '2027-02-14'}
+     *       main_period: main
+     *       time_grids:
+     *         - id: daytime
+     *           name: Daytime
+     *           days: [MONDAY, FRIDAY]
+     *           time_slots:
+     *             - {start_time: '09:00', end_time: '10:30'}
+     *             - {start_time: '10:40', end_time: '12:10'}
+     *             - {start_time: '12:40', end_time: '14:10'}
+     *       main_time_grid: daytime
+     *       sections:
+     *         - code: core
+     *           name: Core courses
+     *           default_layout: groups
+     *           programs:
+     *             - code: BS_Y1_EN
+     *               name: BS Year 1 (EN)
+     *               tracks:
+     *                 - {code: CSE, name: Computer Science and Engineering, groups: [B26-CSE-01, B26-CSE-02]}
+     *             - {code: BS_Y1_AI360, name: BS Year 1 (AI360), period: ai360_y1, groups: [B26-AI360-01]}
+     *         - code: english
+     *           name: English
+     *           default_layout: compact_groups
+     *           programs:
+     *             - code: ENGLISH_YEAR1
+     *               name: English
+     *               tracks:
+     *                 - {code: AWA_I, name: AWA-I, groups: [AWA-I-1]}
+     *         - code: electives
+     *           name: Electives
+     *           default_layout: calendar
+     *           programs:
+     *             - {code: BS3-TECH, name: BS3 Tech, groups: [BDA]}
+     *     students_groups:
+     *       - {code: B26-CSE-01, estimated_size: 24}
+     *       - {code: B26-CSE-02, estimated_size: 25}
+     *       - {code: B26-AI360-01, estimated_size: 18}
+     *       - {code: AWA-I-1, estimated_size: 14}
+     *       - {code: BDA, name: Big Data Analytics}
+     *     rooms:
+     *       - {id: '108', name: Lecture hall, capacity: 80}
+     *       - {id: '318', name: Computer lab, capacity: 30}
+     *     instructors:
+     *       - {id: kim, name_en: Alex Kim, name_ru: Ким Алексей Иванович}
+     *       - {id: lee, name_en: Anna Lee, name_ru: Ли Анна}
+     *     courses:
+     *       - name: Computer Networks
+     *         section_code: core
+     *         instructors:
+     *           - {id: kim, role: Primary Instructor}
+     *           - {id: lee, role: Teaching Assistant}
+     *         components:
+     *           - tag: lec
+     *             audience: ['@BS_Y1_EN', B26-AI360-01]
+     *             per_week: 1
+     *             per_group: false
+     *             instructor_pool: [kim]
+     *             sessions:
+     *               - audience: [B26-CSE-01, B26-CSE-02, B26-AI360-01]
+     *                 weekly_pattern:
+     *                   - weekday: FRIDAY
+     *                     start_time: '09:00'
+     *                     end_time: '10:30'
+     *                     room: '108'
+     *                     instructor: kim
+     *                     edits:
+     *                       - {select_week: '2027-01-29', cancel: true}
+     *           - tag: lab
+     *             audience: ['@BS_Y1_EN/Computer Science and Engineering', B26-AI360-01]
+     *             per_week: 1
+     *             per_group: true
+     *             instructor_pool: [[kim, lee]]
+     *             sessions:
+     *               - audience: [B26-CSE-01]
+     *                 weekly_pattern:
+     *                   - {weekday: FRIDAY, start_time: '10:40', end_time: '12:10', room: '318', instructor: [kim, lee]}
+     *               - audience: [B26-CSE-02]
+     *                 weekly_pattern:
+     *                   - {weekday: FRIDAY, start_time: '12:40', end_time: '14:10', room: '318', instructor: [kim, lee]}
+     *               - audience: [B26-AI360-01]
+     *                 weekly_pattern:
+     *                   - {weekday: MONDAY, start_time: '12:40', end_time: '14:10', room: '318', instructor: [kim, lee]}
+     *       - name: Academic Writing and Argumentation I
+     *         short_name: AWA-I
+     *         section_code: english
+     *         components:
+     *           - tag: class
+     *             audience: [AWA-I-1]
+     *             per_week: 1
+     *             per_group: false
+     *             instructor_pool: [lee]
+     *             sessions:
+     *               - audience: [AWA-I-1]
+     *                 active: {period: block_1}
+     *                 weekly_pattern:
+     *                   - {weekday: MONDAY, start_time: '09:00', end_time: '10:30', room: '318', instructor: lee}
+     *               - audience: [AWA-I-1]
+     *                 active: {period: block_2}
+     *                 weekly_pattern:
+     *                   - {weekday: MONDAY, start_time: '10:40', end_time: '12:10', room: '318', instructor: lee}
+     *       - name: Big Data Analytics
+     *         short_name: BDA
+     *         section_code: electives
+     *         components:
+     *           - tag: class
+     *             audience: [BDA]
+     *             expected_enrollment: 20
+     *             per_semester: 2
+     *             instructor_pool: [kim]
+     *             sessions:
+     *               - audience: [BDA]
+     *                 dates_pattern:
+     *                   - {date: '2027-01-18', start_time: '10:40', end_time: '12:10', room: '318', instructor: kim}
+     *                   - {date: '2027-02-08', start_time: '09:00', end_time: '10:30', room: '318', instructor: kim}
+     *     ```
+     *
+     *     ## Before handing back the file
+     *
+     *     Parse the YAML, validate the schema and run the backend import checks in isolation. The schema alone
+     *     cannot verify references, term-specific rules or resource availability. Expand weekly slots before and
+     *     after editing. Compare dates, times, rooms and instructors per group, including exceptions and boundary
+     *     weeks. The example yields three shared lectures, four labs for each CSE group, six AI360 labs,
+     *     four English classes and two elective meetings. The backend may normalize weekly patterns on save;
+     *     compare actual meetings as well as the text diff. Report unintended overlaps,
+     *     missing assignments and capacity issues. Editing the schedule does not reserve or cancel Outlook rooms.
+     */
     ScheduleConfig: {
+      /**
+       * $Schema
+       * @description Optional schema URL or path for editors. The importer does not fetch it or store it with the term.
+       */
+      $schema?: string | null;
       /** @description Term-level configuration (sections are nested inside term) */
       term: components["schemas"]["TermConfig"];
       /**
@@ -2954,6 +3240,11 @@ export interface components {
     };
     /** ScheduleConfigUpdate */
     ScheduleConfigUpdate: {
+      /**
+       * $Schema
+       * @description Optional schema URL or path for editors. The importer does not fetch it or store it with the term.
+       */
+      $schema?: string | null;
       /** @description Term-level configuration (sections are nested inside term) */
       term?: components["schemas"]["TermPartialUpdate"] | null;
       /**
@@ -3239,7 +3530,7 @@ export interface components {
       starting_day: components["schemas"]["Weekday"];
       /**
        * Sections
-       * @description Section-based hierarchy from dtsn.yaml
+       * @description Sections containing programs, their optional tracks and group codes
        */
       sections?: components["schemas"]["SectionConfig"][];
       /**
@@ -5981,12 +6272,6 @@ export enum BookingDTOSource {
 }
 export enum CapacityIssueIssue_type {
   capacity = "capacity",
-}
-export enum CommonCourseClassTags {
-  lec = "lec",
-  tut = "tut",
-  lab = "lab",
-  class = "class",
 }
 export enum ConflictMode {
   skip = "skip",
