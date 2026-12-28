@@ -77,8 +77,7 @@ export function MeetingMetadataField({
       data-meeting-field={kind}
       className={cn(
         meetingMetadataTextClass,
-        "text-base-content/80 flex items-start gap-1.5",
-        isSchedule ? "min-w-max whitespace-nowrap" : "max-w-full min-w-0",
+        "text-base-content/80 flex max-w-full min-w-0 items-start gap-1.5",
       )}
     >
       {showIcon ? (iconTooltip ? iconTooltip(icon) : icon) : null}

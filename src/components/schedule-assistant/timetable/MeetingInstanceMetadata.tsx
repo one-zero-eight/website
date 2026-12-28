@@ -109,7 +109,7 @@ export function MeetingInstanceMetadata({
       }
     >
       {weekdayLabel ? `${weekdayLabel}, ` : ""}
-      {dateLabel} {timeRange}
+      {dateLabel} <span className="whitespace-nowrap">{timeRange}</span>
     </MeetingMetadataField>
   );
 

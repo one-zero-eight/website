@@ -71,7 +71,7 @@ function MeetingDateListItem({
       <MeetingMetadataRow
         left={
           <MeetingMetadataField kind="schedule" showIcon={false}>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex flex-wrap items-center gap-x-1.5">
               <span
                 className={cn(
                   "text-sm font-medium",
@@ -89,7 +89,7 @@ function MeetingDateListItem({
               ) : null}
               <span
                 className={cn(
-                  "text-sm font-medium tabular-nums",
+                  "text-sm font-medium whitespace-nowrap tabular-nums",
                   overrides.has("time") && meetingMetadataOverrideClass,
                 )}
               >
